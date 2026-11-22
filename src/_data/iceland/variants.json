@@ -27,8 +27,39 @@
       "sourceLocators": {
         "internal-itinerary": "Iceland; variant canonical; route-specific savings/tradeoffs require re-price"
       }
+    },
+    {
+      "id": "june-8-20-nonstop-11-nights",
+      "label": "Icelandair nonstop both ways · June 8–20",
+      "canonical": false,
+      "status": "observed-flight-components",
+      "nights": 11,
+      "ptoDays": 7,
+      "budget": {
+        "lowUsd": 13070,
+        "highUsd": 15855,
+        "distribution": "planning-band"
+      },
+      "axisOverrides": {
+        "nights": 4,
+        "pto": 4
+      },
+      "removedExperiences": [
+        "Dedicated Reykjanes day. Fit a short peninsula stop or Blue Lagoon visit before the late-afternoon flight if time permits."
+      ],
+      "notes": "Take the 8:30 PM Pittsburgh flight June 8 and return nonstop at 7:15 PM June 20. Listed one-way fares total $3,844 for the family. The trip estimate includes $4,800–$5,400 airfare with bag and seat allowances and removes one night of lodging, a rental day and a day of food. Keep the glacier, lagoon and South Coast. Compare the two nonstops together before booking.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "google-flights-2026-11-22-family-search",
+        "internal-itinerary"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-11-22-family-search": "June 8 PIT–KEF nonstop $1,927 departing 8:30 PM; June 20 KEF–PIT nonstop $1,917 arriving 7:15 PM.",
+        "internal-itinerary": "Canonical itemized cash budget, with the flight allowance and one-night savings adjusted as described."
+      }
     }
   ],
-  "alternateStatus": "not-yet-evidence-backed",
-  "alternateNotes": "A shorter plan should be added only after route-specific savings and lost experiences are reconciled."
+  "alternateStatus": "observed-flight-components",
+  "alternateNotes": "The shorter option uses exact-date listings plus estimated ground costs. Recheck all flight prices and fare rules together before reserving."
 }

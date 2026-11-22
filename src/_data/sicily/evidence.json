@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "sicily",
-  "reviewedAt": "2026-11-08",
+  "reviewedAt": "2026-11-22",
   "overallConfidence": "low",
   "axes": {
     "budget": {
@@ -462,7 +462,7 @@
         "fourSeatsVerified": true,
         "singleAirlineCheckoutVerified": true,
         "protectionVerified": false,
-        "protectionNote": "Both directions and all four segments are offered together by United. Final fare rules and ticket conditions must still be checked; no ticket has been issued.",
+        "protectionNote": "United offered both directions at one checkout on November 8. The same flights appeared separately on November 22. Verify the combined price and ticket conditions in a fresh checkout.",
         "outbound": "AC 8586 PIT–YUL June 10 3:25–5:11 PM; AC 932 YUL 6:15 PM–CTA June 11 8:55 AM; 1h04 connection",
         "return": "UA 736 PMO–EWR June 23 9:45 AM–2:05 PM; UA 3591 EWR–PIT 4:10–5:44 PM; 2h05 connection",
         "exactFamilyFareUsd": 6097.66,
@@ -470,21 +470,24 @@
         "baggage": "First checked bag per person included",
         "ticketed": false,
         "tightOutboundConnectionMinutes": 64,
-        "homeArrivalDate": "2027-06-23"
+        "homeArrivalDate": "2027-06-23",
+        "checkoutObservedAt": "2026-11-08"
       },
       "sourceRefs": [
         "sicily-google-flights-2026-11-08",
-        "sicily-united-checkout-2026-11-08"
+        "sicily-united-checkout-2026-11-08",
+        "google-flights-2026-11-22-family-search"
       ],
       "sourceLocators": {
         "sicily-google-flights-2026-11-08": "Exact-date search PIT–CTA June 10 / PMO–PIT June 23 for three adult fares and one child; expanded flight numbers, local times and connections. Selected United Economy $6,098; Basic $5,138; refundable $6,898. Retained in sicily/flightAudit.json.",
-        "sicily-united-checkout-2026-11-08": "United traveler-information checkout after the Economy handoff: both directions and four segments together, four travelers, $5,660 base fare + $437.66 taxes = $6,097.66. General-traveler baggage table: first bag $0 for each direction. No names, birth dates or payment entered. Cropped price capture in docs/research/sicily-united-economy-2026-11-08.jpg."
+        "sicily-united-checkout-2026-11-08": "United traveler-information checkout after the Economy handoff: both directions and four segments together, four travelers, $5,660 base fare + $437.66 taxes = $6,097.66. General-traveler baggage table: first bag $0 for each direction. No names, birth dates or payment entered. Cropped price capture in docs/research/sicily-united-economy-2026-11-08.jpg.",
+        "google-flights-2026-11-22-family-search": "June 10 PIT–CTA displayed the original 3:25 PM Air Canada itinerary via Montréal, arriving 8:55 AM June 11, and June 23 PMO–PIT displayed the original 9:45 AM United departure via Newark, arriving 5:44 PM. Both direction searches used four passengers. The combined ticket and the original fare were not repriced."
       },
       "confidence": "high",
       "proxyStatus": "confirmed",
       "claimType": "observed",
-      "verifiedAt": "2026-11-08",
-      "expiresAt": "2026-11-09"
+      "verifiedAt": "2026-11-22",
+      "expiresAt": "2026-12-22"
     },
     {
       "id": "cefalu-admission",
