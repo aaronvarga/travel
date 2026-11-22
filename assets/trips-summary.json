@@ -2596,6 +2596,83 @@
       "url": "https://www.protezionecivile.gov.it/it/normativa/decreto-del-ministro-la-protezione-civile-e-le-politiche-del-mare-del-21-agosto-2024/",
       "publisher": "Italian Civil Protection",
       "scope": "Repeated ashfall caused road and motorway restrictions and Catania Airport closures."
+    },
+    "vs-family-flight-listings": {
+      "label": "Venice–Sicily four-passenger flight searches",
+      "tier": "observed-quote",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
+      "publisher": "Google Flights",
+      "scope": "Exact-date search for VCE–CTA June 14 and CTA–PIT June 22. Earlier same-date PIT–VCE listings were observed in the Nov 22 family audit. Complete international checkout and extras are unverified."
+    },
+    "vs-vaporetto": {
+      "label": "ACTV Venice fare table",
+      "tier": "official",
+      "url": "https://actv.avmspa.it/en/content/emv-payment",
+      "publisher": "ACTV",
+      "scope": "€25 24-hour urban pass at the time of review with airport trips excluded."
+    },
+    "vs-access-2027": {
+      "label": "Venice 2027 access calendar",
+      "tier": "official",
+      "url": "https://cda.veneziaunica.it/contributo-di-accesso",
+      "publisher": "Venezia Unica",
+      "scope": "June 11, 12 and 13 appear in the 2027 calendar. Procedures are due by December 31."
+    },
+    "vs-ca-luisa": {
+      "label": "Cà Luisa Cannaregio quadruple room",
+      "tier": "operator",
+      "url": "https://www.caluisavenice.com/en/rooms-for-stay-venice-cannaregio/quadruple",
+      "publisher": "Cà Luisa",
+      "scope": "Documented double and two singles with AC. No June 2027 price or availability checked."
+    },
+    "vs-venice-weather": {
+      "label": "Venice historical June climate",
+      "tier": "historical-dataset",
+      "url": "https://www.weather-atlas.com/en/italy/venice-weather-june",
+      "publisher": "Weather Atlas",
+      "scope": "June daytime and overnight temperature context. Climatology and current forecasts serve different purposes."
+    },
+    "vs-food-farini": {
+      "label": "Operator menu or site: farini",
+      "tier": "operator",
+      "url": "https://farini.com/en/menu/venice/",
+      "publisher": "farini",
+      "scope": "Restaurant menu or official dining page with family food options."
+    },
+    "vs-food-rosso": {
+      "label": "Operator menu or site: rosso",
+      "tier": "operator",
+      "url": "https://web.rossopomodoro.it/userfiles/file/venmenu.pdf",
+      "publisher": "rosso",
+      "scope": "Restaurant menu or official dining page with family food options."
+    },
+    "vs-food-schiticchio": {
+      "label": "Operator menu or site: schiticchio",
+      "tier": "operator",
+      "url": "https://www.schiticchio.com/",
+      "publisher": "schiticchio",
+      "scope": "Restaurant menu or official dining page with family food options."
+    },
+    "vs-food-putia": {
+      "label": "Operator menu or site: putia",
+      "tier": "operator",
+      "url": "https://aputiadigiugio.it/en/",
+      "publisher": "putia",
+      "scope": "Restaurant menu or official dining page with family food options."
+    },
+    "vs-food-spelonca": {
+      "label": "Operator menu or site: spelonca",
+      "tier": "operator",
+      "url": "https://ristorantelaspelonca.com/en/home-en/menu-en/menu-pizza-en/",
+      "publisher": "spelonca",
+      "scope": "Restaurant menu or official dining page with family food options."
+    },
+    "vs-food-granduca": {
+      "label": "Operator menu or site: granduca",
+      "tier": "operator",
+      "url": "https://ristorantegranduca.it/",
+      "publisher": "granduca",
+      "scope": "Restaurant menu or official dining page with family food options."
     }
   },
   "trips": [
@@ -22095,6 +22172,614 @@
         "total": 17
       },
       "href": "locations/venice-rome-sicily/index.html",
+      "readiness": {
+        "id": "current-proxy",
+        "label": "Not ready to book",
+        "tone": "info",
+        "bookable": false
+      }
+    },
+    {
+      "slug": "venice-sicily",
+      "token": "venice-sicily",
+      "title": "Venice + Sicily · Canals to the Ionian Coast — June 2027",
+      "displayName": "Venice + Sicily",
+      "blurb": "Three Venice nights, eight Sicily nights and a June 22 return",
+      "recommended": true,
+      "excluded": null,
+      "axes": {
+        "budget": 1,
+        "weather": 4,
+        "fireRisk": 3,
+        "swim": 4,
+        "variety": 5,
+        "ease": 3,
+        "food": 5,
+        "risk": 3,
+        "nights": 4,
+        "novelty": 5,
+        "pto": 3
+      },
+      "weightDefaults": {
+        "budget": 2,
+        "weather": 1,
+        "fireRisk": 1,
+        "swim": 1,
+        "variety": 1,
+        "ease": 1,
+        "food": 1,
+        "risk": 1,
+        "nights": 1,
+        "novelty": 1,
+        "pto": 0
+      },
+      "budget": {
+        "floorUsd": 12830,
+        "ceilUsd": 17000,
+        "targetUsd": 12000,
+        "preferredMaxUsd": 15000
+      },
+      "pto": {
+        "nights": 11,
+        "days": 8
+      },
+      "facets": {
+        "continent": "europe",
+        "maxConnections": 1,
+        "swimTempF": [
+          72,
+          74
+        ],
+        "noPassport": false,
+        "singleTicket": false,
+        "hasSwim": true
+      },
+      "totalBaked": 38,
+      "travelWindow": [
+        "2027-06-10",
+        "2027-06-22"
+      ],
+      "routeReadiness": "current-proxy",
+      "budgetStatus": "crosses-preference",
+      "evidence": {
+        "reviewedAt": "2026-11-22",
+        "overallConfidence": "low",
+        "limitingAxes": [
+          "budget"
+        ],
+        "evidenceBasis": "Exact-date family component snapshots, official Venice visitor terms and inherited Sicily natural-condition and route evidence. Final international checkout, supplier rates and 2027 operating conditions require verification.",
+        "confidence": {
+          "id": "low",
+          "value": 1,
+          "label": "Low evidence confidence"
+        },
+        "axes": {
+          "budget": {
+            "score": 1,
+            "rationale": "The reconciled upper band exceeds $15,000. Full family fares, rooms and rental are still open.",
+            "evidence": [
+              "budget-band"
+            ],
+            "confidence": "low"
+          },
+          "weather": {
+            "score": 4,
+            "rationale": "June temperatures generally support morning sightseeing and afternoon water time, with rest for hotter or wetter days.",
+            "evidence": [
+              "climate-proxy"
+            ],
+            "confidence": "medium"
+          },
+          "fireRisk": {
+            "score": 3,
+            "rationale": "Uses the established moderate early-to-mid-June Sicily planning band with coastal bases and flexible outings.",
+            "evidence": [
+              "wildfire-exposure"
+            ],
+            "confidence": "medium"
+          },
+          "swim": {
+            "score": 4,
+            "rationale": "Eight Sicily nights with repeated beaches and pool backup. Venice is a boat and town segment.",
+            "evidence": [
+              "swim-conditions"
+            ],
+            "confidence": "high"
+          },
+          "variety": {
+            "score": 5,
+            "rationale": "Venice canals, Baroque and ancient towns, Sicily swimming and an optional Etna day are all scheduled.",
+            "evidence": [
+              "itinerary-structure"
+            ],
+            "confidence": "medium"
+          },
+          "ease": {
+            "score": 3,
+            "rationale": "Three bases and two moves. The Venice–Catania day adds an airport transfer and flight.",
+            "evidence": [
+              "operational-load"
+            ],
+            "confidence": "medium"
+          },
+          "food": {
+            "score": 5,
+            "rationale": "Venice, Ortigia and Naxos all have sourced classic pizza and grocery access.",
+            "evidence": [
+              "family-food-coverage"
+            ],
+            "confidence": "medium"
+          },
+          "risk": {
+            "score": 3,
+            "rationale": "Catania ash exposure and separate ticketing remain meaningful. Eight intervening nights and June 23 spare reduce disruption risk.",
+            "evidence": [
+              "route-readiness"
+            ],
+            "confidence": "medium"
+          },
+          "nights": {
+            "score": 4,
+            "rationale": "Eleven hotel nights score 4 under the shared rubric.",
+            "evidence": [
+              "trip-window"
+            ],
+            "confidence": "medium"
+          },
+          "novelty": {
+            "score": 5,
+            "rationale": "Venice and the planned southeast Sicily bases are outside the recorded visited list.",
+            "evidence": [
+              "visited-overlap"
+            ],
+            "confidence": "high"
+          },
+          "pto": {
+            "score": 3,
+            "rationale": "Eight weekdays of PTO assuming the observed Juneteenth holiday.",
+            "evidence": [
+              "trip-window"
+            ],
+            "confidence": "medium"
+          }
+        },
+        "facts": [
+          {
+            "id": "swim-conditions",
+            "category": "swim",
+            "proxyStatus": "current-proxy",
+            "confidence": "high",
+            "sourceRefs": [
+              "seatemperature-sicily-june",
+              "visit-sicily-sea"
+            ],
+            "value": {
+              "score": 4,
+              "temperatureF": [
+                72,
+                74
+              ],
+              "temperatureC": [
+                22,
+                23.5
+              ],
+              "hasSwim": true,
+              "scheduledSwimDays": 9,
+              "beachTypes": "Ortigia sea decks and rocky coves; Fontane Bianche sand; Isola Bella and Mazzarò pebbles (water shoes); Cefalù public sandy beach",
+              "warmWaterFallback": "Pools requested in Naxos and Cefalù; specific property, heating and temperature unconfirmed."
+            },
+            "verifiedAt": "2026-07-16",
+            "expiresAt": "2027-05-15",
+            "sourceLocators": {
+              "seatemperature-sicily-june": "June averages: Siracusa about 22.8°C (~73°F), Taormina about 21.7–23.1°C (72–74°F)",
+              "visit-sicily-sea": "Official beach-character guidance for the Taormina and Giardini Naxos coast; not a live temperature report"
+            },
+            "claimType": "proxy"
+          },
+          {
+            "id": "etna-conditions",
+            "category": "logistics",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "etna-funivia",
+              "etna-guide-tariffs"
+            ],
+            "value": {
+              "cableCarRoundTripEur": {
+                "adult": 54,
+                "child5to10": 30
+              },
+              "cableCarPlus4x4Eur": {
+                "adult": 78,
+                "child5to10": 50
+              },
+              "tariffDate": "2026-03-01",
+              "familyEstimateEur": 284,
+              "accessNote": "Old prices only; operator now describes a guided Tour 3000. Exact 2027 tariff, permitted altitude and even lower-path access remain conditional."
+            },
+            "verifiedAt": "2026-07-16",
+            "expiresAt": "2027-03-01",
+            "sourceLocators": {
+              "etna-funivia": "Operator ticketing portal for the south-slope cable car",
+              "etna-guide-tariffs": "Official volcanological-guides price update effective March 1, 2026: €54/€30 cable car, €78/€50 with 4x4"
+            },
+            "claimType": "proxy"
+          },
+          {
+            "id": "visited-overlap",
+            "category": "novelty",
+            "proxyStatus": "derived",
+            "confidence": "high",
+            "sourceRefs": [
+              "decision-profile",
+              "scorecard-contract"
+            ],
+            "value": {
+              "score": 5,
+              "overlap": []
+            },
+            "verifiedAt": "2026-07-16",
+            "expiresAt": null,
+            "sourceLocators": {
+              "decision-profile": "decisionProfile.json family visited-place list; Sicily, Ortigia, Noto, Etna and Taormina are absent (Italy history is Puglia and the Amalfi coast)",
+              "scorecard-contract": "tools/scorecard.manifest.json novelty rubric and no-overlap 5/5 rule"
+            },
+            "claimType": "derived"
+          },
+          {
+            "id": "wildfire-exposure",
+            "category": "wildfire",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "sicily-fire-history-2023",
+              "sicily-fire-emergency-2026"
+            ],
+            "value": {
+              "score": 3,
+              "level": "Moderate",
+              "chanceBand": "5–10%",
+              "outcome": "A wildfire, smoke episode, evacuation, road closure, park closure, or flight disruption that materially changes the checked-in itinerary during its exact travel window.",
+              "estimateType": "A conservative planning band inferred from recent official evidence, historical fire records, seasonality, route exposure, and itinerary flexibility. It is not an actuarial forecast.",
+              "routeProfiles": [
+                {
+                  "id": "sicily-june",
+                  "name": "Sicily in June",
+                  "score": 3,
+                  "level": "Moderate",
+                  "chanceBand": "5–10%",
+                  "rationale": "Sicily is highly fire-prone and the July 2026 island-wide emergency confirms that the consequence can be severe. Timing matters: the regional 2023 analysis found no critical fire conditions from early summer through mid-July before a sharp late-July surge. June is meaningfully safer than July, but not low-risk."
+                }
+              ],
+              "routeNames": [
+                "Sicily in June"
+              ],
+              "aggregation": "The trip inherits the lowest safety score among its route profiles so one exposed base cannot be hidden by a low-risk base.",
+              "monitoring": "Recheck official daily fire-danger maps and active incidents 14 days, 72 hours, and each morning before a rural drive or hike. A live red/extreme warning overrides this climatology."
+            },
+            "verifiedAt": "2026-07-22",
+            "expiresAt": "2027-05-15",
+            "sourceLocators": {
+              "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
+              "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania"
+            },
+            "claimType": "inference"
+          },
+          {
+            "id": "etna-travel-disruption",
+            "category": "logistics",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "etna-enac-disruption-2026",
+              "etna-road-disruption-2024"
+            ],
+            "value": {
+              "historicalEffects": [
+                "Catania cancellations and diversions to Palermo",
+                "Road and motorway restrictions during heavy ashfall"
+              ],
+              "contingency": "Use airline-led rerouting, keep the earliest Ortigia outing flexible, check coastal motorway notices and preserve an Etna backup day. Aim for a June 22 Pittsburgh arrival if a suitable complete ticket is available."
+            },
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2027-05-22",
+            "sourceLocators": {
+              "etna-enac-disruption-2026": "Paragraph on southerly winds, Catania airspace closure, cancellations and flights rescheduled primarily to Palermo",
+              "etna-road-disruption-2024": "August 21 ministerial decree preamble documenting road and motorway restrictions and repeated Catania closures"
+            },
+            "claimType": "proxy"
+          },
+          {
+            "id": "climate-proxy",
+            "category": "climate",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "temperatureF": [
+                61,
+                82
+              ]
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2027-05-15",
+            "sourceRefs": [
+              "vs-venice-weather",
+              "weather-atlas-sicily-june"
+            ],
+            "sourceLocators": {
+              "vs-venice-weather": "June temperatures in Venice, roughly 61°F overnight to 77°F daytime",
+              "weather-atlas-sicily-june": "June Sicily normals retained for Ortigia and the Ionian coast"
+            }
+          },
+          {
+            "id": "budget-band",
+            "category": "budget",
+            "proxyStatus": "current-proxy",
+            "confidence": "low",
+            "value": {
+              "lowUsd": 12830,
+              "highUsd": 17000,
+              "paymentBasis": "cash"
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2026-12-22",
+            "sourceRefs": [
+              "internal-itinerary",
+              "vs-family-flight-listings"
+            ],
+            "sourceLocators": {
+              "internal-itinerary": "Eleven-night itemized family cash table and exact-date flight component allowances",
+              "vs-family-flight-listings": "Outbound $2,773–$3,183 historical same-date, VCE–CTA $220, CTA–PIT $2,655–$2,690; optional charges are not included"
+            }
+          },
+          {
+            "id": "trip-window",
+            "category": "dates",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "depart": "2027-06-10",
+              "return": "2027-06-22",
+              "hotelNights": 11,
+              "ptoDays": 8,
+              "juneteenthObserved": "2027-06-18"
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": null,
+            "sourceRefs": [
+              "decision-profile"
+            ],
+            "sourceLocators": {
+              "decision-profile": "Pittsburgh required full days June 24–26 and observed 2027 calendar"
+            }
+          },
+          {
+            "id": "itinerary-structure",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "nights": 11,
+              "bases": 3,
+              "baseMoves": 2,
+              "components": [
+                "Venice 3",
+                "Ortigia 4",
+                "Giardini Naxos 4"
+              ]
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": null,
+            "sourceRefs": [
+              "internal-itinerary"
+            ],
+            "sourceLocators": {
+              "internal-itinerary": "Canonical plan: three night blocks and no one-night stays"
+            }
+          },
+          {
+            "id": "operational-load",
+            "category": "logistics",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "baseMoves": 2,
+              "internalFlights": 1,
+              "maxConnections": 1,
+              "groundHours": 13
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2026-12-22",
+            "sourceRefs": [
+              "vs-family-flight-listings",
+              "internal-itinerary"
+            ],
+            "sourceLocators": {
+              "vs-family-flight-listings": "Daytime Venice–Catania segment eight nights before homeward flight. Exact one-stop PIT return listings on June 22.",
+              "internal-itinerary": "About 13 hours of local transport across 11 nights, including both Venice airport buses, Sicily airport and lodging transfers, and the main day trips. Estimate excludes airport processing and walks."
+            }
+          },
+          {
+            "id": "family-food-coverage",
+            "category": "food",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "bases": 3,
+              "knownOptions": [
+                "pizza",
+                "pasta",
+                "bakeries",
+                "kitchen groceries"
+              ]
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2026-12-22",
+            "sourceRefs": [
+              "vs-food-farini",
+              "vs-food-rosso",
+              "vs-food-schiticchio",
+              "vs-food-spelonca",
+              "vs-food-granduca"
+            ],
+            "sourceLocators": {
+              "vs-food-farini": "Venice bakery slices and plain choices",
+              "vs-food-rosso": "Venice menu lists classic pizza and pasta",
+              "vs-food-schiticchio": "Ortigia pizza and pasta at Piazza Duomo",
+              "vs-food-spelonca": "Giardini Naxos official classic pizza menu",
+              "vs-food-granduca": "Taormina wood-fired pizza and regional food"
+            }
+          },
+          {
+            "id": "route-readiness",
+            "category": "route",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "status": "current-proxy",
+              "exact2027FlightsVerified": false,
+              "homeArrivalDate": "2027-06-22",
+              "componentFaresUsd": {
+                "PIT_VCE": [
+                  2773,
+                  3183
+                ],
+                "VCE_CTA": [
+                  220,
+                  324
+                ],
+                "CTA_PIT": [
+                  2655,
+                  2690
+                ]
+              },
+              "singleTicket": false,
+              "maxConnections": 1
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2026-12-22",
+            "sourceRefs": [
+              "vs-family-flight-listings"
+            ],
+            "sourceLocators": {
+              "vs-family-flight-listings": "Exact June 14 CTA nonstop and June 22 PIT return options observed. Earlier same-date Venice outbound evidence retained. Complete international ticket and price remain unverified."
+            }
+          },
+          {
+            "id": "venice-access",
+            "category": "reservation",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "dates": [
+                "2027-06-11",
+                "2027-06-12",
+                "2027-06-13"
+              ],
+              "overnightProcess": "recheck"
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2027-01-15",
+            "sourceRefs": [
+              "vs-access-2027"
+            ],
+            "sourceLocators": {
+              "vs-access-2027": "Official dates include all three Venice days; final procedures due by December 31."
+            }
+          },
+          {
+            "id": "venice-family-room",
+            "category": "logistics",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "value": {
+              "sleeps": 4,
+              "airConditioning": true,
+              "priceVerified": false
+            },
+            "claimType": "proxy",
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2026-12-22",
+            "sourceRefs": [
+              "vs-ca-luisa"
+            ],
+            "sourceLocators": {
+              "vs-ca-luisa": "Quadruple room lists a double, two single beds and AC."
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "airHours": 23.5,
+        "groundHours": 13,
+        "airElapsedHours": 29.316666666666666,
+        "connectionHours": 5.816666666666666,
+        "timeZones": 6,
+        "baseMoves": 2,
+        "longestTransferHours": 6,
+        "highOutputDayStreak": 2,
+        "fallbackDays": 2,
+        "childActivityFit": {
+          "age13": "fits",
+          "age8": "fits"
+        },
+        "lodgingComfort": {
+          "airConditioning": "Required in all three bases. Cà Luisa lists AC; Sicily units need confirmation.",
+          "kitchen": "Preferred in both Sicily bases. Confirm the apartments before booking.",
+          "laundry": "Preferred at one Sicily base; availability unknown.",
+          "realBeds": "Four bed spaces required. Cà Luisa documents one double and two singles; Sicily layouts are unknown."
+        },
+        "waterSafety": "Prefer calm, staffed swim spots. Bring water shoes for pebbles. Naxos pool is the controlled fallback; no canal swimming.",
+        "crowdingPressure": "Start early in Rialto, San Marco and Taormina. Keep midday breaks in all three bases.",
+        "medicalAccess": "Confirm insurance and local care contacts before booking. Use road-served, officially open Etna routes.",
+        "childActivityNotes": {
+          "age13": "Public boats, Neapolis and the Taormina theatre. Etna is conditional.",
+          "age8": "Short walks, pool or beach breaks and plain-food options in every base."
+        }
+      },
+      "variants": [
+        {
+          "id": "canonical",
+          "label": "Venice 3 + Ortigia 4 + Giardini Naxos 4 · June 10–22",
+          "canonical": true,
+          "status": "documented-needs-live-quotes",
+          "nights": 11,
+          "ptoDays": 8,
+          "budget": {
+            "lowUsd": 12830,
+            "highUsd": 17000,
+            "distribution": "planning-band"
+          },
+          "removedExperiences": [],
+          "notes": "The exact combined international price and ticket protection need airline checkout. The observed return reaches Pittsburgh June 22, leaving June 23 free for recovery.",
+          "confidence": "low",
+          "claimType": "derived",
+          "sourceRefs": [
+            "internal-itinerary",
+            "vs-family-flight-listings"
+          ],
+          "sourceLocators": {
+            "internal-itinerary": "Canonical calendar and itemized family budget",
+            "vs-family-flight-listings": "June 14 VCE–CTA, June 22 CTA–PIT and the retained June 10 PIT–VCE listings"
+          }
+        }
+      ],
+      "canonicalVariantId": "canonical",
+      "alternateStatus": "not-yet-evidence-backed",
+      "completeness": {
+        "complete": 17,
+        "total": 17
+      },
+      "href": "locations/venice-sicily/index.html",
       "readiness": {
         "id": "current-proxy",
         "label": "Not ready to book",
