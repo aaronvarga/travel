@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const hub = require('./hub.js');
 const shortTrips = require('./shortTrips.js');
-const slugs = new Set(['sicily', 'venice-rome-sicily', 'sicily-rome', 'portugal-sicily', 'madeira-sicily', 'portugal-algarve-sicily', 'sicily-malta', 'short-sicily', 'madeira-mallorca']);
+const slugs = new Set(['sicily', 'venice-rome-sicily', 'venice-sicily', 'sicily-rome', 'portugal-sicily', 'madeira-sicily', 'portugal-algarve-sicily', 'sicily-malta', 'short-sicily', 'madeira-mallorca']);
 module.exports = () => {
   const ranked = hub().activeTrips.filter(trip => slugs.has(trip.slug));
   const short = shortTrips().filter(trip => slugs.has(trip.slug)).map(trip => {

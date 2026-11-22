@@ -7,6 +7,7 @@
  */
 module.exports = {
   'sicily': {path: 'assets/img/sicily/google_cefalu_sunset_panorama_01.jpg', alt: 'Golden-hour view over Cefalù cathedral and terracotta rooftops above the turquoise Tyrrhenian Sea'},
+  'venice-sicily': { path: 'assets/img/venice-sicily/venice-rialto-pink.jpg', alt: 'The Rialto Bridge and Grand Canal under a pink evening sky' },
   'venice-rome-sicily': { path: 'assets/img/sicily-rome/venice.jpg', alt: 'Venice’s Grand Canal in warm sunset light before the short Rome stop and Sicily stay' },
   'sicily-rome': { path: 'assets/img/short-sicily/isola-bella-tombolo-aerial.jpg', alt: 'Isola Bella’s turquoise shallows below Taormina on the Sicily and Rome trip' },
   albania: {
