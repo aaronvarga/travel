@@ -62,10 +62,11 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "Exact four-person flights reached United checkout, but the 64-minute Montréal connection is tight, early PMO rental return remains unquoted, and Etna access is conditional. Two flex days protect activities; final fare and ticket rules still require review.",
+      "rationale": "Etna has disrupted Catania flights and ash has restricted roads. A June 18 retry, coastal bases and the Palermo departure reduce exposure. A June 22 Pittsburgh arrival would provide a recovery day if a suitable complete ticket is available.",
       "evidence": [
         "route-readiness",
-        "etna-conditions"
+        "etna-conditions",
+        "etna-travel-disruption"
       ],
       "confidence": "medium"
     },
@@ -509,6 +510,30 @@
       "claimType": "proxy",
       "verifiedAt": "2026-11-08",
       "expiresAt": "2026-12-08"
+    },
+    {
+      "id": "etna-travel-disruption",
+      "category": "logistics",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "etna-enac-disruption-2026",
+        "etna-road-disruption-2024"
+      ],
+      "value": {
+        "historicalEffects": [
+          "Catania cancellations and diversions to Palermo",
+          "Road and motorway restrictions during heavy ashfall"
+        ],
+        "contingency": "Use airline-led rerouting, keep the earliest Ortigia outing flexible, check coastal motorway notices and preserve an Etna backup day. Aim for a June 22 Pittsburgh arrival if a suitable complete ticket is available."
+      },
+      "verifiedAt": "2026-11-22",
+      "expiresAt": "2027-05-22",
+      "sourceLocators": {
+        "etna-enac-disruption-2026": "Paragraph on southerly winds, Catania airspace closure, cancellations and flights rescheduled primarily to Palermo",
+        "etna-road-disruption-2024": "August 21 ministerial decree preamble documenting road and motorway restrictions and repeated Catania closures"
+      },
+      "claimType": "proxy"
     }
   ],
   "metrics": {
