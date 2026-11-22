@@ -2575,6 +2575,13 @@
       "publisher": "United Airlines",
       "url": "https://www.united.com/en/us/traveler/choose-travelers",
       "scope": "Session-specific checkout reached from the retained Google itinerary; generic URL will not restore the cart. Both directions, four travelers and Economy total $6,097.66 verified, with first checked bags at $0. No traveler data or payment entered. No $500 card promotion deducted. Retained audit and cropped screenshot provide the locator."
+    },
+    "google-flights-2026-11-22-family-search": {
+      "label": "Exact-date family flight searches · November 22, 2026",
+      "tier": "observed-quote",
+      "url": "https://www.google.com/travel/flights",
+      "publisher": "Google Flights",
+      "scope": "Displayed economy fare results for three adults and one child on specific 2027 travel dates. Optional baggage and assigned seats can cost more. One-way observations cover only their own direction. The searches did not establish airline checkout prices or reserved inventory."
     }
   },
   "trips": [
@@ -9141,10 +9148,41 @@
           "sourceLocators": {
             "internal-itinerary": "Iceland; variant canonical; route-specific savings/tradeoffs require re-price"
           }
+        },
+        {
+          "id": "june-8-20-nonstop-11-nights",
+          "label": "Icelandair nonstop both ways · June 8–20",
+          "canonical": false,
+          "status": "observed-flight-components",
+          "nights": 11,
+          "ptoDays": 7,
+          "budget": {
+            "lowUsd": 13070,
+            "highUsd": 15855,
+            "distribution": "planning-band"
+          },
+          "axisOverrides": {
+            "nights": 4,
+            "pto": 4
+          },
+          "removedExperiences": [
+            "Dedicated Reykjanes day. Fit a short peninsula stop or Blue Lagoon visit before the late-afternoon flight if time permits."
+          ],
+          "notes": "Take the 8:30 PM Pittsburgh flight June 8 and return nonstop at 7:15 PM June 20. Listed one-way fares total $3,844 for the family. The trip estimate includes $4,800–$5,400 airfare with bag and seat allowances and removes one night of lodging, a rental day and a day of food. Keep the glacier, lagoon and South Coast. Compare the two nonstops together before booking.",
+          "confidence": "low",
+          "claimType": "derived",
+          "sourceRefs": [
+            "google-flights-2026-11-22-family-search",
+            "internal-itinerary"
+          ],
+          "sourceLocators": {
+            "google-flights-2026-11-22-family-search": "June 8 PIT–KEF nonstop $1,927 departing 8:30 PM; June 20 KEF–PIT nonstop $1,917 arriving 7:15 PM.",
+            "internal-itinerary": "Canonical itemized cash budget, with the flight allowance and one-night savings adjusted as described."
+          }
         }
       ],
       "canonicalVariantId": "canonical",
-      "alternateStatus": "not-yet-evidence-backed",
+      "alternateStatus": "observed-flight-components",
       "completeness": {
         "complete": 17,
         "total": 17
@@ -16215,7 +16253,7 @@
       "routeReadiness": "confirmed",
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-11-08",
+        "reviewedAt": "2026-11-22",
         "overallConfidence": "low",
         "limitingAxes": [
           "budget"
@@ -16691,7 +16729,7 @@
               "fourSeatsVerified": true,
               "singleAirlineCheckoutVerified": true,
               "protectionVerified": false,
-              "protectionNote": "Both directions and all four segments are offered together by United. Final fare rules and ticket conditions must still be checked; no ticket has been issued.",
+              "protectionNote": "United offered both directions at one checkout on November 8. The same flights appeared separately on November 22. Verify the combined price and ticket conditions in a fresh checkout.",
               "outbound": "AC 8586 PIT–YUL June 10 3:25–5:11 PM; AC 932 YUL 6:15 PM–CTA June 11 8:55 AM; 1h04 connection",
               "return": "UA 736 PMO–EWR June 23 9:45 AM–2:05 PM; UA 3591 EWR–PIT 4:10–5:44 PM; 2h05 connection",
               "exactFamilyFareUsd": 6097.66,
@@ -16699,21 +16737,24 @@
               "baggage": "First checked bag per person included",
               "ticketed": false,
               "tightOutboundConnectionMinutes": 64,
-              "homeArrivalDate": "2027-06-23"
+              "homeArrivalDate": "2027-06-23",
+              "checkoutObservedAt": "2026-11-08"
             },
             "sourceRefs": [
               "sicily-google-flights-2026-11-08",
-              "sicily-united-checkout-2026-11-08"
+              "sicily-united-checkout-2026-11-08",
+              "google-flights-2026-11-22-family-search"
             ],
             "sourceLocators": {
               "sicily-google-flights-2026-11-08": "Exact-date search PIT–CTA June 10 / PMO–PIT June 23 for three adult fares and one child; expanded flight numbers, local times and connections. Selected United Economy $6,098; Basic $5,138; refundable $6,898. Retained in sicily/flightAudit.json.",
-              "sicily-united-checkout-2026-11-08": "United traveler-information checkout after the Economy handoff: both directions and four segments together, four travelers, $5,660 base fare + $437.66 taxes = $6,097.66. General-traveler baggage table: first bag $0 for each direction. No names, birth dates or payment entered. Cropped price capture in docs/research/sicily-united-economy-2026-11-08.jpg."
+              "sicily-united-checkout-2026-11-08": "United traveler-information checkout after the Economy handoff: both directions and four segments together, four travelers, $5,660 base fare + $437.66 taxes = $6,097.66. General-traveler baggage table: first bag $0 for each direction. No names, birth dates or payment entered. Cropped price capture in docs/research/sicily-united-economy-2026-11-08.jpg.",
+              "google-flights-2026-11-22-family-search": "June 10 PIT–CTA displayed the original 3:25 PM Air Canada itinerary via Montréal, arriving 8:55 AM June 11, and June 23 PMO–PIT displayed the original 9:45 AM United departure via Newark, arriving 5:44 PM. Both direction searches used four passengers. The combined ticket and the original fare were not repriced."
             },
             "confidence": "high",
             "proxyStatus": "confirmed",
             "claimType": "observed",
-            "verifiedAt": "2026-11-08",
-            "expiresAt": "2026-11-09"
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2026-12-22"
           },
           {
             "id": "cefalu-admission",
@@ -21975,10 +22016,41 @@
           "sourceLocators": {
             "internal-itinerary": "venice-rome-sicily/main.json #stays, #calendar and #totals"
           }
+        },
+        {
+          "id": "june-10-22-11-nights",
+          "label": "Venice 2 + Rome 2 + Sicily 7 · June 10–22",
+          "canonical": false,
+          "status": "observed-flight-components",
+          "nights": 11,
+          "ptoDays": 8,
+          "budget": {
+            "lowUsd": 13880,
+            "highUsd": 18630,
+            "distribution": "planning-band"
+          },
+          "axisOverrides": {
+            "nights": 4,
+            "pto": 3
+          },
+          "removedExperiences": [
+            "Final Ionian beach day and Etna weather buffer near Taormina"
+          ],
+          "notes": "Keep both city stops, four nights in Ortigia and three near Taormina. United’s June 22 Newark return arrives in Pittsburgh at 11:19 PM. Three exact-date searches found workable legs. This estimate uses $6,400–$7,400 for the two international one-ways with bags and seat allowances, keeps the domestic allowance and removes $250–$350 for one Sicily night. The combined fare still needs checkout.",
+          "confidence": "low",
+          "claimType": "derived",
+          "sourceRefs": [
+            "google-flights-2026-11-22-family-search",
+            "internal-itinerary"
+          ],
+          "sourceLocators": {
+            "google-flights-2026-11-22-family-search": "June 10 PIT–VCE $2,773 via LHR or $3,183 via YUL; June 15 FCO–CTA $189+ nonstop; June 22 CTA–PIT $2,690 via EWR, PIT 11:19 PM.",
+            "internal-itinerary": "Canonical itemized cash budget, with the flight allowance and one-night savings adjusted as described."
+          }
         }
       ],
       "canonicalVariantId": "canonical",
-      "alternateStatus": "not-needed",
+      "alternateStatus": "observed-flight-components",
       "completeness": {
         "complete": 17,
         "total": 17
