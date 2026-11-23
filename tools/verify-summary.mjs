@@ -14,7 +14,7 @@ import { load } from 'cheerio';
 import { compareDefault } from './lib/recommendation-engine.mjs';
 import displayDates from './lib/display-date.cjs';
 
-const { formatCompactTravelWindow } = displayDates;
+const { formatCompactTravelWindow, formatDisplayDates } = displayDates;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const summary = JSON.parse(fs.readFileSync(path.join(root, 'assets', 'trips-summary.json'), 'utf8'));
@@ -83,17 +83,22 @@ if (siteMode) {
   }
   for (const slug of fullSlugs) {
     const expected = familyCases[slug];
-    if (!expected || ['headline', 'caseFor', 'tradeoff'].some((field) => !expected[field]?.trim())) {
-      bad.push(`${slug}: incomplete family case`);
+    if (!expected || ['headline', 'caseFor', 'againstHeadline', 'caseAgainst'].some((field) => !expected[field]?.trim())) {
+      bad.push(`${slug}: incomplete arguments for or against the trip`);
       continue;
     }
     const page = path.join(root, '_site', 'locations', slug, 'index.html');
     const readPage = load(fs.readFileSync(page, 'utf8'));
+    const cards = readPage('#family-case > .family-case-card');
     if (readPage('#family-case').length !== 1 ||
         readPage('main').first().children().first().attr('id') !== 'family-case' ||
         readPage('nav.site-nav a[href="#family-case"]').length !== 1 ||
-        readPage('#family-case-heading').text() !== expected.headline) {
-      bad.push(`${slug}: family case must lead the main content and have a navigation link`);
+        cards.length !== 2 ||
+        cards.first().find('#family-case-heading').text() !== formatDisplayDates(expected.headline) ||
+        cards.first().find('h2 + p').text() !== formatDisplayDates(expected.caseFor) ||
+        cards.last().find('#family-pass-heading').text() !== formatDisplayDates(expected.againstHeadline) ||
+        cards.last().find('h2 + p').text() !== formatDisplayDates(expected.caseAgainst)) {
+      bad.push(`${slug}: both family arguments must lead the main content and share a navigation link`);
     }
   }
 }

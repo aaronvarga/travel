@@ -57,19 +57,24 @@ module.exports = function (eleventyConfig) {
     const slug = this.page.outputPath.match(/\/locations\/([^/]+)\/index\.html$/)?.[1];
     const familyCase = familyCases[slug];
     if (familyCase) {
-      const section = $('<section id="family-case" class="family-case" aria-labelledby="family-case-heading"></section>');
-      section.append('<p class="eyebrow">Why we’d pick this trip</p>');
-      section.append($('<h2 id="family-case-heading"></h2>').text(familyCase.headline));
-      section.append($('<p></p>').text(familyCase.caseFor));
-      const tradeoff = $('<p class="family-case-tradeoff"><strong>What we’d weigh</strong> </p>');
-      tradeoff.append($('<span></span>').text(familyCase.tradeoff));
-      section.append(tradeoff);
+      const section = $('<section id="family-case" class="family-case" aria-label="The case for and against this trip"></section>');
+      const positions = [
+        ['family-case-heading', 'Why we’d pick this trip', familyCase.headline, familyCase.caseFor],
+        ['family-pass-heading', 'Why we’d pass on this trip', familyCase.againstHeadline, familyCase.caseAgainst],
+      ];
+      for (const [id, label, headline, pitch] of positions) {
+        const card = $('<article class="family-case-card"></article>').attr('aria-labelledby', id);
+        card.append($('<p class="eyebrow"></p>').text(label));
+        card.append($('<h2></h2>').attr('id', id).text(headline));
+        card.append($('<p></p>').text(pitch));
+        section.append(card);
+      }
       $('main').first().prepend(section);
 
       const nav = $('nav.site-nav').first();
-      nav.find('.nav-home').after('<a href="#family-case">Why We’d Pick This Trip</a>');
+      nav.find('.nav-home').after('<a href="#family-case">Why We’d Pick or Pass</a>');
       nav.find('a[href="#why-this-trip"]').text('Route Highlights');
-      $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261122-family-case-2');
+      $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261122-family-case-3');
     }
     const shortTrip = this.page.outputPath.includes('/locations/short-');
     syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
