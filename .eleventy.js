@@ -69,7 +69,7 @@ module.exports = function (eleventyConfig) {
       const nav = $('nav.site-nav').first();
       nav.find('.nav-home').after('<a href="#family-case">Why We’d Pick This Trip</a>');
       nav.find('a[href="#why-this-trip"]').text('Route Highlights');
-      $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261122-family-case');
+      $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261122-family-case-2');
     }
     const shortTrip = this.page.outputPath.includes('/locations/short-');
     syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);

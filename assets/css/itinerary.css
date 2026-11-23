@@ -13,9 +13,8 @@
   margin: 0 0 12px;
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   line-height: 1.14;
-  text-wrap: balance;
 }
-.family-case > p:where(:not(.eyebrow)) { max-width: 74ch; margin: 0; line-height: 1.55; }
+.family-case > p:where(:not(.eyebrow)) { margin: 0; line-height: 1.55; }
 .family-case > .family-case-tradeoff {
   margin-block-start: 16px;
   padding-block-start: 12px;
