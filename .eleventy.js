@@ -13,6 +13,10 @@ const { syncHeroCarousel } = require('./tools/lib/hero-carousel.cjs');
 const decisionProfile = require('./src/_data/decisionProfile.json');
 
 module.exports = function (eleventyConfig) {
+  let familyCases;
+  eleventyConfig.on('eleventy.before', () => {
+    familyCases = JSON.parse(readFileSync('src/_data/familyCases.json', 'utf8'));
+  });
   eleventyConfig.addPassthroughCopy({ 'assets/css': 'assets/css' });
   eleventyConfig.addPassthroughCopy({ 'assets/js': 'assets/js' });
   eleventyConfig.addPassthroughCopy({ 'assets/icons': 'assets/icons' });
@@ -46,10 +50,27 @@ module.exports = function (eleventyConfig) {
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029'));
 
-  eleventyConfig.addTransform('all-trip-photos-in-hero', function (content) {
+  eleventyConfig.addTransform('itinerary-chrome', function (content) {
     if (!this.page.outputPath?.includes('/locations/') || !this.page.outputPath.endsWith('.html')) return content;
     if (this.page.outputPath.includes('/locations/completed/')) return content;
     const $ = load(content, { decodeEntities: false });
+    const slug = this.page.outputPath.match(/\/locations\/([^/]+)\/index\.html$/)?.[1];
+    const familyCase = familyCases[slug];
+    if (familyCase) {
+      const section = $('<section id="family-case" class="family-case" aria-labelledby="family-case-heading"></section>');
+      section.append('<p class="eyebrow">Why we’d pick this trip</p>');
+      section.append($('<h2 id="family-case-heading"></h2>').text(familyCase.headline));
+      section.append($('<p></p>').text(familyCase.caseFor));
+      const tradeoff = $('<p class="family-case-tradeoff"><strong>What we’d weigh</strong> </p>');
+      tradeoff.append($('<span></span>').text(familyCase.tradeoff));
+      section.append(tradeoff);
+      $('main').first().prepend(section);
+
+      const nav = $('nav.site-nav').first();
+      nav.find('.nav-home').after('<a href="#family-case">Why We’d Pick This Trip</a>');
+      nav.find('a[href="#why-this-trip"]').text('Route Highlights');
+      $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261122-family-case');
+    }
     const shortTrip = this.page.outputPath.includes('/locations/short-');
     syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     return $.html();

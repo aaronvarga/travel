@@ -72,6 +72,31 @@ active.forEach((trip, index) => {
 const renderedPages = siteMode
   ? [indexTarget, ...summary.trips.map((trip) => path.join(root, '_site', 'locations', trip.slug, 'index.html'))]
   : [indexTarget];
+if (siteMode) {
+  const dataDir = path.join(root, 'src', '_data');
+  const familyCases = JSON.parse(fs.readFileSync(path.join(dataDir, 'familyCases.json'), 'utf8'));
+  const combos = JSON.parse(fs.readFileSync(path.join(dataDir, 'composer', 'combos.json'), 'utf8'));
+  const fullSlugs = [...summary.trips, ...combos].map((trip) => trip.slug);
+  const fullSet = new Set(fullSlugs);
+  for (const slug of Object.keys(familyCases)) {
+    if (!fullSet.has(slug)) bad.push(`${slug}: unexpected full-itinerary family case`);
+  }
+  for (const slug of fullSlugs) {
+    const expected = familyCases[slug];
+    if (!expected || ['headline', 'caseFor', 'tradeoff'].some((field) => !expected[field]?.trim())) {
+      bad.push(`${slug}: incomplete family case`);
+      continue;
+    }
+    const page = path.join(root, '_site', 'locations', slug, 'index.html');
+    const readPage = load(fs.readFileSync(page, 'utf8'));
+    if (readPage('#family-case').length !== 1 ||
+        readPage('main').first().children().first().attr('id') !== 'family-case' ||
+        readPage('nav.site-nav a[href="#family-case"]').length !== 1 ||
+        readPage('#family-case-heading').text() !== expected.headline) {
+      bad.push(`${slug}: family case must lead the main content and have a navigation link`);
+    }
+  }
+}
 for (const page of renderedPages) {
   const pageHtml = fs.readFileSync(page, 'utf8');
   const pageDocument = load(pageHtml);
