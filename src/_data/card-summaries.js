@@ -5,8 +5,8 @@
  * evidence, and readiness already have dedicated UI elsewhere on each card.
  */
 module.exports = {
-  'sicily': 'Flies through Palermo both ways, keeps three coastal stays and gets home June 22 with a day in reserve.',
-  'venice-sicily': 'Starts with eight nights in Sicily via Palermo, finishes with three nights in Venice, and flies home June 22 through Heathrow.',
+  'sicily': 'Lands in Palermo in the morning, starts in Ortigia, and flies home June 20 after three nights in Cefalù.',
+  'venice-sicily': 'Starts with three nights in Venice, then spends eight nights in Sicily and flies home from Palermo June 20.',
   'venice-rome-sicily': 'Spends two nights each in Venice and Rome and seven in Sicily, with a direct Rome flight and a June 22 return through Newark.',
   'sicily-rome': 'Pairs eight Sicily nights with four nights in Rome, a midday nonstop between them and a return from Rome with nearly three hours at JFK.',
   albania: 'Combines five nights in the Accursed Mountains with historic towns and a long Ksamil finish for clear, warm Ionian swimming.',

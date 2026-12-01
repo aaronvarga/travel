@@ -13,15 +13,15 @@ test('creation cannot overwrite the reviewed canonical Sicily record',()=>{
  assert.match(result.stderr,/Sicily already exists/);
  assert.equal(fs.readFileSync(path,'utf8'),before);
 });
-test('full Sicily plan starts near Palermo Airport and reaches home June 22',()=>{
+test('full Sicily plan starts in Ortigia and reaches home June 20',()=>{
  const sleeps=main.itinerary.days.flatMap(d=>d.facts.filter(f=>f.label==='Sleep').map(f=>f.valueHtml));
- for(const [name,nights] of [['Palermo Airport',1],['Ortigia',3],['Naxos',4],['Cefalù',3]])assert.equal(sleeps.filter(s=>s.includes(name)).length,nights);
- assert.match(sleeps[0],/Palermo Airport/);
+ for(const [name,nights] of [['Ortigia',4],['Naxos',4],['Cefalù',3]])assert.equal(sleeps.filter(s=>s.includes(name)).length,nights);
+ assert.match(sleeps[0],/Ortigia/);
  assert.match(sleeps.at(-1),/Cefalù/);
  assert.equal(main.itinerary.days.length,13);
  assert.equal(main.itinerary.days.at(-1).heading,'Cefalù → Palermo Airport → Pittsburgh');
- assert.equal(main.scorecard.pto.days,ptoDays('2027-06-10','2027-06-22')+1);
- assert.deepEqual(read('src/_data/decisionProfile.json').tripWindows.sicily,['2027-06-10','2027-06-22']);
+ assert.equal(main.scorecard.pto.days,ptoDays('2027-06-08','2027-06-20')+1);
+ assert.deepEqual(read('src/_data/decisionProfile.json').tripWindows.sicily,['2027-06-08','2027-06-20']);
  const evidence=read('src/_data/sicily/evidence.json');
  const route=evidence.facts.find(f=>f.category==='route').value;
   assert.equal(route.exact2027FlightsVerified,true);
@@ -45,13 +45,13 @@ test('Sicily uses the standard transport panel with every timed travel stage',()
   assert.equal(section.find('.seg[data-mode="road"]').length,1);
   const segments=section.find('.tt-bar .seg');
   assert.equal(segments.length,7);
-  assert.equal(segments.toArray().reduce((total,element)=>total+Number(document(element).attr('data-minutes')),0),2740);
+  assert.equal(segments.toArray().reduce((total,element)=>total+Number(document(element).attr('data-minutes')),0),2540);
   for(const element of segments.toArray()){
     assert.equal(document(element).attr('tabindex'),'0');
     assert.ok(document(element).attr('title').length>20);
   }
-  assert.match(section.text(),/28h40 flights and connections/);
-  assert.match(section.text(),/Palermo Airport June 22/);
+  assert.match(section.text(),/25h20 flights and connections/);
+  assert.match(section.text(),/Palermo Airport June 20/);
 });
 
 test('Sicily preserves the historical checkout and displays both Palermo fares',()=>{
@@ -81,22 +81,23 @@ test('Sicily preserves the historical checkout and displays both Palermo fares',
   assert.equal(read('src/_data/decisionProfile.json').routeReadiness.sicily,'confirmed');
   const evidence=read('src/_data/sicily/evidence.json');
   const route=evidence.facts.find(fact=>fact.id==='route-readiness').value;
-  assert.equal(route.listedFamilyFareUsd,5766);
+  assert.equal(route.listedFamilyFareUsd,6492);
   assert.equal(route.protectionVerified,false);
-  assert.equal(route.homeArrival,'2027-06-22T19:25:00-04:00');
+  assert.equal(route.homeArrival,'2027-06-20T19:25:00-04:00');
   assert.equal(evidence.flightAudit.historical,true);
   assert.equal(evidence.flightAudit.expiresAt,audit.expiresAt);
   const document=load(main.parts.map(part=>part.html||'').join(''));
   const air=document('#air-travel').text();
-  assert.match(air,/5h05/);
-  assert.match(air,/1h40/);
-  assert.match(air,/\$5,766/);
-  assert.match(air,/\$6,394/);
+  assert.match(air,/1h36/);
+  assert.match(air,/1h50/);
+  assert.match(air,/\$6,492/);
+  assert.match(air,/\$7,157/);
   assert.doesNotMatch(air,/Exact flights · unknown|No usable exact-date canonical fare was found/);
   const calendar=document('#calendar').text();
-  assert.match(calendar,/PIT 9:10 PM → LHR/);
-  assert.match(calendar,/PMO 12:15 PM → LHR → PIT 7:25 PM/);
-  assert.match(calendar,/LHR → PMO 6:40 PM/);
+  assert.match(calendar,/PIT 1:15 PM → EWR/);
+  assert.match(calendar,/PMO 12:05 PM → LHR → PIT 7:25 PM/);
+  assert.match(calendar,/PMO 7:15 AM/);
+  assert.equal(document('#calendar .ev').toArray().filter(element=>document(element).text().includes('travel buffer')).length,3);
 });
 
 test('Sicily comes before Malta with two recovery days after the flight home',()=>{
@@ -120,19 +121,22 @@ test('Sicily comes before Malta with two recovery days after the flight home',()
   assert.match($('#day11').text(),/Blue Lagoon or Comino/);
 });
 
-test('Venice and Sicily uses Palermo for both Sicily flights and ends in Venice',()=>{
+test('Venice and Sicily starts in Venice and flies home from Palermo',()=>{
   const slug='venice-sicily';
   const trip=read(`src/_data/${slug}/main.json`);
   const sleeps=trip.itinerary.days.flatMap(day=>day.facts.filter(fact=>fact.label==='Sleep').map(fact=>fact.valueHtml));
   assert.equal(sleeps.length,11);
-  assert.match(sleeps[0],/Palermo Airport/);
-  assert.deepEqual(sleeps.slice(-3),[1,2,3].map(n=>`Venice · night ${n} of 3`));
+  assert.deepEqual(sleeps.slice(0,3),[1,2,3].map(n=>`Venice · night ${n} of 3`));
+  assert.deepEqual(sleeps.slice(-2),[1,2].map(n=>`Cefalù · night ${n} of 2`));
   const route=read(`src/_data/${slug}/evidence.json`).facts.find(fact=>fact.id==='route-readiness').value;
-  assert.equal(route.homeArrival,'2027-06-22T19:25:00-04:00');
+  assert.equal(route.homeArrival,'2027-06-20T19:25:00-04:00');
   assert.equal(route.protectionVerified,false);
-  assert.match(route.selectedFlightPlan[1],/June 19.*PMO.*VCE/);
+  assert.match(route.selectedFlightPlan[1],/June 12.*VCE.*PMO/);
   assert.doesNotMatch(route.selectedFlightPlan.join(' '),/CTA/);
   const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
-  assert.match($('#air-travel').text(),/5h05.*2h.*\$6,464/s);
+  assert.match($('#air-travel').text(),/2h14.*1h50.*\$6,155/s);
+  assert.match($('#air-travel article').text(),/fare was hidden at booking options/);
   assert.equal($('#map [data-region="palermo"]').length,1);
+  assert.equal($('#map [data-region="cefalu"]').length,1);
+  assert.match($('#food-guide').text(),/Cefalù/);
 });

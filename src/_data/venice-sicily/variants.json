@@ -1,12 +1,41 @@
 {
   "schemaVersion": 1,
   "slug": "venice-sicily",
-  "canonicalId": "palermo-venice-jun10-22",
+  "canonicalId": "venice-palermo-jun8-20",
   "variants": [
+    {
+      "id": "venice-palermo-jun8-20",
+      "label": "Venice · 3 nights + Ortigia · 3 nights + Giardini Naxos · 3 nights + Cefalù · 2 nights · June 8–20",
+      "canonical": true,
+      "status": "documented-needs-live-quotes",
+      "nights": 11,
+      "ptoDays": 8,
+      "budget": {
+        "lowUsd": 12420,
+        "highUsd": 16180,
+        "distribution": "planning-band"
+      },
+      "removedExperiences": [],
+      "notes": "Three nights in Venice, eight in Sicily and June 21–23 at home in reserve. Reprice the Wizz cart for the selected departure. Confirm the Ortigia host accepts evening check-in and the rental desk holds the car if delayed. Eight nights separate the regional flight from the scheduled return.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "internal-itinerary",
+        "vs-ac-venice-jun08-2026-12-01",
+        "vs-wizz-palermo-jun12-2026-12-01",
+        "sicily-ba-palermo-jun20-2026-12-01"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Canonical flight, day-by-day and itemized family cash sections.",
+        "vs-ac-venice-jun08-2026-12-01": "Four travelers: AC8586 and AC818 land 9:10 AM June 9 via Montréal (2h14). Air Canada booking options $2,483 Basic ($90 per first bag) or $2,963 Standard.",
+        "vs-wizz-palermo-jun12-2026-12-01": "W4 7107 2:45–4:20 PM showed $187 for four on the search page. Exact flight appeared at booking options with price hidden. Bag and seat charges are separate.",
+        "sicily-ba-palermo-jun20-2026-12-01": "Four travelers: BA619 and BA171 reach PIT 7:25 PM via Heathrow (1h50). Booking options $2,820 Basic, $3,125 Standard with one checked bag each."
+      }
+    },
     {
       "id": "palermo-venice-jun10-22",
       "label": "Hotel near Palermo Airport · 1 night + Ortigia · 4 nights + Giardini Naxos · 3 nights + Venice · 3 nights · June 10–22",
-      "canonical": true,
+      "canonical": false,
       "status": "documented-needs-live-quotes",
       "nights": 11,
       "ptoDays": 8,
@@ -59,5 +88,5 @@
     }
   ],
   "alternateStatus": "not-needed",
-  "alternateNotes": "The former Venice-first plan is retained for comparison. The flight comparison lists cheaper routing via Catania, with luggage and stay quotes still open."
+  "alternateNotes": "Earlier canonical plans are retained for comparison. Reprice airfare, bags, seats and hotels before choosing one."
 }
