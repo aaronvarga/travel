@@ -10,9 +10,9 @@ const defaults = Object.fromEntries(summary.axes.map((axis) => [axis.id, axis.we
 
 test('default appeal order keeps all active and reference trips visible', () => {
   const ordered = [...summary.trips].sort((a, b) => compareDefault(a, b, summary.axes, defaults, summary.budgetTargets));
-  assert.equal(ordered.length, 35);
-  assert.deepEqual(ordered.slice(0, 4).map((trip) => trip.slug), ['sicily', 'sicily-rome', 'slovenia-adriatic', 'venice-sicily']);
-  assert.equal(ordered.filter((trip) => !trip.excluded).length, 26);
+  assert.equal(ordered.length, 36);
+  assert.deepEqual(ordered.slice(0, 4).map((trip) => trip.slug), ['sicily-rome', 'sicily', 'portugal-sicily', 'slovenia-adriatic']);
+  assert.equal(ordered.filter((trip) => !trip.excluded).length, 27);
   assert.equal(ordered.filter((trip) => trip.excluded).length, 9);
 });
 
@@ -62,7 +62,8 @@ test('the Lisbon nonstop preserves twelve nights and June 23 as a buffer', () =>
   assert.deepEqual(trip.travelWindow, ['2027-06-09', '2027-06-22']);
   assert.equal(trip.pto.nights, 12);
   assert.equal(trip.axes.ease, 3);
-  assert.equal(trip.totalBaked, 38);
+  assert.equal(trip.axes.swim, 4);
+  assert.equal(trip.totalBaked, 39);
 });
 
 test('applying a shorter variant returns a new trip', () => {

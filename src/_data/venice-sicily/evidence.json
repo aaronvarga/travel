@@ -10,7 +10,8 @@
       "confidence": "high",
       "sourceRefs": [
         "seatemperature-sicily-june",
-        "visit-sicily-sea"
+        "visit-sicily-sea",
+        "noaa-oisst"
       ],
       "value": {
         "score": 4,
@@ -23,15 +24,65 @@
           23.5
         ],
         "hasSwim": true,
-        "scheduledSwimDays": 9,
-        "beachTypes": "Ortigia sea decks and rocky coves; Fontane Bianche sand; Isola Bella and Mazzarò pebbles (water shoes); Cefalù public sandy beach",
-        "warmWaterFallback": "Pools requested in Naxos and Cefalù; specific property, heating and temperature unconfirmed."
+        "beachTypes": "Ortigia sea decks if calm, San Lorenzo sand, Isola Bella pebbles, and the Giardini Naxos coast.",
+        "warmWaterFallback": "Giardini Naxos pool if selected, with property and water temperature unconfirmed.",
+        "dateWindow": "2027-06-10 → 2027-06-22",
+        "plannedSwimOpportunities": [
+          "2027-06-15",
+          "2027-06-17",
+          "2027-06-18",
+          "2027-06-20",
+          "2027-06-21"
+        ],
+        "offshoreSample": {
+          "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
+          "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
+          "locations": {
+            "Siracusa": {
+              "cell": [
+                37.125,
+                15.375
+              ],
+              "days": 40,
+              "meanF": 73.1,
+              "middle80F": [
+                71,
+                75.4
+              ],
+              "dayMeanF": {
+                "10": 71.7,
+                "14": 72.7,
+                "18": 73.4,
+                "22": 74.5
+              }
+            },
+            "Taormina": {
+              "cell": [
+                37.875,
+                15.375
+              ],
+              "days": 40,
+              "meanF": 72.1,
+              "middle80F": [
+                69.5,
+                75.3
+              ],
+              "dayMeanF": {
+                "10": 70.6,
+                "14": 71.6,
+                "18": 72.6,
+                "22": 73.8
+              }
+            }
+          }
+        }
       },
-      "verifiedAt": "2026-07-16",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
         "seatemperature-sicily-june": "June averages: Siracusa about 22.8°C (~73°F), Taormina about 21.7–23.1°C (72–74°F)",
-        "visit-sicily-sea": "Official beach-character guidance for the Taormina and Giardini Naxos coast; not a live temperature report"
+        "visit-sicily-sea": "Official beach-character guidance for the Taormina and Giardini Naxos coast; not a live temperature report",
+        "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Siracusa near 37.125°, 15.375; Taormina near 37.875°, 15.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit."
       },
       "claimType": "proxy"
     },
@@ -634,6 +685,77 @@
           }
         }
       }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-269f4f9274d3",
+        "firsthand-source-395673c29763",
+        "firsthand-source-35f702735259"
+      ],
+      "value": {
+        "title": "Choose Venice lodging by the path with bags",
+        "travelerNote": "Two families described stepped Venice bridges as the hard part with luggage. One found the train arrival easy and enjoyed the canals and vaporetti once the bags were down.",
+        "planningTakeaway": "Check the walk from the room to Guglie or Piazzale Roma before booking. Price the transfer separately from the Grand Canal ride you want to enjoy with the kids."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-269f4f9274d3": "Arriving by train and luggage advice describe traveling into Santa Lucia and hauling bags over stepped bridges.",
+        "firsthand-source-395673c29763": "Day 3 describes carrying a stroller, suitcase and backpacks over several stepped bridges en route to Venezia Santa Lucia.",
+        "firsthand-source-35f702735259": "Orange Line operator overview lists Marco Polo Airport and Guglie among its ports; use the current direction-specific timetable."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-d47858aaae78",
+        "firsthand-source-38f4aa58d321"
+      ],
+      "value": {
+        "title": "Give the Sicily coast a real swim day",
+        "travelerNote": "One mid-June traveler swam from their Ortigia waterfront stay and enjoyed the Taormina coast most by boat. Another family found busy Taormina worth visiting even though garage parking added time and cost.",
+        "planningTakeaway": "Use San Lorenzo for a sand day and give Isola Bella its own time or pair it with a short theatre visit. Allow for rocks at Ortigia and keep the last water day flexible for an Etna retry."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-d47858aaae78": "Original rproct itinerary and follow-up about visiting Etna for views rather than hiking. Author swam in Ortigia and found that a boat changed their experience of busy Taormina.",
+        "firsthand-source-38f4aa58d321": "Beautiful Taormina section compares their two August visits and describes Porta Catania garage parking and the theatre itself."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-395673c29763",
+        "firsthand-source-7596c3499da4"
+      ],
+      "value": {
+        "title": "Keep the Venice to Sicily flight day light",
+        "travelerNote": "Venice travelers found that getting from the apartment to transport with bags took real work. Another Sicily traveler had a Catania departure canceled on the day and moved to the following day during an ash event.",
+        "planningTakeaway": "Plan the airport transfer in advance, leave the Catania rental and Ortigia check-in as your only commitments after landing, and keep the June 23, 2027 home buffer."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-395673c29763": "Day 3 describes carrying a stroller, suitcase and backpacks over several stepped bridges en route to Venezia Santa Lucia.",
+        "firsthand-source-7596c3499da4": "Firsthand reply about a 9 PM departure canceled during the afternoon and moved to the following day. Another reply describes a diversion to Rome."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "axes": {
@@ -663,7 +785,7 @@
     },
     "swim": {
       "score": 4,
-      "rationale": "Eight Sicily nights with repeated beaches and pool backup. Venice is a boat and town segment.",
+      "rationale": "Eight Sicily nights include an optional Ortigia dip, San Lorenzo, a Naxos pool if booked, Isola Bella and a final swim or Etna retry. The late stretch supplies repeated usable swim opportunities.",
       "evidence": [
         "swim-conditions"
       ],

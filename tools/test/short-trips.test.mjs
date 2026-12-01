@@ -40,16 +40,16 @@ test('short escapes stay compact, budget-first, and outside the long-trip rankin
   }
 });
 
-test('home page leads with short list, full trips and short trips before guidance', () => {
+test('home page leads with trip rounds, including the full and short trips in All', () => {
   const $ = load(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
   const sections = $('main > section').map((_, el) => $(el).attr('id')).get();
-  assert.deepEqual(sections.slice(0, 3), ['family-shortlist', 'trips', 'short-trips']);
+  assert.equal(sections[0], 'trip-rounds');
+  assert.deepEqual($('#all-trips > section').map((_, el) => $(el).attr('id')).get(), ['trips', 'short-trips']);
   assert.equal(new Set(sections).size, sections.length);
   for (const id of ['overview', 'trip-length', 'fire-risk', 'decision', 'scoreboard']) {
-    assert.ok(sections.indexOf(id) > 2, `${id} must follow the trip cards`);
+    assert.ok(sections.indexOf(id) > 0, `${id} must follow the trip cards`);
   }
-  assert.deepEqual($('.site-nav-links a').slice(0, 3).map((_, el) => $(el).attr('href')).get(),
-    ['#family-shortlist', '#trips', '#short-trips']);
+  assert.equal($('.site-nav-links a').first().attr('href'), '#trip-rounds');
 });
 
 test('every short escape uses one continuous hourly calendar', () => {

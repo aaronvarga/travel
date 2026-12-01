@@ -34,7 +34,7 @@ const TOKEN = {
   'portugal-algarve-sicily': 'portugal-algarve-sicily',
   'madeira-mallorca': 'madeira-mallorca', 'canary-islands': 'canary-islands', hawaii: 'hawaii',
   'maui-kauai': 'maui-kauai',
-  croatia: 'croatia', 'italy-salento-amalfi': 'italy', 'sardinia-corsica': 'sardinia',
+  croatia: 'croatia', 'italy-salento-amalfi': 'italy', 'sardinia-corsica': 'sardinia', 'sardinia-sicily': 'sardinia-sicily',
   'greece-via-lisbon': 'greece', 'turkish-riviera': 'turkey', 'sicily-malta': 'sicily',
   spain: 'spain', 'california-pacific-coast': 'california', 'southern-france': 'southernfrance',
   balkans: 'balkans', 'dolomites-sardinia': 'dolomites-sardinia', albania: 'albania',

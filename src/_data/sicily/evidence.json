@@ -13,8 +13,8 @@
       "confidence": "low"
     },
     "weather": {
-      "score": 5,
-      "rationale": "Retained June Sicily climatology is warm and mostly dry; heat breaks remain essential.",
+      "score": 4,
+      "rationale": "The regional June normal high is about 83°F. Neapolis, Noto, Taormina, La Rocca and Etna make several exposed days, with early starts or heat breaks built in. Keep Weather 4 for mostly comfortable days with recurring heat management.",
       "evidence": [
         "climate-proxy"
       ],
@@ -30,7 +30,7 @@
     },
     "swim": {
       "score": 4,
-      "rationale": "Repeated Ionian swims plus four Cefalù nights; historical coastal water about 72–74°F, with pools requested but unconfirmed.",
+      "rationale": "Repeated Ionian swims plus three Cefalù nights. Historical coastal water is about 72–74°F. Pools remain unconfirmed.",
       "evidence": [
         "swim-conditions"
       ],
@@ -102,7 +102,8 @@
       "proxyStatus": "current-proxy",
       "confidence": "high",
       "sourceRefs": [
-        "weather-atlas-sicily-june"
+        "weather-atlas-sicily-june",
+        "firsthand-source-0e453da7fab2"
       ],
       "value": {
         "score": 5,
@@ -119,12 +120,14 @@
         },
         "rainDaysJune": 3,
         "etnaSummitNote": "Summit stages run 20–30°F colder than the coast with strong UV; a packing consideration, not a weather-score penalty",
-        "forecast": false
+        "forecast": false,
+        "regionalJuneAverageHighF": 83.3
       },
-      "verifiedAt": "2026-07-16",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-04-01",
       "sourceLocators": {
-        "weather-atlas-sicily-june": "June pages for Syracuse (high 28.2°C / low 17.8°C) and Taormina (high ~25°C / low ~16°C), about 3 rain days and ~10 sunshine hours"
+        "weather-atlas-sicily-june": "June pages for Syracuse (high 28.2°C / low 17.8°C) and Taormina (high ~25°C / low ~16°C), about 3 rain days and ~10 sunshine hours",
+        "firsthand-source-0e453da7fab2": "Figure 5.3, SIAS 2003–2022 Sicily monthly maximum-temperature normal. June mean daily high 28.5°C (83.3°F)."
       },
       "claimType": "proxy"
     },
@@ -769,6 +772,77 @@
           }
         }
       }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-59012da02047",
+        "firsthand-source-172b53f952eb"
+      ],
+      "value": {
+        "title": "Keep Cefalù if easy beach days matter",
+        "travelerNote": "A family with three children wanted fewer hotel changes after its road trip, but would return to both Cefalù and Taormina. The town beach gave them a different break from hilltop sightseeing.",
+        "planningTakeaway": "Keep the three Cefalù nights for walkable sand and downtime. If the extra drive and hotel change matter more, stay east. Pack grippy closed shoes for the optional La Rocca walk."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-59012da02047": "Days 7–10 and the final reflection describe the remote hotel, transfer via the coast, and why the family would keep Taormina and Cefalù but use fewer hotels.",
+        "firsthand-source-172b53f952eb": "Access, public hours and additional information sections specify 8 AM opening, accompanied minors, and no open or smooth-soled footwear."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-24877e79a880",
+        "firsthand-source-d495c8deac12",
+        "firsthand-source-5487e5243edb"
+      ],
+      "value": {
+        "title": "Put a single outdoor outing before the heat",
+        "travelerNote": "A family in eastern Sicily felt the late-June 2025 heat. A family with a 13-year-old in August 2026 liked one main outing and pool time each day. Catania recorded six consecutive heat-alert days in the second half of June 2025.",
+        "planningTakeaway": "Start exposed sites early and leave room for a swim or rest. Keep the Catania airport night before the morning flight."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-24877e79a880": "Original post and replies by No-Weather-1099 describe the late-June heat, the son’s preference for rocky swims, and another visitor’s different expectation.",
+        "firsthand-source-d495c8deac12": "Original NYTravelerBD post dated 31 August 2026. The second through sixth bullets cover one outing per day, heat, driving and Etna. The route description gives the last Catania night.",
+        "firsthand-source-5487e5243edb": "Page 6, climatic conditions in summer 2025. Reports six consecutive Catania level 1 and 2 alert days in the second half of June 2025."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-85bcf5e289c3",
+        "firsthand-source-49f3abccf47d"
+      ],
+      "value": {
+        "title": "Park once and walk into Ortigia",
+        "travelerNote": "Drivers described using the mainland Molo Sant’Antonio garage to avoid the restricted lanes, while another used Talete. The municipality distinguishes permission to enter from permission to park.",
+        "planningTakeaway": "Pick a base with explicit parking and unloading instructions. Use a public garage outside the restricted lanes unless the hotel confirms your access and where the car can stay."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-85bcf5e289c3": "Firsthand replies describe actual parking at mainland Molo Sant’Antonio to avoid narrow ZTL streets and another traveler’s use of Talete.",
+        "firsthand-source-49f3abccf47d": "Municipal memo dated 27 June 2025 clarifies that accommodation-issued temporary authorizations cover entry, rather than parking."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "metrics": {

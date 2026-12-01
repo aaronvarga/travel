@@ -107,4 +107,7 @@ test('Malta comes before Sicily with recovery time before the flight home',()=>{
   assert.equal(route.homeArrival,'2027-06-22T21:26:00-04:00');
   assert.equal(route.listedFamilyFareUsd,5189);
   assert.match(route.selectedFlightPlan[1],/June 13.*MLA.*CTA/);
+  const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
+  assert.equal($('#family-case-heading').text(),'Start in Malta and fly home from Sicily');
+  assert.match($('#family-case').text(),/three car-free nights in Malta.*nine nights in Sicily/i);
 });

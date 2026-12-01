@@ -29,8 +29,8 @@
       ]
     },
     "swim": {
-      "score": 3,
-      "rationale": "Official Algarve guidance supports cool Atlantic water (~66–70°F) followed by warmer Sicily swimming (~72–75°F), but the full route range lacks a stored site-level SST extract; confidence remains medium.",
+      "score": 4,
+      "rationale": "Algarve ocean water remains cool. Six later Sicily nights provide a dedicated Cefalù beach day, Isola Bella on the transfer and a final coast swim, plus optional Mondello and a coast or pool afternoon after Etna. Nearby coastal means are approximately 73–76°F during that stretch.",
       "confidence": "medium",
       "evidence": [
         "swim-conditions"
@@ -222,22 +222,107 @@
         "internal-itinerary"
       ],
       "value": {
-        "score": 3,
+        "score": 4,
         "temperatureF": [
           66,
           75
         ],
         "hasSwim": true,
         "route": "Algarve + Sicily",
-        "dateWindow": "2027-06-10 → 2027-06-23"
+        "dateWindow": "2027-06-10 → 2027-06-23",
+        "plannedSwimOpportunities": [
+          "2027-06-18",
+          "2027-06-19",
+          "2027-06-20",
+          "2027-06-21",
+          "2027-06-22"
+        ],
+        "offshoreSample": {
+          "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
+          "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
+          "locations": {
+            "Carvoeiro": {
+              "cell": [
+                36.875,
+                351.625
+              ],
+              "days": 40,
+              "meanF": 66.7,
+              "middle80F": [
+                64,
+                69.6
+              ],
+              "dayMeanF": {
+                "10": 66.2,
+                "14": 66.2,
+                "18": 67,
+                "22": 67.4
+              }
+            },
+            "Cefalu": {
+              "cell": [
+                38.125,
+                14.125
+              ],
+              "days": 40,
+              "meanF": 75.5,
+              "middle80F": [
+                72.2,
+                78.4
+              ],
+              "dayMeanF": {
+                "10": 73.9,
+                "14": 75,
+                "18": 75.8,
+                "22": 77.1
+              }
+            },
+            "Mondello": {
+              "cell": [
+                38.375,
+                13.375
+              ],
+              "days": 40,
+              "meanF": 74.7,
+              "middle80F": [
+                71.5,
+                77.6
+              ],
+              "dayMeanF": {
+                "10": 72.9,
+                "14": 74.3,
+                "18": 75.1,
+                "22": 76.4
+              }
+            },
+            "Taormina": {
+              "cell": [
+                37.875,
+                15.375
+              ],
+              "days": 40,
+              "meanF": 72.1,
+              "middle80F": [
+                69.5,
+                75.3
+              ],
+              "dayMeanF": {
+                "10": 70.6,
+                "14": 71.6,
+                "18": 72.6,
+                "22": 73.8
+              }
+            }
+          }
+        }
       },
-      "verifiedAt": "2026-07-19",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
-        "noaa-oisst": "OISST v2.1 June climatology for coastal cells near Carvoeiro, Sagres, Cefalù and Taormina; historical SST, not a 2027 forecast",
+        "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Carvoeiro near 36.875°, 351.625; Cefalu near 38.125°, 14.125; Mondello near 38.375°, 13.375; Taormina near 37.875°, 15.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit.",
         "eea-bathing-water": "2025 Portugal/Italy assessment; recheck the exact scheduled beaches and day-of flags in 2027",
         "visit-portugal-algarve": "Algarve guidance gives summer sea water ~20–22°C and seasonal services; June runs cooler at ~19–21°C",
-        "internal-itinerary": "Pool/waterpark and Giardini-Naxos fallbacks in #itinerary"
+        "internal-itinerary": "Scheduled coastal/swim activities in #calendar and #itinerary for 2027-06-10 through 2027-06-23. Optional swims and pool fallbacks depend on the day."
       },
       "claimType": "proxy"
     },
@@ -700,6 +785,79 @@
           }
         }
       }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-d77ec203e724",
+        "firsthand-source-018d081d03b7"
+      ],
+      "value": {
+        "title": "Keep Faro as the gateway to Carvoeiro",
+        "travelerNote": "A family that repeats Lagos trips found a flight and the three-to-four-hour Lisbon–Lagos train too long on one day. Another family took that train easily after they had already spent time in Lisbon, so the rail option can work with a separate travel day.",
+        "planningTakeaway": "Keep the Faro gateway for the six-night Algarve stay. Compare the Lisbon alternative only after allowing for a separate ground-transfer day or a longer day at each end of the Algarve leg."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-d77ec203e724": "Bookend Lagos with a few days in Lisbon, detailing what the flight and same-day train felt like with children",
+        "firsthand-source-018d081d03b7": "Summer 2025 family Algarve travel entry beginning with the train from Lisbon after its city stay"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-a0d2dc6e910f",
+        "firsthand-source-26bc9fc8125b",
+        "firsthand-source-940d82c3c56c"
+      ],
+      "value": {
+        "title": "Do one Algarve grotto outing early",
+        "travelerNote": "In summer, a family parked near Ponta da Piedade around 8 AM and enjoyed the grotto boat, then found late-morning parking crowded and the exposed walk hot for the kids. Another family’s tweens and teens enjoyed the Algarve cave kayak as a short adventure.",
+        "planningTakeaway": "Keep the early Ponta da Piedade outing and leave midday open for lunch or the pool. If the skipper calls off Benagil because of the sea, use the Carvoeiro boardwalk instead. Confirm current cave access with the maritime authority."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-a0d2dc6e910f": "Day Trip to Lagos and Easy Ponta da Piedade Grotto Boat Tour paragraphs on 8 AM parking and the hot walk afterward",
+        "firsthand-source-26bc9fc8125b": "Kayaking the Algarve Caves section describing the children’s reaction and length of outing",
+        "firsthand-source-940d82c3c56c": "Avisos and Editais listing the Benagil navigation order and its 2025 amendment"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-d361757e3716",
+        "firsthand-source-aa3857a86bad",
+        "firsthand-source-8045b0811ea6"
+      ],
+      "value": {
+        "title": "Go straight to the east coast if Cefalù makes transfer day too long",
+        "travelerNote": "A summer driver who looped through Taormina, Etna, Cefalù and Palermo found parking and narrow old-town streets added effort. A different driver reported 90 minutes from Palermo airport to Cefalù after a late landing, even with the closer northern airport.",
+        "planningTakeaway": "The selected June 17, 2027 flight reaches Catania at 6:25 PM before rental and dinner. If that day is already long enough, book one Taormina-coast base with parking. You give up Cefalù and Palermo but remove a hotel change and the drives across Sicily."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-d361757e3716": "Replies describing the Taormina–Etna–Cefalù route and real old-town parking and navigation friction",
+        "firsthand-source-aa3857a86bad": "Firsthand report of an approximately 90-minute night drive to Cefalù from Palermo airport",
+        "firsthand-source-8045b0811ea6": "On-airport car rental operator directory for confirming the chosen branch and desk hours"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "metrics": {

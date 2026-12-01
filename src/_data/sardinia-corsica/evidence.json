@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "slug": "sardinia-corsica",
-  "reviewedAt": "2026-11-07",
+  "reviewedAt": "2026-12-01",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "Full cash planning band $14,180–$20,200, with no miles redemption, scores 1/5 against the $12,000 target and $15,000 preferred maximum. Existing supplier observations have not been refreshed.",
+      "rationale": "The itemized $13,830–$20,150 family cash range has a credible high case above $15,000. Non-air costs are estimates.",
       "confidence": "medium",
       "evidence": [
         "budget-band"
@@ -29,8 +29,8 @@
       ]
     },
     "swim": {
-      "score": 3,
-      "rationale": "OISST history supports roughly 72–75°F mid-June water at the scheduled north/east/south Sardinia and Bonifacio sites. That is usable and scenic but not consistently warm, supporting 3/5.",
+      "score": 4,
+      "rationale": "The early Alghero and Bonifacio stops can be cool. The later Ogliastra and Olbia stretch still has four named chances for a comfortable natural swim, with the village shore as a backup when boats or hike access change. June 18 samples average 74°F off Ogliastra and 72°F off Olbia.",
       "confidence": "medium",
       "evidence": [
         "swim-conditions"
@@ -38,15 +38,15 @@
     },
     "variety": {
       "score": 4,
-      "rationale": "Four bases cover coves/boats, Alghero/Bonifacio/Cagliari towns, and cliff/coastal hiking; one mode is lighter, supporting 4/5.",
+      "rationale": "Alghero and Bonifacio cover old towns, Ogliastra covers distinctive beaches and cliff hiking, and a long stay gives room for the boat and hike. Town time is lighter.",
       "confidence": "high",
       "evidence": [
         "itinerary-structure"
       ]
     },
     "ease": {
-      "score": 2,
-      "rationale": "Four bases, three moves, one-way Sardinia driving, and a foot-passenger round trip to Corsica create high deterministic load; Ease 2/5 is supported.",
+      "score": 3,
+      "rationale": "One stop in each direction and one round-trip rental remove the Munich hotel and one-way rental. Four stays and two ferry crossings still take time.",
       "confidence": "high",
       "evidence": [
         "operational-load"
@@ -54,7 +54,7 @@
     },
     "food": {
       "score": 4,
-      "rationale": "Current first-party store pages independently document grocery/plain-food fallback coverage in Alghero, Bonifacio, Cala Gonone for the Ogliastra base, and Cagliari. That supports Food 4/5; store hours and stock still need a pre-trip recheck.",
+      "rationale": "First-party grocery pages establish plain-food fallback coverage in Alghero, Bonifacio, the Ogliastra/Tortolì corridor and Olbia.",
       "confidence": "high",
       "evidence": [
         "family-food-coverage"
@@ -62,7 +62,7 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "The canonical foot-passenger ferry strategy, multiple daily current sailings, parked rental car, and Sardinia fallback reduce the ferry risk to manageable uncertainty with mitigations (3/5); exact 2027 sailings still require verification.",
+      "rationale": "The Corsica ferry is early in the trip, with a later listed sailing and a Sardinia fallback. The June 21 home arrival preserves June 22–23 for recovery. Confirm seats, ferry fares, and overnight parking.",
       "confidence": "high",
       "evidence": [
         "route-readiness"
@@ -85,8 +85,8 @@
       ]
     },
     "pto": {
-      "score": 3,
-      "rationale": "8 PTO days derives a 3/5 slider score and has zero default weight.",
+      "score": 2,
+      "rationale": "Nine PTO days, including the Tuesday afternoon departure and Monday return, with June 18 observed as a holiday.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -101,26 +101,73 @@
       "confidence": "medium",
       "sourceRefs": [
         "internal-itinerary",
-        "google-flights-family-audit",
-        "google-flights-2026-11-03-family-audit"
+        "google-flights-2026-12-01-family-search"
       ],
       "value": {
-        "lowUsd": 14180,
+        "lowUsd": 13830,
         "expectedUsd": null,
-        "highUsd": 20200,
+        "highUsd": 20150,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000,
         "distribution": "planning-band",
         "lineItemCount": 9,
-        "arithmetic": "Full cash total $14,180–$20,200; no miles credit. Itemized source: sardinia-corsica/main.json #totals.",
-        "paymentBasis": "cash"
+        "arithmetic": "$13,830–$20,150 derived from the nine #totals categories.",
+        "paymentBasis": "cash",
+        "lineItems": [
+          {
+            "label": "Flights · two through tickets via Olbia",
+            "lowUsd": 6500,
+            "highUsd": 7500
+          },
+          {
+            "label": "Lodging · 12 nights including two near Olbia",
+            "lowUsd": 3200,
+            "highUsd": 5500
+          },
+          {
+            "label": "Sardinia rental car · automatic, Olbia return",
+            "lowUsd": 800,
+            "highUsd": 1450
+          },
+          {
+            "label": "Corsica ferry · four foot passengers round trip",
+            "lowUsd": 180,
+            "highUsd": 350
+          },
+          {
+            "label": "Corsica taxis and local transport",
+            "lowUsd": 150,
+            "highUsd": 350
+          },
+          {
+            "label": "Food · groceries and casual dinners",
+            "lowUsd": 1400,
+            "highUsd": 2200
+          },
+          {
+            "label": "Activities · boat day, caves, and permits",
+            "lowUsd": 900,
+            "highUsd": 1600
+          },
+          {
+            "label": "Documents, eSIM, and parking",
+            "lowUsd": 300,
+            "highUsd": 500
+          },
+          {
+            "label": "Insurance and contingency",
+            "lowUsd": 400,
+            "highUsd": 700
+          }
+        ],
+        "observedFlightQuoteUsd": 6101,
+        "observedFlightQuoteDate": "2026-12-01"
       },
-      "verifiedAt": "2026-11-03",
-      "expiresAt": "2026-12-03",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-15",
       "sourceLocators": {
-        "internal-itinerary": "sardinia-corsica/main.json budget table; exact sum recorded in rerankingAudit.json; supplier checkouts remain open",
-        "google-flights-family-audit": "PIT–LHR–OLB, June 10–23: gateway round-trip proxy for open-jaw, family base $5316; full allowances and unquoted components in rerankingAudit.json",
-        "google-flights-2026-11-03-family-audit": "Every CAG–PIT option on June 23, 2027 lands June 24, inside the Pittsburgh commitment. PIT–OLB June 10 / CAG–PIT June 22 is sold on one ticket: Lufthansa/United leaves CAG 6:35 PM, overnights at Munich and reaches Pittsburgh 4:57 PM June 23, at $5,746 for the family. An Olbia round trip ($6,033, home 11:19 PM June 23) is the backup."
+        "internal-itinerary": "Itemized family cash estimate in #totals. Land costs are allowances and require supplier prices.",
+        "google-flights-2026-12-01-family-search": "Google Flights booking options showed United $3,472 Basic Economy or $3,952 Economy with standard seats and the first checked bag. Delta’s $2,629 listing is before any optional extras. The two directions total $6,101 at listed base fares, or $6,581 with United Economy and the Delta listing. June 8 · United PIT 2:25 PM → Newark (5h26) → Olbia 12:00 PM June 9. June 21 · Delta Olbia 11:20 AM → JFK (4h30) → PIT 9:26 PM."
       },
       "claimType": "derived"
     },
@@ -133,12 +180,12 @@
         "decision-profile"
       ],
       "value": {
-        "depart": "2027-06-10",
-        "return": "2027-06-23",
+        "depart": "2027-06-08",
+        "return": "2027-06-21",
         "hotelNights": 12,
-        "ptoDays": 8
+        "ptoDays": 9
       },
-      "verifiedAt": "2026-07-09",
+      "verifiedAt": "2026-12-01",
       "expiresAt": null,
       "sourceLocators": {
         "decision-profile": "decisionProfile.json tripWindows[sardinia-corsica], routeReadiness[sardinia-corsica] and family constraints"
@@ -183,22 +230,107 @@
         "internal-itinerary"
       ],
       "value": {
-        "score": 3,
+        "score": 4,
         "temperatureF": [
-          72,
-          75
+          71,
+          74
         ],
         "hasSwim": true,
         "route": "Sardinia & Corsica",
-        "dateWindow": "2027-06-10 → 2027-06-23"
+        "dateWindow": "2027-06-08 → 2027-06-21",
+        "plannedSwimOpportunities": [
+          "2027-06-15",
+          "2027-06-16",
+          "2027-06-18",
+          "2027-06-19",
+          "2027-06-20"
+        ],
+        "offshoreSample": {
+          "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
+          "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
+          "locations": {
+            "Alghero / La Pelosa": {
+              "cell": [
+                40.875,
+                8.125
+              ],
+              "days": 40,
+              "meanF": 72.6,
+              "middle80F": [
+                69.5,
+                76.1
+              ],
+              "dayMeanF": {
+                "10": 70.6,
+                "14": 71.9,
+                "18": 73.3,
+                "22": 74.6
+              }
+            },
+            "Bonifacio": {
+              "cell": [
+                41.375,
+                9.375
+              ],
+              "days": 40,
+              "meanF": 72.5,
+              "middle80F": [
+                69.4,
+                76.2
+              ],
+              "dayMeanF": {
+                "10": 70.4,
+                "14": 71.9,
+                "18": 73.2,
+                "22": 74.6
+              }
+            },
+            "Ogliastra": {
+              "cell": [
+                39.875,
+                9.875
+              ],
+              "days": 40,
+              "meanF": 73.8,
+              "middle80F": [
+                71.4,
+                76.5
+              ],
+              "dayMeanF": {
+                "10": 71.9,
+                "14": 73.3,
+                "18": 74.4,
+                "22": 75.5
+              }
+            },
+            "Olbia / Pittulongu": {
+              "cell": [
+                41.125,
+                9.625
+              ],
+              "days": 40,
+              "meanF": 71.8,
+              "middle80F": [
+                68,
+                75.6
+              ],
+              "dayMeanF": {
+                "10": 69.5,
+                "14": 71.2,
+                "18": 72.4,
+                "22": 74
+              }
+            }
+          }
+        }
       },
-      "verifiedAt": "2026-07-09",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
-        "noaa-oisst": "OISST v2.1 June climatology for coastal cells nearest Alghero/La Pelosa, Bonifacio, Ogliastra, and Cagliari/Villasimius",
+        "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Alghero / La Pelosa near 40.875°, 8.125; Bonifacio near 41.375°, 9.375; Ogliastra near 39.875°, 9.875; Olbia / Pittulongu near 41.125°, 9.625. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit.",
         "eea-bathing-water": "2025 Italy and France assessment; recheck exact 2027 sites and day-of flags",
-        "sardinia-goloritze": "Official SardegnaTurismo access page: 3.5 km route with 470 m vertical and no motorboat mooring within 300 m; current access rules require recheck",
-        "internal-itinerary": "Sardinia & Corsica; canonical 2027-06-10 → 2027-06-23; source sections #totals, #itinerary, #air-travel, and #getting-around in main.json"
+        "sardinia-goloritze": "Official route/access rules for Cala Goloritzé. Nearshore swimming access requires a route walk or compliant boat stop.",
+        "internal-itinerary": "Scheduled coastal/swim activities in #calendar and #itinerary for 2027-06-08 through 2027-06-21. Optional swims and pool fallbacks depend on the day."
       },
       "claimType": "proxy"
     },
@@ -219,12 +351,18 @@
           "water",
           "town/culture",
           "nature/hikes"
+        ],
+        "baseNames": [
+          "Alghero",
+          "Bonifacio",
+          "Ogliastra",
+          "Olbia area"
         ]
       },
-      "verifiedAt": "2026-07-09",
+      "verifiedAt": "2026-12-01",
       "expiresAt": null,
       "sourceLocators": {
-        "internal-itinerary": "Sardinia & Corsica; canonical 2027-06-10 → 2027-06-23; source sections #totals, #itinerary, #air-travel, and #getting-around in main.json"
+        "internal-itinerary": "June 8–21, 2027; #overview, #stays, #calendar, and the day-by-day plan."
       },
       "claimType": "derived"
     },
@@ -237,19 +375,19 @@
         "internal-itinerary"
       ],
       "value": {
-        "easeScore": 2,
-        "maxConnections": 2,
-        "singleTicket": true,
-        "airHours": 21.3,
-        "groundHours": 10.1,
+        "easeScore": 3,
+        "maxConnections": 1,
+        "singleTicket": false,
+        "airHours": 21.8,
+        "groundHours": 11.6,
         "bases": 4,
         "baseMoves": 3,
-        "longestTransferHours": 5.5
+        "longestTransferHours": 5.1
       },
-      "verifiedAt": "2026-07-09",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-02-01",
       "sourceLocators": {
-        "internal-itinerary": "#overview and #getting-around: Alghero, Bonifacio, Ogliastra, Cagliari; foot-passenger ferry strategy and one-way Sardinia car"
+        "internal-itinerary": "One stop per flight direction, four lodging locations, two foot ferries, one round-trip rental. Approximately 9¾ driving hours on transfer days plus 1h50 by ferry, excluding parking and check-in."
       },
       "claimType": "proxy"
     },
@@ -262,7 +400,7 @@
         "conad-alghero",
         "spar-bonifacio",
         "conad-tortoli",
-        "conad-cagliari"
+        "conad-olbia-sardinia"
       ],
       "value": {
         "score": 4,
@@ -272,8 +410,9 @@
           "Alghero",
           "Bonifacio",
           "Ogliastra / Tortoli corridor",
-          "Cagliari"
-        ]
+          "Olbia"
+        ],
+        "notes": "Independent grocery sources cover all four bases. Check store hours and family lodging before departure."
       },
       "verifiedAt": "2026-07-10",
       "expiresAt": "2027-04-01",
@@ -281,7 +420,7 @@
         "conad-alghero": "Official Alghero store page: Via Mazzini; bakery, gastronomy, produce and meat departments",
         "spar-bonifacio": "First-party Bonifacio store site: Route Santa Manza; daily groceries, produce, meat and home delivery; June hours posted",
         "conad-tortoli": "Official Tortoli store page: Via Campidano at Via Tirso; gastronomy, bakery, produce and meat departments",
-        "conad-cagliari": "Official Cagliari store page: Via dei Valenzani 21"
+        "conad-olbia-sardinia": "Official store page for Corso Vittorio Veneto 61 in Olbia."
       },
       "claimType": "proxy"
     },
@@ -291,36 +430,29 @@
       "proxyStatus": "confirmed",
       "confidence": "high",
       "sourceRefs": [
-        "moby-stg-bonifacio",
-        "internal-itinerary",
-        "state-travel",
-        "cdc-travel",
-        "google-flights-2027-audit",
-        "google-flights-2027-current-audit",
-        "google-flights-2026-11-03-family-audit"
+        "google-flights-2026-12-01-family-search",
+        "sardinia-corsica-june-2027-ferry"
       ],
       "value": {
         "status": "confirmed",
-        "singleTicket": true,
-        "maxConnections": 2,
-        "route": "Santa Teresa Gallura ↔ Bonifacio as foot passengers; Sardinia rental car remains parked",
-        "dateWindow": "June 2027 exact ferry dates unpublished",
-        "currentFlightAudit": "Every CAG–PIT option on June 23, 2027 lands June 24, inside the Pittsburgh commitment. PIT–OLB June 10 / CAG–PIT June 22 is sold on one ticket: Lufthansa/United leaves CAG 6:35 PM, overnights at Munich and reaches Pittsburgh 4:57 PM June 23, at $5,746 for the family. An Olbia round trip ($6,033, home 11:19 PM June 23) is the backup.",
+        "singleTicket": false,
+        "maxConnections": 1,
+        "route": "Google Flights booking options showed United $3,472 Basic Economy or $3,952 Economy with standard seats and the first checked bag. Delta’s $2,629 listing is before any optional extras. The two directions total $6,101 at listed base fares, or $6,581 with United Economy and the Delta listing. June 8 · United PIT 2:25 PM → Newark (5h26) → Olbia 12:00 PM June 9. June 21 · Delta Olbia 11:20 AM → JFK (4h30) → PIT 9:26 PM.",
+        "dateWindow": "2027-06-08 to 2027-06-21",
         "exact2027FlightsVerified": true,
-        "june2027Verified": true
+        "exactTripQuoteObserved": true,
+        "protectionVerified": false,
+        "singleAirlineCheckoutVerified": false,
+        "expectedReturn": "2027-06-21T21:26:00-04:00",
+        "ferryDateStatus": "published schedule; family fare and availability require checkout"
       },
-      "verifiedAt": "2026-11-03",
-      "expiresAt": "2026-12-03",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-15",
       "sourceLocators": {
-        "moby-stg-bonifacio": "Official Moby route page checked 2026-07-10: multiple daily sailings, 50-minute crossing, 2026 terms; 2027 timetable not published",
-        "internal-itinerary": "#health-check defaults to foot passengers because rental agreements may prohibit taking an Italian car into Corsica",
-        "state-travel": "Italy and France Level 2 advisories reviewed 2026-07-10",
-        "cdc-travel": "CDC Travelers' Health destination guidance for Sardinia & Corsica; recheck before departure",
-        "google-flights-2027-audit": "Checked 2026-07-19: PIT-OLB sold as single tickets (2-stop ~$514-540, ~15h, United/AC/Delta; BA 1-stop via LHR $715); CAG-PIT Wednesday verified same-day single ticket (Vueling+BA+Iberia via BCN+LHR, 16h, ~$1,057).",
-        "google-flights-2027-current-audit": "PIT–CAG is selling June 10–23 from $1,535 round trip, with the best practical itinerary around $1,633. Price the northern-arrival/Cagliari-return open-jaw together; the trip still carries the correct Budget 1 warning.",
-        "google-flights-2026-11-03-family-audit": "Every CAG–PIT option on June 23, 2027 lands June 24, inside the Pittsburgh commitment. PIT–OLB June 10 / CAG–PIT June 22 is sold on one ticket: Lufthansa/United leaves CAG 6:35 PM, overnights at Munich and reaches Pittsburgh 4:57 PM June 23, at $5,746 for the family. An Olbia round trip ($6,033, home 11:19 PM June 23) is the backup."
+        "google-flights-2026-12-01-family-search": "Google Flights booking options showed United $3,472 Basic Economy or $3,952 Economy with standard seats and the first checked bag. Delta’s $2,629 listing is before any optional extras. The two directions total $6,101 at listed base fares, or $6,581 with United Economy and the Delta listing. June 8 · United PIT 2:25 PM → Newark (5h26) → Olbia 12:00 PM June 9. June 21 · Delta Olbia 11:20 AM → JFK (4h30) → PIT 9:26 PM.",
+        "sardinia-corsica-june-2027-ferry": "June 12 Santa Teresa 12:10 → Bonifacio 13:10. June 14 Bonifacio 10:20 → Santa Teresa 11:10, with 15:30 fallback."
       },
-      "claimType": "proxy"
+      "claimType": "observed"
     },
     {
       "id": "visited-overlap",
@@ -391,14 +523,244 @@
         "france-forest-fire": "Géorisques: France publishes daily forest-danger maps throughout June–September using weather, vegetation dryness, and land cover"
       },
       "claimType": "inference"
+    },
+    {
+      "id": "prior-route-2026-11-03",
+      "category": "itinerary",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "claimType": "derived",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "value": {
+        "description": "Every CAG–PIT option on June 23, 2027 lands June 24, inside the Pittsburgh commitment. PIT–OLB June 10 / CAG–PIT June 22 is sold on one ticket: Lufthansa/United leaves CAG 6:35 PM, overnights at Munich and reaches Pittsburgh 4:57 PM June 23, at $5,746 for the family. An Olbia round trip ($6,033, home 11:19 PM June 23) is the backup."
+      },
+      "sourceRefs": [
+        "internal-itinerary"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Prior November 3 route kept as a historical comparison in the December 1 shortlist audit."
+      }
+    },
+    {
+      "id": "travel-tuesday-airfare-2026-12-01",
+      "category": "route",
+      "proxyStatus": "confirmed",
+      "confidence": "high",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-15",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Google Flights booking options showed United $3,472 Basic Economy or $3,952 Economy with standard seats and the first checked bag. Delta’s $2,629 listing is before any optional extras. The two directions total $6,101 at listed base fares, or $6,581 with United Economy and the Delta listing. June 8 · United PIT 2:25 PM → Newark (5h26) → Olbia 12:00 PM June 9. June 21 · Delta Olbia 11:20 AM → JFK (4h30) → PIT 9:26 PM."
+      },
+      "value": {
+        "familyPriceUsd": 6101,
+        "outboundUsd": 3472,
+        "returnUsd": 2629,
+        "checkoutStage": "United airline options within Google Flights and a dated Delta search listing",
+        "outbound": {
+          "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+          "details": "June 8 · United PIT 2:25 PM → Newark (5h26) → Olbia 12:00 PM June 9."
+        },
+        "return": {
+          "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDT0xCcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+          "details": "June 21 · Delta Olbia 11:20 AM → JFK (4h30) → PIT 9:26 PM."
+        },
+        "unitedEconomyUsd": 3952,
+        "withUnitedEconomyUsd": 6581
+      }
+    },
+    {
+      "id": "flight-alternatives-2026-12-01",
+      "category": "route",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-15",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Four-person searches by dates, trip direction, airports and transfer burden."
+      },
+      "value": {
+        "groups": [
+          {
+            "heading": "Reverse the trip order",
+            "detail": "Fly to Figari on June 11 and take the ferry once, then finish in Sardinia. The $3,636 outbound had two stops through Dulles and Frankfurt. Taking the $2,629 Delta flight home from Olbia on June 22 puts airfare at $6,265 before extras. Two outbound connections and fewer recovery options into Figari make it the second choice.",
+            "searches": [
+              {
+                "label": "PIT to Figari June 11",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDRlNDQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "label": "Olbia to PIT June 22",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDT0xCcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          {
+            "heading": "Change the airports",
+            "detail": "The $5,957 selected Olbia-in / Cagliari-out listing reaches Pittsburgh June 22. It has two stops each way and leaves Cagliari at 8:55 AM, via Zürich and Toronto. The Figari return option leaves June 22 and spends 21h05 at Heathrow before reaching Pittsburgh June 23. Neither improves on Olbia unless you want to keep southern Sardinia or finish in Corsica.",
+            "searches": [
+              {
+                "label": "Olbia in, Cagliari out",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDT0xCGh4SCjIwMjctMDYtMjJqBwgBEgNDQUdyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "label": "Figari to PIT June 22",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDRlNDcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          {
+            "heading": "Try different dates",
+            "detail": "Eleven nights for $5,377 before extras: BA June 10 at 9:10 PM via Heathrow (7h20), Olbia June 11 at 8:35 PM, then Delta June 22 via JFK. Nine nights for $5,357: United June 12 at 4:25 PM via Newark (3h26), Olbia June 13 at noon, then the same June 22 Delta return. The nine-night plan has the shortest outbound, at the cost of three nights vs. the preferred plan. United publishes Olbia–Newark on June 23. Verify it through to PIT on one ticket before using it.",
+            "searches": [
+              {
+                "label": "BA June 10",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "label": "United June 12",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "label": "Delta June 22",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDT0xCcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "label": "Olbia to PIT June 23",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDT0xCcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          {
+            "heading": "Remove a flight or hotel move",
+            "detail": "Keep the same flights and stay on Sardinia throughout if the ferry or Bonifacio lodging stops making sense. Two Sardinia bases plus the Olbia-area finish keep Alghero, the Gulf of Orosei and the Cala Goloritzé hike. Bonifacio is the experience you give up. A day trip would save the Corsica hotel move while keeping two sailings on the same day.",
+            "searches": [
+              {
+                "label": "Same Olbia outbound",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "label": "Same Olbia return",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDT0xCcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-795544b6fd42",
+        "firsthand-source-97a3b315006d",
+        "firsthand-source-a4a0faccc157"
+      ],
+      "value": {
+        "title": "Walk onto the ferry and stay near the harbor",
+        "travelerNote": "A June 2025 visitor walked onto the Santa Teresa ferry and fit the citadel, stairs and lunch into one day. A separate July 2025 visitor found the 15-minute uphill walk with luggage harder than expected.",
+        "planningTakeaway": "Pack just two nights of clothes, take passports and book a harbor-level room or an uphill taxi. Confirm multi-night parking in Santa Teresa before committing to the Corsica hotel."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-795544b6fd42": "Ferry and Arriving in Bonifacio paragraphs describe passport check, morning and afternoon ferries, and the steep uphill walk.",
+        "firsthand-source-97a3b315006d": "Day six of the completed trip describes the short crossing and the difficult uphill walk carrying luggage.",
+        "firsthand-source-a4a0faccc157": "Alternatives for long-term parking advises upper-town or private storage instead of relying on time-limited blue spaces near Santa Teresa's quay."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-97a3b315006d",
+        "firsthand-source-10f1d95667d9",
+        "firsthand-source-213e67e536b4"
+      ],
+      "value": {
+        "title": "Arrange the beach ride before leaving Sardinia",
+        "travelerNote": "One summer 2025 visitor caught the Lavezzi shuttle from Bonifacio's harbor on the day, but later found a bus timetable inaccurate and local taxis unavailable at short notice. A separate 2025 account reported narrow coastal paths to Sperone and a rain shower during its beach outing.",
+        "planningTakeaway": "Keep one Corsica water outing. Arrange the taxi to Petit Sperone or confirm a Lavezzi sailing, then use the citadel and cliff walk if conditions change."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-97a3b315006d": "Days seven and eight detail the working Lavezzi shuttle and the missed Porto-Vecchio bus with no taxis available.",
+        "firsthand-source-10f1d95667d9": "Visiting Sperone section describes narrow coastal paths and the Grand Sperone section reports a picnic interrupted by rain.",
+        "firsthand-source-213e67e536b4": "The beach listing puts Piantarella about fifteen minutes by car from town and discusses access work in 2025 and 2026."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-3e3e235601f1",
+        "firsthand-source-01aee1306c56",
+        "firsthand-source-7a60483c7f25"
+      ],
+      "value": {
+        "title": "Give Cala Goloritzé a whole day",
+        "travelerNote": "A family with children aged 9 and 15 took about an hour down and up to two hours back up. Another family walked 1h15 down and 1h25 back in cooler weather and felt the effort of adding Gorropu afterward.",
+        "planningTakeaway": "Leave the afternoon open and allow Baunei's 90 minutes down plus two hours up before beach time. Keep the village swim if anyone is tired or the boat needs the day."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-3e3e235601f1": "Hiking to the Beach reports children's ages, the 8:30 start and the much slower return climb.",
+        "firsthand-source-01aee1306c56": "Day 4 gives both Goloritzé hiking times and describes how tired the family became when they added Gorropu.",
+        "firsthand-source-7a60483c7f25": "Route information gives about 500 m of ascent, one hour and thirty minutes down and two hours back."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-4",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-568d1a03b23d",
+        "firsthand-source-fd4768845165"
+      ],
+      "value": {
+        "title": "Keep the return ferry day flexible",
+        "travelerNote": "Two travelers with a motorhome had their late-July 2025 Bonifacio return ferry canceled in bad weather. A reseller and the port initially gave conflicting rebooking information. They eventually sailed at 5 PM the following day.",
+        "planningTakeaway": "Book directly with the ferry operator and save its port contact. If the morning return changes, use the later sailing only after confirming space and drop the east-coast afternoon plan."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-568d1a03b23d": "The July 28 and 29 diary describes the weather cancellation message, conflicting rebooking advice and actual 5 PM crossing on July 29, 2025.",
+        "firsthand-source-fd4768845165": "General Travel Information gives a roughly fifty minute crossing, with duration varying according to weather conditions."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "metrics": {
-    "airHours": 21.3,
-    "groundHours": 10.1,
+    "airHours": 21.8,
+    "groundHours": 11.6,
     "timeZones": 1,
     "baseMoves": 3,
-    "longestTransferHours": 5.5,
+    "longestTransferHours": 5.1,
     "highOutputDayStreak": 3,
     "fallbackDays": 4,
     "childActivityFit": {

@@ -1,0 +1,17 @@
+{%- from "hub/trip-card.njk" import tripCard %}
+{% for round in familyRounds %}
+  <section id="{{ round.id }}" class="shortlist trip-view">
+    <div class="sl-head">
+      <h2>{{ round.label }}</h2>
+      {%- if not round.trips.length %}
+      <p>No trips selected for {{ round.label }} yet.</p>{%- endif %}
+    </div>
+    {%- if round.trips.length %}
+      <div class="sl-grid">
+      {%- for trip in round.trips %}
+        {{- tripCard(trip) }}
+      {%- endfor %}
+      </div>
+    {%- endif %}
+  </section>
+{% endfor %}

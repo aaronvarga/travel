@@ -1,5 +1,5 @@
-{%- macro tripCard(trip, shortlisted=false) -%}
-<a class="sl-card{%- if trip.appealRank == 1 %} top{%- endif %}{%- if trip.slug == 'madeira-mallorca' %} madeira-stairway-card{%- endif %}" href="locations/{{ trip.slug }}/index.html"{%- if shortlisted %} data-shortlisted-trip="{{ trip.slug }}"{%- endif %}>
+{%- macro tripCard(trip) -%}
+<a class="sl-card{%- if trip.appealRank == 1 %} top{%- endif %}{%- if trip.slug == 'madeira-mallorca' %} madeira-stairway-card{%- endif %}" href="locations/{{ trip.slug }}/index.html">
       <div class="sl-photo"><img src="{{ trip.heroImage }}" alt="{{ trip.cardImageAlt }}" loading="lazy"><div class="sl-rank">{%- if trip.short %}S{{ trip.shortRank }}{%- else %}#{{ trip.appealRank }}{%- endif %}</div><span class="sl-booking {{ trip.readiness.tone }}">{{ trip.readiness.label }}</span></div>
       <div class="sl-body">
         <div class="sl-meta"><span class="sl-dates">{{ trip.travelWindow[0] | displayDate }}–{{ trip.travelWindow[1] | displayDate }}</span>{%- if not trip.short %}<span class="sl-score" aria-label="Rated {{ trip.totalBaked }} out of 55"><b>{{ trip.totalBaked }}</b><span>/55<small>rating</small></span></span>{%- endif %}<span class="sl-pto">{{ trip.pto.days }} PTO</span></div>

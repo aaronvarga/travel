@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "slug": "sardinia-sicily",
+  "reviewedAt": "2026-12-01",
+  "overallConfidence": "medium",
+  "axes": {
+    "budget": {
+      "score": 1,
+      "rationale": "The itemized upper case exceeds $15,000. Room and car allowances have not reached checkout.",
+      "confidence": "medium",
+      "evidence": [
+        "budget-band"
+      ]
+    },
+    "weather": {
+      "score": 4,
+      "rationale": "Coastal June conditions are generally comfortable, with exposed heat on the hike and wind on the boat.",
+      "confidence": "medium",
+      "evidence": [
+        "climate-proxy"
+      ]
+    },
+    "fireRisk": {
+      "score": 3,
+      "rationale": "Two Mediterranean island regions carry moderate June disruption exposure in the existing route profiles.",
+      "confidence": "medium",
+      "evidence": [
+        "wildfire-exposure"
+      ]
+    },
+    "swim": {
+      "score": 4,
+      "rationale": "The itinerary includes frequent natural swimming in protected or public coves, with June water around 72–75°F.",
+      "confidence": "medium",
+      "evidence": [
+        "swim-conditions"
+      ]
+    },
+    "variety": {
+      "score": 5,
+      "rationale": "Baunei cliff hikes and boat, Ortigia and Noto, and Etna or Taormina give three strong trip modes.",
+      "confidence": "high",
+      "evidence": [
+        "itinerary-structure"
+      ]
+    },
+    "ease": {
+      "score": 2,
+      "rationale": "The island hop, two rentals, three lodging moves and two airport nights remain substantial even with two main bases.",
+      "confidence": "medium",
+      "evidence": [
+        "operational-load"
+      ]
+    },
+    "food": {
+      "score": 4,
+      "rationale": "Both main bases and Noto have simple family meals or grocery options. Confirm airport hotel dinner hours.",
+      "confidence": "medium",
+      "evidence": [
+        "family-food-coverage"
+      ]
+    },
+    "risk": {
+      "score": 3,
+      "rationale": "Wide JFK connections, six Sicily nights after the separate island flight and two recovery days at home mitigate risk. Etna ash and weather can still disrupt air or boat travel.",
+      "confidence": "medium",
+      "evidence": [
+        "route-readiness"
+      ]
+    },
+    "nights": {
+      "score": 4,
+      "rationale": "Eleven hotel nights slept in Italy. The outbound overnight flight is separate.",
+      "confidence": "high",
+      "evidence": [
+        "trip-window"
+      ]
+    },
+    "novelty": {
+      "score": 5,
+      "rationale": "The family’s listed Italy trips were in other regions. Ogliastra, Ortigia, and Noto are new.",
+      "confidence": "high",
+      "evidence": [
+        "visited-overlap"
+      ]
+    },
+    "pto": {
+      "score": 3,
+      "rationale": "Eight PTO days, including Wednesday departure and Monday arrival home, with June 18 observed.",
+      "confidence": "high",
+      "evidence": [
+        "trip-window"
+      ]
+    }
+  },
+  "facts": [
+    {
+      "id": "budget-band",
+      "category": "budget",
+      "proxyStatus": "derived",
+      "confidence": "medium",
+      "sourceRefs": [
+        "internal-itinerary",
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Itemized cash allowances in #totals. Lodging and cars still require supplier quotes.",
+        "google-flights-2026-12-01-family-search": "Separate four-passenger dated fare listings total $5,256 before extras."
+      },
+      "value": {
+        "lowUsd": 11270,
+        "highUsd": 15770,
+        "targetUsd": 12000,
+        "preferredMaxUsd": 15000,
+        "distribution": "planning-band",
+        "observedFlightQuoteUsd": 5256,
+        "paymentBasis": "cash",
+        "lineItems": [
+          {
+            "label": "Flights · three purchases, seats and bags allowance",
+            "lowUsd": 5500,
+            "highUsd": 6600
+          },
+          {
+            "label": "Santa Maria Navarrese · 4 nights",
+            "lowUsd": 950,
+            "highUsd": 1560
+          },
+          {
+            "label": "Cagliari airport area · 1 night",
+            "lowUsd": 150,
+            "highUsd": 300
+          },
+          {
+            "label": "Ortigia · 5 nights",
+            "lowUsd": 1100,
+            "highUsd": 1550
+          },
+          {
+            "label": "Catania airport area · 1 night",
+            "lowUsd": 220,
+            "highUsd": 310
+          },
+          {
+            "label": "Two automatic rentals, protection and one-way Sardinia fee",
+            "lowUsd": 1000,
+            "highUsd": 1700
+          },
+          {
+            "label": "Fuel, parking and airport rides",
+            "lowUsd": 250,
+            "highUsd": 400
+          },
+          {
+            "label": "Food · family groceries and casual dinners",
+            "lowUsd": 1200,
+            "highUsd": 1700
+          },
+          {
+            "label": "Activities · Orosei boat, trail, and flexible Sicily outings",
+            "lowUsd": 450,
+            "highUsd": 850
+          },
+          {
+            "label": "Insurance, documents and contingency",
+            "lowUsd": 450,
+            "highUsd": 800
+          }
+        ]
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-15",
+      "claimType": "derived"
+    },
+    {
+      "id": "trip-window",
+      "category": "dates",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "sourceRefs": [
+        "decision-profile"
+      ],
+      "sourceLocators": {
+        "decision-profile": "June 9–21; no travel June 24–26. Count the Wednesday midday departure and Monday return, with June 18 observed."
+      },
+      "value": {
+        "depart": "2027-06-09",
+        "return": "2027-06-21",
+        "hotelNights": 11,
+        "ptoDays": 8,
+        "overnightFlights": 1,
+        "sardiniaNights": 5,
+        "sicilyNights": 6
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "claimType": "derived"
+    },
+    {
+      "id": "climate-proxy",
+      "category": "climate",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "copernicus-climate",
+        "weather-atlas-sicily-june"
+      ],
+      "sourceLocators": {
+        "copernicus-climate": "June land normals for Sardinia core stops, inherited from Sardinia & Corsica.",
+        "weather-atlas-sicily-june": "Historical Syracuse June low and high, inherited from Sicily only."
+      },
+      "value": {
+        "score": 4,
+        "sardiniaHistoricalF": [
+          63,
+          84
+        ],
+        "syracuseF": [
+          64,
+          83
+        ],
+        "forecast": false
+      },
+      "verifiedAt": "2026-07-16",
+      "expiresAt": "2027-04-01",
+      "claimType": "proxy"
+    },
+    {
+      "id": "wildfire-exposure",
+      "category": "wildfire",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "sardinia-fire-season-2026",
+        "sicily-fire-history-2023",
+        "sicily-fire-emergency-2026"
+      ],
+      "sourceLocators": {
+        "sardinia-fire-season-2026": "Sardinia 2026 campaign: high-danger period June 1–October 31; regional update reported about 670 June fires",
+        "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
+        "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania"
+      },
+      "value": {
+        "score": 3,
+        "level": "Moderate",
+        "chanceBand": "5–10%",
+        "outcome": "A wildfire, smoke episode, evacuation, road closure, park closure, or flight disruption that materially changes the checked-in itinerary during its exact travel window.",
+        "estimateType": "A conservative planning band inferred from recent official evidence, historical fire records, seasonality, route exposure, and itinerary flexibility. It is not an actuarial forecast.",
+        "routeProfiles": [
+          {
+            "id": "sardinia-june",
+            "name": "Sardinia from June into early July",
+            "score": 3,
+            "level": "Moderate",
+            "chanceBand": "5–10%",
+            "rationale": "Sardinia formally designates June 1–October 31 as high fire danger. In 2026 the island recorded roughly 670 June fires before the full July aerial deployment, making this a recurring planning issue even when most ignitions remain small."
+          },
+          {
+            "id": "sicily-june",
+            "name": "Sicily in June",
+            "score": 3,
+            "level": "Moderate",
+            "chanceBand": "5–10%",
+            "rationale": "Sicily is highly fire-prone and the July 2026 island-wide emergency confirms that the consequence can be severe. Timing matters: the regional 2023 analysis found no critical fire conditions from early summer through mid-July before a sharp late-July surge. June is meaningfully safer than July, but not low-risk."
+          }
+        ],
+        "routeNames": [
+          "Sicily in June"
+        ],
+        "aggregation": "The trip inherits the lowest safety score among its route profiles so one exposed base cannot be hidden by a low-risk base.",
+        "monitoring": "Recheck official daily fire-danger maps and active incidents 14 days, 72 hours, and each morning before a rural drive or hike. A live red/extreme warning overrides this climatology."
+      },
+      "verifiedAt": "2026-07-22",
+      "expiresAt": "2027-05-15",
+      "claimType": "proxy"
+    },
+    {
+      "id": "swim-conditions",
+      "category": "swim",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "noaa-oisst",
+        "seatemperature-sicily-june",
+        "sardinia-goloritze"
+      ],
+      "sourceLocators": {
+        "noaa-oisst": "Sardinia plan OISST June Ogliastra and Cagliari coastal cells, roughly 72–75°F.",
+        "seatemperature-sicily-june": "Syracuse June mean proxy about 73°F and east Sicily around 72–74°F.",
+        "sardinia-goloritze": "Cala Goloritzé access and motorboat limits."
+      },
+      "value": {
+        "score": 4,
+        "temperatureF": [
+          72,
+          75
+        ],
+        "hasSwim": true,
+        "forecast": false
+      },
+      "verifiedAt": "2026-07-16",
+      "expiresAt": "2027-05-15",
+      "claimType": "proxy"
+    },
+    {
+      "id": "itinerary-structure",
+      "category": "itinerary",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "sourceRefs": [
+        "internal-itinerary"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Day-by-day and stays: four Santa Maria Navarrese, one Cagliari area, five Ortigia and one Catania Airport area."
+      },
+      "value": {
+        "score": 5,
+        "hotelNights": 11,
+        "bases": 4,
+        "baseMoves": 3,
+        "modes": [
+          "water",
+          "towns",
+          "nature"
+        ]
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "claimType": "derived"
+    },
+    {
+      "id": "operational-load",
+      "category": "logistics",
+      "proxyStatus": "derived",
+      "confidence": "medium",
+      "sourceRefs": [
+        "internal-itinerary"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "One stop each way; Cagliari–Catania separate nonstop; two automatic rentals; four lodgings. Drive times are estimates."
+      },
+      "value": {
+        "easeScore": 2,
+        "maxConnections": 1,
+        "singleTicket": false,
+        "bases": 4,
+        "baseMoves": 3,
+        "plannedGroundHours": 12
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-03-01",
+      "claimType": "derived"
+    },
+    {
+      "id": "family-food-coverage",
+      "category": "food",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "conad-tortoli",
+        "sardinia-sicily-dining"
+      ],
+      "sourceLocators": {
+        "conad-tortoli": "Tortolì grocery fallback before boat and hiking days.",
+        "sardinia-sicily-dining": "Santa Maria restaurant for local first courses. The itinerary links named pizza and grocery fallbacks for both islands."
+      },
+      "value": {
+        "score": 4,
+        "plainFoodRequired": true,
+        "options": [
+          "Conad Tortolì",
+          "Sitari",
+          "Schiticchio",
+          "Sicily Pizzeria",
+          "Casa Matta"
+        ]
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-04-01",
+      "claimType": "proxy"
+    },
+    {
+      "id": "route-readiness",
+      "category": "route",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search",
+        "sardinia-sicily-ryanair"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "June 9 · Delta outbound, PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10, $2,448 listed for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 15 · Ryanair island flight, Cagliari 11:50 AM → Catania 1:05 PM nonstop, $179 listed for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDQ0FHcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 21 · Delta home, Catania 9:55 AM → JFK (5h10) → PIT 9:26 PM, $2,629 listed for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+        "sardinia-sicily-ryanair": "Public Cagliari–Catania operator page lists June 2027 service. The dated family quote and times are from Google Flights."
+      },
+      "value": {
+        "status": "confirmed",
+        "singleTicket": false,
+        "maxConnections": 1,
+        "exact2027FlightsVerified": true,
+        "exactTripQuoteObserved": true,
+        "singleAirlineCheckoutVerified": false,
+        "protectionVerified": false,
+        "homeArrivalDate": "2027-06-21",
+        "homeArrival": "2027-06-21T21:26:00-04:00",
+        "listedFamilyFareUsd": 5256,
+        "quoteStage": "Three dated listings with optional airline extras and exact checkout still open.",
+        "selectedFlightPlan": [
+          "June 9 · Delta outbound · PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10 · $2,448 listed for four",
+          "June 15 · Ryanair island flight · Cagliari 11:50 AM → Catania 1:05 PM nonstop · $179 listed for four",
+          "June 21 · Delta home · Catania 9:55 AM → JFK (5h10) → PIT 9:26 PM · $2,629 listed for four"
+        ],
+        "bookingGate": "Verify the Delta per-direction ticket protection, baggage and seats, and the Ryanair fare for four. Keep June 22 and 23 free. Confirm on-airport rentals and the CTA hotel transfer."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-15",
+      "claimType": "observed"
+    },
+    {
+      "id": "visited-overlap",
+      "category": "novelty",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "sourceRefs": [
+        "decision-profile",
+        "scorecard-contract"
+      ],
+      "sourceLocators": {
+        "decision-profile": "The family history lists Puglia and Amalfi Coast. Core stops in Sardinia and eastern Sicily are new.",
+        "scorecard-contract": "5 means no meaningful documented core destination overlap."
+      },
+      "value": {
+        "score": 5,
+        "overlap": []
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "claimType": "derived"
+    },
+    {
+      "id": "cove-access-and-boat",
+      "category": "reservation",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "sardinia-sicily-baunei-permits",
+        "sardinia-sicily-mare-ogliastra"
+      ],
+      "sourceLocators": {
+        "sardinia-sicily-baunei-permits": "Baunei access page lists €7. The official trail page gives the three-day release; verify 2027 rules.",
+        "sardinia-sicily-mare-ogliastra": "Current full-day excursions list €65–70 per person by route. Child and date-specific fares are open."
+      },
+      "value": {
+        "hikeTicketEur": 7,
+        "bookingDaysBefore": 3,
+        "fullBoatRateEur": [
+          65,
+          70
+        ],
+        "dated2027Quote": false
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-04-01",
+      "claimType": "proxy"
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-8e625d698ed8",
+        "firsthand-source-4abd8d84485f",
+        "firsthand-source-70590fd86107"
+      ],
+      "value": {
+        "title": "Keep the boat day and a shore fallback",
+        "travelerNote": "A traveler boarding at Santa Maria Navarrese enjoyed the long cruise and found Tancau about a 15-minute walk away. A family cruising the same coves from Cala Gonone loved the Cala Luna caves, then lost swim time at Cala Mariolu when rain and wind arrived.",
+        "planningTakeaway": "Give the boat first claim on the spare day. If the skipper changes the route or cancels, stay near the village and swim from shore if conditions allow."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-8e625d698ed8": "Days two and three describe the walk to Tancau and a completed long Gulf of Orosei boat trip from the village harbor.",
+        "firsthand-source-4abd8d84485f": "Mini Cruise section reports children playing in Cala Luna's caves and an abrupt rain and wind interruption at Cala Mariolu.",
+        "firsthand-source-70590fd86107": "The operator distinguishes itinerary photographs and possible beach stops and lists departures from Santa Maria Navarrese."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-4abd8d84485f",
+        "firsthand-source-8e625d698ed8"
+      ],
+      "value": {
+        "title": "Drive to the Pedra Longa viewpoint in daylight",
+        "travelerNote": "A family loved Pedra Longa at sunset but found the narrow, winding drive back difficult in the dark. A separate traveler took about three hours to walk there and back from Santa Maria Navarrese.",
+        "planningTakeaway": "Keep Pedra Longa as a short daytime viewpoint stop before the boat day. Use Tancau or the village beach for an easy swim and leave the full coastal walk optional."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-4abd8d84485f": "Pedra Longa parent tips describe the steep access road, a navigation detour and dark, narrow return drive.",
+        "firsthand-source-8e625d698ed8": "Day two gives about three hours for the return walk and suggests four if stopping to enjoy viewpoints."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-bd48080aa6c9",
+        "firsthand-source-61912fc79d9b",
+        "firsthand-source-d1b1d6dd3a53"
+      ],
+      "value": {
+        "title": "Use Ortigia for Noto and the southeast",
+        "travelerNote": "Two adults who stayed in both Noto and Ortigia on a late-June trip said they would combine them into one base next time. Another completed trip used Catania and Ortigia before flying to Cagliari and recommended focusing on one side of Sicily.",
+        "planningTakeaway": "Keep five nights in Ortigia, treat Noto as a day trip and park once using the permitted route to Talete or the mainland lot."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-bd48080aa6c9": "What we'd change next time explains why they used two hotel bases and would consolidate Noto and Ortigia.",
+        "firsthand-source-61912fc79d9b": "War1today describes five nights in each of Catania and Ortigia, a Catania to Cagliari flight and the case for one coast.",
+        "firsthand-source-d1b1d6dd3a53": "The ZTL page specifies Ponte Umbertino for Talete and places Molo Sant'Antonio before Ponte Santa Lucia."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    }
+  ],
+  "metrics": {
+    "airHours": 23.7,
+    "airElapsedHours": 33.95,
+    "connectionHours": 10.23,
+    "groundHours": 12,
+    "timeZones": 6,
+    "baseMoves": 3,
+    "longestTransferHours": 2.5,
+    "highOutputDayStreak": 2,
+    "fallbackDays": 3,
+    "childActivityFit": {
+      "age13": "fits",
+      "age8": "fits"
+    },
+    "childActivityNotes": {
+      "age13": "Boat, swimming, and a volcano or Taormina choice.",
+      "age8": "Reserve the hike only if the child wants the return climb. Use the public beach if it is too hot."
+    },
+    "lodgingComfort": {
+      "airConditioning": "required",
+      "kitchen": "preferred at both main bases",
+      "laundry": "preferred",
+      "realBeds": "required and still to confirm"
+    },
+    "waterSafety": "Choose marked swim areas, respect flags and bring water shoes for pebble coves.",
+    "crowdingPressure": "Capped Baunei hike and limited parking in Ortigia and at popular beaches.",
+    "medicalAccess": "Ogliastra is more remote. Ortigia and Catania have city services; confirm insurance for boat and hiking days."
+  }
+}

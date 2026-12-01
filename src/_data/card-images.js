@@ -91,8 +91,8 @@ module.exports = {
     alt: 'Myrtos Beach’s white crescent and cobalt water seen from Kefalonia’s cliff road',
   },
   'madeira-mallorca': {
-    path: 'assets/img/madeira-mallorca/google_pico_arieiro_epic_03.jpg',
-    alt: 'Pico do Arieiro’s dramatic ridge crest breaking through Madeira’s clouds',
+    path: 'assets/img/madeira-mallorca/gallery_reuse_pico_ruivo_path_01.jpg',
+    alt: 'A stone and gravel path follows the ridge on Madeira’s high peaks.',
   },
   'madeira-sicily': {
     path: 'assets/img/madeira-sicily/img-9d1ce1015a8e.jpg',
@@ -158,13 +158,17 @@ module.exports = {
     path: 'assets/img/portugal-sicily/google_taormina_isola_bella_01.jpg',
     alt: 'Taormina’s Isola Bella framed by the vivid Ionian Sea',
   },
+  'sardinia-sicily': {
+    path: "assets/img/sardinia-sicily/google_sardinia_gulf_orosei_panorama.jpg",
+    alt: "Boats dot brilliant blue water below steep limestone on the Gulf of Orosei.",
+  },
   'sardinia-corsica': {
-    path: 'assets/img/sardinia-corsica/google_bonifacio_cliffs_01.jpg',
-    alt: 'Bonifacio’s white limestone citadel rising over Corsica’s blue sea',
+    path: 'assets/img/sardinia-corsica/google_bonifacio_citadel_twilight.jpg',
+    alt: 'Evening lights along Bonifacio’s citadel above the pale cliffs and sea',
   },
   'sicily-malta': {
-    path: 'assets/img/sicily-malta/google_comino_blue_lagoon_01.jpg',
-    alt: 'Comino’s luminous Blue Lagoon enclosed by Malta’s rocky coast',
+    path: 'assets/img/sicily-malta/google_comino_crystal_lagoon_02.jpg',
+    alt: 'Turquoise water and limestone cliffs along Comino’s Crystal Lagoon.',
   },
   'southern-france': {
     path: 'assets/img/southern-france/google_hero_calanques_cove.jpg',

@@ -12,7 +12,8 @@ December 1, 2026 fare observations for four. The order uses the existing /55 sco
 | 6 | 10 | [Venice + Rome + Sicily](../locations/venice-rome-sicily/index.html#travel-tuesday-flights) | 37/55 | $6,930 |
 | 7 | 12 | [Madeira + Sicily](../locations/madeira-sicily/index.html#travel-tuesday-flights) | 37/55 | $7,563 |
 | 8 | 14 | [Sicily + Malta](../locations/sicily-malta/index.html#travel-tuesday-flights) | 37/55 | $5,189 |
-| 9 | 21 | [Algarve + Sicily](../locations/portugal-algarve-sicily/index.html#travel-tuesday-flights) | 36/55 | $6,722 |
+| 9 | 21 | [Sardinia + Corsica](../locations/sardinia-corsica/index.html#travel-tuesday-flights) | 36/55 | $6,101 |
+| 10 | 22 | [Algarve + Sicily](../locations/portugal-algarve-sicily/index.html#travel-tuesday-flights) | 36/55 | $6,722 |
 
 ## Sicily
 
@@ -112,6 +113,19 @@ Visit Malta first and fly home from Sicily. Separate flight listings before opti
 Malta first removes a separate flight and hotel move right before the transatlantic return. June 23 is a spare day. The cheaper outbound has a long JFK wait. The shorter connection is three hours and 39 minutes.
 
 [Delta outbound](https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD) · [Ryanair Malta–Catania](https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD) · [Delta return June 22](https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD) · [Shorter JFK connection](https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD)
+
+## Sardinia + Corsica
+
+The least stressful 12-night option I found uses Olbia at both ends, with a day to return the car and June 22–23 in reserve. $6,101 for four at listed base fares. Google Flights showed United Economy with standard seats and a first checked bag for $3,952 outbound, bringing the two directions to $6,581 before any Delta extras. Reprice each direction as a through ticket with the airline.
+
+- June 8 · United PIT 2:25 PM → Newark (5h26) → Olbia 12:00 PM June 9.
+- June 12 · Ichnusa Lines lists Santa Teresa 12:10 PM to Bonifacio 1:10 PM. Park the rental in Santa Teresa and walk aboard.
+- June 14 · Bonifacio 10:20 AM to Santa Teresa 11:10 AM. A 3:30 PM ferry is also listed. Spend five nights in Ogliastra and two near Olbia.
+- June 21 · Delta Olbia 11:20 AM → JFK (4h30) → PIT 9:26 PM.
+
+The November open jaw used a Munich overnight. The updated route drops both that overnight and the one-way car rental. The 11-night June 10–22 option is $5,377, with a 7h20 Heathrow wait and an 8:35 PM Olbia arrival. The 9-night June 12–22 option is $5,357, with a 3h26 Newark wait and noon arrival. The preferred 12-night plan uses nine PTO days.
+
+[United outbound](https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD) · [Delta return](https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDT0xCcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD) · [Published ferry timetable](https://www.corsica-ferries.it/orari-traghetti.html) · [Other flight plans](../locations/sardinia-corsica/index.html#flight-alternatives)
 
 ## Algarve + Sicily
 

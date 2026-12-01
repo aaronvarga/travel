@@ -1,0 +1,49 @@
+<section id="what-would-make-this-trip-easier" class="divider">
+  <div class="section-label">
+    <h2>What would make this trip easier?</h2>
+    {%- set tripReview = firsthandReview.trips[trip.slug] %}
+    {%- if tripReview %}
+      <div id="firsthand-review">
+        <p><strong>What the reports changed.</strong> {{ tripReview.finding | escape }}</p>
+        <p><strong>Ranking review on {{ firsthandReview.date | displayDate }}.</strong> {{ tripReview.rankingEffect | escape }}</p>
+      </div>
+    {%- endif %}
+  </div>
+  <div class="plan-grid">
+    {% for option in easeOptions -%}
+      <article class="pcard">
+        <h3>{{ option.title | escape }}</h3>
+        <p>{{ option.change | escape }}</p>
+        <p><strong>Trade-off.</strong> {{ option.tradeoff | escape }}</p>
+        {%- if option.links.length %}
+          <p class="sources">
+            {% for link in option.links -%}
+              <a href="{{ link.href | escape }}">{{ link.label | escape }}</a>{% if not loop.last %} · {% endif %}
+            {%- endfor %}
+          </p>
+        {%- endif %}
+      </article>
+    {% endfor -%}
+  </div>
+  {%- set travelerNotes = trip.evidence.facts | selectattr("firsthand") | list %}
+  {%- if travelerNotes.length %}
+    <details class="verification-log" id="firsthand-travel-reports">
+      <summary>What travelers noticed</summary>
+      <div class="plan-grid">
+        {%- for fact in travelerNotes %}
+          <div class="pcard">
+            <h3>{{ fact.value.title | escape }}</h3>
+            <p>{{ fact.value.travelerNote | escape }}</p>
+            <p><strong>For this trip.</strong> {{ fact.value.planningTakeaway | escape }}</p>
+            <p class="sources">
+              {%- for sourceId in fact.sourceRefs -%}
+                {%- set source = shared.evidenceSources[sourceId] -%}
+                <a href="{{ source.url | escape }}" target="_blank" rel="noreferrer">{{ source.label | escape }}</a>{% if not loop.last %} · {% endif -%}
+              {%- endfor %}
+            </p>
+          </div>
+        {%- endfor %}
+      </div>
+    </details>
+  {%- endif %}
+</section>

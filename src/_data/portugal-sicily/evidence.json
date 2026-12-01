@@ -29,8 +29,8 @@
       ]
     },
     "swim": {
-      "score": 3,
-      "rationale": "The route combines cool Cascais Atlantic water with warmer Sicily water, supporting Swim 3/5, but no stored site-level SST extract reproduces the asserted 64–75°F range; confidence remains medium.",
+      "score": 4,
+      "rationale": "Cascais remains a cool Atlantic dip. Seven Sicily nights provide a dedicated Cefalù beach day, an Isola Bella swim on the transfer and a final beach or boat outing, plus optional Mondello. Sampled Sicily means on the relevant dates are approximately 72–76°F.",
       "confidence": "medium",
       "evidence": [
         "swim-conditions"
@@ -188,7 +188,7 @@
         "internal-itinerary"
       ],
       "value": {
-        "score": 3,
+        "score": 4,
         "temperatureF": [
           64,
           75
@@ -205,14 +205,98 @@
         },
         "hasSwim": true,
         "route": "Portugal + Sicily",
-        "dateWindow": "2027-06-08 → 2027-06-21"
+        "dateWindow": "2027-06-09 → 2027-06-22",
+        "plannedSwimOpportunities": [
+          "2027-06-16",
+          "2027-06-17",
+          "2027-06-18",
+          "2027-06-21"
+        ],
+        "offshoreSample": {
+          "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
+          "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
+          "locations": {
+            "Cascais": {
+              "cell": [
+                38.625,
+                350.375
+              ],
+              "days": 40,
+              "meanF": 64.3,
+              "middle80F": [
+                61.4,
+                67
+              ],
+              "dayMeanF": {
+                "10": 63.5,
+                "14": 64.1,
+                "18": 64.7,
+                "22": 65.1
+              }
+            },
+            "Cefalu": {
+              "cell": [
+                38.125,
+                14.125
+              ],
+              "days": 40,
+              "meanF": 75.5,
+              "middle80F": [
+                72.2,
+                78.4
+              ],
+              "dayMeanF": {
+                "10": 73.9,
+                "14": 75,
+                "18": 75.8,
+                "22": 77.1
+              }
+            },
+            "Mondello": {
+              "cell": [
+                38.375,
+                13.375
+              ],
+              "days": 40,
+              "meanF": 74.7,
+              "middle80F": [
+                71.5,
+                77.6
+              ],
+              "dayMeanF": {
+                "10": 72.9,
+                "14": 74.3,
+                "18": 75.1,
+                "22": 76.4
+              }
+            },
+            "Taormina": {
+              "cell": [
+                37.875,
+                15.375
+              ],
+              "days": 40,
+              "meanF": 72.1,
+              "middle80F": [
+                69.5,
+                75.3
+              ],
+              "dayMeanF": {
+                "10": 70.6,
+                "14": 71.6,
+                "18": 72.6,
+                "22": 73.8
+              }
+            }
+          }
+        }
       },
-      "verifiedAt": "2026-07-09",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
-        "noaa-oisst": "NOAA OISST v2.1 June coastal climatology, grid cells nearest Cascais (38.70,-9.42), Cefalù (38.04,14.02), and Taormina/Isola Bella (37.85,15.29); historical SST, not day-specific surf temperature",
+        "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Cascais near 38.625°, 350.375; Cefalu near 38.125°, 14.125; Mondello near 38.375°, 13.375; Taormina near 37.875°, 15.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit.",
         "eea-bathing-water": "2025 European assessment for Portugal and Italy; use the site-level viewer for the exact 2027 beach and recheck flags/closures day-of",
-        "internal-itinerary": "Portugal + Sicily; canonical 2027-06-08 → 2027-06-21; source sections #totals, #itinerary, #air-travel, and #getting-around in main.json"
+        "internal-itinerary": "Scheduled coastal/swim activities in #calendar and #itinerary for 2027-06-09 through 2027-06-22. Optional swims and pool fallbacks depend on the day."
       },
       "claimType": "proxy"
     },
@@ -649,6 +733,81 @@
           }
         }
       }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-d2ce3a3bbde7",
+        "firsthand-source-b5541b6b2342",
+        "firsthand-source-bb08bed04e28",
+        "firsthand-source-2b91ef89662d"
+      ],
+      "value": {
+        "title": "Keep the Cascais base and give Sintra its own morning",
+        "travelerNote": "One family took the train to Cascais instead of a longer palace outing with a six-year-old. Another walked from the station through the old town and had Praia da Rainha nearly to themselves on an early-June Sunday morning. A September traveler stayed near Cascais for ten days and found the Lisbon trains frequent and inexpensive.",
+        "planningTakeaway": "Use the train to Lisbon. On the Sintra day, choose one timed palace and allow time to climb or take the shuttle from the park entrance. The current operator advises allowing around 30 minutes to reach the palace door."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-d2ce3a3bbde7": "Cascais: the easiest day trip from Lisbon with kids, and comparison with the Sintra day they skipped",
+        "firsthand-source-b5541b6b2342": "Starting Near Cascais Train Station and Praia da Rainha With Kids, describing the early-June family walk",
+        "firsthand-source-bb08bed04e28": "Bobby-Dazzling reply describing a ten-day September stay and the train into Lisbon",
+        "firsthand-source-2b91ef89662d": "Pena Palace ticket conditions for timed entry, private vehicle restrictions and park-gate-to-palace access"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-aa3857a86bad",
+        "firsthand-source-ebf01c9e8d32",
+        "firsthand-source-b0aea95b8a08"
+      ],
+      "value": {
+        "title": "Book the evening Cefalù handoff before flying",
+        "travelerNote": "One traveler reported a roughly 90-minute drive from Palermo airport to Cefalù after landing around 10 PM. A separate mid-June traveler successfully started a drive through Cefalù and Taormina with a Palermo airport rental.",
+        "planningTakeaway": "For the June 15, 2027 8:35 PM arrival, get the rental desk’s delayed-flight policy and the apartment’s late check-in in writing. A prebooked driver is the fallback if the rental cannot be held. Hertz currently lists Tuesday desk hours to 11:59 PM."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-aa3857a86bad": "Firsthand reply beginning Had to drive from Palermo Airport to Cefalu, reporting a 10 PM landing and 90-minute drive",
+        "firsthand-source-ebf01c9e8d32": "Firsthand reply beginning We just did that same trip mid June, describing the rental start at Palermo airport",
+        "firsthand-source-b0aea95b8a08": "Location hours for the Palermo airport rental desk on Tuesday"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-869ce1d0432e",
+        "firsthand-source-ca44486d94c2"
+      ],
+      "value": {
+        "title": "Make Palermo optional from Cefalù",
+        "travelerNote": "Road-trip travelers combined the Cefalù beach, old town and La Rocca from one stop. Another traveler documented the Palermo–Cefalù train and a beach-and-town day on June 13, 2025.",
+        "planningTakeaway": "Keep one easy beach day after the late arrival. Use the train if the family chooses Palermo the next day, or leave the car parked and stay in Cefalù."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-869ce1d0432e": "One Day in Cefalù route and the road-trip account of visiting the beach, the old town and the rocky viewpoint",
+        "firsthand-source-ca44486d94c2": "Video description and train, town and beach sequence dated June 13, 2025"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "metrics": {

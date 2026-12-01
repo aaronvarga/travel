@@ -30,7 +30,7 @@
     },
     "swim": {
       "score": 4,
-      "rationale": "Mallorca supplies four north-coast nights and the official Playa de Muro guide confirms calm, shallow, serviced family water. The 72–75°F range was not independently re-extracted from OISST, so the axis remains medium confidence.",
+      "rationale": "The cooler Madeira pools are a bonus. Playa de Muro and the Mallorca beach days sustain Swim 4. The nearby north Mallorca grid averaged 74°F on June 18 in the ten-year sample. Pick a pool fallback for rough-water days.",
       "confidence": "medium",
       "evidence": [
         "swim-conditions"
@@ -198,12 +198,55 @@
         ],
         "hasSwim": true,
         "primarySite": "Playa de Muro/Alcúdia",
-        "familyAccess": "calm, shallow, serviced sections"
+        "familyAccess": "calm, shallow, serviced sections",
+        "dateWindow": "2027-06-08 → 2027-06-21",
+        "offshoreSample": {
+          "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
+          "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
+          "locations": {
+            "Funchal": {
+              "cell": [
+                32.625,
+                343.125
+              ],
+              "days": 40,
+              "meanF": 70.3,
+              "middle80F": [
+                68.8,
+                71.8
+              ],
+              "dayMeanF": {
+                "10": 69.7,
+                "14": 70.1,
+                "18": 70.5,
+                "22": 70.8
+              }
+            },
+            "Mallorca north": {
+              "cell": [
+                39.875,
+                3.375
+              ],
+              "days": 40,
+              "meanF": 73.5,
+              "middle80F": [
+                70.6,
+                76.6
+              ],
+              "dayMeanF": {
+                "10": 71.6,
+                "14": 72.8,
+                "18": 74,
+                "22": 75.3
+              }
+            }
+          }
+        }
       },
-      "verifiedAt": "2026-07-10",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
-        "noaa-oisst": "June 15–21 historical SST planning proxy at Playa de Muro 39.81N 3.12E; not a forecast",
+        "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Funchal near 32.625°, 343.125; Mallorca north near 39.875°, 3.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit.",
         "eea-bathing-water": "Latest Spain bathing-water assessment; selected Mallorca sites require 2027 recheck",
         "balearics-playa-de-muro": "Official guide: 5.2 km beach, little wave, fine sand, little depth, family-suitable and serviced outside Es Comú"
       },
@@ -687,6 +730,81 @@
           }
         }
       }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-9c47906e0fe4",
+        "firsthand-source-e68165d69a6e"
+      ],
+      "value": {
+        "title": "Use Playa de Muro as the one Mallorca base",
+        "travelerNote": "A family with a two-year-old stayed at Playa de Muro for two weeks in June 2025. They rented for half the stay to visit Palma, Sóller, Alcúdia and Pollença, and spent the other days at the beach and hotel. Another family found an early-June Palma outing tiring after preceding transfers.",
+        "planningTakeaway": "For a simpler version, prebook a driver to the north coast after the 9:00 PM Palma arrival, then choose Palma or Sóller as one outing. The trade-off is the longer drive back to the airport for the 10:00 AM June 21, 2027 departure."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-9c47906e0fe4": "Introduction and family-trip overview identifying the June 2025 Playa de Muro base, half-trip rental and visited towns",
+        "firsthand-source-e68165d69a6e": "Mercat de l’Olivar and the Waterfront account of their early-June Palma outing after an overnight transfer"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-57e60fcf9b13",
+        "firsthand-source-e68165d69a6e",
+        "firsthand-source-aa986ffa6092"
+      ],
+      "value": {
+        "title": "Keep a pool fallback and take the Formentor bus",
+        "travelerNote": "One family found the first Playa de Muro section shallow and accessible. A second family visited in early June and found the beach busier and the water choppier than the quieter bay where they were staying.",
+        "planningTakeaway": "Keep Muro for the beach days and choose a place with a pool for days when the flags or water conditions change. For Formentor, use line 334 if the 2027 restrictions follow the 2026 pattern. Keep Pollença and Alcúdia as the fallback."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-57e60fcf9b13": "Muro beach section describing the family’s experience and identifying section 1 as the easier access point",
+        "firsthand-source-e68165d69a6e": "June 1 Alcúdia and Playa de Muro account describing a busier beach and choppier water than Sant Elm",
+        "firsthand-source-aa986ffa6092": "2026 entry restrictions for the Ma-2210 Formentor road and access by shuttle route 334"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-f81d0e5d6601",
+        "firsthand-source-6aa3bd565624",
+        "firsthand-source-c9e1b4575b81",
+        "firsthand-source-eb65c2e58fcb"
+      ],
+      "value": {
+        "title": "Protect the Lisbon buffer and make Madeira outings movable",
+        "travelerNote": "EasyJet passengers described overnight waits in the late-June and early-July 2025 wind disruptions. A family that did Fanal and Porto Moniz in one guided outing had clear weather, while another family spent two to three hours exploring Fanal on its own.",
+        "planningTakeaway": "Keep the Lisbon buffer until the Zürich ticket is confirmed as protected. Book the short Pedra Rija trail slot and pick one west-island priority on a tired day. Use the Funchal pool if offshore swell makes Porto Moniz a poor swim."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-f81d0e5d6601": "Passengers describing overnight waits and both arrival and departure disruptions around July 2025",
+        "firsthand-source-6aa3bd565624": "Family’s discussion of clear weather and linked west-island Fanal and Porto Moniz outing",
+        "firsthand-source-c9e1b4575b81": "Fanal Forest section explaining the length and pace of the family’s visit",
+        "firsthand-source-eb65c2e58fcb": "Sections on booked entry times and the short out-and-back to Pedra Rija"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "metrics": {

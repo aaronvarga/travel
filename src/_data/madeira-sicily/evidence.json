@@ -29,8 +29,8 @@
       ]
     },
     "swim": {
-      "score": 3,
-      "rationale": "Sicily schedules repeated Cefalù, Mondello, Isola Bella, and Giardini Naxos swimming. The 72–75°F range was not independently re-extracted from OISST; if verified, it would align more naturally with the rubric's 4/5 band.",
+      "score": 4,
+      "rationale": "Porto Moniz is a cooler, sea-state-dependent bonus. The six Sicily nights still schedule natural swims at Cefalù, on the Taormina coast and at Isola Bella or Giardini Naxos, plus optional Mondello. The sampled Sicily averages on those dates fit the 72–75°F band, comparable to the Mallorca beach stretch.",
       "confidence": "medium",
       "evidence": [
         "swim-conditions"
@@ -223,7 +223,7 @@
         "visit-sicily-sea"
       ],
       "value": {
-        "score": 3,
+        "score": 4,
         "temperatureF": [
           72,
           75
@@ -234,12 +234,97 @@
           "Mondello",
           "Isola Bella",
           "Giardini Naxos"
-        ]
+        ],
+        "dateWindow": "2027-06-08 → 2027-06-21",
+        "plannedSwimOpportunities": [
+          "2027-06-16",
+          "2027-06-17",
+          "2027-06-19",
+          "2027-06-20"
+        ],
+        "offshoreSample": {
+          "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
+          "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
+          "locations": {
+            "Funchal": {
+              "cell": [
+                32.625,
+                343.125
+              ],
+              "days": 40,
+              "meanF": 70.3,
+              "middle80F": [
+                68.8,
+                71.8
+              ],
+              "dayMeanF": {
+                "10": 69.7,
+                "14": 70.1,
+                "18": 70.5,
+                "22": 70.8
+              }
+            },
+            "Cefalu": {
+              "cell": [
+                38.125,
+                14.125
+              ],
+              "days": 40,
+              "meanF": 75.5,
+              "middle80F": [
+                72.2,
+                78.4
+              ],
+              "dayMeanF": {
+                "10": 73.9,
+                "14": 75,
+                "18": 75.8,
+                "22": 77.1
+              }
+            },
+            "Mondello": {
+              "cell": [
+                38.375,
+                13.375
+              ],
+              "days": 40,
+              "meanF": 74.7,
+              "middle80F": [
+                71.5,
+                77.6
+              ],
+              "dayMeanF": {
+                "10": 72.9,
+                "14": 74.3,
+                "18": 75.1,
+                "22": 76.4
+              }
+            },
+            "Taormina": {
+              "cell": [
+                37.875,
+                15.375
+              ],
+              "days": 40,
+              "meanF": 72.1,
+              "middle80F": [
+                69.5,
+                75.3
+              ],
+              "dayMeanF": {
+                "10": 70.6,
+                "14": 71.6,
+                "18": 72.6,
+                "22": 73.8
+              }
+            }
+          }
+        }
       },
-      "verifiedAt": "2026-07-10",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
-        "noaa-oisst": "June 15–20 historical SST proxy at Cefalù 38.04N 14.02E and Taormina 37.85N 15.29E",
+        "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Funchal near 32.625°, 343.125; Cefalu near 38.125°, 14.125; Mondello near 38.375°, 13.375; Taormina near 37.875°, 15.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit.",
         "eea-bathing-water": "Latest Italy bathing-water assessment; selected 2027 sites require recheck",
         "visit-sicily-sea": "Official Sicily guide identifies Cefalù sandy coast and Taormina/Giardini Naxos eastern beaches"
       },
@@ -726,6 +811,79 @@
           }
         }
       }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-f81d0e5d6601",
+        "firsthand-source-31ea3a9ef17e"
+      ],
+      "value": {
+        "title": "Keep the morning departure and Lisbon overnight",
+        "travelerNote": "Passengers reported overnight waits after wind disrupted their Madeira flights around late June and early July 2025. A separate repeat traveler reported only one delayed departure in roughly ten round trips. The reports show how a disruption can play out, without estimating how often it will happen.",
+        "planningTakeaway": "Keep the Lisbon overnight on June 14, 2027. The scheduled gap gives about 29 hours between arriving in Lisbon and departing for Palermo. Keep the Zürich option conditional on verifying a protected ticket with through bags."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-f81d0e5d6601": "Passengers’ accounts of late June and July 2025 disruptions and overnight waits on easyJet flights",
+        "firsthand-source-31ea3a9ef17e": "Firsthand reply identifying one delayed departure across about ten Madeira round trips"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-c9e1b4575b81",
+        "firsthand-source-6aa3bd565624",
+        "firsthand-source-eb65c2e58fcb"
+      ],
+      "value": {
+        "title": "Reserve the short ridge walk and keep a pool fallback",
+        "travelerNote": "One family with three- and four-year-olds took two to three hours exploring Fanal and preferred the managed Porto Moniz pools. Another family completed Fanal and Porto Moniz together on a guided west-island outing.",
+        "planningTakeaway": "Schedule the short Pedra Rija out-and-back with its own timed entry. Swap it only when there is another slot. Keep Rabaçal and the west outing flexible, and switch to the Funchal pool if the west-coast sea is rough."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-c9e1b4575b81": "Rock pools in Porto Moniz and Fanal Forest sections describing managed pools, time outdoors and children’s ages",
+        "firsthand-source-6aa3bd565624": "Safari Madeira 4x4 Tours section describing which stops were covered together on the family’s west-island day",
+        "firsthand-source-eb65c2e58fcb": "Sections 1.2 and 1.3 on slots and PR1 FAQ on the short Pedra Rija return option"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-aa3857a86bad",
+        "firsthand-source-869ce1d0432e",
+        "firsthand-source-ca44486d94c2"
+      ],
+      "value": {
+        "title": "Take dinner and late check-in out of the Sicily transfer",
+        "travelerNote": "A traveler who landed near 10 PM reported another 90 minutes of driving to Cefalù. A road-trip party researched where to park their loaded rental and found a lot outside the historic center, while another traveler did Cefalù’s beach and town by train.",
+        "planningTakeaway": "Agree on the check-in and parking location before the June 15, 2027 8:35 PM Palermo arrival. Eat before the drive when possible, and keep the first Cefalù morning uncommitted."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-aa3857a86bad": "Firsthand reply that describes an approximately 90-minute drive from Palermo airport after a late landing",
+        "firsthand-source-869ce1d0432e": "By Car section discussing the authors’ search for secure parking with luggage in the car",
+        "firsthand-source-ca44486d94c2": "Traveler’s June 13, 2025 train ride and beach and town visit in Cefalù"
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "metrics": {

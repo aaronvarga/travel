@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A static Eleventy site (GitHub Pages) with 45 fully-built family trip itineraries for a June 2027 vacation (family of 4 from Pittsburgh, kids 13 and 8): 25 ranked comparison plans, 9 excluded comparison references, and 11 short escapes.
+A static Eleventy site (GitHub Pages) with 47 fully-built family trip itineraries for a June 2027 vacation (family of 4 from Pittsburgh, kids 13 and 8): 27 ranked comparison plans, 9 excluded comparison references, and 11 short escapes.
 
 ## Commands
 

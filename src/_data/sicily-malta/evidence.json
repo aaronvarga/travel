@@ -29,8 +29,8 @@
       ]
     },
     "swim": {
-      "score": 3,
-      "rationale": "OISST coastal history supports roughly 72–75°F water across Cefalù, east Sicily, Siracusa, and Malta in mid-June. That is usable but not reliably warm, matching 3/5.",
+      "score": 4,
+      "rationale": "Early Comino is optional. Cefalù, Isola Bella and Fontane Bianche provide several independent swim days, with mid-June sampled coastal averages around 72–75°F at the planned sites. Gozo, Ortigia and a southeast beach remain flexible.",
       "confidence": "medium",
       "evidence": [
         "swim-conditions"
@@ -220,22 +220,107 @@
         "internal-itinerary"
       ],
       "value": {
-        "score": 3,
+        "score": 4,
         "temperatureF": [
           72,
           75
         ],
         "hasSwim": true,
         "route": "Sicily & Malta",
-        "dateWindow": "2027-06-10 → 2027-06-23"
+        "dateWindow": "2027-06-09 → 2027-06-22",
+        "plannedSwimOpportunities": [
+          "2027-06-11",
+          "2027-06-14",
+          "2027-06-16",
+          "2027-06-18",
+          "2027-06-19"
+        ],
+        "offshoreSample": {
+          "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
+          "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
+          "locations": {
+            "Comino": {
+              "cell": [
+                36.125,
+                14.375
+              ],
+              "days": 40,
+              "meanF": 73.6,
+              "middle80F": [
+                70.7,
+                77.1
+              ],
+              "dayMeanF": {
+                "10": 72.2,
+                "14": 72.9,
+                "18": 74,
+                "22": 75.2
+              }
+            },
+            "Cefalu": {
+              "cell": [
+                38.125,
+                14.125
+              ],
+              "days": 40,
+              "meanF": 75.5,
+              "middle80F": [
+                72.2,
+                78.4
+              ],
+              "dayMeanF": {
+                "10": 73.9,
+                "14": 75,
+                "18": 75.8,
+                "22": 77.1
+              }
+            },
+            "Taormina": {
+              "cell": [
+                37.875,
+                15.375
+              ],
+              "days": 40,
+              "meanF": 72.1,
+              "middle80F": [
+                69.5,
+                75.3
+              ],
+              "dayMeanF": {
+                "10": 70.6,
+                "14": 71.6,
+                "18": 72.6,
+                "22": 73.8
+              }
+            },
+            "Siracusa": {
+              "cell": [
+                37.125,
+                15.375
+              ],
+              "days": 40,
+              "meanF": 73.1,
+              "middle80F": [
+                71,
+                75.4
+              ],
+              "dayMeanF": {
+                "10": 71.7,
+                "14": 72.7,
+                "18": 73.4,
+                "22": 74.5
+              }
+            }
+          }
+        }
       },
-      "verifiedAt": "2026-07-09",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
-        "noaa-oisst": "OISST v2.1 June climatology for coastal cells nearest Cefalù, Isola Bella/Taormina, Fontane Bianche/Siracusa, and Comino; historical SST only",
+        "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Comino near 36.125°, 14.375; Cefalu near 38.125°, 14.125; Taormina near 37.875°, 15.375; Siracusa near 37.125°, 15.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit.",
         "eea-bathing-water": "2025 Italy and Malta assessment; exact 2027 beaches and day-of notices must still be checked",
         "malta-blue-lagoon": "Transport Malta Local Notice 59/2026 designates the Blue Lagoon swimmer zone and requires vessels to stay at least 5 m outside it; live conditions still govern",
-        "internal-itinerary": "Sicily & Malta; canonical 2027-06-10 → 2027-06-23; source sections #totals, #itinerary, #air-travel, and #getting-around in main.json"
+        "internal-itinerary": "Scheduled coastal/swim activities in #calendar and #itinerary for 2027-06-09 through 2027-06-22. Optional swims and pool fallbacks depend on the day."
       },
       "claimType": "proxy"
     },
@@ -674,6 +759,79 @@
           }
         }
       }
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-ab5c137567d0",
+        "firsthand-source-5f9d042f7f14",
+        "firsthand-source-6439624f819d",
+        "firsthand-source-241d8b8afc70"
+      ],
+      "value": {
+        "title": "Visit Comino early and keep Gozo flexible",
+        "travelerNote": "A reporter on Comino in June 2026 found the early morning quieter, then saw the waterfront crowd by 11:30. A family arriving on a May 2018 Sunday found very little shore space by 11 and little shade. Another family enjoyed Gozo's Ramla Beach and Dwejra in June 2023.",
+        "planningTakeaway": "Choose an early Friday Comino landing and book the free timed pass if going ashore. Keep Saturday Gozo optional and check the ferry status before setting out."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-ab5c137567d0": "On-site observations describe organized entry in the morning and the return of crowding by 11:30 under timed entry.",
+        "firsthand-source-5f9d042f7f14": "The May 2018 family account describes the shore crowd by eleven, scarce shade and rocky beach conditions.",
+        "firsthand-source-6439624f819d": "Gozo Island section describes the family's Ramla Beach and Dwejra outing as well as Comino.",
+        "firsthand-source-241d8b8afc70": "The authority says private and commercial vessel visitors going ashore need a free advance reservation."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-e3db936a6356",
+        "firsthand-source-939c5c85e97d"
+      ],
+      "value": {
+        "title": "Have a Catania backup for the evening drive",
+        "travelerNote": "A family on Ryanair from Malta to Catania flew four hours late, found the rental counter shut and slept in Catania before picking up the car next day. Their departure was at night, later than ours.",
+        "planningTakeaway": "Give the rental desk your flight number, confirm its written late-arrival policy and identify a cancellable Catania hotel for a significant delay before attempting the Cefalù drive."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-e3db936a6356": "Travel to Malta–Catania section describes four hours of delay, a closed desk and a hotel booked before next-day pickup.",
+        "firsthand-source-939c5c85e97d": "After Hours Service says to provide the flight number and explains the maximum waiting window after branch closing."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-3",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "firsthand-source-c80ce94f7e85",
+        "firsthand-source-e9e904d6fff5"
+      ],
+      "value": {
+        "title": "Park once and keep a second swim option",
+        "travelerNote": "A traveler who swam at Cefalù in late May or early June found the water cool but manageable, then waded at Isola Bella instead of swimming because of jellyfish. Another family took the toll highway after the winding coastal road caused carsickness.",
+        "planningTakeaway": "Keep the main Cefalù beach day and use the highway for the transfer. Treat the arrival swim as optional and choose a different beach or pool if access or water conditions change."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-source-c80ce94f7e85": "The May 24 to June 7 visitor compares their Cefalù swim and choosing to wade at Isola Bella.",
+        "firsthand-source-e9e904d6fff5": "Day three explains why the family moved from the slower scenic coast road to the toll highway."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
     }
   ],
   "metrics": {
