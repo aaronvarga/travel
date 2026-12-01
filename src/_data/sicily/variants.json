@@ -1,12 +1,35 @@
 {
   "schemaVersion": 1,
   "slug": "sicily",
-  "canonicalId": "canonical",
+  "canonicalId": "palermo-jun10-22",
   "variants": [
+    {
+      "id": "palermo-jun10-22",
+      "label": "Sicily only · 11 nights · Jun 10–22",
+      "canonical": true,
+      "status": "documented-needs-live-quotes",
+      "nights": 11,
+      "ptoDays": 8,
+      "budget": {
+        "lowUsd": 12400,
+        "highUsd": 15690,
+        "distribution": "planning-band"
+      },
+      "removedExperiences": [],
+      "notes": "1 Palermo airport night, 3 Ortigia, 4 Giardini Naxos and 3 Cefalù. British Airways via Heathrow both ways and a Palermo round-trip rental.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "internal-itinerary"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "sicily/main.json day plan, #stays and #totals"
+      }
+    },
     {
       "id": "canonical",
       "label": "Sicily only · 12 nights · Jun 10–23",
-      "canonical": true,
+      "canonical": false,
       "status": "documented-needs-live-quotes",
       "nights": 12,
       "ptoDays": 9,
@@ -28,5 +51,5 @@
     }
   ],
   "alternateStatus": "not-needed",
-  "alternateNotes": "Seven-night short-sicily remains a separate existing escape."
+  "alternateNotes": "The earlier Catania plan is kept for comparison. Seven-night short-sicily remains a separate escape."
 }

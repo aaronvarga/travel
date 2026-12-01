@@ -5,7 +5,7 @@
  * evidence, and readiness already have dedicated UI elsewhere on each card.
  */
 module.exports = {
-  'sicily': 'Keeps twelve nights on Sicily with three coastal stays, Delta connections of more than three hours at JFK, and a final night by Catania Airport.',
+  'sicily': 'Flies through Palermo both ways, keeps three coastal stays and gets home June 22 with a day in reserve.',
   'venice-sicily': 'Spends three nights in Venice and eight in Sicily, with a morning arrival in Venice and a one-stop return that leaves June 23 in reserve.',
   'venice-rome-sicily': 'Spends two nights each in Venice and Rome and seven in Sicily, with a direct Rome flight and a June 22 return through Newark.',
   'sicily-rome': 'Pairs eight Sicily nights with four nights in Rome, a midday nonstop between them and a return from Rome with nearly three hours at JFK.',

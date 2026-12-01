@@ -6,7 +6,7 @@
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "The itemized family planning band is $12,560–$16,770. The high case crosses the $15,000 preference.",
+      "rationale": "The itemized family planning band is $12,400–$15,690. The high case crosses the $15,000 preference.",
       "evidence": [
         "budget-band"
       ],
@@ -46,7 +46,7 @@
     },
     "ease": {
       "score": 3,
-      "rationale": "Three substantial bases, one one-night airport move and one rental. No internal flight. Driving to the airport the afternoon before departure keeps the flight day simple.",
+      "rationale": "One arrival night near Palermo Airport, then three coastal bases and a single round-trip rental. Cefalù is about 1h15 from Palermo Airport.",
       "evidence": [
         "operational-load"
       ],
@@ -62,7 +62,7 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "The JFK connections and airport overnight remove the 64-minute Montréal connection and the predawn cross-island drive. Both ends use Catania, so Etna ash can affect either direction. Check Delta and Catania Airport the day before both flights.",
+      "rationale": "Palermo reduces exposure to Catania ash closures and June 23 is available for recovery. The 1h40 Heathrow return connection is the tighter transfer. Etna outings and local driving still depend on conditions.",
       "evidence": [
         "route-readiness",
         "etna-conditions",
@@ -71,8 +71,8 @@
       "confidence": "medium"
     },
     "nights": {
-      "score": 5,
-      "rationale": "12 hotel nights give 5/5 under the shared rubric.",
+      "score": 4,
+      "rationale": "Eleven hotel nights give 4/5 under the shared rubric.",
       "evidence": [
         "trip-window"
       ],
@@ -87,8 +87,8 @@
       "confidence": "high"
     },
     "pto": {
-      "score": 2,
-      "rationale": "Nine weekdays including departure, after observed Juneteenth; employer holiday policy must match. Zero default weight.",
+      "score": 3,
+      "rationale": "Eight weekdays including departure with Juneteenth observed. The evening departure may save another day if work and airport timing permit.",
       "evidence": [
         "trip-window"
       ],
@@ -280,21 +280,26 @@
       "id": "budget-band",
       "category": "budget",
       "value": {
-        "lowUsd": 12560,
-        "highUsd": 16770,
+        "lowUsd": 12400,
+        "highUsd": 15690,
         "distribution": "planning-band",
         "paymentBasis": "cash",
         "currentSupplierQuote": false,
         "lineItems": [
           {
-            "label": "Delta flights · planning allowance for fares, bags and seats",
-            "lowUsd": 6500,
-            "highUsd": 8200
+            "label": "British Airways flights · allowance for fares, bags and seats",
+            "lowUsd": 6600,
+            "highUsd": 7500
           },
           {
-            "label": "Ortigia · 4 nights incl. tax/cleaning allowance",
-            "lowUsd": 800,
-            "highUsd": 1120
+            "label": "Palermo Airport area · 1 night and local transfer allowance",
+            "lowUsd": 220,
+            "highUsd": 310
+          },
+          {
+            "label": "Ortigia · 3 nights incl. tax/cleaning allowance",
+            "lowUsd": 600,
+            "highUsd": 840
           },
           {
             "label": "Giardini Naxos · 4 nights incl. tax allowance",
@@ -307,24 +312,19 @@
             "highUsd": 930
           },
           {
-            "label": "Catania Airport area · 1 night",
-            "lowUsd": 220,
-            "highUsd": 310
-          },
-          {
-            "label": "Automatic rental · Catania pickup and return, insurance allowance",
+            "label": "Automatic rental · Palermo pickup and return, insurance allowance",
             "lowUsd": 800,
             "highUsd": 1150
           },
           {
             "label": "Fuel, motorway tolls and parking",
-            "lowUsd": 200,
-            "highUsd": 320
+            "lowUsd": 240,
+            "highUsd": 360
           },
           {
-            "label": "Food · 13 days for four",
-            "lowUsd": 1400,
-            "highUsd": 1800
+            "label": "Food · 12 days for four",
+            "lowUsd": 1300,
+            "highUsd": 1660
           },
           {
             "label": "Activities · volcano, ruins and optional boat",
@@ -337,10 +337,10 @@
             "highUsd": 900
           }
         ],
-        "observedFlightQuoteUsd": 6285,
+        "observedFlightQuoteUsd": 5766,
         "observedFlightQuoteDate": "2026-12-01",
         "lineItemCount": 10,
-        "arithmetic": "$12,560–$16,770 family cash planning band from #totals."
+        "arithmetic": "$12,400–$15,690 family cash planning band from #totals."
       },
       "sourceRefs": [
         "internal-itinerary"
@@ -351,17 +351,17 @@
       "confidence": "low",
       "proxyStatus": "derived",
       "claimType": "derived",
-      "verifiedAt": "2026-11-08",
-      "expiresAt": "2026-12-08"
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-01-01"
     },
     {
       "id": "trip-window",
       "category": "dates",
       "value": {
         "depart": "2027-06-10",
-        "return": "2027-06-23",
-        "hotelNights": 12,
-        "ptoDays": 9,
+        "return": "2027-06-22",
+        "hotelNights": 11,
+        "ptoDays": 8,
         "juneteenthObserved": "2027-06-18"
       },
       "sourceRefs": [
@@ -373,7 +373,7 @@
       "confidence": "high",
       "proxyStatus": "derived",
       "claimType": "derived",
-      "verifiedAt": "2026-11-08",
+      "verifiedAt": "2026-12-01",
       "expiresAt": null
     },
     {
@@ -381,13 +381,13 @@
       "category": "itinerary",
       "value": {
         "score": 5,
-        "hotelNights": 12,
+        "hotelNights": 11,
         "lodgingBases": 4,
         "baseNames": [
+          "Palermo Airport",
           "Ortigia",
           "Giardini Naxos",
-          "Cefalù",
-          "Catania Airport"
+          "Cefalù"
         ],
         "scheduledModes": [
           "coast/water",
@@ -404,7 +404,7 @@
       "confidence": "high",
       "proxyStatus": "derived",
       "claimType": "derived",
-      "verifiedAt": "2026-11-08",
+      "verifiedAt": "2026-12-01",
       "expiresAt": null
     },
     {
@@ -418,22 +418,26 @@
         "mandatoryFerries": 0,
         "longestMandatoryDriveHours": 3.5,
         "oneWayRentalQuote": false,
-        "plannedDrivingHours": 16,
-        "drivingBasis": "Allowance including 182 km from Cefalù to Catania, driven on June 22.",
+        "plannedDrivingHours": 17,
+        "drivingBasis": "Planning allowance including Palermo Airport to Ortigia on June 12 and Cefalù to Palermo Airport on June 22.",
         "maxConnections": 1,
         "singleTicket": false
       },
       "sourceRefs": [
-        "internal-itinerary"
+        "internal-itinerary",
+        "cefalu-palermo-airport-drive",
+        "palermo-siracusa-drive"
       ],
       "sourceLocators": {
-        "internal-itinerary": "sicily/main.json canonical day plan and itemized #totals"
+        "internal-itinerary": "sicily/main.json canonical day plan and itemized #totals",
+        "cefalu-palermo-airport-drive": "Driving directions from the airport give about one hour and a quarter.",
+        "palermo-siracusa-drive": "The operator lists 3h15 to Syracuse. Allow time for the rental and a break."
       },
       "confidence": "medium",
       "proxyStatus": "derived",
       "claimType": "derived",
-      "verifiedAt": "2026-11-08",
-      "expiresAt": "2026-12-08"
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-01-01"
     },
     {
       "id": "family-food-coverage",
@@ -472,29 +476,32 @@
         "singleTicket": false,
         "maxConnections": 1,
         "exact2027FlightsVerified": true,
-        "homeArrivalDate": "2027-06-23",
-        "homeArrival": "2027-06-23T21:26:00-04:00",
-        "listedFamilyFareUsd": 6285,
-        "quoteStage": "Two dated Delta direction listings, before bags and seats. Buy each direction as one through itinerary. A Delta round-trip checkout total is still open.",
+        "homeArrivalDate": "2027-06-22",
+        "homeArrival": "2027-06-22T19:25:00-04:00",
+        "listedFamilyFareUsd": 5766,
+        "quoteStage": "British Airways booking options on Google Flights showed $2,948 outbound and $2,818 return in Basic Economy for four. Each direction is sold as its own itinerary with both flights.",
         "protectionVerified": false,
         "selectedFlightPlan": [
-          "June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11.",
-          "June 22 | After a final Cefalù swim, drive about 2¼ hours to Catania. Refuel and return the car that afternoon. Sleep near the terminal with a confirmed morning ride.",
-          "June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+          "June 10 | British Airways PIT 9:10 PM → Heathrow (5h05) → Palermo 6:40 PM June 11.",
+          "June 11 | Sleep near Palermo Airport. Collect the rental June 12 and drive to Ortigia.",
+          "June 22 | Leave Cefalù around 7:15 AM. Return the car at Palermo Airport before the 12:15 PM flight.",
+          "June 22 | British Airways PMO 12:15 PM → Heathrow (1h40) → PIT 7:25 PM."
         ],
-        "bookingGate": "The JFK connections and airport overnight remove the 64-minute Montréal connection and the predawn cross-island drive. Both ends use Catania, so Etna ash can affect either direction. Check Delta and Catania Airport the day before both flights."
+        "bookingGate": "Allow time to clear connection security at Heathrow. Aim for Palermo check-in around 9:15 AM after fuel and rental return. June 23 is available if the trip home slips."
       },
       "sourceRefs": [
-        "google-flights-2026-12-01-family-search"
+        "sicily-ba-palermo-outbound-2026-12-01",
+        "sicily-ba-palermo-return-2026-12-01"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "Two dated Delta direction listings, before bags and seats. Buy each direction as one through itinerary. A Delta round-trip checkout total is still open. June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11. June 22 | After a final Cefalù swim, drive about 2¼ hours to Catania. Refuel and return the car that afternoon. Sleep near the terminal with a confirmed morning ride. June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+        "sicily-ba-palermo-outbound-2026-12-01": "BA170 and BA618. June 10–11 via Heathrow. $2,948 Basic Economy for four, with first checked baggage at $70 each.",
+        "sicily-ba-palermo-return-2026-12-01": "BA619 and BA171. June 22 via Heathrow. $2,818 Basic Economy for four, with first checked baggage at $87 each."
       },
       "confidence": "medium",
       "proxyStatus": "confirmed",
       "claimType": "observed",
       "verifiedAt": "2026-12-01",
-      "expiresAt": "2026-12-31"
+      "expiresAt": "2026-12-15"
     },
     {
       "id": "cefalu-admission",
@@ -524,20 +531,22 @@
       "confidence": "medium",
       "sourceRefs": [
         "etna-enac-disruption-2026",
-        "etna-road-disruption-2024"
+        "etna-road-disruption-2024",
+        "palermo-airport-etna-2026"
       ],
       "value": {
         "historicalEffects": [
           "Catania cancellations and diversions to Palermo",
           "Road and motorway restrictions during heavy ashfall"
         ],
-        "contingency": "Use airline-led rerouting, keep the earliest Ortigia outing flexible, check coastal motorway notices and preserve an Etna backup day. Aim for a June 22 Pittsburgh arrival if a suitable complete ticket is available."
+        "contingency": "Use Palermo for both flights and keep June 23 available for recovery. Recheck local roads and preserve June 18 as an Etna backup day."
       },
       "verifiedAt": "2026-11-22",
       "expiresAt": "2027-05-22",
       "sourceLocators": {
         "etna-enac-disruption-2026": "Paragraph on southerly winds, Catania airspace closure, cancellations and flights rescheduled primarily to Palermo",
-        "etna-road-disruption-2024": "August 21 ministerial decree preamble documenting road and motorway restrictions and repeated Catania closures"
+        "etna-road-disruption-2024": "August 21 ministerial decree preamble documenting road and motorway restrictions and repeated Catania closures",
+        "palermo-airport-etna-2026": "Palermo reports 710 diverted or rescheduled flights August 7–17 and continued operations."
       },
       "claimType": "proxy"
     },
@@ -548,36 +557,41 @@
       "confidence": "medium",
       "claimType": "observed",
       "value": {
-        "stage": "Two dated Delta direction listings, before bags and seats. Buy each direction as one through itinerary. A Delta round-trip checkout total is still open.",
+        "stage": "British Airways booking options on Google Flights showed $2,948 outbound and $2,818 return in Basic Economy for four. Each direction is sold as its own itinerary with both flights.",
         "travelDates": [
           "2027-06-10",
-          "2027-06-23"
+          "2027-06-22"
         ],
-        "pittsburghArrival": "2027-06-23T21:26:00-04:00",
-        "familyFareUsd": 6285,
+        "pittsburghArrival": "2027-06-22T19:25:00-04:00",
+        "familyFareUsd": 5766,
         "passengers": {
           "adultFares": 3,
           "childFares": 1
         },
-        "summary": "Delta through JFK, with an airport night in Catania",
+        "summary": "British Airways via Heathrow and Palermo both ways",
         "options": [
-          "June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11.",
-          "June 22 | After a final Cefalù swim, drive about 2¼ hours to Catania. Refuel and return the car that afternoon. Sleep near the terminal with a confirmed morning ride.",
-          "June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+          "June 10 | British Airways PIT 9:10 PM → Heathrow (5h05) → Palermo 6:40 PM June 11.",
+          "June 11 | Sleep near Palermo Airport. Collect the rental June 12 and drive to Ortigia.",
+          "June 22 | Leave Cefalù around 7:15 AM. Return the car at Palermo Airport before the 12:15 PM flight.",
+          "June 22 | British Airways PMO 12:15 PM → Heathrow (1h40) → PIT 7:25 PM."
         ],
         "searchUrls": {
-          "PIT-CTA-10": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
-          "CTA-PIT-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-        }
+          "Pittsburgh to Palermo": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1BJVBIKMjAyNy0wNi0xMBoDTEhSKgJCQTIDMTcwIh8KA0xIUhIKMjAyNy0wNi0xMRoDUE1PKgJCQTIDNjE4agcIARIDUElUcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CnRDalJJWkd4VVJHVjNObk5WY25kQlFVcFFhWGRDUnkwdExTMHRMUzB0TFdWcVluZHBPRUZCUVVGQlIzTlFVRTFWVGw5cE9GRkJFZ3RDUVRFM01IeENRVFl4T0JvTENKRC9FUkFDR2dOVlUwUTRISENRL3hFPRICCAAiAA&hl=en&gl=US&curr=USD",
+          "Palermo to Pittsburgh": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTIyIh8KA1BNTxIKMjAyNy0wNi0yMhoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMhoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CnRDalJJUWt3eWRWQXRRVTgyYW1kQlFWOUZSRkZDUnkwdExTMHRMUzEyZEcxNk5TMXVNa0ZCUVVGQlIzTlFVRWROU1hVNGJGVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENJK1pFUkFDR2dOVlUwUTRISENQbVJFPRICCAAiAA&hl=en&curr=USD"
+        },
+        "basicWithFourCheckedBagsUsd": 6394,
+        "standardEconomyWithFourCheckedBagsUsd": 6551
       },
       "sourceRefs": [
-        "google-flights-2026-12-01-family-search"
+        "sicily-ba-palermo-outbound-2026-12-01",
+        "sicily-ba-palermo-return-2026-12-01"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "Two dated Delta direction listings, before bags and seats. Buy each direction as one through itinerary. A Delta round-trip checkout total is still open. June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11. June 22 | After a final Cefalù swim, drive about 2¼ hours to Catania. Refuel and return the car that afternoon. Sleep near the terminal with a confirmed morning ride. June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+        "sicily-ba-palermo-outbound-2026-12-01": "BA170 and BA618. June 10–11 via Heathrow. $2,948 Basic Economy for four, with first checked baggage at $70 each.",
+        "sicily-ba-palermo-return-2026-12-01": "BA619 and BA171. June 22 via Heathrow. $2,818 Basic Economy for four, with first checked baggage at $87 each."
       },
       "verifiedAt": "2026-12-01",
-      "expiresAt": "2026-12-31"
+      "expiresAt": "2026-12-15"
     },
     {
       "id": "flight-alternatives-2026-12-01",
@@ -588,185 +602,56 @@
       "verifiedAt": "2026-12-01",
       "expiresAt": "2026-12-31",
       "sourceRefs": [
+        "sicily-ba-palermo-outbound-2026-12-01",
+        "sicily-ba-palermo-return-2026-12-01",
         "google-flights-2026-12-01-family-search"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
+        "sicily-ba-palermo-outbound-2026-12-01": "BA170 and BA618. June 10–11 via Heathrow. $2,948 Basic Economy for four, with first checked baggage at $70 each.",
+        "sicily-ba-palermo-return-2026-12-01": "BA619 and BA171. June 22 via Heathrow. $2,818 Basic Economy for four, with first checked baggage at $87 each.",
+        "google-flights-2026-12-01-family-search": "Four-passenger dated results for Palermo June 10–23 and Delta Catania June 8–22. Selected fare tiers are listed in the Sicily flight audit."
       },
       "value": {
-        "headline": "Start on the west coast to skip the airport hotel",
-        "verdict": "The reversed route earns a place beside the current plan. It saves one hotel move and $696 at the displayed fare level. The price is a late first evening after the Palermo arrival.",
+        "headline": "Palermo both ways with a day at home in reserve",
+        "verdict": "June 22 gives a longer Heathrow connection and a full recovery day before the Pittsburgh commitments.",
         "groups": {
           "reverse": {
-            "detail": "$5,589 for four, June 10–23. British Airways PIT–Palermo $2,948 via Heathrow (5h05), then Delta Catania–PIT $2,641 via JFK (5h10). Stay four nights each in Cefalù, Giardini Naxos and Ortigia. The 6:40 PM Palermo arrival needs evening check-in. Finishing in Ortigia removes the airport overnight and puts the rental return about 60 km away.",
+            "detail": "Start in Cefalù after the 6:40 PM arrival if the rental desk and host can accommodate evening pickup and check-in. Finish in Ortigia. Reserve time for the longer cross-island drive to Palermo before the midday return.",
             "links": [
               {
-                "query": "PIT-PMO-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-PMO-10_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-PMO-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+                "query": "June 10 Palermo arrival",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1BJVBIKMjAyNy0wNi0xMBoDTEhSKgJCQTIDMTcwIh8KA0xIUhIKMjAyNy0wNi0xMRoDUE1PKgJCQTIDNjE4agcIARIDUElUcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CnRDalJJWkd4VVJHVjNObk5WY25kQlFVcFFhWGRDUnkwdExTMHRMUzB0TFdWcVluZHBPRUZCUVVGQlIzTlFVRTFWVGw5cE9GRkJFZ3RDUVRFM01IeENRVFl4T0JvTENKRC9FUkFDR2dOVlUwUTRISENRL3hFPRICCAAiAA&hl=en&gl=US&curr=USD",
+                "outcome": "Dated flight comparison"
               }
             ]
           },
           "airport": {
-            "detail": "Palermo round trips and a Catania round trip were checked. The same-airport Palermo results did not establish a usable combined fare. Returning from Catania allows an hour over the road from Ortigia. The Catania round trip can also run Cefalù first, but adds a 182 km drive after the overnight flight.",
+            "detail": "Delta June 8–22 showed $4,870 Main Basic or $5,830 Main Classic with checked bags and standard seat selection. This uses Catania in both directions and adds two Sicily nights.",
             "links": [
               {
-                "query": "PIT-PMO-10_PMO-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjNqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-9_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-CTA-9_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-PMO-10_PMO-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjNqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-PMO-9_PMO-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjJqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PMO-PIT-22",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+                "query": "June 8–22 Delta",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhphEgoyMDI3LTA2LTA4IiAKA1BJVBIKMjAyNy0wNi0wOBoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDgaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRphEgoyMDI3LTA2LTIyIh8KA0NUQRIKMjAyNy0wNi0yMhoDSkZLKgJETDIDMjQ1IiAKA0pGSxIKMjAyNy0wNi0yMhoDUElUKgJETDIENDk5NWoHCAESA0NUQXIHCAESA1BJVEABQAFAAUACSAFwAYIBCwj___________8BmAEB&tfu=CnRDalJJVERsaVdtMHRWR3d5VkdOQlFVNUVTMmRDUnkwdExTMHRMUzB0TFhaM2Ftc3lNa0ZCUVVGQlIzTlFVR05aUzFKT01VTkJFZ3hFVERJME5YeEVURFE1T1RVYUN3ak8yUjBRQWhvRFZWTkVPQnh3enRrZBICCAAiAwoBMA&hl=en-GB&gl=us&curr=USD",
+                "outcome": "Dated flight comparison"
               }
             ]
           },
           "dates": {
-            "detail": "June 9–22 preserves twelve hotel nights while moving the trip one day earlier. Delta inbound via JFK at $3,364 (3h19) plus the June 22 JFK return at $2,629 (5h10) gives $5,993 for four and June 23 at home in reserve. Two separately priced directions give about $6,273 for June 10–22 (11 nights) and $6,285 for June 12–23 (10 nights) at the same JFK stops. Neither cuts airfare below the earlier twelve-night option.",
+            "detail": "British Airways June 10–23 showed $5,577 Basic for four. The June 23 return reaches Pittsburgh at 7:25 PM after 1h15 at Heathrow. There is no full recovery day before June 24.",
             "links": [
               {
-                "query": "PIT-CTA-9",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-11_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-12",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-12_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-CTA-10_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-11_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-12_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-11",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-12",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-9",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+                "query": "June 10–23 British Airways",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1BJVBIKMjAyNy0wNi0xMBoDTEhSKgJCQTIDMTcwIh8KA0xIUhIKMjAyNy0wNi0xMRoDUE1PKgJCQTIDNjE4agcIARIDUElUcgcIARIDUE1PGmASCjIwMjctMDYtMjMiHwoDUE1PEgoyMDI3LTA2LTIzGgNMSFIqAkJBMgM2MTkiHwoDTEhSEgoyMDI3LTA2LTIzGgNQSVQqAkJBMgMxNzFqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&tfu=CnRDalJJWWs5cWNUZGhiVk42WmxsQlFTMHpZa0ZDUnkwdExTMHRMUzEyZEhkb09DMXVNa0ZCUVVGQlIzTlFVRlJ2Um1WaFVsRkJFZ3RDUVRZeE9YeENRVEUzTVJvTENMcUVJaEFDR2dOVlUwUTRISEM2aENJPRICCAAiAA&hl=en-GB&gl=us&curr=USD",
+                "outcome": "Dated flight comparison"
               }
             ]
           },
           "simplify": {
-            "detail": "For a quieter version, use two coastal bases instead of three by grouping Ortigia and Giardini Naxos days from the east coast. Preserve a night near CTA or finish east for the June 23 departure. That changes the daily drives and would give up the dedicated Ortigia or Naxos stay, so it is a pacing choice.",
+            "detail": "Stay in one east-coast base for Ortigia and Taormina instead of moving hotels. Expect longer outings to either the northern or southern coast, depending on your base.",
             "links": [
               {
-                "query": "CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-CTA-9",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+                "query": "June 22 Palermo return",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpgEgoyMDI3LTA2LTIyIh8KA1BNTxIKMjAyNy0wNi0yMhoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMhoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CnRDalJJUWt3eWRWQXRRVTgyYW1kQlFWOUZSRkZDUnkwdExTMHRMUzEyZEcxNk5TMXVNa0ZCUVVGQlIzTlFVRWROU1hVNGJGVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENJK1pFUkFDR2dOVlUwUTRISENQbVJFPRICCAAiAA&hl=en&curr=USD",
+                "outcome": "Dated flight comparison"
               }
             ]
           }
@@ -846,8 +731,8 @@
     }
   ],
   "metrics": {
-    "airHours": 31.6,
-    "groundHours": 16,
+    "airHours": 28.666666666666668,
+    "groundHours": 17,
     "timeZones": 6,
     "baseMoves": 3,
     "longestTransferHours": 3.5,
@@ -870,8 +755,8 @@
       "age13": "the volcano jeep stage, sea-cave boats, theatre ruins and independent granita runs give real teen material",
       "age8": "short town mornings, daily swim or pool time, the cable car and a cold-river canyon keep the energy managed"
     },
-    "connectionHours": 3.15,
-    "airElapsedHours": 25.483333333333334
+    "connectionHours": 6.75,
+    "airElapsedHours": 21.916666666666668
   },
   "evidenceBasis": "Exact June 10 / June 23 four-passenger flights and $6,097.66 United Economy checkout verified November 8, 2026; quote not held. Retained dated Sicily climate, fire and attraction evidence; stays and rental remain unquoted. See flightAudit.json for clocks, baggage, caveats and alternative-route rejection.",
   "confidenceBasis": [

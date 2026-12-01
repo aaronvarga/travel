@@ -11,7 +11,7 @@ const defaults = Object.fromEntries(summary.axes.map((axis) => [axis.id, axis.we
 test('default appeal order keeps all active and reference trips visible', () => {
   const ordered = [...summary.trips].sort((a, b) => compareDefault(a, b, summary.axes, defaults, summary.budgetTargets));
   assert.equal(ordered.length, 36);
-  assert.deepEqual(ordered.slice(0, 4).map((trip) => trip.slug), ['sicily-rome', 'sicily', 'portugal-sicily', 'slovenia-adriatic']);
+  assert.deepEqual(ordered.slice(0, 4).map((trip) => trip.slug), ['sicily-rome', 'portugal-sicily', 'slovenia-adriatic', 'sicily']);
   assert.equal(ordered.filter((trip) => !trip.excluded).length, 27);
   assert.equal(ordered.filter((trip) => trip.excluded).length, 9);
 });
