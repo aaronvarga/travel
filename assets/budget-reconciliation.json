@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-22T16:26:09.849Z",
+  "generatedAt": "2026-12-01T16:00:06.671Z",
   "trips": [
     {
       "slug": "albania",
@@ -1144,18 +1144,18 @@
     {
       "slug": "madeira-sicily",
       "canonical": {
-        "lowUsd": 13800,
-        "highUsd": 16850,
-        "netLowUsd": 13800,
-        "netHighUsd": 16850
+        "lowUsd": 14800,
+        "highUsd": 18250,
+        "netLowUsd": 14800,
+        "netHighUsd": 18250
       },
       "status": "matched",
       "arithmetic": {
         "lineItems": 7,
-        "sumLowUsd": 13800,
-        "sumHighUsd": 16850,
-        "displayedLowUsd": 13800,
-        "displayedHighUsd": 16850,
+        "sumLowUsd": 14800,
+        "sumHighUsd": 18250,
+        "displayedLowUsd": 14800,
+        "displayedHighUsd": 18250,
         "deltaLowUsd": 0,
         "deltaHighUsd": 0,
         "displayedDeltaLowUsd": 0,
@@ -1165,9 +1165,9 @@
       "lineItems": [
         {
           "label": "Flights · PIT-FNC + FNC-LIS + LIS-PMO + CTA-PIT, family of 4",
-          "text": "$7,100–$7,700",
-          "lowUsd": 7100,
-          "highUsd": 7700
+          "text": "$8,100–$9,100",
+          "lowUsd": 8100,
+          "highUsd": 9100
         },
         {
           "label": "Lodging · 12 nights, apartment-first (Funchal 5 + Lisbon 1 + Sicily 6)",
@@ -1377,13 +1377,13 @@
       },
       "lineItems": [
         {
-          "label": "Open-jaw outer flights (PIT→FAO / CTA→PIT), bags/seats",
+          "label": "PIT→FAO and CTA→PIT · bags and seats allowance",
           "text": "$6,600–$7,600",
           "lowUsd": 6600,
           "highUsd": 7600
         },
         {
-          "label": "Faro → Lisbon → Rome → Palermo TAP/ITA two-stop hop",
+          "label": "Eurowings Faro → Düsseldorf → Catania · allowance",
           "text": "$1,300–$1,700",
           "lowUsd": 1300,
           "highUsd": 1700
@@ -1503,18 +1503,18 @@
     {
       "slug": "portugal-sicily",
       "canonical": {
-        "lowUsd": 14150,
-        "highUsd": 17150,
-        "netLowUsd": 14150,
-        "netHighUsd": 17150
+        "lowUsd": 13850,
+        "highUsd": 16850,
+        "netLowUsd": 13850,
+        "netHighUsd": 16850
       },
       "status": "matched",
       "arithmetic": {
         "lineItems": 7,
-        "sumLowUsd": 14150,
-        "sumHighUsd": 17150,
-        "displayedLowUsd": 14150,
-        "displayedHighUsd": 17150,
+        "sumLowUsd": 13850,
+        "sumHighUsd": 16850,
+        "displayedLowUsd": 13850,
+        "displayedHighUsd": 16850,
         "deltaLowUsd": 0,
         "deltaHighUsd": 0,
         "displayedDeltaLowUsd": 0,
@@ -1524,9 +1524,9 @@
       "lineItems": [
         {
           "label": "Flights · PIT-LIS + CTA-PIT + LIS-PMO, family of 4",
-          "text": "$6,900–$8,300",
-          "lowUsd": 6900,
-          "highUsd": 8300
+          "text": "$6,600–$8,000",
+          "lowUsd": 6600,
+          "highUsd": 8000
         },
         {
           "label": "Lodging · 12 nights, apartment-first",
@@ -1541,7 +1541,7 @@
           "highUsd": 2450
         },
         {
-          "label": "Sicily rental car · 10 days + insurance",
+          "label": "Sicily rental car · 7 days + insurance",
           "text": "$850–$1,000",
           "lowUsd": 850,
           "highUsd": 1000
@@ -2338,17 +2338,17 @@
     {
       "slug": "sicily",
       "canonical": {
-        "lowUsd": 12260,
+        "lowUsd": 12560,
         "highUsd": 16770,
-        "netLowUsd": 12260,
+        "netLowUsd": 12560,
         "netHighUsd": 16770
       },
       "status": "matched",
       "arithmetic": {
-        "lineItems": 9,
-        "sumLowUsd": 12260,
+        "lineItems": 10,
+        "sumLowUsd": 12560,
         "sumHighUsd": 16770,
-        "displayedLowUsd": 12260,
+        "displayedLowUsd": 12560,
         "displayedHighUsd": 16770,
         "deltaLowUsd": 0,
         "deltaHighUsd": 0,
@@ -2358,9 +2358,9 @@
       },
       "lineItems": [
         {
-          "label": "International multi-city flights · allowance; current Economy quote $6,097.66",
-          "text": "$6,200–$8,200",
-          "lowUsd": 6200,
+          "label": "Delta flights · planning allowance for fares, bags and seats",
+          "text": "$6,500–$8,200",
+          "lowUsd": 6500,
           "highUsd": 8200
         },
         {
@@ -2376,13 +2376,19 @@
           "highUsd": 1240
         },
         {
-          "label": "Cefalù · 4 nights incl. tax/cleaning allowance",
-          "text": "$880–$1,240",
-          "lowUsd": 880,
-          "highUsd": 1240
+          "label": "Cefalù · 3 nights",
+          "text": "$660–$930",
+          "lowUsd": 660,
+          "highUsd": 930
         },
         {
-          "label": "Automatic rental · insurance and one-way drop allowance",
+          "label": "Catania Airport area · 1 night",
+          "text": "$220–$310",
+          "lowUsd": 220,
+          "highUsd": 310
+        },
+        {
+          "label": "Automatic rental · Catania pickup and return, insurance allowance",
           "text": "$800–$1,150",
           "lowUsd": 800,
           "highUsd": 1150
@@ -2417,18 +2423,18 @@
     {
       "slug": "sicily-malta",
       "canonical": {
-        "lowUsd": 13400,
-        "highUsd": 18700,
-        "netLowUsd": 13400,
-        "netHighUsd": 18700
+        "lowUsd": 12500,
+        "highUsd": 19600,
+        "netLowUsd": 12500,
+        "netHighUsd": 19600
       },
       "status": "matched",
       "arithmetic": {
         "lineItems": 7,
-        "sumLowUsd": 13400,
-        "sumHighUsd": 18700,
-        "displayedLowUsd": 13400,
-        "displayedHighUsd": 18700,
+        "sumLowUsd": 12500,
+        "sumHighUsd": 19600,
+        "displayedLowUsd": 12500,
+        "displayedHighUsd": 19600,
         "deltaLowUsd": 0,
         "deltaHighUsd": 0,
         "displayedDeltaLowUsd": 0,
@@ -2437,37 +2443,37 @@
       },
       "lineItems": [
         {
-          "label": "Outer airfare: Palermo in / Malta out, bags and seats",
-          "text": "$6,600–$7,400",
-          "lowUsd": 6600,
-          "highUsd": 7400
+          "label": "Delta outer flights, bags and seats allowance",
+          "text": "$5,700–$8,300",
+          "lowUsd": 5700,
+          "highUsd": 8300
         },
         {
-          "label": "Internal flight — Catania → Malta + bags",
+          "label": "Malta to Catania nonstop, bags and seats",
           "text": "$250–$500",
           "lowUsd": 250,
           "highUsd": 500
         },
         {
-          "label": "Ground transport — Sicily car + Malta no-car logistics",
+          "label": "Sicily rental and Malta transfers",
           "text": "$1,050–$1,850",
           "lowUsd": 1050,
           "highUsd": 1850
         },
         {
-          "label": "Docs & extras — ETIAS, IDP, eSIM, airport buffers",
+          "label": "Documents and extras",
           "text": "$250–$400",
           "lowUsd": 250,
           "highUsd": 400
         },
         {
-          "label": "Lodging — 12 nights, 4 bases",
+          "label": "Lodging · 12 nights across 4 bases",
           "text": "$3,400–$5,200",
           "lowUsd": 3400,
           "highUsd": 5200
         },
         {
-          "label": "Food + activities",
+          "label": "Food and activities",
           "text": "$1,450–$2,650",
           "lowUsd": 1450,
           "highUsd": 2650
@@ -2504,7 +2510,7 @@
       },
       "lineItems": [
         {
-          "label": "International open-jaw flights · allowance, exact family quote unknown",
+          "label": "International open-jaw flights · allowance, airline checkout pending",
           "text": "$6,800–$8,800",
           "lowUsd": 6800,
           "highUsd": 8800
@@ -2953,18 +2959,18 @@
     {
       "slug": "venice-rome-sicily",
       "canonical": {
-        "lowUsd": 14530,
-        "highUsd": 20580,
-        "netLowUsd": 14530,
-        "netHighUsd": 20580
+        "lowUsd": 14200,
+        "highUsd": 20110,
+        "netLowUsd": 14200,
+        "netHighUsd": 20110
       },
       "status": "matched",
       "arithmetic": {
         "lineItems": 9,
-        "sumLowUsd": 14530,
-        "sumHighUsd": 20580,
-        "displayedLowUsd": 14530,
-        "displayedHighUsd": 20580,
+        "sumLowUsd": 14200,
+        "sumHighUsd": 20110,
+        "displayedLowUsd": 14200,
+        "displayedHighUsd": 20110,
         "deltaLowUsd": 0,
         "deltaHighUsd": 0,
         "displayedDeltaLowUsd": 0,
@@ -2973,7 +2979,7 @@
       },
       "lineItems": [
         {
-          "label": "International open-jaw flights · PIT–VCE / CTA–PIT · unquoted allowance",
+          "label": "United Economy open jaw · bags and standard seats allowance",
           "text": "$6,800–$9,000",
           "lowUsd": 6800,
           "highUsd": 9000
@@ -2991,10 +2997,10 @@
           "highUsd": 360
         },
         {
-          "label": "12 hotel nights · four bases, tax/cleaning reserve",
-          "text": "$3,100–$4,420",
-          "lowUsd": 3100,
-          "highUsd": 4420
+          "label": "11 hotel nights · four bases, tax and cleaning reserve",
+          "text": "$2,870–$4,090",
+          "lowUsd": 2870,
+          "highUsd": 4090
         },
         {
           "label": "Sicily automatic rental, coverage, fuel and parking",
@@ -3004,9 +3010,9 @@
         },
         {
           "label": "Food · family of four",
-          "text": "$1,400–$1,900",
-          "lowUsd": 1400,
-          "highUsd": 1900
+          "text": "$1,300–$1,760",
+          "lowUsd": 1300,
+          "highUsd": 1760
         },
         {
           "label": "Activities · Etna, Colosseum, boats and ruins",

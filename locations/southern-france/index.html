@@ -1967,12 +1967,11 @@ document.querySelectorAll('.carousel').forEach(function(c){
 </script>
 <script>/*site nav*/(function(){var nav=document.querySelector(".site-nav");if(!nav)return;var menu=nav.querySelector(".site-nav-menu"),summary=nav.querySelector("summary"),box=nav.querySelector(".site-nav-links"),mq=window.matchMedia("(min-width:960px)");function sync(){if(menu)menu.open=mq.matches;}sync();if(mq.addEventListener)mq.addEventListener("change",sync);else mq.addListener(sync);if(summary)summary.addEventListener("click",function(e){if(mq.matches)e.preventDefault();});var links=[].slice.call(nav.querySelectorAll('.site-nav-links a[href^="#"]'));links.forEach(function(a){a.addEventListener("click",function(){if(menu&&!mq.matches)menu.open=false;});});var map={},secs=[];links.forEach(function(a){var id=a.getAttribute("href").slice(1);var el=document.getElementById(id);if(el){map[id]=a;secs.push(el);}});if(!secs.length)return;var cur=null;function keepVisible(a){if(!box)return;var top=a.offsetTop-box.offsetTop;if(top<box.scrollTop+12)box.scrollTo({top:Math.max(0,top-12),behavior:"smooth"});else if(top+a.offsetHeight>box.scrollTop+box.clientHeight-12)box.scrollTo({top:top+a.offsetHeight-box.clientHeight+12,behavior:"smooth"});}function setActive(a){if(a===cur)return;cur=a;links.forEach(function(l){l.classList.toggle("active",l===a);});keepVisible(a);}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&map[en.target.id])setActive(map[en.target.id]);});},{rootMargin:"-50% 0px -50% 0px",threshold:0});secs.forEach(function(s){io.observe(s);});})();</script>
 
-
 <section id="recommendation-readiness" class="divider evidence-section">
-  <div class="section-label"><p class="eyebrow">How It Stacks Up</p><h2>What works well—and what still needs checking</h2><p>The score reflects how well this trip fits the family. Flight schedules, live prices, and availability still need a fresh check before booking.</p></div>
+  <div class="section-label"><p class="eyebrow">How It Stacks Up</p><h2>Family fit and booking status</h2></div>
   <div class="evidence-summary-grid">
     <article><span>Family-fit score</span><strong>39/55</strong><p>Value matters most; fire safety counts once and PTO is shown separately.</p></article>
-    <article><span>Before you book</span><strong>Confirmed</strong><p>High confidence · recheck by 12/3/2026</p></article>
+    <article><span>Flight booking</span><strong>Reference</strong><p>Kept for comparison by family choice.</p></article>
     <article><span>How solid are the estimates?</span><strong>Medium</strong><p>Reviewed 11/7/2026. The least certain areas are Budget, Fire safety, Swim.</p></article>
     <article><span>Expected family total</span><strong>Range crosses $15k</strong><p>$14.55k–$19.1k estimated range.</p></article>
     <article><span>Wildfire disruption</span><strong>Low · 2–5%</strong><p>Planning chance for these dates; live warnings override history.</p></article>
