@@ -6,7 +6,7 @@
  */
 module.exports = {
   'sicily': 'Flies through Palermo both ways, keeps three coastal stays and gets home June 22 with a day in reserve.',
-  'venice-sicily': 'Spends three nights in Venice and eight in Sicily, with a morning arrival in Venice and a one-stop return that leaves June 23 in reserve.',
+  'venice-sicily': 'Starts with eight nights in Sicily via Palermo, finishes with three nights in Venice, and flies home June 22 through Heathrow.',
   'venice-rome-sicily': 'Spends two nights each in Venice and Rome and seven in Sicily, with a direct Rome flight and a June 22 return through Newark.',
   'sicily-rome': 'Pairs eight Sicily nights with four nights in Rome, a midday nonstop between them and a return from Rome with nearly three hours at JFK.',
   albania: 'Combines five nights in the Accursed Mountains with historic towns and a long Ksamil finish for clear, warm Ionian swimming.',
@@ -37,7 +37,7 @@ module.exports = {
   'portugal-sicily': 'Pairs Cascais and Lisbon with Cefalù and the Ionian coast. Fly nonstop to Palermo and spend June 23 at home in reserve.',
   'sardinia-sicily': 'Sardinia’s Gulf of Orosei and walkable Ortigia anchor eleven nights in Italy, with a midday island flight and home two days early.',
   'sardinia-corsica': 'Sardinia’s coves and two nights in cliffside Bonifacio. One stop each way through Olbia, with June 22 and 23 free for travel recovery.',
-  'sicily-malta': 'Starts with three car-free Malta nights, then spends nine nights in Sicily with the flight home on June 22 and a day in reserve.',
+  'sicily-malta': 'Spends nine nights in Sicily and three car-free nights in Malta, then flies home June 21 with two days in reserve.',
   'southern-france': 'Moves from Nice to Cassis and Aix for Riviera beaches, Calanques hiking, Provençal markets, polished towns, and a comfortable three-base pace.',
   spain: 'Links Seville, Granada, and the Costa del Sol for landmark architecture, tapas, white villages, mountain scenery, and a relaxed beach finish.',
   'turkish-riviera': 'Follows Antalya, Kaş, and Fethiye for warm turquoise water, boat days, ancient ruins, dramatic coastal hikes, and strong overall value.',

@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "slug": "sicily-malta",
   "reviewedAt": "2026-12-01",
-  "overallConfidence": "medium",
+  "overallConfidence": "low",
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "The itemized family allowance runs $12,500–$19,600. The high case includes the price of the shorter JFK layover.",
-      "confidence": "medium",
+      "rationale": "The reconciled family cash band exceeds the $15,000 preferred maximum in the upper case. Airfare is dated, and lodging, bags and rental still need quotes.",
+      "confidence": "low",
       "evidence": [
         "budget-band"
       ]
@@ -30,7 +30,7 @@
     },
     "swim": {
       "score": 4,
-      "rationale": "Early Comino is optional. Cefalù, Isola Bella and Fontane Bianche provide several independent swim days, with mid-June sampled coastal averages around 72–75°F at the planned sites. Gozo, Ortigia and a southeast beach remain flexible.",
+      "rationale": "Beach or pool opportunities in each Sicily base plus Malta boating and Comino when seas are calm. June water is about 72–75°F in the historical data.",
       "confidence": "medium",
       "evidence": [
         "swim-conditions"
@@ -46,8 +46,8 @@
     },
     "ease": {
       "score": 2,
-      "rationale": "Four bases, two road moves and one standalone Malta to Sicily flight. One car is needed in Sicily.",
-      "confidence": "high",
+      "rationale": "Four bases, three moves, one regional flight and one stop in each direction. The 2¼-hour airport drive and 2h15–2h30 Cefalù–Taormina leg set the pace.",
+      "confidence": "medium",
       "evidence": [
         "operational-load"
       ]
@@ -62,10 +62,11 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "Nine nights separate the single intra-Europe flight from the return. June 23 gives a full rebooking day, although Etna can still disrupt Catania flights.",
+      "rationale": "Catania stays on the arrival and island-hop days. Malta keeps the long-haul departure away from Catania, with two days at home in reserve. Ash can reach Malta and the exact ferry backup remains open.",
       "confidence": "medium",
       "evidence": [
-        "route-readiness"
+        "route-readiness",
+        "etna-travel-disruption"
       ]
     },
     "nights": {
@@ -86,7 +87,7 @@
     },
     "pto": {
       "score": 2,
-      "rationale": "Nine PTO days including the morning departure and June 22 return, with Juneteenth observed.",
+      "rationale": "Nine weekdays including both travel days and assuming the observed Juneteenth holiday.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -98,89 +99,48 @@
       "id": "budget-band",
       "category": "budget",
       "proxyStatus": "current-proxy",
-      "confidence": "medium",
+      "confidence": "low",
+      "claimType": "proxy",
+      "value": {
+        "lowUsd": 12906,
+        "highUsd": 17900,
+        "paymentBasis": "cash"
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceRefs": [
         "internal-itinerary",
-        "google-flights-family-audit",
-        "google-flights-2026-11-03-family-audit"
+        "sm-delta-catania-malta-2026-12-01",
+        "sm-catania-malta-ryanair-2026-12-01"
       ],
-      "value": {
-        "lowUsd": 12500,
-        "expectedUsd": null,
-        "highUsd": 19600,
-        "targetUsd": 12000,
-        "preferredMaxUsd": 15000,
-        "distribution": "planning-band",
-        "lineItemCount": 7,
-        "arithmetic": "$12,500–$19,600 planning band, with one European flight.",
-        "paymentBasis": "cash",
-        "lineItems": [
-          {
-            "label": "Delta outer flights, bags and seats allowance",
-            "lowUsd": 5700,
-            "highUsd": 8300
-          },
-          {
-            "label": "Malta to Catania nonstop, bags and seats",
-            "lowUsd": 250,
-            "highUsd": 500
-          },
-          {
-            "label": "Sicily rental and Malta transfers",
-            "lowUsd": 1050,
-            "highUsd": 1850
-          },
-          {
-            "label": "Documents and extras",
-            "lowUsd": 250,
-            "highUsd": 400
-          },
-          {
-            "label": "Lodging · 12 nights across 4 bases",
-            "lowUsd": 3400,
-            "highUsd": 5200
-          },
-          {
-            "label": "Food and activities",
-            "lowUsd": 1450,
-            "highUsd": 2650
-          },
-          {
-            "label": "Insurance and contingency",
-            "lowUsd": 400,
-            "highUsd": 700
-          }
-        ]
-      },
-      "verifiedAt": "2026-11-03",
-      "expiresAt": "2026-12-03",
       "sourceLocators": {
-        "internal-itinerary": "sicily-malta/main.json budget table; exact sum recorded in rerankingAudit.json; supplier checkouts remain open",
-        "google-flights-family-audit": "PIT–LHR–PMO, June 10–23: gateway round-trip proxy for open-jaw, family base $5667; full allowances and unquoted components in rerankingAudit.json",
-        "google-flights-2026-11-03-family-audit": "The cheapest PIT–PMO / MLA–PIT open-jaw lands June 24 and the same-day version is flagged as separate tickets. Two one-ways work: JetBlue/Turkish PIT–PMO June 10 $2,885 or BA $2,950, plus Lufthansa/United MLA–PIT June 23 $2,711 (home 4:57 PM). Ryanair CTA–MLA June 20 is $103 for the family."
-      },
-      "claimType": "derived"
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
+        "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
+        "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+      }
     },
     {
       "id": "trip-window",
       "category": "dates",
-      "proxyStatus": "confirmed",
+      "proxyStatus": "derived",
       "confidence": "high",
+      "claimType": "derived",
+      "value": {
+        "depart": "2027-06-08",
+        "return": "2027-06-21",
+        "hotelNights": 12,
+        "ptoDays": 9,
+        "juneteenthObserved": "2027-06-18",
+        "recoveryDaysAtHome": 2
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
       "sourceRefs": [
         "decision-profile"
       ],
-      "value": {
-        "depart": "2027-06-09",
-        "return": "2027-06-22",
-        "hotelNights": 12,
-        "ptoDays": 9
-      },
-      "verifiedAt": "2026-07-09",
-      "expiresAt": null,
       "sourceLocators": {
-        "decision-profile": "decisionProfile.json tripWindows[sicily-malta], routeReadiness[sicily-malta] and family constraints"
-      },
-      "claimType": "confirmed"
+        "decision-profile": "June 24–26 Pittsburgh commitment and weekday count with the observed June 18 holiday."
+      }
     },
     {
       "id": "climate-proxy",
@@ -329,52 +289,65 @@
       "category": "itinerary",
       "proxyStatus": "derived",
       "confidence": "high",
-      "sourceRefs": [
-        "internal-itinerary"
-      ],
+      "claimType": "derived",
       "value": {
-        "score": 5,
-        "hotelNights": 12,
+        "nights": 12,
         "bases": 4,
         "baseMoves": 3,
+        "components": [
+          "Cefalù · 3 nights",
+          "Taormina coast · 3 nights",
+          "Ortigia · 3 nights",
+          "Valletta or Sliema · 3 nights"
+        ],
         "modes": [
           "water",
           "town/culture",
           "nature/hikes"
         ]
       },
-      "verifiedAt": "2026-07-09",
+      "verifiedAt": "2026-12-01",
       "expiresAt": null,
+      "sourceRefs": [
+        "internal-itinerary"
+      ],
       "sourceLocators": {
-        "internal-itinerary": "Sicily & Malta; canonical 2027-06-10 → 2027-06-23; source sections #totals, #itinerary, #air-travel, and #getting-around in main.json"
-      },
-      "claimType": "derived"
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table."
+      }
     },
     {
       "id": "operational-load",
       "category": "logistics",
-      "proxyStatus": "derived",
-      "confidence": "high",
-      "sourceRefs": [
-        "internal-itinerary"
-      ],
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "proxy",
       "value": {
-        "easeScore": 2,
-        "maxConnections": 1,
-        "singleTicket": false,
-        "airHours": 37.3,
-        "groundHours": 17.7,
         "bases": 4,
         "baseMoves": 3,
-        "longestTransferHours": 4.5,
-        "internalFlights": 1
+        "internalFlights": 1,
+        "maxConnections": 1,
+        "easeScore": 2,
+        "groundHours": 17.7,
+        "airHours": 24.049999999999997,
+        "airElapsedHours": 32.03333333333333,
+        "connectionHours": 7.983333333333333,
+        "longestTransferHours": 2.5,
+        "singleTicket": false,
+        "oneNightStops": 0,
+        "notes": "Four bases, three moves, one regional flight and one stop in each direction. The 2¼-hour airport drive and 2h15–2h30 Cefalù–Taormina leg set the pace."
       },
-      "verifiedAt": "2026-07-09",
-      "expiresAt": "2027-02-01",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "internal-itinerary",
+        "sm-delta-catania-malta-2026-12-01",
+        "sm-catania-malta-ryanair-2026-12-01"
+      ],
       "sourceLocators": {
-        "internal-itinerary": "#overview, #air-travel and #getting-around: four 3-night bases, Sicily car, separate CTA–MLA hop, and Malta no-car logistics"
-      },
-      "claimType": "proxy"
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
+        "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
+        "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+      }
     },
     {
       "id": "family-food-coverage",
@@ -413,31 +386,35 @@
       "category": "route",
       "proxyStatus": "confirmed",
       "confidence": "medium",
-      "sourceRefs": [
-        "google-flights-2026-12-01-family-search"
-      ],
+      "claimType": "observed",
       "value": {
         "status": "confirmed",
-        "maxConnections": 1,
         "singleTicket": false,
+        "maxConnections": 1,
         "exact2027FlightsVerified": true,
-        "homeArrivalDate": "2027-06-22",
-        "homeArrival": "2027-06-22T21:26:00-04:00",
-        "listedFamilyFareUsd": 5189,
-        "quoteStage": "Separate flight listings before optional extras. Delta $2,448 outbound and $2,636 home, plus $105 Ryanair. The shorter outbound connection puts the total at $7,453.",
+        "homeArrivalDate": "2027-06-21",
+        "homeArrival": "2027-06-21T21:26:00-04:00",
+        "listedFamilyFareUsd": 5307,
+        "quoteStage": "Delta booking options showed $5,146 Main Basic or $6,106 Main Classic for four. Ryanair showed $161 for the separate Catania–Malta nonstop before bag and seat fees.",
         "protectionVerified": false,
+        "singleAirlineCheckoutVerified": false,
         "selectedFlightPlan": [
-          "June 9 | Delta PIT 7:20 AM → JFK (8h04) → MLA 8:20 AM June 10. The same long-haul flight with an 11:49 AM Pittsburgh departure and 3h39 at JFK is $2,264 more for four.",
-          "June 13 | Ryanair MLA 4:10 PM → CTA 4:55 PM. Take the Sicily rental and reach Cefalù in the evening. Nine nights in Sicily separate this ticket from the return.",
-          "June 22 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM. Start the morning from Ortigia and allow time for the rental return."
-        ]
+          "June 8 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 9.",
+          "June 18 | Ryanair CTA 3:10 PM → MLA 4:00 PM, on a separate ticket.",
+          "June 21 | Delta MLA 10:20 AM → JFK (4h40) → PIT 9:26 PM."
+        ],
+        "bookingGate": "Confirm the combined Delta ticket directly and price the regional bags and seats. Return the Catania rental before the Malta flight. The three-night Malta stay and two days at home in reserve give time to recover from disruption. Etna ash has also disrupted flights at Malta Airport. Check Delta and airport notices on June 20."
       },
       "verifiedAt": "2026-12-01",
       "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "sm-delta-catania-malta-2026-12-01",
+        "sm-catania-malta-ryanair-2026-12-01"
+      ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "Separate flight listings before optional extras. Delta $2,448 outbound and $2,636 home, plus $105 Ryanair. The shorter outbound connection puts the total at $7,453. June 9 | Delta PIT 7:20 AM → JFK (8h04) → MLA 8:20 AM June 10. The same long-haul flight with an 11:49 AM Pittsburgh departure and 3h39 at JFK is $2,264 more for four. June 13 | Ryanair MLA 4:10 PM → CTA 4:55 PM. Take the Sicily rental and reach Cefalù in the evening. Nine nights in Sicily separate this ticket from the return. June 22 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM. Start the morning from Ortigia and allow time for the rental return."
-      },
-      "claimType": "observed"
+        "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
+        "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+      }
     },
     {
       "id": "visited-overlap",
@@ -518,38 +495,46 @@
       "confidence": "medium",
       "claimType": "observed",
       "value": {
-        "stage": "Separate flight listings before optional extras. Delta $2,448 outbound and $2,636 home, plus $105 Ryanair. The shorter outbound connection puts the total at $7,453.",
+        "stage": "Delta booking options showed $5,146 Main Basic or $6,106 Main Classic for four. Ryanair showed $161 for the separate Catania–Malta nonstop before bag and seat fees.",
         "travelDates": [
-          "2027-06-09",
-          "2027-06-22"
+          "2027-06-08",
+          "2027-06-21"
         ],
-        "pittsburghArrival": "2027-06-22T21:26:00-04:00",
-        "familyFareUsd": 5189,
+        "pittsburghArrival": "2027-06-21T21:26:00-04:00",
+        "familyFareUsd": 5307,
         "passengers": {
           "adultFares": 3,
           "childFares": 1
         },
-        "summary": "Visit Malta first and fly home from Sicily",
+        "summary": "Start in Sicily and fly home from Malta",
         "options": [
-          "June 9 | Delta PIT 7:20 AM → JFK (8h04) → MLA 8:20 AM June 10. The same long-haul flight with an 11:49 AM Pittsburgh departure and 3h39 at JFK is $2,264 more for four.",
-          "June 13 | Ryanair MLA 4:10 PM → CTA 4:55 PM. Take the Sicily rental and reach Cefalù in the evening. Nine nights in Sicily separate this ticket from the return.",
-          "June 22 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM. Start the morning from Ortigia and allow time for the rental return."
+          "June 8 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 9.",
+          "June 18 | Ryanair CTA 3:10 PM → MLA 4:00 PM, on a separate ticket.",
+          "June 21 | Delta MLA 10:20 AM → JFK (4h40) → PIT 9:26 PM."
         ],
+        "fares": {
+          "outerBasicUsd": 5146,
+          "outerClassicUsd": 6106,
+          "regionalBookingOptionUsd": 161,
+          "combinedBaseFareUsd": 5307,
+          "combinedClassicFareUsd": 6267
+        },
         "searchUrls": {
-          "Delta outbound": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
-          "Ryanair Malta–Catania": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
-          "Delta return June 22": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
-          "Shorter JFK connection": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+          "Delta booking options": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA4IiAKA1BJVBIKMjAyNy0wNi0wOBoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDgaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRphEgoyMDI3LTA2LTIxIh8KA01MQRIKMjAyNy0wNi0yMRoDSkZLKgJETDIDMzM1IiAKA0pGSxIKMjAyNy0wNi0yMRoDUElUKgJETDIENDk5NWoHCAESA01MQXIHCAESA1BJVEABQAFAAUACSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJV0VKMGNuUnhPVmhuYVRoQlFXUTVOMUZDUnkwdExTMHRMUzB0Y0dwaVoySXlORUZCUVVGQlIzTlFWRUZqUWt0UmJpMUJFZ3hFVERNek5YeEVURFE1T1RVYUN3ajhzeDhRQWhvRFZWTkVPQnh3L0xNZhICCAAiBgoBMAoBMQ&hl=en&gl=US&curr=USD",
+          "Ryanair June 18 booking options": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTE4Ih8KA0NUQRIKMjAyNy0wNi0xOBoDTUxBKgJGUjIDMzk2agcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CmhDalJJTVdzdGQybE5SRXBKTFZGQlFVRjFNbEZDUnkwdExTMHRMUzB0Y0daaWJHSXhOMEZCUVVGQlIzTlFWRUUwVEhaWWNGbEJFZ1ZHVWpNNU5ob0tDTEI5RUFJYUExVlRSRGdjY0xCORICCAAiAwoBMA&hl=en-GB&gl=us&curr=USD",
+          "Virtu Ferries calendar": "https://book.virtuferries.com/en/schedule/"
         }
       },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceRefs": [
-        "google-flights-2026-12-01-family-search"
+        "sm-delta-catania-malta-2026-12-01",
+        "sm-catania-malta-ryanair-2026-12-01"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "Separate flight listings before optional extras. Delta $2,448 outbound and $2,636 home, plus $105 Ryanair. The shorter outbound connection puts the total at $7,453. June 9 | Delta PIT 7:20 AM → JFK (8h04) → MLA 8:20 AM June 10. The same long-haul flight with an 11:49 AM Pittsburgh departure and 3h39 at JFK is $2,264 more for four. June 13 | Ryanair MLA 4:10 PM → CTA 4:55 PM. Take the Sicily rental and reach Cefalù in the evening. Nine nights in Sicily separate this ticket from the return. June 22 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM. Start the morning from Ortigia and allow time for the rental return."
-      },
-      "verifiedAt": "2026-12-01",
-      "expiresAt": "2026-12-31"
+        "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
+        "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+      }
     },
     {
       "id": "flight-alternatives-2026-12-01",
@@ -557,207 +542,137 @@
       "proxyStatus": "current-proxy",
       "confidence": "medium",
       "claimType": "observed",
+      "value": {
+        "headline": "Start in Sicily and fly home from Malta",
+        "verdict": "Nine nights in Sicily, then three in Malta. Home June 21 with two days in reserve.",
+        "groups": {
+          "reverse": {
+            "detail": "Malta first June 9–22 repriced at $5,177 before extras using separate fare listings. It has an 8h04 outbound wait at JFK and brings the family home from Catania. June 9–21 showed $5,150 Main Basic or $6,110 Main Classic with Delta, plus the $100 Ryanair hop and its extras.",
+            "links": [
+              {
+                "query": "June 9 Delta listing",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 13 Ryanair booking options",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA01MQRIKMjAyNy0wNi0xMxoDQ1RBKgJGUjIDMzY3agcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CmhDalJJVjB4NFpIcHZaMnBLWjBGQlFUWjVlVUZDUnkwdExTMHRMUzB0TFhaMGFIQXhNMEZCUVVGQlIzTlFWRUpGUld4MFlrdEJFZ1ZHVWpNMk54b0tDSVJPRUFJYUExVlRSRGdjY0lSTxICCAAiAA&hl=en-GB&gl=us&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 9 Delta listing",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 13 Ryanair booking options",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA01MQRIKMjAyNy0wNi0xMxoDQ1RBKgJGUjIDMzY3agcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CmhDalJJVjB4NFpIcHZaMnBLWjBGQlFUWjVlVUZDUnkwdExTMHRMUzB0TFhaMGFIQXhNMEZCUVVGQlIzTlFWRUpGUld4MFlrdEJFZ1ZHVWpNMk54b0tDSVJPRUFJYUExVlRSRGdjY0lSTxICCAAiAA&hl=en-GB&gl=us&curr=USD"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "Avoid all Catania flights June 9–22 by flying to Malta first, Malta–Trapani June 13, then home from Palermo June 22. Outer flights listed for $5,266. Ryanair showed the nonstop from €27.99 per traveler, before bags. Use a Trapani-to-Palermo rental and finish in Cefalù. Delta outbound has an 8h04 JFK wait.",
+            "links": [
+              {
+                "query": "June 9 Delta listing",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Ryanair Malta to Trapani",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.ryanair.com/gb/en/trip/flights/select?adults=2&tpAdults=2&teens=1&tpTeens=1&children=1&tpChildren=1&infants=0&tpInfants=0&dateOut=2027-06-13&tpStartDate=2027-06-13&isConnectedFlight=false&tpIsConnectedFlight=false&isReturn=false&tpIsReturn=false&originIata=MLA&tpOriginIata=MLA&destinationIata=TPS&tpDestinationIata=TPS"
+              },
+              {
+                "query": "June 22 Palermo return",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 9 Delta listing",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Ryanair Malta to Trapani",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.ryanair.com/gb/en/trip/flights/select?adults=2&tpAdults=2&teens=1&tpTeens=1&children=1&tpChildren=1&infants=0&tpInfants=0&dateOut=2027-06-13&tpStartDate=2027-06-13&isConnectedFlight=false&tpIsConnectedFlight=false&isReturn=false&tpIsReturn=false&originIata=MLA&tpOriginIata=MLA&destinationIata=TPS&tpDestinationIata=TPS"
+              },
+              {
+                "query": "June 22 Palermo return",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "June 9–21 with Sicily first showed the same Delta fare one day later outbound. The arrival then leaves eight nights in Sicily and three in Malta. June 22 and 23 Malta returns surfaced $6,000-plus one-way fares, generally with two stops. The June 21 return gives two home buffer days.",
+            "links": [
+              {
+                "query": "June 9 outbound to Catania",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 9–21 Delta booking options",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRphEgoyMDI3LTA2LTIxIh8KA01MQRIKMjAyNy0wNi0yMRoDSkZLKgJETDIDMzM1IiAKA0pGSxIKMjAyNy0wNi0yMRoDUElUKgJETDIENDk5NWoHCAESA01MQXIHCAESA1BJVEABQAFAAUACSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJUVMxdWVVTkNNMDVhT0dkQlFVTlZYMEZDUnkwdExTMHRMUzB0Y0daaVptNHhOVUZCUVVGQlIzTlFWRUUwUVRkVmQwMUJFZ3hFVERNek5YeEVURFE1T1RVYUN3ajhzeDhRQWhvRFZWTkVPQnh3L0xNZhICCAAiBgoBMAoBMQ&hl=en-GB&gl=us&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 9 outbound to Catania",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 9–21 Delta booking options",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRphEgoyMDI3LTA2LTIxIh8KA01MQRIKMjAyNy0wNi0yMRoDSkZLKgJETDIDMzM1IiAKA0pGSxIKMjAyNy0wNi0yMRoDUElUKgJETDIENDk5NWoHCAESA01MQXIHCAESA1BJVEABQAFAAUACSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJUVMxdWVVTkNNMDVhT0dkQlFVTlZYMEZDUnkwdExTMHRMUzB0Y0daaVptNHhOVUZCUVVGQlIzTlFWRUUwUVRkVmQwMUJFZ3hFVERNek5YeEVURFE1T1RVYUN3ajhzeDhRQWhvRFZWTkVPQnh3L0xNZhICCAAiBgoBMAoBMQ&hl=en-GB&gl=us&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "Drop Cefalù to keep two Sicily bases and avoid the longest required drive. Or compare the Pozzallo ferry in place of the flight if ash affects Catania. Exact June 18 ferry times, space and fare still need confirmation.",
+            "links": [
+              {
+                "query": "June 18 Catania–Malta",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Virtu Ferries schedule",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://book.virtuferries.com/en/schedule/"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 18 Catania–Malta",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Virtu Ferries schedule",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://book.virtuferries.com/en/schedule/"
+              }
+            ]
+          }
+        }
+      },
       "verifiedAt": "2026-12-01",
       "expiresAt": "2026-12-31",
       "sourceRefs": [
         "google-flights-2026-12-01-family-search"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
-      },
-      "value": {
-        "headline": "Keep Malta first and choose the JFK wait by price",
-        "verdict": "The order is the biggest improvement. It keeps three Malta nights and gives nine nights between the Malta–Sicily flight and the flight home. Paying $2,264 more for a shorter JFK wait is a comfort choice.",
-        "groups": {
-          "reverse": {
-            "detail": "Sicily first with the June 23 return from Malta was checked again. The previously observed same-date two-stop return alone was $6,087. Repositioning to Catania June 22 can lower the airfare but adds a flight and hotel night before the return. Malta first removes that handoff and preserves the sightseeing nights.",
-            "links": [
-              {
-                "query": "PIT-PMO-10_MLA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjNqBwgBEgNNTEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-MLA-20",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDTUxBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-PMO-10_MLA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjNqBwgBEgNNTEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-MLA-20",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDTUxBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ]
-          },
-          "airport": {
-            "detail": "June 13 Malta–Palermo would shorten the drive to Cefalù, but the $513 ITA option arrives 11:05 PM with a 1h15 Rome connection. The $105 Catania nonstop arrives 4:55 PM. The Malta-in/Catania-out through-fare search did not establish a same-ticket price.",
-            "links": [
-              {
-                "query": "MLA-PMO-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-CTA-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MLA-9_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-MLA-9_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-PMO-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-PMO-14",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDTUxBcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-CTA-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ]
-          },
-          "dates": {
-            "detail": "June 10 BA/KM Malta showed $2,969 with 9h30 at Heathrow and arrival at 11:25 PM. June 10–22 gives eleven nights for $5,703 with the same island hop and June 22 Delta. June 11–22 cuts to ten nights for $7,758 using the shorter Delta connection, the June 14 nonstop and the June 22 return. Both shorter versions cost more than the chosen June 9 dates.",
-            "links": [
-              {
-                "query": "PIT-MLA-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MLA-11",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-CTA-14",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MLA-11_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDTUxBGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-MLA-10_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDTUxBGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MLA-11_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDTUxBGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MLA-8",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MLA-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MLA-11",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-CTA-14",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-CTA-15",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              }
-            ]
-          },
-          "simplify": {
-            "detail": "Compare the $5,189 original basket with 8h04 at JFK outbound and $7,453 with 3h39. Both keep the 45-minute June 13 island hop and June 22 Pittsburgh arrival. A Sicily-only trip removes the inter-island flight and extra base entirely if the main priority is easy travel.",
-            "links": [
-              {
-                "query": "PIT-MLA-9",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-CTA-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-MLA-9",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "MLA-CTA-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              }
-            ]
-          }
-        }
+        "google-flights-2026-12-01-family-search": "Round 2 flexible-date search for four. See docs/round-2-flexible-flight-audit-2026-12-01.md for source queries and outcomes."
       }
     },
     {
@@ -832,14 +747,63 @@
       },
       "claimType": "firsthand",
       "firsthand": true
+    },
+    {
+      "id": "etna-travel-disruption",
+      "category": "logistics",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "proxy",
+      "value": {
+        "historicalEffects": [
+          "Catania arrival and departures can be suspended",
+          "KM Malta confirmed Catania cancellations in August 2026",
+          "Ash blowing south also affected operations at Malta Airport in August 2026"
+        ],
+        "contingency": "If Ryanair is disrupted June 18, check Pozzallo sailings before returning the rental. The ferry may fill or be affected by sea conditions. Keep June 22 and 23 available for the return."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-05-22",
+      "sourceRefs": [
+        "etna-airport-restrictions-parliament-2026",
+        "km-malta-etna-2026",
+        "malta-airport-ash-2026",
+        "virtu-pozzallo-round2"
+      ],
+      "sourceLocators": {
+        "etna-airport-restrictions-parliament-2026": "November 18 response documents 53 days of Catania restrictions for 2021 to November 2026, including 24 in 2026.",
+        "km-malta-etna-2026": "Operator announcement of Catania flight cancellations due to volcanic activity and airspace restrictions.",
+        "malta-airport-ash-2026": "August 13 reporting relays airport confirmation of canceled Sicily flights and disruption at Malta Airport as ash drifted into Maltese flight paths.",
+        "virtu-pozzallo-round2": "Operator schedule for the marine crossing. Exact June 18, 2027 fare and space did not resolve in the search."
+      }
+    },
+    {
+      "id": "blue-lagoon-landing",
+      "category": "reservation",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "proxy",
+      "value": {
+        "visitDate": "2027-06-19",
+        "landingReservationSeparateFromBoat": true,
+        "exactVisitSlotVerified": false
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-05-19",
+      "sourceRefs": [
+        "blue-lagoon-landing-round2"
+      ],
+      "sourceLocators": {
+        "blue-lagoon-landing-round2": "Tourism authority describes the reservation and QR code that cover landing at Blue Lagoon. The boat is separate."
+      }
     }
   ],
   "metrics": {
-    "airHours": 37.3,
+    "airHours": 24.049999999999997,
     "groundHours": 17.7,
-    "timeZones": 1,
+    "timeZones": 6,
     "baseMoves": 3,
-    "longestTransferHours": 4.5,
+    "longestTransferHours": 2.5,
     "highOutputDayStreak": 3,
     "fallbackDays": 4,
     "childActivityFit": {
@@ -858,18 +822,23 @@
     "childActivityNotes": {
       "age13": "fits documented Etna, towns, boats, and swim days; preferences remain incomplete",
       "age8": "fits with lower-Etna, beach, and shorter Gozo alternatives; swim/mobility comfort unknown"
-    }
+    },
+    "airElapsedHours": 32.03333333333333,
+    "connectionHours": 7.983333333333333
   },
-  "evidenceBasis": "Stable claims use coordinate-level ERA5/OISST, EEA bathing-water context, Ryanair's official current CTA–MLA route, and Transport Malta's Blue Lagoon controls. Budget, lodging, and the exact June 20, 2027 flight remain unconfirmed.",
+  "evidenceBasis": "Exact June 2027 dates and four-seat fare listings alongside sourced local transport and historical climate/disruption evidence. Direct airline checkout, supplier quotes and local access remain open.",
   "confidenceBasis": [
-    "internal-derived itinerary tables",
-    "official historical climate and bathing-water datasets",
-    "official current operator route evidence",
-    "exact 2027 date remains unconfirmed"
+    "Canonical day plan and itemized cash table",
+    "Historical climate and bathing-water sources",
+    "December 1 exact-date four-traveler flight listings",
+    "Airline checkout, regional extras and ferry contingency unverified"
   ],
   "flightAudit": {
-    "reviewedAt": "2026-11-03",
-    "status": "current-proxy",
-    "headline": "Four-passenger check: two one-ways get the family home June 23"
+    "reviewedAt": "2026-12-01",
+    "expiresAt": "2026-12-31",
+    "status": "confirmed",
+    "headline": "Start in Sicily and fly home from Malta",
+    "record": "travel-tuesday-airfare-2026-12-01",
+    "ticketed": false
   }
 }

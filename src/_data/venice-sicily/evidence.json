@@ -181,24 +181,27 @@
       "category": "logistics",
       "proxyStatus": "current-proxy",
       "confidence": "medium",
-      "sourceRefs": [
-        "etna-enac-disruption-2026",
-        "etna-road-disruption-2024"
-      ],
+      "claimType": "proxy",
       "value": {
         "historicalEffects": [
-          "Catania cancellations and diversions to Palermo",
-          "Road and motorway restrictions during heavy ashfall"
+          "Catania air restrictions and diversions",
+          "Palermo reported normal scheduled operations and 710 additional Catania flights August 7–17, 2026",
+          "Ash can restrict roads and volcano access"
         ],
-        "contingency": "Use airline-led rerouting, keep the earliest Ortigia outing flexible, check coastal motorway notices and preserve an Etna backup day. Aim for a June 22 Pittsburgh arrival if a suitable complete ticket is available."
+        "contingency": "Use Palermo for both Sicily flights and fly home from Venice. Keep June 18 as the Etna fallback and June 23 available in Pittsburgh."
       },
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-01",
       "expiresAt": "2027-05-22",
+      "sourceRefs": [
+        "etna-airport-restrictions-parliament-2026",
+        "palermo-airport-etna-2026",
+        "etna-road-disruption-2024"
+      ],
       "sourceLocators": {
-        "etna-enac-disruption-2026": "Paragraph on southerly winds, Catania airspace closure, cancellations and flights rescheduled primarily to Palermo",
-        "etna-road-disruption-2024": "August 21 ministerial decree preamble documenting road and motorway restrictions and repeated Catania closures"
-      },
-      "claimType": "proxy"
+        "etna-airport-restrictions-parliament-2026": "November 18 response documents 53 days of Catania restrictions for 2021 to November 2026, including 24 in 2026.",
+        "palermo-airport-etna-2026": "Airport operator’s August 7–17 operating and diversion report.",
+        "etna-road-disruption-2024": "Road and motorway restrictions during heavy ashfall."
+      }
     },
     {
       "id": "climate-proxy",
@@ -228,68 +231,79 @@
       "category": "budget",
       "proxyStatus": "current-proxy",
       "confidence": "low",
+      "claimType": "proxy",
       "value": {
-        "lowUsd": 12830,
-        "highUsd": 17000,
+        "lowUsd": 12570,
+        "highUsd": 16350,
         "paymentBasis": "cash"
       },
-      "claimType": "proxy",
-      "verifiedAt": "2026-11-22",
-      "expiresAt": "2026-12-22",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceRefs": [
         "internal-itinerary",
-        "vs-family-flight-listings"
+        "vs-ba-palermo-venice-2026-12-01",
+        "vs-pmo-vce-wizz-2026-12-01",
+        "vs-pmo-vce-ryanair-2026-12-01"
       ],
       "sourceLocators": {
-        "internal-itinerary": "Eleven-night itemized family cash table and exact-date flight component allowances",
-        "vs-family-flight-listings": "Outbound $2,773–$3,183 historical same-date, VCE–CTA $220, CTA–PIT $2,655–$2,690; optional charges are not included"
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
+        "vs-ba-palermo-venice-2026-12-01": "Dated four-passenger BA Basic $5,660 or Standard $6,620 in Google Flights booking options. One stop via Heathrow each way.",
+        "vs-pmo-vce-wizz-2026-12-01": "June 19 PMO–VCE shows 4:55 PM Wizz at $174 for four in the list only. Fare hidden at booking options.",
+        "vs-pmo-vce-ryanair-2026-12-01": "Ryanair direct search showed June 19 2:05–3:40 PM from €56.09 per traveler with the family selected. $244 for four was the search listing before fees."
       }
     },
     {
       "id": "trip-window",
       "category": "dates",
-      "proxyStatus": "current-proxy",
-      "confidence": "medium",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "claimType": "derived",
       "value": {
         "depart": "2027-06-10",
         "return": "2027-06-22",
         "hotelNights": 11,
         "ptoDays": 8,
-        "juneteenthObserved": "2027-06-18"
+        "juneteenthObserved": "2027-06-18",
+        "recoveryDaysAtHome": 1
       },
-      "claimType": "proxy",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-01",
       "expiresAt": null,
       "sourceRefs": [
         "decision-profile"
       ],
       "sourceLocators": {
-        "decision-profile": "Pittsburgh required full days June 24–26 and observed 2027 calendar"
+        "decision-profile": "June 24–26 Pittsburgh commitment and weekday count with the observed June 18 holiday."
       }
     },
     {
       "id": "itinerary-structure",
       "category": "itinerary",
-      "proxyStatus": "current-proxy",
-      "confidence": "medium",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "claimType": "derived",
       "value": {
         "nights": 11,
-        "bases": 3,
-        "baseMoves": 2,
+        "bases": 4,
+        "baseMoves": 3,
         "components": [
-          "Venice 3",
-          "Ortigia 4",
-          "Giardini Naxos 4"
+          "Palermo Airport · 1 night",
+          "Ortigia · 4 nights",
+          "Giardini Naxos · 3 nights",
+          "Venice · 3 nights"
+        ],
+        "modes": [
+          "water",
+          "town/culture",
+          "nature/hikes"
         ]
       },
-      "claimType": "proxy",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-01",
       "expiresAt": null,
       "sourceRefs": [
         "internal-itinerary"
       ],
       "sourceLocators": {
-        "internal-itinerary": "Canonical plan: three night blocks and no one-night stays"
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table."
       }
     },
     {
@@ -297,24 +311,39 @@
       "category": "logistics",
       "proxyStatus": "current-proxy",
       "confidence": "medium",
+      "claimType": "proxy",
       "value": {
-        "baseMoves": 2,
+        "bases": 4,
+        "baseMoves": 3,
         "internalFlights": 1,
         "maxConnections": 1,
-        "groundHours": 13,
-        "easeScore": 3,
-        "singleTicket": false
+        "easeScore": 2,
+        "groundHours": 20,
+        "airHours": 22.75,
+        "airElapsedHours": 29.833333333333332,
+        "connectionHours": 7.083333333333333,
+        "longestTransferHours": 4,
+        "singleTicket": false,
+        "oneNightStops": 1,
+        "notes": "The evening arrival adds an airport overnight. Cross-island drives take about 3h15 to Ortigia and 3½–4 hours back to PMO from Naxos. The regional ticket is separate."
       },
-      "claimType": "proxy",
-      "verifiedAt": "2026-11-22",
-      "expiresAt": "2026-12-22",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceRefs": [
-        "vs-family-flight-listings",
-        "internal-itinerary"
+        "internal-itinerary",
+        "vs-ba-palermo-venice-2026-12-01",
+        "vs-pmo-vce-wizz-2026-12-01",
+        "vs-pmo-vce-ryanair-2026-12-01",
+        "venice-airport-water-transfers",
+        "palermo-siracusa-drive"
       ],
       "sourceLocators": {
-        "vs-family-flight-listings": "Daytime Venice–Catania segment eight nights before homeward flight. Exact one-stop PIT return listings on June 22.",
-        "internal-itinerary": "About 13 hours of local transport across 11 nights, including both Venice airport buses, Sicily airport and lodging transfers, and the main day trips. Estimate excludes airport processing and walks."
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
+        "vs-ba-palermo-venice-2026-12-01": "Dated four-passenger BA Basic $5,660 or Standard $6,620 in Google Flights booking options. One stop via Heathrow each way.",
+        "vs-pmo-vce-wizz-2026-12-01": "June 19 PMO–VCE shows 4:55 PM Wizz at $174 for four in the list only. Fare hidden at booking options.",
+        "vs-pmo-vce-ryanair-2026-12-01": "Ryanair direct search showed June 19 2:05–3:40 PM from €56.09 per traveler with the family selected. $244 for four was the search listing before fees.",
+        "venice-airport-water-transfers": "Waterbus connections from the airport dock to Venice, including Cannaregio-area stops. Exact 2027 service times require checking.",
+        "palermo-siracusa-drive": "Transfer operator estimate for PMO to Syracuse excluding breaks."
       }
     },
     {
@@ -354,31 +383,36 @@
       "category": "route",
       "proxyStatus": "confirmed",
       "confidence": "medium",
+      "claimType": "observed",
       "value": {
         "status": "confirmed",
         "singleTicket": false,
         "maxConnections": 1,
         "exact2027FlightsVerified": true,
         "homeArrivalDate": "2027-06-22",
-        "homeArrival": "2027-06-22T23:19:00-04:00",
-        "listedFamilyFareUsd": 6896,
-        "quoteStage": "United Economy showed $6,677 in Google Flights booking options with first checked bags and standard seats. Wizz Air showed $219 before extras.",
+        "homeArrival": "2027-06-22T19:25:00-04:00",
+        "listedFamilyFareUsd": 5834,
+        "quoteStage": "British Airways booking options showed $5,660 Basic Economy or $6,620 Standard Economy. Add the $174 Wizz search listing or the $244 Ryanair listing for four. Wizz hid the fare at booking selection. Ryanair’s own June 19 search showed an available 2:05 PM departure from €56.09 per traveler. Regional bags and seats are extra.",
         "protectionVerified": false,
+        "singleAirlineCheckoutVerified": false,
         "selectedFlightPlan": [
-          "June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11.",
-          "June 14 | Wizz Air VCE 11:15 AM → CTA 1:05 PM. Eight nights in Sicily separate this purchase from the flight home.",
-          "June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
+          "June 10 | British Airways PIT 9:10 PM → LHR (5h05) → PMO 6:40 PM June 11.",
+          "June 19 | Wizz Air PMO 4:55 PM → VCE 6:35 PM, or Ryanair PMO 2:05 PM → VCE 3:40 PM.",
+          "June 22 | British Airways VCE 12:45 PM → LHR (2h) → PIT 7:25 PM."
         ],
-        "bookingGate": "One stop each way, a usable Venice arrival, and the whole of June 23 in reserve outweigh the cheaper two-stop listings. The return is late but avoids an early drive to Catania. Check Etna ash and rental return timing."
+        "bookingGate": "Confirm the combined British Airways ticket directly and price regional bags and seats. Allow time for the daylight drive to Palermo, fuel, rental return and bag drop. The regional flight is three nights before the flight home and all scheduled flights avoid Catania. Keep June 23 free."
       },
-      "claimType": "observed",
       "verifiedAt": "2026-12-01",
       "expiresAt": "2026-12-31",
       "sourceRefs": [
-        "google-flights-2026-12-01-family-search"
+        "vs-ba-palermo-venice-2026-12-01",
+        "vs-pmo-vce-wizz-2026-12-01",
+        "vs-pmo-vce-ryanair-2026-12-01"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "United Economy showed $6,677 in Google Flights booking options with first checked bags and standard seats. Wizz Air showed $219 before extras. June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11. June 14 | Wizz Air VCE 11:15 AM → CTA 1:05 PM. Eight nights in Sicily separate this purchase from the flight home. June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
+        "vs-ba-palermo-venice-2026-12-01": "Dated four-passenger BA Basic $5,660 or Standard $6,620 in Google Flights booking options. One stop via Heathrow each way.",
+        "vs-pmo-vce-wizz-2026-12-01": "June 19 PMO–VCE shows 4:55 PM Wizz at $174 for four in the list only. Fare hidden at booking options.",
+        "vs-pmo-vce-ryanair-2026-12-01": "Ryanair direct search showed June 19 2:05–3:40 PM from €56.09 per traveler with the family selected. $244 for four was the search listing before fees."
       }
     },
     {
@@ -415,8 +449,8 @@
         "priceVerified": false
       },
       "claimType": "proxy",
-      "verifiedAt": "2026-11-22",
-      "expiresAt": "2026-12-22",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-04-01",
       "sourceRefs": [
         "vs-ca-luisa"
       ],
@@ -431,36 +465,50 @@
       "confidence": "medium",
       "claimType": "observed",
       "value": {
-        "stage": "United Economy showed $6,677 in Google Flights booking options with first checked bags and standard seats. Wizz Air showed $219 before extras.",
+        "stage": "British Airways booking options showed $5,660 Basic Economy or $6,620 Standard Economy. Add the $174 Wizz search listing or the $244 Ryanair listing for four. Wizz hid the fare at booking selection. Ryanair’s own June 19 search showed an available 2:05 PM departure from €56.09 per traveler. Regional bags and seats are extra.",
         "travelDates": [
           "2027-06-10",
           "2027-06-22"
         ],
-        "pittsburghArrival": "2027-06-22T23:19:00-04:00",
-        "familyFareUsd": 6896,
+        "pittsburghArrival": "2027-06-22T19:25:00-04:00",
+        "familyFareUsd": 5834,
         "passengers": {
           "adultFares": 3,
           "childFares": 1
         },
-        "summary": "Morning arrival in Venice and a day at home in reserve",
+        "summary": "Start in Sicily and fly home from Venice",
         "options": [
-          "June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11.",
-          "June 14 | Wizz Air VCE 11:15 AM → CTA 1:05 PM. Eight nights in Sicily separate this purchase from the flight home.",
-          "June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
+          "June 10 | British Airways PIT 9:10 PM → LHR (5h05) → PMO 6:40 PM June 11.",
+          "June 19 | Wizz Air PMO 4:55 PM → VCE 6:35 PM, or Ryanair PMO 2:05 PM → VCE 3:40 PM.",
+          "June 22 | British Airways VCE 12:45 PM → LHR (2h) → PIT 7:25 PM."
         ],
+        "fares": {
+          "outerBasicUsd": 5660,
+          "outerWithCheckedBagsUsd": 6220,
+          "outerStandardUsd": 6620,
+          "regionalListingUsd": 174,
+          "regionalAlternateListingUsd": 244,
+          "combinedBaseFareUsd": 5834,
+          "combinedAlternateBaseFareUsd": 5904
+        },
         "searchUrls": {
-          "PIT-VCE-10 / CTA-PIT-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD",
-          "VCE-CTA-14": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+          "British Airways booking options": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1BJVBIKMjAyNy0wNi0xMBoDTEhSKgJCQTIDMTcwIh8KA0xIUhIKMjAyNy0wNi0xMRoDUE1PKgJCQTIDNjE4agcIARIDUElUcgcIARIDUE1PGmASCjIwMjctMDYtMjIiHwoDVkNFEgoyMDI3LTA2LTIyGgNMSFIqAkJBMgM2MDEiHwoDTEhSEgoyMDI3LTA2LTIyGgNQSVQqAkJBMgMxNzFqBwgBEgNWQ0VyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&tfu=CnRDalJJTURNNVFrcFlXREY1ZWsxQlFWcGlWVkZDUnkwdExTMHRMUzE1YkhNeE9DMXVNa0ZCUVVGQlIzTlFWRUZaU1MweE1ubEJFZ3RDUVRZd01YeENRVEUzTVJvTENPTEZJaEFDR2dOVlUwUTRISERpeFNJPRICCAAiAA&hl=en-GB&gl=US&curr=USD",
+          "Palermo–Venice listings": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDUE1PcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us",
+          "Ryanair June 19 backup": "https://www.ryanair.com/gb/en/trip/flights/select?adults=2&tpAdults=2&teens=1&tpTeens=1&children=1&tpChildren=1&infants=0&tpInfants=0&dateOut=2027-06-19&tpStartDate=2027-06-19&isConnectedFlight=false&tpIsConnectedFlight=false&isReturn=false&tpIsReturn=false&originIata=PMO&tpOriginIata=PMO&destinationIata=VCE&tpDestinationIata=VCE"
         }
       },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceRefs": [
-        "google-flights-2026-12-01-family-search"
+        "vs-ba-palermo-venice-2026-12-01",
+        "vs-pmo-vce-wizz-2026-12-01",
+        "vs-pmo-vce-ryanair-2026-12-01"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "United Economy showed $6,677 in Google Flights booking options with first checked bags and standard seats. Wizz Air showed $219 before extras. June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11. June 14 | Wizz Air VCE 11:15 AM → CTA 1:05 PM. Eight nights in Sicily separate this purchase from the flight home. June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
-      },
-      "verifiedAt": "2026-12-01",
-      "expiresAt": "2026-12-31"
+        "vs-ba-palermo-venice-2026-12-01": "Dated four-passenger BA Basic $5,660 or Standard $6,620 in Google Flights booking options. One stop via Heathrow each way.",
+        "vs-pmo-vce-wizz-2026-12-01": "June 19 PMO–VCE shows 4:55 PM Wizz at $174 for four in the list only. Fare hidden at booking options.",
+        "vs-pmo-vce-ryanair-2026-12-01": "Ryanair direct search showed June 19 2:05–3:40 PM from €56.09 per traveler with the family selected. $244 for four was the search listing before fees."
+      }
     },
     {
       "id": "flight-alternatives-2026-12-01",
@@ -468,222 +516,137 @@
       "proxyStatus": "current-proxy",
       "confidence": "medium",
       "claimType": "observed",
+      "value": {
+        "headline": "Start in Sicily and fly home from Venice",
+        "verdict": "Palermo on arrival and Venice on the return, with June 23 in reserve.",
+        "groups": {
+          "reverse": {
+            "detail": "Fly Venice first through Palermo on June 8–20 or June 8–22. Three one-way listings total $5,474 before extras. June 20 gives 11 nights, June 22 gives 13. Both choices use Palermo twice and add a longer airport drive from the eastern bases.",
+            "links": [
+              {
+                "query": "June 8 outbound",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 12 Venice to Palermo",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDVkNFcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 20 Palermo return",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 22 Palermo return",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 8 outbound",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 12 Venice to Palermo",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDVkNFcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 20 Palermo return",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "June 22 Palermo return",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "Use Catania into Sicily and on the Venice hop. Delta into Catania and home from Venice showed $4,892 at return selection. Add June 19 Ryanair for $5,098 before extras. That restores exposure to Etna-related flight restrictions earlier in the trip.",
+            "links": [
+              {
+                "query": "June 19 Catania to Venice",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Delta return selection",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&tfu=CnRDalJJYVVoQmVXSkJRVE5FTUUxQlFXVlNSbmRDUnkwdExTMHRMUzB0TFMxd2FucHBOa0ZCUVVGQlIzTlFVemR2UzFGUE9XMUJFZ3hFVERVd09EWjhSRXd5TkRRYUN3aTY3UjBRQWhvRFZWTkVPQnh3dXUwZBICCAAiAwoBMA&hl=en&gl=US&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 19 Catania to Venice",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Delta return selection",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&tfu=CnRDalJJYVVoQmVXSkJRVE5FTUUxQlFXVlNSbmRDUnkwdExTMHRMUzB0TFMxd2FucHBOa0ZCUVVGQlIzTlFVemR2UzFGUE9XMUJFZ3hFVERVd09EWjhSRXd5TkRRYUN3aTY3UjBRQWhvRFZWTkVPQnh3dXUwZBICCAAiAwoBMA&hl=en&gl=US&curr=USD"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "June 9–22 and June 8–22 showed the same $4,892 Delta selection before the Catania–Venice hop, with one or two additional Sicily nights. June 8–20 through Palermo keeps 11 nights but switches to Venice first. The selected June 10–22 flights keep the 11-night plan and avoid Catania.",
+            "links": [
+              {
+                "query": "June 8 outbound",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Delta return selection",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&tfu=CnRDalJJYVVoQmVXSkJRVE5FTUUxQlFXVlNSbmRDUnkwdExTMHRMUzB0TFMxd2FucHBOa0ZCUVVGQlIzTlFVemR2UzFGUE9XMUJFZ3hFVERVd09EWjhSRXd5TkRRYUN3aTY3UjBRQWhvRFZWTkVPQnh3dXUwZBICCAAiAwoBMA&hl=en&gl=US&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 8 outbound",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              },
+              {
+                "query": "Delta return selection",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&tfu=CnRDalJJYVVoQmVXSkJRVE5FTUUxQlFXVlNSbmRDUnkwdExTMHRMUzB0TFMxd2FucHBOa0ZCUVVGQlIzTlFVemR2UzFGUE9XMUJFZ3hFVERVd09EWjhSRXd5TkRRYUN3aTY3UjBRQWhvRFZWTkVPQnh3dXUwZBICCAAiAwoBMA&hl=en&gl=US&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "Use Giardini Naxos as the single eastern Sicily base and choose one day trip to Ortigia or Noto. Retain the airport night, the separate Palermo–Venice flight, and the three-night gap before flying home.",
+            "links": [
+              {
+                "query": "June 19 Palermo–Venice",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDUE1PcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              }
+            ],
+            "queries": [
+              {
+                "query": "June 19 Palermo–Venice",
+                "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDUE1PcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+              }
+            ]
+          }
+        }
+      },
       "verifiedAt": "2026-12-01",
       "expiresAt": "2026-12-31",
       "sourceRefs": [
         "google-flights-2026-12-01-family-search"
       ],
       "sourceLocators": {
-        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
-      },
-      "value": {
-        "headline": "Finish in Venice if you want the return away from Catania",
-        "verdict": "The Venice-first plan has the cheaper through-fare listing and a 3h35 Newark return connection. The reverse plan is worth considering when removing Catania from departure day is more important.",
-        "groups": {
-          "reverse": {
-            "detail": "June 10–22 Sicily first totals $6,503 before extras using separate directional fares. Delta into Catania $3,644, Ryanair Catania–Venice June 19 at 12:35 PM $206, then Delta Venice–PIT $2,653 via JFK (2h32) home 9:26 PM. That keeps eight Sicily nights and three Venice nights. The corresponding current basic basket is $5,936.",
-            "links": [
-              {
-                "query": "PIT-CTA-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-VCE-19",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-CTA-10_VCE-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjJqBwgBEgNWQ0VyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-VCE-19",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-10_VCE-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNWQ0VyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-CTA-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ]
-          },
-          "airport": {
-            "detail": "Wizz Venice–Palermo June 14 showed $188, about $30 less than the Catania hop. Palermo adds cross-island driving for the eastern bases. Milan inbound and a Bologna–Catania hop were checked. Either would add a ground transfer around the Venice stay.",
-            "links": [
-              {
-                "query": "VCE-PMO-14",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MXP-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDTVhQQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "BLQ-CTA-14",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDQkxRcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-VCE-10_PMO-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-VCE-10_PMO-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-PMO-14",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MXP-10_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDTVhQGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-MXP-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDTVhQQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "BLQ-CTA-14",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDQkxRcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ]
-          },
-          "dates": {
-            "detail": "June 10–21 gives ten nights with two in Venice and eight in Sicily. Air Canada inbound $3,183, June 13 Wizz $244 and Delta June 21 $2,629 total $6,056 before extras. That is more than the $5,936 basic basket for eleven nights. June 23 adds a twelfth night and a second connection on the selected Catania return in the equivalent long-haul search.",
-            "links": [
-              {
-                "query": "PIT-VCE-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-CTA-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-21",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-VCE-11_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-VCE-10_CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "PIT-VCE-10_CTA-PIT-21",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-VCE-11_CTA-PIT-22",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-VCE-11_CTA-PIT-23",
-                "outcome": "Search did not return a usable fare",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-CTA-15",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-VCE-10",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-CTA-13",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEzagcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-21",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              },
-              {
-                "query": "PIT-VCE-10_CTA-PIT-23",
-                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
-              }
-            ]
-          },
-          "simplify": {
-            "detail": "Keep the daytime Venice–Catania nonstop on a separate day. An east-coast single base removes a Sicily hotel move if shorter transfers matter more than sleeping in Ortigia. Give the low-cost flight its own baggage quote.",
-            "links": [
-              {
-                "query": "VCE-CTA-14",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-CTA-15",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ],
-            "queries": [
-              {
-                "query": "VCE-CTA-14",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "CTA-PIT-22",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
-              },
-              {
-                "query": "VCE-CTA-15",
-                "outcome": "Dated listings displayed",
-                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
-              }
-            ]
-          }
-        }
+        "google-flights-2026-12-01-family-search": "Round 2 flexible-date search for four. See docs/round-2-flexible-flight-audit-2026-12-01.md for source queries and outcomes."
       }
     },
     {
@@ -756,12 +719,32 @@
       },
       "claimType": "firsthand",
       "firsthand": true
+    },
+    {
+      "id": "palermo-airport-overnight",
+      "category": "logistics",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "proxy",
+      "value": {
+        "sleepsNeeded": 4,
+        "hotelQuoteVerified": false,
+        "shuttleListed": true
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-04-01",
+      "sourceRefs": [
+        "cinisi-magaggiari-shuttle"
+      ],
+      "sourceLocators": {
+        "cinisi-magaggiari-shuttle": "Hotel lists a paid airport shuttle. Confirm family room and transfer for June 11–12. The budget is an allowance."
+      }
     }
   ],
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "The reconciled upper band exceeds $15,000. Full family fares, rooms and rental are still open.",
+      "rationale": "The reconciled family cash band exceeds the $15,000 preferred maximum in the upper case. Airfare is dated, and lodging, bags and rental still need quotes.",
       "evidence": [
         "budget-band"
       ],
@@ -785,7 +768,7 @@
     },
     "swim": {
       "score": 4,
-      "rationale": "Eight Sicily nights include an optional Ortigia dip, San Lorenzo, a Naxos pool if booked, Isola Bella and a final swim or Etna retry. The late stretch supplies repeated usable swim opportunities.",
+      "rationale": "Eastern Sicily offers Ortigia sea access, San Lorenzo, Giardini Naxos beach or pool, and Isola Bella across the 7 nights on the east coast.",
       "evidence": [
         "swim-conditions"
       ],
@@ -793,15 +776,15 @@
     },
     "variety": {
       "score": 5,
-      "rationale": "Venice canals, Baroque and ancient towns, Sicily swimming and an optional Etna day are all scheduled.",
+      "rationale": "Ortigia, Neapolis and Noto, Sicily beaches and optional Etna, then two full Venice canal days.",
       "evidence": [
         "itinerary-structure"
       ],
-      "confidence": "medium"
+      "confidence": "high"
     },
     "ease": {
-      "score": 3,
-      "rationale": "Three bases and two moves. There is one standalone Venice–Catania flight and one stop in each direction.",
+      "score": 2,
+      "rationale": "The evening arrival adds a night at a hotel near Palermo Airport. Cross-island drives take about 3h15 to Ortigia and 3½–4 hours back to PMO from Naxos. The regional ticket is separate.",
       "evidence": [
         "operational-load"
       ],
@@ -809,17 +792,19 @@
     },
     "food": {
       "score": 5,
-      "rationale": "Venice, Ortigia and Naxos all have sourced classic pizza and grocery access.",
+      "rationale": "Plain pizza and grocery options in the three main stays. Choose a hotel near Palermo Airport that can arrange a simple dinner after the evening arrival.",
       "evidence": [
-        "family-food-coverage"
+        "family-food-coverage",
+        "palermo-airport-overnight"
       ],
       "confidence": "medium"
     },
     "risk": {
       "score": 3,
-      "rationale": "One stop each way, a usable Venice arrival, and the whole of June 23 in reserve outweigh the cheaper two-stop listings. The return is late but avoids an early drive to Catania. Check Etna ash and rental return timing.",
+      "rationale": "Both Sicily flights use Palermo, and Venice is three nights before a one-stop homeward flight. Ash can still affect roads and hiking access. Regional ticket changes and late disruption remain possible.",
       "evidence": [
-        "route-readiness"
+        "route-readiness",
+        "etna-travel-disruption"
       ],
       "confidence": "medium"
     },
@@ -829,7 +814,7 @@
       "evidence": [
         "trip-window"
       ],
-      "confidence": "medium"
+      "confidence": "high"
     },
     "novelty": {
       "score": 5,
@@ -841,21 +826,21 @@
     },
     "pto": {
       "score": 3,
-      "rationale": "Eight weekdays of PTO assuming the observed Juneteenth holiday.",
+      "rationale": "Eight weekdays including both travel days and assuming the observed Juneteenth holiday.",
       "evidence": [
         "trip-window"
       ],
-      "confidence": "medium"
+      "confidence": "high"
     }
   },
   "metrics": {
-    "airHours": 23.5,
-    "groundHours": 13,
-    "airElapsedHours": 29.316666666666666,
-    "connectionHours": 5.816666666666666,
+    "airHours": 22.75,
+    "groundHours": 20,
+    "airElapsedHours": 29.833333333333332,
+    "connectionHours": 7.083333333333333,
     "timeZones": 6,
-    "baseMoves": 2,
-    "longestTransferHours": 6,
+    "baseMoves": 3,
+    "longestTransferHours": 4,
     "highOutputDayStreak": 2,
     "fallbackDays": 2,
     "childActivityFit": {
@@ -863,10 +848,10 @@
       "age8": "fits"
     },
     "lodgingComfort": {
-      "airConditioning": "Required in all three bases. Cà Luisa lists AC; Sicily units need confirmation.",
+      "airConditioning": "Prefer AC at all four stops. Cà Luisa lists AC. Confirm the Sicily rooms.",
       "kitchen": "Preferred in both Sicily bases. Confirm the apartments before booking.",
       "laundry": "Preferred at one Sicily base; availability unknown.",
-      "realBeds": "Four bed spaces required. Cà Luisa documents one double and two singles; Sicily layouts are unknown."
+      "realBeds": "Check four bed spaces at all four stops. Cà Luisa lists a double and two singles."
     },
     "waterSafety": "Prefer calm, staffed swim spots. Bring water shoes for pebbles. Naxos pool is the controlled fallback; no canal swimming.",
     "crowdingPressure": "Start early in Rialto, San Marco and Taormina. Keep midday breaks in all three bases.",
@@ -876,6 +861,14 @@
       "age8": "Short walks, pool or beach breaks and plain-food options in every base."
     }
   },
-  "evidenceBasis": "Exact-date family component snapshots, official Venice visitor terms and inherited Sicily natural-condition and route evidence. Final international checkout, supplier rates and 2027 operating conditions require verification.",
-  "overallConfidence": "low"
+  "evidenceBasis": "Exact June 2027 dates and four-seat fare listings alongside sourced local transport and historical climate/disruption evidence. Direct airline checkout, supplier quotes and local access remain open.",
+  "overallConfidence": "low",
+  "flightAudit": {
+    "reviewedAt": "2026-12-01",
+    "expiresAt": "2026-12-31",
+    "status": "confirmed",
+    "headline": "Start in Sicily and fly home from Venice",
+    "record": "travel-tuesday-airfare-2026-12-01",
+    "ticketed": false
+  }
 }

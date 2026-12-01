@@ -99,20 +99,40 @@ test('Sicily preserves the historical checkout and displays both Palermo fares',
   assert.match(calendar,/LHR → PMO 6:40 PM/);
 });
 
-test('Malta comes before Sicily with recovery time before the flight home',()=>{
+test('Sicily comes before Malta with two recovery days after the flight home',()=>{
   const slug='sicily-malta';
   const trip=read(`src/_data/${slug}/main.json`);
   const {tripWindows}=read('src/_data/decisionProfile.json');
-  assert.deepEqual(tripWindows[slug],['2027-06-09','2027-06-22']);
+  assert.deepEqual(tripWindows[slug],['2027-06-08','2027-06-21']);
   const sleeps=trip.itinerary.days.flatMap(day=>day.facts.filter(fact=>fact.label==='Sleep').map(fact=>fact.valueHtml));
-  assert.deepEqual(sleeps.slice(0,3),[1,2,3].map(n=>`Valletta / Sliema · night ${n} of 3`));
+  assert.deepEqual(sleeps.slice(-3),[1,2,3].map(n=>`Valletta / Sliema · night ${n} of 3`));
   assert.equal(sleeps.length,12);
-  assert.match(sleeps.at(-1),/Ortigia/);
+  assert.match(sleeps[0],/Cefalù/);
   const route=read(`src/_data/${slug}/evidence.json`).facts.find(fact=>fact.id==='route-readiness').value;
-  assert.equal(route.homeArrival,'2027-06-22T21:26:00-04:00');
-  assert.equal(route.listedFamilyFareUsd,5189);
-  assert.match(route.selectedFlightPlan[1],/June 13.*MLA.*CTA/);
+  assert.equal(route.homeArrival,'2027-06-21T21:26:00-04:00');
+  assert.equal(route.listedFamilyFareUsd,5307);
+  assert.match(route.selectedFlightPlan[1],/June 18.*CTA.*MLA/);
   const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
-  assert.equal($('#family-case-heading').text(),'Start in Malta and fly home from Sicily');
-  assert.match($('#family-case').text(),/three car-free nights in Malta.*nine nights in Sicily/i);
+  assert.equal($('#family-case-heading').text(),'Start in Sicily and fly home from Malta');
+  assert.match($('#family-case').text(),/nine nights across.*three car-free Malta nights/i);
+  assert.match($('#calendar').text(),/CTA 3:10 PM → MLA 4:00 PM/);
+  assert.equal($('#kids-favorites a').first().attr('href'),'#day11');
+  assert.match($('#day11').text(),/Blue Lagoon or Comino/);
+});
+
+test('Venice and Sicily uses Palermo for both Sicily flights and ends in Venice',()=>{
+  const slug='venice-sicily';
+  const trip=read(`src/_data/${slug}/main.json`);
+  const sleeps=trip.itinerary.days.flatMap(day=>day.facts.filter(fact=>fact.label==='Sleep').map(fact=>fact.valueHtml));
+  assert.equal(sleeps.length,11);
+  assert.match(sleeps[0],/Palermo Airport/);
+  assert.deepEqual(sleeps.slice(-3),[1,2,3].map(n=>`Venice · night ${n} of 3`));
+  const route=read(`src/_data/${slug}/evidence.json`).facts.find(fact=>fact.id==='route-readiness').value;
+  assert.equal(route.homeArrival,'2027-06-22T19:25:00-04:00');
+  assert.equal(route.protectionVerified,false);
+  assert.match(route.selectedFlightPlan[1],/June 19.*PMO.*VCE/);
+  assert.doesNotMatch(route.selectedFlightPlan.join(' '),/CTA/);
+  const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
+  assert.match($('#air-travel').text(),/5h05.*2h.*\$6,464/s);
+  assert.equal($('#map [data-region="palermo"]').length,1);
 });

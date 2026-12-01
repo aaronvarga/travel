@@ -26,7 +26,7 @@ test('Round 1 uses the full trip card markup and canonical order', () => {
 });
 
 test('Round 2 contains the three family picks and Round 3 has no selections', () => {
-  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily', 'venice-sicily', 'sicily-malta']);
+  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily', 'sicily-malta', 'venice-sicily']);
   assert.equal($('#round-3 .sl-card').length, 0);
   assert.match($('#round-3').text(), /No trips selected/);
   assert.deepEqual($('.trip-switcher a').map((_, el) => $(el).attr('href')).get(),

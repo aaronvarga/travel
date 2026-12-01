@@ -1,12 +1,39 @@
 {
   "schemaVersion": 1,
   "slug": "sicily-malta",
-  "canonicalId": "canonical",
+  "canonicalId": "catania-malta-jun8-21",
   "variants": [
+    {
+      "id": "catania-malta-jun8-21",
+      "label": "Cefalù · 3 nights + Taormina coast · 3 nights + Ortigia · 3 nights + Valletta or Sliema · 3 nights · June 8–21",
+      "canonical": true,
+      "status": "documented-needs-live-quotes",
+      "nights": 12,
+      "ptoDays": 9,
+      "budget": {
+        "lowUsd": 12906,
+        "highUsd": 17900,
+        "distribution": "planning-band"
+      },
+      "removedExperiences": [],
+      "notes": "Nine nights in Sicily, then three in Malta. Home June 21 with two days in reserve. Confirm the combined Delta ticket directly and price the regional bags and seats. Return the Catania rental before the Malta flight. The three-night Malta stay and two days at home in reserve give time to recover from disruption. Etna ash has also disrupted flights at Malta Airport. Check Delta and airport notices on June 20.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "internal-itinerary",
+        "sm-delta-catania-malta-2026-12-01",
+        "sm-catania-malta-ryanair-2026-12-01"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
+        "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
+        "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+      }
+    },
     {
       "id": "canonical",
       "label": "Malta 3 + Sicily 9 · June 9–22",
-      "canonical": true,
+      "canonical": false,
       "status": "documented",
       "nights": 12,
       "ptoDays": 9,
@@ -18,7 +45,7 @@
         "chanceUnderPreferredMax": null
       },
       "removedExperiences": [],
-      "notes": "Start with three Malta nights, then three each in Cefalù, Taormina and Ortigia. June 22 Catania–JFK–Pittsburgh return leaves June 23 in reserve.",
+      "notes": "Start with three Malta nights, then three each in Cefalù, Taormina and Ortigia. June 22 Catania–JFK–Pittsburgh return leaves June 23 in reserve. Historical plan retained from the prior decision.",
       "confidence": "medium",
       "claimType": "derived",
       "sourceRefs": [
@@ -29,6 +56,6 @@
       }
     }
   ],
-  "alternateStatus": "not-yet-evidence-backed",
-  "alternateNotes": "A shorter plan should be added only after route-specific savings and lost experiences are reconciled."
+  "alternateStatus": "not-needed",
+  "alternateNotes": "The former Malta-first plan is retained for comparison. The flight comparison includes the June 9–21 shorter plan and the Trapani/Palermo routing without Catania."
 }

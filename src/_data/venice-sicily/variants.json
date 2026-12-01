@@ -1,12 +1,41 @@
 {
   "schemaVersion": 1,
   "slug": "venice-sicily",
-  "canonicalId": "canonical",
+  "canonicalId": "palermo-venice-jun10-22",
   "variants": [
+    {
+      "id": "palermo-venice-jun10-22",
+      "label": "Hotel near Palermo Airport · 1 night + Ortigia · 4 nights + Giardini Naxos · 3 nights + Venice · 3 nights · June 10–22",
+      "canonical": true,
+      "status": "documented-needs-live-quotes",
+      "nights": 11,
+      "ptoDays": 8,
+      "budget": {
+        "lowUsd": 12570,
+        "highUsd": 16350,
+        "distribution": "planning-band"
+      },
+      "removedExperiences": [],
+      "notes": "Palermo on arrival and Venice on the return, with June 23 in reserve. Confirm the combined British Airways ticket directly and price regional bags and seats. Allow time for the daylight drive to Palermo, fuel, rental return and bag drop. The regional flight is three nights before the flight home and all scheduled flights avoid Catania. Keep June 23 free.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "internal-itinerary",
+        "vs-ba-palermo-venice-2026-12-01",
+        "vs-pmo-vce-wizz-2026-12-01",
+        "vs-pmo-vce-ryanair-2026-12-01"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
+        "vs-ba-palermo-venice-2026-12-01": "Dated four-passenger BA Basic $5,660 or Standard $6,620 in Google Flights booking options. One stop via Heathrow each way.",
+        "vs-pmo-vce-wizz-2026-12-01": "June 19 PMO–VCE shows 4:55 PM Wizz at $174 for four in the list only. Fare hidden at booking options.",
+        "vs-pmo-vce-ryanair-2026-12-01": "Ryanair direct search showed June 19 2:05–3:40 PM from €56.09 per traveler with the family selected. $244 for four was the search listing before fees."
+      }
+    },
     {
       "id": "canonical",
       "label": "Venice 3 + Ortigia 4 + Giardini Naxos 4 · June 10–22",
-      "canonical": true,
+      "canonical": false,
       "status": "documented-needs-live-quotes",
       "nights": 11,
       "ptoDays": 8,
@@ -16,7 +45,7 @@
         "distribution": "planning-band"
       },
       "removedExperiences": [],
-      "notes": "The exact combined international price and ticket protection need airline checkout. The observed return reaches Pittsburgh June 22, leaving June 23 free for recovery.",
+      "notes": "The exact combined international price and ticket protection need airline checkout. The observed return reaches Pittsburgh June 22, leaving June 23 free for recovery. Historical plan retained from the prior decision.",
       "confidence": "low",
       "claimType": "derived",
       "sourceRefs": [
@@ -29,6 +58,6 @@
       }
     }
   ],
-  "alternateStatus": "not-yet-evidence-backed",
-  "alternateNotes": "November 22 component searches did not establish a better complete 10-night fare. June 11 PIT–VCE was $2,773 with a 7h45 Heathrow stop or $2,801 with 3h20, June 12 arrival in either case. June 21 CTA–PIT was $2,918 via JFK versus $2,655 on June 22 at the same scheduled times. The Palermo return and all-in international checkout still require verification."
+  "alternateStatus": "not-needed",
+  "alternateNotes": "The former Venice-first plan is retained for comparison. The flight comparison lists cheaper routing via Catania, with luggage and stay quotes still open."
 }
