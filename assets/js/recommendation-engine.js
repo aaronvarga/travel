@@ -22,14 +22,22 @@
     return 'likely-over-preference';
   }
 
-  function readiness(trip) {
-    if (trip.excluded) return { id: 'family-excluded', label: 'Family-excluded reference', tone: 'muted', bookable: false };
+  function readiness(trip, asOf = new Date().toISOString().slice(0, 10)) {
+    if (trip.excluded) return { id: 'family-excluded', label: 'Reference', tone: 'muted', bookable: false, reason: 'Kept for comparison by family choice.' };
+    if (trip.bookingStatus === 'travel-booked') return { id: 'booked', label: 'Travel booked', tone: 'good', bookable: false, reason: 'Flights and core travel reservations are booked.' };
     const route = trip.routeReadiness || 'current-proxy';
-    if (route === 'confirmed') return { id: route, label: 'Route confirmed', tone: 'good', bookable: true };
-    if (route === 'reroute-required') return { id: route, label: 'Reroute required', tone: 'bad', bookable: false };
-    if (route === 'exact-2027-schedule-required') return { id: route, label: 'Exact 2027 schedule required', tone: 'warn', bookable: false };
-    if (route === 'unknown') return { id: route, label: 'Route evidence needed', tone: 'warn', bookable: false };
-    return { id: 'current-proxy', label: 'Not ready to book', tone: 'info', bookable: false };
+    const fact = trip.evidence?.facts?.find((item) => item.id === 'route-readiness');
+    const quote = fact?.value;
+    if (route === 'reroute-required') return { id: route, label: 'Wait for a new route', tone: 'bad', bookable: false, reason: 'The current travel plan needs a different route.' };
+    if (route !== 'confirmed') return { id: route, label: 'Wait for route check', tone: 'warn', bookable: false, reason: 'Confirm the exact flights and any connection that needs one ticket.' };
+    if (!fact?.expiresAt || fact.expiresAt < asOf) return { id: route, label: 'Wait for an update', tone: 'warn', bookable: false, reason: 'The route evidence needs a fresh check.' };
+    if (fact.verifiedAt === asOf && quote?.singleAirlineCheckoutVerified === true && quote.protectionVerified === true) {
+      return { id: route, label: 'Ready to book flights', tone: 'good', bookable: true, reason: 'Checked today in airline checkout with the connections protected.' };
+    }
+    if (!quote?.exact2027FlightsVerified && !quote?.exactTripQuoteObserved && !quote?.confirmed2027) {
+      return { id: route, label: 'Wait for route check', tone: 'warn', bookable: false, reason: 'Check the exact dates and the full flight itinerary.' };
+    }
+    return { id: route, label: 'Reprice flights', tone: 'info', bookable: false, reason: 'A dated route was found. Check the airline total, bags, seats and ticket protection.' };
   }
 
   function evidenceConfidence(evidence) {

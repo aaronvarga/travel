@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "slug": "portugal-sicily",
-  "reviewedAt": "2026-11-07",
+  "reviewedAt": "2026-12-01",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "Full cash planning band $14,150–$17,150, with no miles redemption, scores 1/5 against the $12,000 target and $15,000 preferred maximum. Existing supplier observations have not been refreshed.",
+      "rationale": "The dated $5,858 flight listings support a $6,600–$8,000 planning allowance to cover fare changes, seats and bags. The full family planning band is $13,850–$16,850.",
       "confidence": "medium",
       "evidence": [
         "budget-band"
@@ -45,8 +45,8 @@
       ]
     },
     "ease": {
-      "score": 2,
-      "rationale": "Three bases, two moves, an internal flight, and airport transfers create high deterministic load (2/5); schedule and ticket-protection uncertainty is scored only under Risk.",
+      "score": 3,
+      "rationale": "Three bases, one Sicily rental, and one nonstop flight with its own travel day. The late Palermo arrival needs prearranged ground transport.",
       "confidence": "high",
       "evidence": [
         "operational-load"
@@ -62,8 +62,8 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "The LIS-PMO hinge is no longer day-mismatched: Monday one-stop single tickets (Vueling via BCN, TAP+ITA via FCO) are sold in the current pattern, verified on Google Flights 2026-07-19. Residual exposure is the unpublished June 2027 schedule and the separate-ticket hinge, so 3/5 rather than higher.",
-      "confidence": "high",
+      "rationale": "A nonstop replaces the internal connection. The June 22 return leaves June 23 for recovery. Etna and the late Palermo ground handoff remain risks.",
+      "confidence": "medium",
       "evidence": [
         "route-readiness"
       ]
@@ -85,8 +85,8 @@
       ]
     },
     "pto": {
-      "score": 3,
-      "rationale": "8 PTO days derives a 3/5 slider score and has zero default weight.",
+      "score": 2,
+      "rationale": "Nine PTO days including the afternoon June 9 departure, with Juneteenth observed.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -105,14 +105,14 @@
         "google-flights-2026-11-03-family-audit"
       ],
       "value": {
-        "lowUsd": 14150,
+        "lowUsd": 13850,
         "expectedUsd": null,
-        "highUsd": 17150,
+        "highUsd": 16850,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000,
         "distribution": "planning-band",
         "lineItemCount": 7,
-        "arithmetic": "Full cash total $14,150–$17,150; no miles credit. Itemized source: portugal-sicily/main.json #totals.",
+        "arithmetic": "$13,850–$16,850 full cash planning band. Uses $6,600–$8,000 flight allowance plus ground, lodging, activity and contingency lines from #totals.",
         "paymentBasis": "cash"
       },
       "verifiedAt": "2026-11-03",
@@ -133,10 +133,10 @@
         "decision-profile"
       ],
       "value": {
-        "depart": "2027-06-08",
-        "return": "2027-06-21",
+        "depart": "2027-06-09",
+        "return": "2027-06-22",
         "hotelNights": 12,
-        "ptoDays": 8
+        "ptoDays": 9
       },
       "verifiedAt": "2026-07-09",
       "expiresAt": null,
@@ -252,14 +252,14 @@
         "easyjet-lis-pmo"
       ],
       "value": {
-        "easeScore": 2,
-        "maxConnections": 2,
+        "easeScore": 3,
+        "maxConnections": 1,
         "singleTicket": false,
-        "airHours": 23,
+        "airHours": 31.4,
         "groundHours": 4.8,
         "baseMoves": 2,
         "longestTransferHours": 7,
-        "criticalTransfer": "Cascais → LIS → PMO → Cefalù on a separate easyJet ticket"
+        "criticalTransfer": "June 15 nonstop Lisbon–Palermo and prearranged onward transport"
       },
       "verifiedAt": "2026-07-09",
       "expiresAt": "2027-02-01",
@@ -302,40 +302,33 @@
       "id": "route-readiness",
       "category": "route",
       "proxyStatus": "confirmed",
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
-        "easyjet-lis-pmo",
-        "internal-itinerary",
-        "state-travel",
-        "cdc-travel",
-        "google-flights-2027-audit",
-        "google-flights-2027-current-audit",
-        "google-flights-2026-11-03-family-audit"
+        "google-flights-2026-12-01-family-search"
       ],
       "value": {
         "status": "confirmed",
         "singleTicket": false,
-        "maxConnections": 2,
-        "route": "LIS → PMO on a separate ticket",
-        "dateWindow": "2027-06-14",
-        "currentOperatorPattern": "Tuesday/Friday in the checked August 2026 timetable",
-        "requiredWeekday": "Monday",
-        "currentFlightAudit": "PIT–LIS June 8 / CTA–PIT June 21, 2027: $5,151 for the family (CTA 1:35 PM via EWR, home 11:19 PM). Monday LIS–PMO has no nonstop: Vueling via Barcelona is $413, or $1,166 on TAP/ITA via Rome. The existing flight line still holds.",
+        "maxConnections": 1,
         "exact2027FlightsVerified": true,
-        "june2027Verified": true
+        "homeArrivalDate": "2027-06-22",
+        "homeArrival": "2027-06-22T21:26:00-04:00",
+        "listedFamilyFareUsd": 5858,
+        "quoteStage": "Three dated fare listings for four: American $2,648, easyJet $581 and Delta $2,629. Transfer, seat and baggage charges still need quotes.",
+        "protectionVerified": false,
+        "selectedFlightPlan": [
+          "June 9 · American PIT 5:11 PM → Philadelphia (2h31) → Lisbon 9:05 AM June 10.",
+          "June 15 · easyJet Lisbon 4:35 PM → Palermo 8:35 PM nonstop. Arrange evening rental pickup and late check-in, or use a prearranged transfer and collect the car the next day.",
+          "June 22 · Delta Catania 9:55 AM → JFK (5h10) → PIT 9:26 PM. June 23 is available if the return slips."
+        ],
+        "bookingGate": "Confirm the late Palermo rental pickup and Cefalù check-in, or price a direct transfer and a next-day rental."
       },
-      "verifiedAt": "2026-11-03",
-      "expiresAt": "2026-12-03",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceLocators": {
-        "easyjet-lis-pmo": "Official easyJet timetable checked 2026-07-10 shows no Monday service in the displayed August 2026 pattern and does not publish June 2027; this proves the current plan needs exact-date verification or a one-stop fallback",
-        "internal-itinerary": "#air-travel requires a Monday 2027-06-14 LIS–PMO handoff and explicitly treats it as the route hinge",
-        "state-travel": "Portugal Level 1 (issued 2025-12-23) and Italy Level 2 (issued 2025-05-23), both reviewed 2026-07-10; recheck before booking/departure",
-        "cdc-travel": "CDC Travelers' Health destination guidance for Portugal + Sicily; recheck before departure",
-        "google-flights-2027-audit": "Checked 2026-07-19 (Monday Aug 17 proxy): Monday LIS-PMO has NO nonstop and no easyJet at all; sold Monday single tickets are Vueling+Iberia via BCN (6h35, ~$248) and TAP+ITA via FCO (5h50-7h, ~$306). Tuesday easyJet nonstop confirmed selling ($307, 3h).",
-        "google-flights-2027-current-audit": "No Monday nonstop is offered. LIS–PMO sells June 14 from $290 with one stop in about 7h10; keep the transfer day clear and do not advertise the Tuesday easyJet nonstop for this itinerary.",
-        "google-flights-2026-11-03-family-audit": "PIT–LIS June 8 / CTA–PIT June 21, 2027: $5,151 for the family (CTA 1:35 PM via EWR, home 11:19 PM). Monday LIS–PMO has no nonstop: Vueling via Barcelona is $413, or $1,166 on TAP/ITA via Rome. The existing flight line still holds."
+        "google-flights-2026-12-01-family-search": "Three dated fare listings for four: American $2,648, easyJet $581 and Delta $2,629. Transfer, seat and baggage charges still need quotes. June 9 · American PIT 5:11 PM → Philadelphia (2h31) → Lisbon 9:05 AM June 10. June 15 · easyJet Lisbon 4:35 PM → Palermo 8:35 PM nonstop. Arrange evening rental pickup and late check-in, or use a prearranged transfer and collect the car the next day. June 22 · Delta Catania 9:55 AM → JFK (5h10) → PIT 9:26 PM. June 23 is available if the return slips."
       },
-      "claimType": "proxy"
+      "claimType": "observed"
     },
     {
       "id": "visited-overlap",
@@ -408,10 +401,258 @@
         "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania"
       },
       "claimType": "inference"
+    },
+    {
+      "id": "travel-tuesday-airfare-2026-12-01",
+      "category": "price",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "claimType": "observed",
+      "value": {
+        "stage": "Three dated fare listings for four: American $2,648, easyJet $581 and Delta $2,629. Transfer, seat and baggage charges still need quotes.",
+        "travelDates": [
+          "2027-06-09",
+          "2027-06-22"
+        ],
+        "pittsburghArrival": "2027-06-22T21:26:00-04:00",
+        "familyFareUsd": 5858,
+        "passengers": {
+          "adultFares": 3,
+          "childFares": 1
+        },
+        "summary": "The June 15 nonstop cuts a connection",
+        "options": [
+          "June 9 · American PIT 5:11 PM → Philadelphia (2h31) → Lisbon 9:05 AM June 10.",
+          "June 15 · easyJet Lisbon 4:35 PM → Palermo 8:35 PM nonstop. Arrange evening rental pickup and late check-in, or use a prearranged transfer and collect the car the next day.",
+          "June 22 · Delta Catania 9:55 AM → JFK (5h10) → PIT 9:26 PM. June 23 is available if the return slips."
+        ],
+        "searchUrls": {
+          "PIT-LIS-9": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+          "LIS-PMO-15": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
+          "CTA-PIT-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+        }
+      },
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Three dated fare listings for four: American $2,648, easyJet $581 and Delta $2,629. Transfer, seat and baggage charges still need quotes. June 9 · American PIT 5:11 PM → Philadelphia (2h31) → Lisbon 9:05 AM June 10. June 15 · easyJet Lisbon 4:35 PM → Palermo 8:35 PM nonstop. Arrange evening rental pickup and late check-in, or use a prearranged transfer and collect the car the next day. June 22 · Delta Catania 9:55 AM → JFK (5h10) → PIT 9:26 PM. June 23 is available if the return slips."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
+    },
+    {
+      "id": "flight-alternatives-2026-12-01",
+      "category": "route",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
+      },
+      "value": {
+        "headline": "Move the trip one day later to use a nonstop and preserve both stays",
+        "verdict": "The June 9–22 plan uses the nonstop with a prearranged late arrival. The June 8–21 via-Rome version remains the daylight-arrival fallback.",
+        "groups": {
+          "reverse": {
+            "detail": "Sicily first retains twelve nights for $6,242 before extras: Delta into Catania June 8 $3,364 (3h19 at JFK), Vueling Catania–Lisbon June 15 $464 (1h50 at Barcelona), then Delta home June 21 via Boston (5h05) $2,414, Pittsburgh 10:14 PM. It removes Catania from the flight-home day but adds a shorter Barcelona connection and a later Pittsburgh arrival.",
+            "links": [
+              {
+                "query": "PIT-CTA-8",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-LIS-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDQ1RBcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDTElTcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-CTA-8_LIS-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjFqBwgBEgNMSVNyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-PMO-8_LIS-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjFqBwgBEgNMSVNyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-CTA-8",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-PMO-8",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-LIS-15",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDUE1PcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-LIS-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDQ1RBcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDTElTcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "Lisbon–Catania can arrive at 8:15 PM with a 1h05 Barcelona connection, while the Palermo arrival at 3:25 PM has 2h20 in Rome. Palermo is nearer Cefalù. Palermo homebound was also checked, but the same-day options returned with two connections at substantially higher fares.",
+            "links": [
+              {
+                "query": "LIS-CTA-14",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDTElTcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-LIS-8_PMO-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-CTA-14",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDTElTcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "June 8–20 returned a $5,145 Air Canada outer fare after selecting the return. It arrives 10:38 PM via Montréal and Toronto and costs a Sicily night. June 9–22 preserves five Portugal and seven Sicily nights. American PIT–Lisbon $2,648 via Philadelphia (2h31), easyJet June 15 nonstop $581 and Delta June 22 $2,629 via JFK (5h10) total $5,858 before optional extras. Pittsburgh arrival June 22 is 9:26 PM. A later Palermo arrival at 8:35 PM needs a confirmed rental pickup and late check-in or a transfer.",
+            "links": [
+              {
+                "query": "PIT-LIS-8_CTA-PIT-20",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjBqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-9",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-15",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-LIS-8_CTA-PIT-20",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjBqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-9_CTA-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-8_CTA-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-9",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-15",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "Keep June 8–21 and shift the Sicily move to June 15 for the $581 nonstop. That retains twelve nights but swaps one Sicily night for Portugal. Delta Main Classic plus the nonstop is $6,943, versus $7,427 for the daytime connection.",
+            "links": [
+              {
+                "query": "PIT-LIS-8_CTA-PIT-21",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-15",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "LIS-PMO-14",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-15",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-8_CTA-PIT-21",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "metrics": {
-    "airHours": 23,
+    "airHours": 31.4,
     "groundHours": 4.8,
     "timeZones": 2,
     "baseMoves": 2,

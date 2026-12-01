@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "sicily-rome",
-  "reviewedAt": "2026-11-07",
+  "reviewedAt": "2026-12-01",
   "facts": [
     {
       "id": "climate-proxy",
@@ -278,28 +278,33 @@
       "id": "route-readiness",
       "category": "route",
       "value": {
-        "status": "current-proxy",
+        "status": "confirmed",
         "singleTicket": false,
         "maxConnections": 1,
-        "exact2027FlightsVerified": false,
-        "internationalQuote": "unknown",
-        "outbound": "PIT → CTA Jun 10",
-        "return": "FCO → PIT Jun 23",
-        "internal": "CTA → FCO Jun 19"
+        "exact2027FlightsVerified": true,
+        "homeArrivalDate": "2027-06-23",
+        "homeArrival": "2027-06-23T21:26:00-04:00",
+        "listedFamilyFareUsd": 6421,
+        "quoteStage": "Delta Main Classic at $6,202 through Google Flights booking options includes first checked bags and standard seats. Aeroitalia showed $219 before extras.",
+        "protectionVerified": false,
+        "selectedFlightPlan": [
+          "June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11.",
+          "June 19 | Aeroitalia CTA 11:40 AM → FCO 1:05 PM. The nonstop has its own travel day and four Rome nights before the flight home.",
+          "June 23 | Delta FCO 12:15 PM → JFK (2h59) → PIT 9:26 PM."
+        ],
+        "bookingGate": "The return from Rome avoids a same-day connection out of Sicily and leaves time to recover if the domestic flight moves. The noon departure avoids an early hotel checkout. Keep both JFK connections on the Delta ticket."
       },
       "sourceRefs": [
-        "internal-itinerary",
-        "sr-ryanair"
+        "google-flights-2026-12-01-family-search"
       ],
       "sourceLocators": {
-        "internal-itinerary": "Canonical international open-jaw and exact Jun 19 family flight have not been verified; Ryanair page advertises June 2027 monthly fares from €36.29, not the four-seat selected departure.",
-        "sr-ryanair": "Canonical international open-jaw and exact Jun 19 family flight have not been verified; Ryanair page advertises June 2027 monthly fares from €36.29, not the four-seat selected departure."
+        "google-flights-2026-12-01-family-search": "Delta Main Classic at $6,202 through Google Flights booking options includes first checked bags and standard seats. Aeroitalia showed $219 before extras. June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11. June 19 | Aeroitalia CTA 11:40 AM → FCO 1:05 PM. The nonstop has its own travel day and four Rome nights before the flight home. June 23 | Delta FCO 12:15 PM → JFK (2h59) → PIT 9:26 PM."
       },
-      "confidence": "low",
-      "proxyStatus": "current-proxy",
-      "claimType": "proxy",
-      "verifiedAt": "2026-11-07",
-      "expiresAt": "2026-12-07"
+      "confidence": "medium",
+      "proxyStatus": "confirmed",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
     },
     {
       "id": "visited-overlap",
@@ -372,6 +377,248 @@
       "claimType": "proxy",
       "verifiedAt": "2026-11-07",
       "expiresAt": "2026-12-07"
+    },
+    {
+      "id": "travel-tuesday-airfare-2026-12-01",
+      "category": "price",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "claimType": "observed",
+      "value": {
+        "stage": "Delta Main Classic at $6,202 through Google Flights booking options includes first checked bags and standard seats. Aeroitalia showed $219 before extras.",
+        "travelDates": [
+          "2027-06-10",
+          "2027-06-23"
+        ],
+        "pittsburghArrival": "2027-06-23T21:26:00-04:00",
+        "familyFareUsd": 6421,
+        "passengers": {
+          "adultFares": 3,
+          "childFares": 1
+        },
+        "summary": "Delta via JFK and a midday Sicily to Rome flight",
+        "options": [
+          "June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11.",
+          "June 19 | Aeroitalia CTA 11:40 AM → FCO 1:05 PM. The nonstop has its own travel day and four Rome nights before the flight home.",
+          "June 23 | Delta FCO 12:15 PM → JFK (2h59) → PIT 9:26 PM."
+        ],
+        "searchUrls": {
+          "PIT-CTA-10 / FCO-PIT-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD",
+          "CTA-FCO-19": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+        }
+      },
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Delta Main Classic at $6,202 through Google Flights booking options includes first checked bags and standard seats. Aeroitalia showed $219 before extras. June 10 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 11. June 19 | Aeroitalia CTA 11:40 AM → FCO 1:05 PM. The nonstop has its own travel day and four Rome nights before the flight home. June 23 | Delta FCO 12:15 PM → JFK (2h59) → PIT 9:26 PM."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
+    },
+    {
+      "id": "flight-alternatives-2026-12-01",
+      "category": "route",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
+      },
+      "value": {
+        "headline": "Finish in Rome for the simplest return",
+        "verdict": "The current Sicily-first plan earns its place. The June 22 Delta return is the strongest change if you want a full recovery day at home and can spare a Rome night.",
+        "groups": {
+          "reverse": {
+            "detail": "Rome first can be assembled for $5,714 before optional extras on June 10–23. British Airways to Rome $2,820 arrives at 4:00 PM via Heathrow (2h45), June 15 ITA Rome–Catania $253, then Delta home from Catania $2,641. Rome first gives four city nights, but adds Etna exposure to the return. Compare it with $5,461 before extras on the current route, using Delta Main Basic plus Aeroitalia.",
+            "links": [
+              {
+                "query": "PIT-FCO-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRkNPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-23",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-FCO-10_CTA-PIT-23",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkNPGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FCO-10_CTA-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkNPGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRkNPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-CTA-16",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDRkNPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FCO-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-23",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "A $4,240 Rome round trip reached a Condor booking option but uses two stops each way. Adding Rome–Catania June 11 at $252 and Catania–Rome June 21 at $245 brings the displayed basket to $4,737. A safe version needs a buffer between the separately booked inbound flights and possibly a date change. The two airport days and harder returns make this a budget alternative. Palermo-in was also checked.",
+            "links": [
+              {
+                "query": "PIT-FCO-10_FCO-PIT-23",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkNPGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-CTA-11",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDRkNPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FCO-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-PMO-10_FCO-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-FCO-10_FCO-PIT-23",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkNPGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAQ&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-PMO-10_FCO-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1PGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-CTA-11",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDRkNPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-FCO-19",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDUE1PcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FCO-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "June 10–22 Delta priced at $5,228 at return selection with 2h59 at JFK and Pittsburgh at 9:26 PM. June 23 reached Delta Main Basic booking options at $5,242 or Main Classic $6,202. The savings alone are small. June 22 buys a recovery day at the cost of one Rome night. On June 21 the 2h59 JFK return listed at $3,263 alone, making the 10-night basket $7,126 using separate directions; the cheaper multi-city headline did not establish the matching return.",
+            "links": [
+              {
+                "query": "PIT-CTA-10_FCO-PIT-22",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjJqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-CTA-10_FCO-PIT-23",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDRkNPcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-CTA-10_FCO-PIT-22",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjJqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-CTA-11_FCO-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-CTA-12_FCO-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEyagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FCO-18",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-CTA-10_FCO-PIT-23",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDRkNPcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "The June 19 Catania–Rome nonstop is the simplest transfer while keeping both regions. A Palermo departure needs cross-island positioning from the east. A Rome-only or Sicily-only trip removes that flight by giving up one of the two destinations.",
+            "links": [
+              {
+                "query": "CTA-FCO-19",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-FCO-19",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDUE1PcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "CTA-FCO-19",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-FCO-19",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDUE1PcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "axes": {
@@ -417,7 +664,7 @@
     },
     "ease": {
       "score": 3,
-      "rationale": "Three bases, one car, one inter-base drive and a separate domestic flight; no one-night stops.",
+      "rationale": "Three bases, one car and one standalone domestic nonstop. The flight to Rome has its own day.",
       "confidence": "medium",
       "evidence": [
         "operational-load"
@@ -432,9 +679,9 @@
       ]
     },
     "risk": {
-      "score": 3,
-      "rationale": "Exact protected international open-jaw ticket and four-person domestic inventory remain unverified; four Rome nights buffer the separate flight.",
-      "confidence": "low",
+      "score": 4,
+      "rationale": "The return from Rome avoids a same-day connection out of Sicily and leaves time to recover if the domestic flight moves. The noon departure avoids an early hotel checkout. Keep both JFK connections on the Delta ticket.",
+      "confidence": "medium",
       "evidence": [
         "route-readiness"
       ]

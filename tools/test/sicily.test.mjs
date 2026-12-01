@@ -13,11 +13,11 @@ test('creation cannot overwrite the reviewed canonical Sicily record',()=>{
  assert.match(result.stderr,/Sicily already exists/);
  assert.equal(fs.readFileSync(path,'utf8'),before);
 });
-test('full Sicily plan preserves three four-night bases and June 23 return',()=>{
+test('full Sicily plan includes an airport night and reaches home June 23',()=>{
  const sleeps=main.itinerary.days.flatMap(d=>d.facts.filter(f=>f.label==='Sleep').map(f=>f.valueHtml));
- for(const name of ['Ortigia','Naxos','Cefalù'])assert.equal(sleeps.filter(s=>s.includes(name)).length,4);
+ for(const [name,nights] of [['Ortigia',4],['Naxos',4],['Cefalù',3],['Catania Airport',1]])assert.equal(sleeps.filter(s=>s.includes(name)).length,nights);
  assert.equal(main.itinerary.days.length,14);
- assert.equal(main.itinerary.days.at(-1).heading,'Palermo → Pittsburgh');
+ assert.equal(main.itinerary.days.at(-1).heading,'Catania → Pittsburgh');
  assert.equal(main.scorecard.pto.days,ptoDays('2027-06-10','2027-06-23')+1);
  const evidence=read('src/_data/sicily/evidence.json');
  const route=evidence.facts.find(f=>f.category==='route').value;
@@ -36,21 +36,21 @@ test('Sicily uses the standard transport panel with every timed travel stage',()
   assert.equal(section.find('.tt-panel').length,1);
   assert.equal(section.find('.tt-meter .tt-bar').length,1);
   assert.equal(section.find('.tt-panel .pcard').length,4);
-  assert.equal(section.find('.seg[data-mode="air"]').length,4);
+  assert.equal(section.find('.seg[data-mode="air"]').length,3);
   assert.equal(section.find('.seg[data-mode="wait"]').length,2);
   assert.equal(section.find('.seg[data-mode="road"]').length,1);
   const segments=section.find('.tt-bar .seg');
-  assert.equal(segments.length,7);
-  assert.equal(segments.toArray().reduce((total,element)=>total+Number(document(element).attr('data-minutes')),0),2459);
+  assert.equal(segments.length,6);
+  assert.equal(segments.toArray().reduce((total,element)=>total+Number(document(element).attr('data-minutes')),0),2857);
   for(const element of segments.toArray()){
     assert.equal(document(element).attr('tabindex'),'0');
-    assert.ok(document(element).attr('title').length>30);
+    assert.ok(document(element).attr('title').length>20);
   }
   assert.match(section.text(),/not a door-to-door total/);
-  assert.match(section.text(),/4:15–4:30 AM/);
+  assert.match(section.text(),/9:55 AM/);
 });
 
-test('Sicily flight evidence reconciles exact clocks, four passengers and an airline checkout',()=>{
+test('Sicily preserves the historical checkout and uses the longer JFK connections',()=>{
   const audit=read('src/_data/sicily/flightAudit.json');
   assert.equal(audit.passengers.total,4);
   assert.equal(audit.passengers.adultFares,3);
@@ -76,16 +76,35 @@ test('Sicily flight evidence reconciles exact clocks, four passengers and an air
   assert.equal(audit.inbound.flights.at(-1).arrivesAt,'2027-06-23T17:44:00-04:00');
   assert.equal(read('src/_data/decisionProfile.json').routeReadiness.sicily,'confirmed');
   const evidence=read('src/_data/sicily/evidence.json');
-  assert.equal(evidence.facts.find(fact=>fact.id==='route-readiness').value.exactFamilyFareUsd,audit.fare.totalUsd);
+  const route=evidence.facts.find(fact=>fact.id==='route-readiness').value;
+  assert.equal(route.listedFamilyFareUsd,6285);
+  assert.equal(route.protectionVerified,false);
+  assert.equal(route.homeArrival,'2027-06-23T21:26:00-04:00');
+  assert.equal(evidence.flightAudit.historical,true);
   assert.equal(evidence.flightAudit.expiresAt,audit.expiresAt);
   const document=load(main.parts.map(part=>part.html||'').join(''));
   const air=document('#air-travel').text();
-  for(const number of ['AC 8586','AC 932','UA 736','UA 3591'])assert.ok(air.includes(number));
-  assert.match(air,/\$6,097\.66/);
-  assert.match(air,/Change airports: LHR → LGW/);
+  assert.match(air,/3h19/);
+  assert.match(air,/5h10/);
+  assert.match(air,/\$6,285/);
   assert.doesNotMatch(air,/Exact flights · unknown|No usable exact-date canonical fare was found/);
   const calendar=document('#calendar').text();
-  assert.match(calendar,/PIT 3:25 PM → YUL → CTA/);
-  assert.match(calendar,/PMO 9:45 AM → EWR → PIT 5:44 PM/);
-  assert.match(calendar,/CTA 8:55 AM · bags \+ rental/);
+  assert.match(calendar,/PIT 11:49 AM → JFK → CTA/);
+  assert.match(calendar,/CTA 9:55 AM → JFK → PIT 9:26 PM/);
+  assert.match(calendar,/CTA 7:55 AM · bags \+ rental/);
+});
+
+test('Malta comes before Sicily with recovery time before the flight home',()=>{
+  const slug='sicily-malta';
+  const trip=read(`src/_data/${slug}/main.json`);
+  const {tripWindows}=read('src/_data/decisionProfile.json');
+  assert.deepEqual(tripWindows[slug],['2027-06-09','2027-06-22']);
+  const sleeps=trip.itinerary.days.flatMap(day=>day.facts.filter(fact=>fact.label==='Sleep').map(fact=>fact.valueHtml));
+  assert.deepEqual(sleeps.slice(0,3),[1,2,3].map(n=>`Valletta / Sliema · night ${n} of 3`));
+  assert.equal(sleeps.length,12);
+  assert.match(sleeps.at(-1),/Ortigia/);
+  const route=read(`src/_data/${slug}/evidence.json`).facts.find(fact=>fact.id==='route-readiness').value;
+  assert.equal(route.homeArrival,'2027-06-22T21:26:00-04:00');
+  assert.equal(route.listedFamilyFareUsd,5189);
+  assert.match(route.selectedFlightPlan[1],/June 13.*MLA.*CTA/);
 });

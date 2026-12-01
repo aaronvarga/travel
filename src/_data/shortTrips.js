@@ -51,6 +51,7 @@ module.exports = function () {
 
     const main = readJson(mainPath);
     const evidence = readJson(evidencePath);
+    const variants = readJson(path.join(base, 'variants.json'));
     const image = firstHeroImage(main.parts?.[0]?.html || '');
     if (!image) throw new Error(`${slug}: short-trip card needs a hero image`);
 
@@ -67,7 +68,7 @@ module.exports = function () {
       readiness: Engine.readiness({
         ...main.scorecard,
         routeReadiness: profile.routeReadiness[slug] || 'current-proxy',
-        completeness: { complete: 17, total: 17 },
+        bookingStatus: variants.bookingStatus,
         evidence,
       }),
       metrics: evidence.metrics,

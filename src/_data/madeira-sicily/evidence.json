@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "slug": "madeira-sicily",
-  "reviewedAt": "2026-11-07",
+  "reviewedAt": "2026-12-01",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "Full cash planning band $13,800–$16,850, with no miles redemption, scores 1/5 against the $12,000 target and $15,000 preferred maximum. Existing supplier observations have not been refreshed.",
+      "rationale": "The itemized family planning band is $14,800–$18,250. The high case crosses the $15,000 preference.",
       "confidence": "medium",
       "evidence": [
         "budget-band"
@@ -45,8 +45,8 @@
       ]
     },
     "ease": {
-      "score": 3,
-      "rationale": "Four lodging sleeps, three base moves and two cars remain a meaningful load, but the sold three-hour Lisbon–Palermo nonstop removes the former all-day connecting transfer; Ease is now 3/5.",
+      "score": 2,
+      "rationale": "Four lodging stops, two rental cars and two separate European flights. One stop into Funchal and the Palermo nonstop simplify individual journeys.",
       "confidence": "high",
       "evidence": [
         "operational-load"
@@ -62,8 +62,8 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "The exact June 15 easyJet Lisbon–Palermo nonstop is selling and same-day one-stop backups remain available. Madeira wind and separate tickets still require the Lisbon buffer, so Risk improves to 3/5 rather than higher.",
-      "confidence": "high",
+      "rationale": "Spend $1,436 above the American/Iberia outbound to remove one connection and arrive six hours earlier in Madeira. The cheaper two-stop option remains a budget fallback. Take the first chosen morning Funchal flight and use the Lisbon night to absorb weather disruption.",
+      "confidence": "medium",
       "evidence": [
         "route-readiness"
       ]
@@ -85,8 +85,8 @@
       ]
     },
     "pto": {
-      "score": 3,
-      "rationale": "Eight PTO days derive 3/5 under the slider rubric and have zero default weight.",
+      "score": 2,
+      "rationale": "The 2:25 PM Pittsburgh departure counts as a PTO day. Total nine with Juneteenth observed.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -105,15 +105,52 @@
         "google-flights-2026-11-03-family-audit"
       ],
       "value": {
-        "lowUsd": 13800,
+        "lowUsd": 14800,
         "expectedUsd": null,
-        "highUsd": 16850,
+        "highUsd": 18250,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000,
         "distribution": "planning-band",
         "lineItemCount": 7,
-        "arithmetic": "Full cash total $13,800–$16,850; no miles credit. Itemized source: madeira-sicily/main.json #totals.",
-        "paymentBasis": "cash"
+        "arithmetic": "$14,800–$18,250 family cash planning band from #totals.",
+        "paymentBasis": "cash",
+        "lineItems": [
+          {
+            "label": "Flights · PIT-FNC + FNC-LIS + LIS-PMO + CTA-PIT, family of 4",
+            "lowUsd": 8100,
+            "highUsd": 9100
+          },
+          {
+            "label": "Lodging · 12 nights, apartment-first (Funchal 5 + Lisbon 1 + Sicily 6)",
+            "lowUsd": 2350,
+            "highUsd": 3300
+          },
+          {
+            "label": "Food · groceries, casual lunches, simple dinners",
+            "lowUsd": 2100,
+            "highUsd": 2450
+          },
+          {
+            "label": "Rental cars ×2 · Madeira ~5 days + Sicily 6 days, automatic + full cover",
+            "lowUsd": 850,
+            "highUsd": 1200
+          },
+          {
+            "label": "Fuel, tolls, parking, Lisbon transfers",
+            "lowUsd": 450,
+            "highUsd": 600
+          },
+          {
+            "label": "Activities · trail fees, cable car + toboggans, pools, skywalk, La Rocca, theatre, optional Etna/boat",
+            "lowUsd": 600,
+            "highUsd": 1100
+          },
+          {
+            "label": "Travel insurance / passports buffer / misc.",
+            "lowUsd": 350,
+            "highUsd": 500
+          }
+        ]
       },
       "verifiedAt": "2026-11-03",
       "expiresAt": "2026-12-03",
@@ -136,7 +173,7 @@
         "depart": "2027-06-08",
         "return": "2027-06-21",
         "hotelNights": 12,
-        "ptoDays": 8
+        "ptoDays": 9
       },
       "verifiedAt": "2026-07-10",
       "expiresAt": null,
@@ -255,8 +292,8 @@
         "internal-itinerary"
       ],
       "value": {
-        "easeScore": 3,
-        "maxConnections": 3,
+        "easeScore": 2,
+        "maxConnections": 1,
         "singleTicket": false,
         "lodgingSleeps": 4,
         "baseMoves": 3,
@@ -318,36 +355,34 @@
       "id": "route-readiness",
       "category": "route",
       "proxyStatus": "confirmed",
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
-        "easyjet-lis-pmo",
-        "ana-madeira-wind-operations",
-        "internal-itinerary",
-        "google-flights-2027-audit",
-        "google-flights-2027-current-audit",
-        "google-flights-2026-11-03-family-audit"
+        "google-flights-2026-12-01-family-search"
       ],
       "value": {
         "status": "confirmed",
         "singleTicket": false,
-        "maxConnections": 3,
-        "criticalLeg": "exact June 15 easyJet LIS–PMO nonstop",
-        "june2027Verified": true,
-        "mandatoryBuffer": "Lisbon",
-        "currentFlightAudit": "PIT–FNC / CTA–PIT June 21, 2027: $5,160 for the family on United (CTA 1:35 PM via EWR, home 11:19 PM). FNC–LIS is $231; the Tuesday easyJet LIS–PMO nonstop is $431.",
-        "exact2027FlightsVerified": true
+        "maxConnections": 1,
+        "exact2027FlightsVerified": true,
+        "homeArrivalDate": "2027-06-21",
+        "homeArrival": "2027-06-21T21:26:00-04:00",
+        "listedFamilyFareUsd": 7563,
+        "quoteStage": "Four individually listed fares before bags and seats. United $4,116, easyJet $225 and $581, and Delta $2,641.",
+        "protectionVerified": false,
+        "selectedFlightPlan": [
+          "June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9.",
+          "June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Keep the Lisbon overnight.",
+          "June 15 | easyJet LIS 4:35 PM → PMO 8:35 PM nonstop. Arrange late check-in before leaving Lisbon.",
+          "June 21 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+        ],
+        "bookingGate": "Spend $1,436 above the American/Iberia outbound to remove one connection and arrive six hours earlier in Madeira. The cheaper two-stop option remains a budget fallback. Take the first chosen morning Funchal flight and use the Lisbon night to absorb weather disruption."
       },
-      "verifiedAt": "2026-11-03",
-      "expiresAt": "2026-12-03",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceLocators": {
-        "easyjet-lis-pmo": "Operator August 2026 timetable observed Tuesday/Friday service; exact June 2027 dates absent",
-        "ana-madeira-wind-operations": "Official historical example of wind disruption at Madeira Airport",
-        "internal-itinerary": "madeira-sicily/main.json air section calls LIS–PMO an easyJet monopoly and keeps a Lisbon buffer",
-        "google-flights-2027-audit": "Checked 2026-07-19: easyJet LIS-PMO nonstop confirmed selling on Tuesday ($307, 3h); Monday not served; same-day one-stop backups sold daily (Vueling via BCN, TAP+ITA via FCO), so a same-day recovery path exists. United EWR-FNC sold for exact 2027-06-08.",
-        "google-flights-2027-current-audit": "easyJet now sells the June 15 LIS–PMO nonstop in 3 hours from $77. Together with PIT–FNC $607, FNC–LIS $45 and CTA–PIT $695 one-way components, use a $5.9k–$6.8k family air band and keep the Lisbon wind buffer.",
-        "google-flights-2026-11-03-family-audit": "PIT–FNC / CTA–PIT June 21, 2027: $5,160 for the family on United (CTA 1:35 PM via EWR, home 11:19 PM). FNC–LIS is $231; the Tuesday easyJet LIS–PMO nonstop is $431."
+        "google-flights-2026-12-01-family-search": "Four individually listed fares before bags and seats. United $4,116, easyJet $225 and $581, and Delta $2,641. June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9. June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Keep the Lisbon overnight. June 15 | easyJet LIS 4:35 PM → PMO 8:35 PM nonstop. Arrange late check-in before leaving Lisbon. June 21 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
       },
-      "claimType": "proxy"
+      "claimType": "observed"
     },
     {
       "id": "visited-overlap",
@@ -421,6 +456,276 @@
         "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania"
       },
       "claimType": "inference"
+    },
+    {
+      "id": "travel-tuesday-airfare-2026-12-01",
+      "category": "price",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "claimType": "observed",
+      "value": {
+        "stage": "Four individually listed fares before bags and seats. United $4,116, easyJet $225 and $581, and Delta $2,641.",
+        "travelDates": [
+          "2027-06-08",
+          "2027-06-21"
+        ],
+        "pittsburghArrival": "2027-06-21T21:26:00-04:00",
+        "familyFareUsd": 7563,
+        "passengers": {
+          "adultFares": 3,
+          "childFares": 1
+        },
+        "summary": "One stop into Madeira and a buffered nonstop into Sicily",
+        "options": [
+          "June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9.",
+          "June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Keep the Lisbon overnight.",
+          "June 15 | easyJet LIS 4:35 PM → PMO 8:35 PM nonstop. Arrange late check-in before leaving Lisbon.",
+          "June 21 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+        ],
+        "searchUrls": {
+          "PIT-FNC-8": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
+          "FNC-LIS-14": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDRk5DcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+          "LIS-PMO-15": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
+          "CTA-PIT-21": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+        }
+      },
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Four individually listed fares before bags and seats. United $4,116, easyJet $225 and $581, and Delta $2,641. June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9. June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Keep the Lisbon overnight. June 15 | easyJet LIS 4:35 PM → PMO 8:35 PM nonstop. Arrange late check-in before leaving Lisbon. June 21 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
+    },
+    {
+      "id": "flight-alternatives-2026-12-01",
+      "category": "route",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
+      },
+      "value": {
+        "headline": "Zürich could remove the Lisbon hotel and a travel day",
+        "verdict": "The Zürich option is the strongest simplification. It keeps six Sicily nights and adds a full day in Madeira. Keep the Lisbon night if you want recovery time between separate tickets while the Zürich fare and protection are being checked.",
+        "groups": {
+          "reverse": {
+            "detail": "June 10–23 Sicily first totals $8,114 before extras: Delta inbound $3,644, Palermo–Lisbon June 16 via Barcelona $434, Lisbon–Funchal June 17 $207 and United home via Newark (4h) $3,829. This preserves twelve nights but adds a connection into Lisbon, and the scheduled Madeira departure is June 23.",
+            "links": [
+              {
+                "query": "PIT-CTA-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-LIS-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDUE1PcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PIT-23",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDRk5DcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-CTA-10_FNC-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGTkNyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-LIS-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDQ1RBcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-LIS-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDUE1PcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PIT-23",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDRk5DcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-CTA-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "Palermo-out and the Madeira–Catania open jaw did not produce a complete matching fare. Lisbon-in offers a gateway alternative, but would add a separately booked Lisbon–Madeira positioning leg. An overnight before that leg protects it and uses one Madeira night.",
+            "links": [
+              {
+                "query": "PIT-FNC-8_PMO-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_CTA-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-8_CTA-PIT-21",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-9",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-FNC-8_PMO-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-8_CTA-PIT-21",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-9",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_CTA-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "June 19 did not yield a usable fare. June 20 Delta home was $4,359 with 5h10 at JFK, bringing the 11-night basket to $9,281 with the same inbound and European hops. Keeping June 21 with the $2,680 American/Iberia one-way via JFK and Madrid is the lower-fare fallback. That changes one stop into two, stretches the outbound to 19h45 and saves $1,436 on the outbound.",
+            "links": [
+              {
+                "query": "PIT-FNC-8_CTA-PIT-19",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMTlqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_CTA-PIT-20",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjBqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-20",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-FNC-8_CTA-PIT-19",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMTlqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_CTA-PIT-20",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjBqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_CTA-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-19",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE5agcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-20",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "June 15 Edelweiss via Zürich lists $989, departing Funchal at 10:00 AM, connecting 2h55 and arriving Catania at 7:55 PM. Replacing the $806 Lisbon hops gives $7,746 for the selected flights before extras. Keep six nights in Sicily by using a sixth night in Madeira. The Catania pickup adds a longer drive to Cefalù; confirm late check-in and the single through-ticket.",
+            "links": [
+              {
+                "query": "FNC-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRk5DcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PMO-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRk5DcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "FNC-PMO-14",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDRk5DcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PMO-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRk5DcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRk5DcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-15",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "metrics": {

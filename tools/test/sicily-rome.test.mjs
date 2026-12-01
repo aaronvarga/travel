@@ -26,7 +26,7 @@ test('Sicily–Rome protects twelve hotel nights and the Pittsburgh commitment',
   assert.equal(main.itinerary.days[6].facts.some(f=>/holiday/i.test(f.valueHtml)),false);
   assert.equal(main.itinerary.days[8].eyebrow,'Fri · Jun 18');
   const evidence=require('../../src/_data/sicily-rome/evidence.json');
-  assert.equal(evidence.facts.find(f=>f.id==='route-readiness').value.exact2027FlightsVerified,false);
+  assert.equal(evidence.facts.find(f=>f.id==='route-readiness').value.exact2027FlightsVerified,true);
   assert.equal(evidence.facts.find(f=>f.id==='venice-tradeoff').value.totalBudget,'unknown');
   assert.equal(main.scorecard.budget.floorUsd,14000);
   assert.equal(main.scorecard.budget.ceilUsd,19400);

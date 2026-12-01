@@ -86,6 +86,7 @@ for (const slug of slugs) {
     totalBaked: sc.totalBaked,
     travelWindow: decisionProfile.tripWindows[slug],
     routeReadiness: decisionProfile.routeReadiness[slug] || 'current-proxy',
+    bookingStatus: variants?.bookingStatus || null,
     budgetStatus: budgetStatus(sc.budget, decisionProfile.budget),
     evidence: evidence ? {
       reviewedAt: evidence.reviewedAt,

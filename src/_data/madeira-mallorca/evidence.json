@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "madeira-mallorca",
-  "reviewedAt": "2026-11-07",
+  "reviewedAt": "2026-12-01",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
@@ -45,8 +45,8 @@
       ]
     },
     "ease": {
-      "score": 3,
-      "rationale": "Four lodging sleeps, three base moves, two rental cars, FNC–LIS plus LIS–PMI, and an insurance night create moderate logistics; the one-island Mallorca road portion is comparatively simple.",
+      "score": 2,
+      "rationale": "Four lodging stops, two rental cars and two separate European flights. The Lisbon buffer helps risk while adding a hotel move.",
       "confidence": "high",
       "evidence": [
         "operational-load"
@@ -62,8 +62,8 @@
     },
     "risk": {
       "score": 4,
-      "rationale": "United’s Tuesday EWR-FNC red-eye is sold for the exact 2027-06-08 date and LIS-PMI is a healthy multi-carrier corridor (TAP x2 daily + easyJet + Vueling), both verified on Google Flights 2026-07-19. Remaining exposure is Madeira wind and the still-unquoted protected homebound ticket, so 4/5.",
-      "confidence": "high",
+      "rationale": "The earlier Pittsburgh arrival costs $340 more for four and avoids a four-hour extension to the Newark wait. The Lisbon night separates the two European tickets. The June 19 return got more expensive after selection.",
+      "confidence": "medium",
       "evidence": [
         "route-readiness"
       ]
@@ -85,8 +85,8 @@
       ]
     },
     "pto": {
-      "score": 3,
-      "rationale": "Eight PTO days derive 3/5 under the slider rubric and have zero default weight.",
+      "score": 2,
+      "rationale": "The 2:25 PM Pittsburgh departure counts as a PTO day. Total nine with Juneteenth observed.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -136,7 +136,7 @@
         "depart": "2027-06-08",
         "return": "2027-06-21",
         "hotelNights": 12,
-        "ptoDays": 8
+        "ptoDays": 9
       },
       "verifiedAt": "2026-07-10",
       "expiresAt": null,
@@ -256,9 +256,8 @@
         "internal-itinerary"
       ],
       "value": {
-        "easeScore": 3,
-        "maxConnections": 2,
-        "singleTicketAssumption": true,
+        "easeScore": 2,
+        "maxConnections": 1,
         "lodgingSleeps": 4,
         "baseMoves": 3,
         "internalFlightSegments": 2,
@@ -315,42 +314,34 @@
       "id": "route-readiness",
       "category": "route",
       "proxyStatus": "confirmed",
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
-        "tap-lisbon-palma",
-        "ana-madeira-wind-operations",
-        "internal-itinerary",
-        "google-flights-2027-audit",
-        "google-flights-2027-current-audit",
-        "google-flights-2026-11-03-family-audit"
+        "google-flights-2026-12-01-family-search"
       ],
       "value": {
         "status": "confirmed",
-        "singleTicketAssumption": true,
-        "maxConnections": 2,
-        "criticalLegs": [
-          "PIT–FNC routing",
-          "FNC–LIS",
-          "LIS–PMI",
-          "PMI–PIT"
-        ],
-        "june2027Verified": true,
-        "mandatoryBuffer": "Lisbon",
         "singleTicket": false,
-        "currentFlightAudit": "PIT–FNC / PMI–PIT June 21, 2027: $4,921 for the family on United (PMI via EWR in 4h19, home 7:04 PM). FNC–LIS is $231 and the TAP LIS–PMI nonstop $587. The $6,700–$7,500 flight line still holds.",
-        "exact2027FlightsVerified": true
+        "maxConnections": 1,
+        "exact2027FlightsVerified": true,
+        "homeArrivalDate": "2027-06-21",
+        "homeArrival": "2027-06-21T19:04:00-04:00",
+        "listedFamilyFareUsd": 6230,
+        "quoteStage": "Selected United open-jaw result $5,680 before extras. Two separate easyJet fares add $550.",
+        "protectionVerified": false,
+        "selectedFlightPlan": [
+          "June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9.",
+          "June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Sleep in Lisbon to allow recovery time if Madeira winds delay the flight.",
+          "June 15 | easyJet LIS 6:05 PM → PMI 9:00 PM nonstop. Go straight to the Palma lodging and collect the car when needed.",
+          "June 21 | United PMI 10:00 AM → EWR (4h19) → PIT 7:04 PM."
+        ],
+        "bookingGate": "The earlier Pittsburgh arrival costs $340 more for four and avoids a four-hour extension to the Newark wait. The Lisbon night separates the two European tickets. The June 19 return got more expensive after selection."
       },
-      "verifiedAt": "2026-11-03",
-      "expiresAt": "2026-12-03",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceLocators": {
-        "tap-lisbon-palma": "TAP operator announcement confirms seasonal LIS–PMI route exists, not exact June 2027 days",
-        "ana-madeira-wind-operations": "Official ANA historical notice confirms strong winds can disrupt Madeira operations",
-        "internal-itinerary": "madeira-mallorca/main.json Air Travel and Plan Health-Check explicitly require exact 2027 operating days and protected quote",
-        "google-flights-2027-audit": "Checked 2026-07-19: United EWR-FNC nonstop is SOLD for the exact Tue 2027-06-08 ($1,139 one-way, 7:15 PM-7:05 AM) and PIT-FNC prices as one United ticket ($1,353, 9h40). LIS-PMI verified healthy: TAP x2 daily nonstop + easyJet + Vueling nonstops on the checked Tuesday.",
-        "google-flights-2027-current-audit": "Observed one-way components are PIT–FNC $607, FNC–LIS $45, LIS–PMI $88 and PMI–PIT $874 per traveler. Use a $6.7k–$7.5k family air band with seats and bags; the Lisbon buffer still protects the plan from Funchal wind.",
-        "google-flights-2026-11-03-family-audit": "PIT–FNC / PMI–PIT June 21, 2027: $4,921 for the family on United (PMI via EWR in 4h19, home 7:04 PM). FNC–LIS is $231 and the TAP LIS–PMI nonstop $587. The $6,700–$7,500 flight line still holds."
+        "google-flights-2026-12-01-family-search": "Selected United open-jaw result $5,680 before extras. Two separate easyJet fares add $550. June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9. June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Sleep in Lisbon to allow recovery time if Madeira winds delay the flight. June 15 | easyJet LIS 6:05 PM → PMI 9:00 PM nonstop. Go straight to the Palma lodging and collect the car when needed. June 21 | United PMI 10:00 AM → EWR (4h19) → PIT 7:04 PM."
       },
-      "claimType": "proxy"
+      "claimType": "observed"
     },
     {
       "id": "visited-overlap",
@@ -422,6 +413,280 @@
         "spain-fire-statistics": "MITECO comprehensive national fire database and June 1–October 15 summer reporting period"
       },
       "claimType": "inference"
+    },
+    {
+      "id": "travel-tuesday-airfare-2026-12-01",
+      "category": "price",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "claimType": "observed",
+      "value": {
+        "stage": "Selected United open-jaw result $5,680 before extras. Two separate easyJet fares add $550.",
+        "travelDates": [
+          "2027-06-08",
+          "2027-06-21"
+        ],
+        "pittsburghArrival": "2027-06-21T19:04:00-04:00",
+        "familyFareUsd": 6230,
+        "passengers": {
+          "adultFares": 3,
+          "childFares": 1
+        },
+        "summary": "Keep the Lisbon night and arrive home at 7:04 PM",
+        "options": [
+          "June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9.",
+          "June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Sleep in Lisbon to allow recovery time if Madeira winds delay the flight.",
+          "June 15 | easyJet LIS 6:05 PM → PMI 9:00 PM nonstop. Go straight to the Palma lodging and collect the car when needed.",
+          "June 21 | United PMI 10:00 AM → EWR (4h19) → PIT 7:04 PM."
+        ],
+        "searchUrls": {
+          "PIT-FNC-8 / PMI-PIT-21": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD",
+          "FNC-LIS-14": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDRk5DcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+          "LIS-PMI-15": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+        }
+      },
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Selected United open-jaw result $5,680 before extras. Two separate easyJet fares add $550. June 8 | United PIT 2:25 PM → EWR (3h16) → FNC 7:05 AM June 9. June 14 | easyJet FNC 9:35 AM → LIS 11:20 AM. Sleep in Lisbon to allow recovery time if Madeira winds delay the flight. June 15 | easyJet LIS 6:05 PM → PMI 9:00 PM nonstop. Go straight to the Palma lodging and collect the car when needed. June 21 | United PMI 10:00 AM → EWR (4h19) → PIT 7:04 PM."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
+    },
+    {
+      "id": "flight-alternatives-2026-12-01",
+      "category": "route",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
+      },
+      "value": {
+        "headline": "Zürich could replace the Lisbon overnight for $93 more in flight listings",
+        "verdict": "This is the strongest new simplification. Choose the June 15 single-ticket route if ticket protection and bags check out. Keep the Lisbon version if the family prefers a day to recover from a Madeira disruption.",
+        "groups": {
+          "reverse": {
+            "detail": "June 10–23 Palma first prices at $6,967 before extras in separate listings: BA to Palma $2,564 via Heathrow (3h50), daytime TAP to Lisbon June 16 $367, easyJet to Madeira June 17 $207, United home June 23 $3,829 via Newark (4h), Pittsburgh 5:44 PM. It still needs the Lisbon hotel and puts the wind-exposed Madeira airport on the final allowed return day.",
+            "links": [
+              {
+                "query": "PIT-PMI-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMI-LIS-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDUE1JcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PIT-23",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDRk5DcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-PMI-8_FNC-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDUE1JGh4SCjIwMjctMDYtMjFqBwgBEgNGTkNyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-PMI-8",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMI-LIS-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDUE1JcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDRk5DcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PIT-23",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDRk5DcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-PMI-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PMI-LIS-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDUE1JcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "Lisbon-in worked only as separate components in this pass. The June 9 Lisbon–Funchal nonstop showed from $157 and June 10 from $292 before extras. An arrival-day self-transfer would have to absorb bags and immigration plus an inbound delay. An overnight restores the protection at the cost of a Madeira night.",
+            "links": [
+              {
+                "query": "PIT-LIS-8_PMI-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-9",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-LIS-8_PMI-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-9",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-FNC-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDTElTcgcIARIDRk5DQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "The June 19 return rose from $4,800 to $6,124 after selection for the outer flights. June 21 displayed $5,340 with the long Newark wait or $5,680 for a 4h19 connection and 7:04 PM arrival. The June 20 Heathrow return alone was $3,562 with 2h45 at Heathrow. Paired with the United outbound and two Lisbon hops, the 11-night option comes to $8,228 before extras. June 22 did not produce a stronger complete fare.",
+            "links": [
+              {
+                "query": "PIT-FNC-8_PMI-PIT-19",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMTlqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_PMI-PIT-20",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjBqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_PMI-PIT-21",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PMI-PIT-20",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDUE1JcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_PMI-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjJqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-FNC-8_PMI-PIT-19",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMTlqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_PMI-PIT-20",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjBqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-9_PMI-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_PMI-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjJqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FNC-8_PMI-PIT-21",
+                "outcome": "Outbound or combined fare displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDRk5DGh4SCjIwMjctMDYtMjFqBwgBEgNQTUlyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PMI-PIT-20",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDUE1JcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "June 15 Edelweiss shows 10:00 AM from Funchal, 2h in Zürich, Palma 6:45 PM at $643 before extras. Replace the $550 Lisbon hops, use a sixth Madeira night, and retain six Mallorca nights. With the $5,680 outer fare the basket is $6,323. June 14 Iberia via Madrid at $1,128 is another connection on one day, at a larger premium. Confirm both sectors on one ticket and through-check the bags before switching.",
+            "links": [
+              {
+                "query": "FNC-PMI-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRk5DcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PMI-14",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDRk5DcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "FNC-PMI-14",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDRk5DcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PMI-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRk5DcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-PMI-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDRk5DcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FNC-LIS-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRk5DcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMI-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1JQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "metrics": {

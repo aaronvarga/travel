@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "venice-rome-sicily",
-  "reviewedAt": "2026-11-07",
+  "reviewedAt": "2026-12-01",
   "facts": [
     {
       "id": "climate-proxy",
@@ -117,8 +117,8 @@
       "id": "budget-band",
       "category": "budget",
       "value": {
-        "lowUsd": 14530,
-        "highUsd": 20580,
+        "lowUsd": 14200,
+        "highUsd": 20110,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000,
         "distribution": "planning-band",
@@ -126,7 +126,7 @@
         "exactFamilyQuote": false,
         "lineItems": [
           {
-            "label": "International open-jaw flights · PIT–VCE / CTA–PIT · unquoted allowance",
+            "label": "United Economy open jaw · bags and standard seats allowance",
             "lowUsd": 6800,
             "highUsd": 9000
           },
@@ -141,9 +141,9 @@
             "highUsd": 360
           },
           {
-            "label": "12 hotel nights · four bases, tax/cleaning reserve",
-            "lowUsd": 3100,
-            "highUsd": 4420
+            "label": "11 hotel nights · four bases, tax and cleaning reserve",
+            "lowUsd": 2870,
+            "highUsd": 4090
           },
           {
             "label": "Sicily automatic rental, coverage, fuel and parking",
@@ -152,8 +152,8 @@
           },
           {
             "label": "Food · family of four",
-            "lowUsd": 1400,
-            "highUsd": 1900
+            "lowUsd": 1300,
+            "highUsd": 1760
           },
           {
             "label": "Activities · Etna, Colosseum, boats and ruins",
@@ -171,7 +171,8 @@
             "highUsd": 1000
           }
         ],
-        "arithmetic": "$14,530–$20,580 cash; nine line items in #totals"
+        "arithmetic": "$14,200–$20,110 family cash planning band from #totals.",
+        "lineItemCount": 9
       },
       "sourceRefs": [
         "internal-itinerary",
@@ -196,9 +197,9 @@
       "category": "dates",
       "value": {
         "depart": "2027-06-10",
-        "return": "2027-06-23",
-        "hotelNights": 12,
-        "ptoDays": 9,
+        "return": "2027-06-22",
+        "hotelNights": 11,
+        "ptoDays": 8,
         "juneteenthObserved": "2027-06-18"
       },
       "sourceRefs": [
@@ -218,7 +219,7 @@
       "category": "itinerary",
       "value": {
         "score": 5,
-        "hotelNights": 12,
+        "hotelNights": 11,
         "bases": [
           "Venice 2",
           "Rome 2",
@@ -305,30 +306,34 @@
       "id": "route-readiness",
       "category": "route",
       "value": {
-        "status": "current-proxy",
+        "status": "confirmed",
         "singleTicket": false,
         "maxConnections": 1,
-        "exact2027FlightsVerified": false,
-        "internationalQuote": "unknown",
-        "outbound": "PIT → VCE Jun 10",
-        "return": "CTA → PIT Jun 23",
-        "internal": "VCE city → Rome by rail Jun 13; FCO → CTA Jun 15"
+        "exact2027FlightsVerified": true,
+        "homeArrivalDate": "2027-06-22",
+        "homeArrival": "2027-06-22T23:19:00-04:00",
+        "listedFamilyFareUsd": 6930,
+        "quoteStage": "United Economy showed $6,677 with first checked bags and standard seats in Google Flights booking options. ITA showed $253 before extras.",
+        "protectionVerified": false,
+        "selectedFlightPlan": [
+          "June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11.",
+          "June 13 | Take a direct Venice Santa Lucia–Rome train on its own day.",
+          "June 15 | ITA FCO 12:05 PM → CTA 1:25 PM. The midday nonstop leaves seven nights on Sicily before the return.",
+          "June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
+        ],
+        "bookingGate": "One fewer stop than the June 23 return and the full day on June 23 to recover. Keep two Venice nights, two Rome nights and four Ortigia nights. Take one night from Giardini Naxos."
       },
       "sourceRefs": [
-        "internal-itinerary",
-        "vrs-italo",
-        "vrs-ryanair"
+        "google-flights-2026-12-01-family-search"
       ],
       "sourceLocators": {
-        "internal-itinerary": "PIT → VCE Jun 10 / CTA → PIT Jun 23 open-jaw ticket and family occupancy unverified; target max one international connection",
-        "vrs-italo": "Venice–Rome official current route proxy; Jun 13 four-seat train unknown",
-        "vrs-ryanair": "FCO–CTA official current route proxy; Jun 15 four-seat flight unknown"
+        "google-flights-2026-12-01-family-search": "United Economy showed $6,677 with first checked bags and standard seats in Google Flights booking options. ITA showed $253 before extras. June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11. June 13 | Take a direct Venice Santa Lucia–Rome train on its own day. June 15 | ITA FCO 12:05 PM → CTA 1:25 PM. The midday nonstop leaves seven nights on Sicily before the return. June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
       },
-      "confidence": "low",
-      "proxyStatus": "current-proxy",
-      "claimType": "proxy",
-      "verifiedAt": "2026-11-07",
-      "expiresAt": "2026-12-07"
+      "confidence": "medium",
+      "proxyStatus": "confirmed",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
     },
     {
       "id": "visited-overlap",
@@ -393,12 +398,260 @@
       "verifiedAt": "2026-11-07",
       "expiresAt": "2026-12-07",
       "claimType": "proxy"
+    },
+    {
+      "id": "travel-tuesday-airfare-2026-12-01",
+      "category": "price",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "claimType": "observed",
+      "value": {
+        "stage": "United Economy showed $6,677 with first checked bags and standard seats in Google Flights booking options. ITA showed $253 before extras.",
+        "travelDates": [
+          "2027-06-10",
+          "2027-06-22"
+        ],
+        "pittsburghArrival": "2027-06-22T23:19:00-04:00",
+        "familyFareUsd": 6930,
+        "passengers": {
+          "adultFares": 3,
+          "childFares": 1
+        },
+        "summary": "Return June 22 with one stop and a full spare day",
+        "options": [
+          "June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11.",
+          "June 13 | Take a direct Venice Santa Lucia–Rome train on its own day.",
+          "June 15 | ITA FCO 12:05 PM → CTA 1:25 PM. The midday nonstop leaves seven nights on Sicily before the return.",
+          "June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
+        ],
+        "searchUrls": {
+          "PIT-VCE-10 / CTA-PIT-22": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD",
+          "FCO-CTA-15": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRkNPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+        }
+      },
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "United Economy showed $6,677 with first checked bags and standard seats in Google Flights booking options. ITA showed $253 before extras. June 10 | Air Canada PIT 3:25 PM → YUL (2h14) → VCE 9:10 AM June 11. June 13 | Take a direct Venice Santa Lucia–Rome train on its own day. June 15 | ITA FCO 12:05 PM → CTA 1:25 PM. The midday nonstop leaves seven nights on Sicily before the return. June 22 | United CTA 1:35 PM → EWR (3h35) → PIT 11:19 PM."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
+    },
+    {
+      "id": "flight-alternatives-2026-12-01",
+      "category": "route",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
+      },
+      "value": {
+        "headline": "A northern finish trades a higher fare for less return-day exposure",
+        "verdict": "June 22 via Newark is still the simpler selected fare. The reverse order keeps both cities and moves the return away from Sicily. Dropping Rome gives the largest reduction in transfers.",
+        "groups": {
+          "reverse": {
+            "detail": "June 10–22 Sicily → Rome → Venice keeps seven Sicily nights and two in each city. Independently priced Delta into Catania $3,644, ITA to Rome June 18 at 12:45 PM $245, then Delta Venice–PIT $2,653 via JFK (2h32) total $6,542 before extras, plus the direct Rome–Venice train. Pittsburgh arrival is 9:26 PM June 22.",
+            "links": [
+              {
+                "query": "PIT-CTA-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FCO-18",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "VCE-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-CTA-10_VCE-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjJqBwgBEgNWQ0VyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FCO-18",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "VCE-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDVkNFcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-CTA-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "A June 15 Rome–Palermo nonstop showed from $196 before extras. It changes the Sicilian ground route if keeping Ortigia and Naxos. Returning from Rome June 22 would require a second domestic flight and a buffer night near Rome.",
+            "links": [
+              {
+                "query": "FCO-PMO-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRkNPcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FCO-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDRkNPcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-VCE-10_PMO-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-PMO-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRkNPcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-10_FCO-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNGQ09yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FCO-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDRkNPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDRkNPcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "June 23 preserves the eighth Sicily night. The previously selected $5,721 Catania return switched to two connections in Canada, home 10:38 PM on the last allowed return day. Compare that with $5,717 before extras for the June 22 one-stop choice. June 21 can be built for $6,065 before extras with separate directions and the same ITA hop. This means ten nights and one fewer Sicily night. The June 22 basic basket is $5,970.",
+            "links": [
+              {
+                "query": "PIT-VCE-10_CTA-PIT-23",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-10_CTA-PIT-22",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-10_CTA-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-VCE-10_CTA-PIT-23",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-11_CTA-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-10_CTA-PIT-21",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-CTA-15",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDRkNPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-10_CTA-PIT-22",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-VCE-10",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "Venice + Sicily removes the rail move, one hotel stop and the short Rome stay. Sicily + Rome avoids the Venice move and puts the long-haul return at Rome with four nights after the island flight. Choose one of those trips if both cities are optional.",
+            "links": [
+              {
+                "query": "PIT-VCE-10_CTA-PIT-22",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "VCE-CTA-14",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-VCE-10_CTA-PIT-22",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDVkNFGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "VCE-CTA-14",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE0agcIARIDVkNFcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FCO-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDRkNPcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "Full cash $14,530–$20,580; high case above preference and exact international/room quotes unknown.",
+      "rationale": "The itemized family planning band is $14,200–$20,110. The high case crosses the $15,000 preference.",
       "confidence": "low",
       "evidence": [
         "budget-band"
@@ -438,7 +691,7 @@
     },
     "ease": {
       "score": 2,
-      "rationale": "Four bases, one intercity rail move, one domestic flight and one Sicily drive; no one-night stops.",
+      "rationale": "Four bases, an intercity train, a domestic flight and a Sicily rental create more movement even with the simpler Newark return.",
       "confidence": "medium",
       "evidence": [
         "operational-load"
@@ -454,15 +707,15 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "Exact international and internal four-seat inventory unverified; Sicily’s eight nights buffer the separate domestic flight, but CTA ash remains a return-airport risk.",
-      "confidence": "low",
+      "rationale": "One fewer stop than the June 23 return and the full day on June 23 to recover. Keep two Venice nights, two Rome nights and four Ortigia nights. Take one night from Giardini Naxos.",
+      "confidence": "medium",
       "evidence": [
         "route-readiness"
       ]
     },
     "nights": {
-      "score": 5,
-      "rationale": "12 hotel nights derive 5/5.",
+      "score": 4,
+      "rationale": "Eleven hotel nights including seven in Sicily score 4/5.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -477,8 +730,8 @@
       ]
     },
     "pto": {
-      "score": 2,
-      "rationale": "Nine conservative PTO days include departure, with observed Juneteenth excluded; zero default weight.",
+      "score": 3,
+      "rationale": "Eight PTO days with the June 22 return and Juneteenth observed.",
       "confidence": "high",
       "evidence": [
         "trip-window"

@@ -8,15 +8,15 @@ const require=createRequire(import.meta.url);
 const nunjucks=require('nunjucks');
 const {formatDisplayDates}=require('../lib/display-date.cjs');
 
-test('readiness renders the route and wildfire facts rather than the first fact',()=>{
+test('readiness renders the flight booking status and wildfire fact',()=>{
  const trip=require('../../src/_data/trips.js')().find(t=>t.slug==='sicily');
  const env=new nunjucks.Environment(new nunjucks.FileSystemLoader('src/_includes'));
  env.addFilter('displayDate',formatDisplayDates);
  env.addFilter('moneyK',v=>'$'+v/1000+'k');
  const $=load(env.render('itinerary/readiness.njk',{trip,verificationLog:{events:[]}}));
  const route=$('.evidence-summary-grid article').eq(1);
- assert.equal(route.find('strong').text(),'Confirmed');
- assert.match(route.text(),/High confidence/);
+ assert.equal(route.find('strong').text(),trip.readiness.label);
+ assert.equal(route.find('p').text(),trip.readiness.reason);
  const fire=$('.evidence-summary-grid article').last().text();
  assert.match(fire,/Moderate/);assert.match(fire,/5–10%/);
 });

@@ -31,3 +31,31 @@ test('the one-week Sicily option stays visible with its separate short-trip rank
   assert.equal(card.find('.sl-meter').length, 1);
   assert.equal(slug(shortlist.last()), 'short-sicily');
 });
+
+test('shortlist cards show the same flight booking decision as their itinerary', () => {
+  for (const card of shortlist.toArray()) {
+    const status = $(card).find('.sl-booking').text().trim();
+    const page = load(fs.readFileSync($(card).attr('href'), 'utf8'));
+    const booking = page('#recommendation-readiness .evidence-summary-grid article').eq(1);
+    assert.ok(status, slug(card));
+    assert.equal(status, booking.find('strong').text().trim(), slug(card));
+  }
+});
+
+test('every full shortlist page compares the same four flight alternatives', () => {
+  const headings = [
+    'Reverse the trip order',
+    'Change the airports',
+    'Try different dates',
+    'Remove a flight or hotel move',
+  ];
+  for (const card of shortlist.toArray().filter(el => slug(el) !== 'short-sicily')) {
+    const page = load(fs.readFileSync($(card).attr('href'), 'utf8'));
+    const alternative = page('#air-travel #flight-alternatives');
+    assert.equal(alternative.length, 1, slug(card));
+    assert.deepEqual(alternative.find('li > b').map((_, el) => page(el).text()).get(), headings, slug(card));
+    for (const group of alternative.find('li').toArray()) {
+      assert.match(page(group).find('a').first().attr('href'), /^https:\/\/www\.google\.com\/travel\/flights\/search\?/);
+    }
+  }
+});

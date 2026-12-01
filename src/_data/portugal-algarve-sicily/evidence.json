@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "slug": "portugal-algarve-sicily",
-  "reviewedAt": "2026-11-07",
+  "reviewedAt": "2026-12-01",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "Full cash planning band $15,300–$19,400, with no miles redemption, scores 1/5 against the $12,000 target and $15,000 preferred maximum. Existing supplier observations have not been refreshed.",
+      "rationale": "The itemized family planning band is $15,300–$19,400. The high case crosses the $15,000 preference.",
       "confidence": "medium",
       "evidence": [
         "budget-band"
@@ -46,7 +46,7 @@
     },
     "ease": {
       "score": 2,
-      "rationale": "Three bases and two base moves remain manageable, but the exact internal flight now requires two protected connections through Lisbon and Rome and about 8h20 in transit; Ease falls to 2/5.",
+      "rationale": "Two rentals, an inter-country one-stop flight and a cross-island drive after Catania arrival. The saved connection helps, but June 17 is still a long move.",
       "confidence": "high",
       "evidence": [
         "operational-load"
@@ -62,8 +62,8 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "The planned Vueling/Barcelona chain is not sold, but a same-day TAP/ITA itinerary via Lisbon and Rome is. The exact route exists, while two connections and the outer open-jaw keep Risk at 3/5.",
-      "confidence": "high",
+      "rationale": "Catania adds driving on June 17 but removes a connecting airport and puts the family in Sicily that evening. Quote both Eurowings segments together and verify the late rental desk. The cheaper London open jaw reached Pittsburgh June 24.",
+      "confidence": "medium",
       "evidence": [
         "route-readiness"
       ]
@@ -112,8 +112,45 @@
         "preferredMaxUsd": 15000,
         "distribution": "planning-band",
         "lineItemCount": 7,
-        "arithmetic": "Full cash total $15,300–$19,400; no miles credit. Itemized source: portugal-algarve-sicily/main.json #totals.",
-        "paymentBasis": "cash"
+        "arithmetic": "$15,300–$19,400 family cash planning band from #totals.",
+        "paymentBasis": "cash",
+        "lineItems": [
+          {
+            "label": "PIT→FAO and CTA→PIT · bags and seats allowance",
+            "lowUsd": 6600,
+            "highUsd": 7600
+          },
+          {
+            "label": "Eurowings Faro → Düsseldorf → Catania · allowance",
+            "lowUsd": 1300,
+            "highUsd": 1700
+          },
+          {
+            "label": "Lodging · 12 nights, apartment/pool-first",
+            "lowUsd": 2900,
+            "highUsd": 4200
+          },
+          {
+            "label": "Food · groceries + casual meals",
+            "lowUsd": 2100,
+            "highUsd": 2400
+          },
+          {
+            "label": "Portugal + Sicily rentals, fuel/tolls/parking",
+            "lowUsd": 1250,
+            "highUsd": 1700
+          },
+          {
+            "label": "Activities · Benagil/Ponta boats, park/pool, La Rocca, theatre, optional Etna",
+            "lowUsd": 650,
+            "highUsd": 900
+          },
+          {
+            "label": "Insurance and contingency",
+            "lowUsd": 500,
+            "highUsd": 900
+          }
+        ]
       },
       "verifiedAt": "2026-11-03",
       "expiresAt": "2026-12-03",
@@ -240,13 +277,13 @@
       ],
       "value": {
         "easeScore": 2,
-        "maxConnections": 2,
+        "maxConnections": 1,
         "singleTicket": false,
         "airHours": 28.3,
         "groundHours": 8.5,
         "baseMoves": 2,
         "longestTransferHours": 11,
-        "criticalTransfer": "Faro → Lisbon → Rome → Palermo"
+        "criticalTransfer": "Faro → Düsseldorf → Catania → Cefalù"
       },
       "verifiedAt": "2026-07-19",
       "expiresAt": "2027-02-01",
@@ -290,40 +327,33 @@
       "id": "route-readiness",
       "category": "route",
       "proxyStatus": "current-proxy",
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
-        "vueling-fao-bcn-pmo",
-        "flightconnections-fao-pmo",
-        "internal-itinerary",
-        "state-travel",
-        "cdc-travel",
-        "google-flights-2027-audit",
-        "google-flights-2027-current-audit",
-        "google-flights-2026-11-03-family-audit"
+        "google-flights-2026-12-01-family-search"
       ],
       "value": {
         "status": "current-proxy",
         "singleTicket": false,
-        "maxConnections": 2,
-        "route": "Faro → Lisbon → Rome → Palermo → Cefalù",
-        "dateWindow": "2027-06-17",
-        "currentFlightAudit": "Same-day-home PIT–FAO / CTA–PIT open-jaws cost $7,600–$7,900 for the family; cheaper combinations land June 24 and are rejected. Two one-ways fit the band: Aer Lingus PIT–FAO June 10 $2,987 plus Lufthansa/United CTA–PIT June 23 $2,973 (home 4:57 PM). FAO–PMO June 17 is $1,181 on TAP/ITA via Lisbon and Rome. The existing flight lines still hold.",
-        "exact2027FlightsVerified": false,
-        "june2027Verified": false
+        "maxConnections": 1,
+        "exact2027FlightsVerified": true,
+        "homeArrivalDate": "2027-06-23",
+        "homeArrival": "2027-06-23T21:26:00-04:00",
+        "listedFamilyFareUsd": 6722,
+        "quoteStage": "Three separately listed through directions before bags and seats. Aer Lingus $3,107, Eurowings $974, Delta $2,641.",
+        "protectionVerified": false,
+        "selectedFlightPlan": [
+          "June 10 | Aer Lingus PIT 8:10 PM → DUB (3h35) → FAO 2:50 PM June 11.",
+          "June 17 | Eurowings FAO 9:40 AM → DUS (2h10) → CTA 6:25 PM. Pick up and return the Sicily car at Catania. Arrange evening Cefalù check-in and a dinner stop.",
+          "June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+        ],
+        "bookingGate": "Catania adds driving on June 17 but removes a connecting airport and puts the family in Sicily that evening. Quote both Eurowings segments together and verify the late rental desk. The cheaper London open jaw reached Pittsburgh June 24."
       },
-      "verifiedAt": "2026-11-03",
-      "expiresAt": "2026-12-03",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
       "sourceLocators": {
-        "vueling-fao-bcn-pmo": "Google Flights (2026-07-19) confirms Vueling sells the FAO→BCN→PMO connection as one through-ticket via Barcelona (~6h55, 1 stop); the single-ticket routing is verified, but the exact June-2027 day is beyond the current booking window and unconfirmed",
-        "flightconnections-fao-pmo": "Schedule aggregation checked 2026-07-19 lists Barcelona as the fastest FAO–PMO one-stop routing at ~6h55 total (1 stop); a current pattern, not a 2027 confirmation",
-        "internal-itinerary": "#air-travel, #getting-around and Day 7 require a Faro→Barcelona→Palermo→Cefalù sequence with a protected connection",
-        "state-travel": "Portugal Level 1 and Italy Level 2 advisories reviewed 2026-07-19",
-        "cdc-travel": "Portugal and Italy traveler pages reviewed 2026-07-19; recheck before departure",
-        "google-flights-2027-audit": "Checked 2026-07-19: PIT-FAO sold for exact 2027-06-10 (BA 1-stop via LHR; 2-stop single tickets $733-754); CTA-PIT verified same-day pattern (Delta/KLM via JFK 17h42 lands 9:37 PM ~$961; ITA+American via FCO+PHL $1,026).",
-        "google-flights-2027-current-audit": "PIT–FAO is selling June 10–23 from $1,556 round trip. On June 17 the practical same-day FAO–PMO option is TAP/ITA via Lisbon and Rome in 8h20 from $319; no protected Vueling Barcelona chain appears.",
-        "google-flights-2026-11-03-family-audit": "Same-day-home PIT–FAO / CTA–PIT open-jaws cost $7,600–$7,900 for the family; cheaper combinations land June 24 and are rejected. Two one-ways fit the band: Aer Lingus PIT–FAO June 10 $2,987 plus Lufthansa/United CTA–PIT June 23 $2,973 (home 4:57 PM). FAO–PMO June 17 is $1,181 on TAP/ITA via Lisbon and Rome. The existing flight lines still hold."
+        "google-flights-2026-12-01-family-search": "Three separately listed through directions before bags and seats. Aer Lingus $3,107, Eurowings $974, Delta $2,641. June 10 | Aer Lingus PIT 8:10 PM → DUB (3h35) → FAO 2:50 PM June 11. June 17 | Eurowings FAO 9:40 AM → DUS (2h10) → CTA 6:25 PM. Pick up and return the Sicily car at Catania. Arrange evening Cefalù check-in and a dinner stop. June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
       },
-      "claimType": "proxy"
+      "claimType": "observed"
     },
     {
       "id": "ticket-proxies",
@@ -422,6 +452,254 @@
         "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania"
       },
       "claimType": "inference"
+    },
+    {
+      "id": "travel-tuesday-airfare-2026-12-01",
+      "category": "price",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "claimType": "observed",
+      "value": {
+        "stage": "Three separately listed through directions before bags and seats. Aer Lingus $3,107, Eurowings $974, Delta $2,641.",
+        "travelDates": [
+          "2027-06-10",
+          "2027-06-23"
+        ],
+        "pittsburghArrival": "2027-06-23T21:26:00-04:00",
+        "familyFareUsd": 6722,
+        "passengers": {
+          "adultFares": 3,
+          "childFares": 1
+        },
+        "summary": "One stop into Sicily and a long JFK return connection",
+        "options": [
+          "June 10 | Aer Lingus PIT 8:10 PM → DUB (3h35) → FAO 2:50 PM June 11.",
+          "June 17 | Eurowings FAO 9:40 AM → DUS (2h10) → CTA 6:25 PM. Pick up and return the Sicily car at Catania. Arrange evening Cefalù check-in and a dinner stop.",
+          "June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+        ],
+        "searchUrls": {
+          "PIT-FAO-10": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkFPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
+          "FAO-CTA-17": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDRkFPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD",
+          "CTA-PIT-23": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+        }
+      },
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Three separately listed through directions before bags and seats. Aer Lingus $3,107, Eurowings $974, Delta $2,641. June 10 | Aer Lingus PIT 8:10 PM → DUB (3h35) → FAO 2:50 PM June 11. June 17 | Eurowings FAO 9:40 AM → DUS (2h10) → CTA 6:25 PM. Pick up and return the Sicily car at Catania. Arrange evening Cefalù check-in and a dinner stop. June 23 | Delta CTA 9:55 AM → JFK (5h10) → PIT 9:26 PM."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31"
+    },
+    {
+      "id": "flight-alternatives-2026-12-01",
+      "category": "route",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "claimType": "observed",
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "google-flights-2026-12-01-family-search"
+      ],
+      "sourceLocators": {
+        "google-flights-2026-12-01-family-search": "Dated four-passenger Google Flights alternative search. Exact route/date URLs and each query’s observed status are in the per-group comparisons."
+      },
+      "value": {
+        "headline": "Lisbon can replace Faro if the family prefers ground travel",
+        "verdict": "The current route avoids crossing Portugal twice. Lisbon works as an alternative when cutting a connecting flight and paying less are worth two longer ground transfers.",
+        "groups": {
+          "reverse": {
+            "detail": "Checked Catania-in/Faro-out and the Sicily-to-Faro June 17 transfer in both directions around the west/east Sicily bases. Neither exact transfer produced a usable fare. The June 23 Faro-to-Pittsburgh one-way with two stops costs $4,203 at a 6:05 AM departure, arriving 7:10 PM.",
+            "links": [
+              {
+                "query": "PIT-CTA-10_FAO-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGQU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FAO-17",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDQ1RBcgcIARIDRkFPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-FAO-17",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDUE1PcgcIARIDRkFPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FAO-PIT-23",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDRkFPcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-CTA-10_FAO-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjNqBwgBEgNGQU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-FAO-17",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDQ1RBcgcIARIDRkFPQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PMO-FAO-17",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDUE1PcgcIARIDRkFPQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "FAO-PIT-23",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIzagcIARIDRkFPcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          "airport": {
+            "detail": "Serve the Algarve from Lisbon on June 8–21, with six nights in Portugal and six in Sicily. Delta Basic through Google Flights showed $5,402 for Lisbon-in/Catania-out. Add the $581 June 15 Lisbon–Palermo nonstop for $5,983 before extras and Algarve ground travel. Use two cross-Portugal car or rail transfers. Allow time to get to the airport rather than relying on a tight train-to-flight connection.",
+            "links": [
+              {
+                "query": "PIT-LIS-8_CTA-PIT-21",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-15",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-LIS-8_CTA-PIT-21",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTGh4SCjIwMjctMDYtMjFqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-LIS-8",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA4agcIARIDUElUcgcIARIDTElTQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-15",
+                "outcome": "Earlier December 1 listing. Fresh search returned no usable fare.",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-18",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FAO-10_PMO-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkFPGh4SCjIwMjctMDYtMjNqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              }
+            ]
+          },
+          "dates": {
+            "detail": "A June 16 Faro–Catania result around $334 arrived the next day after 9h45 at Barcelona. June 18 returned no usable same-day Faro–Catania quote. June 21 and June 22 Delta returns each listed $2,629, making ten and eleven nights about $6,710 before extras with the same other flights. Shortening buys recovery time and gives up Sicily days for $12 in flight savings. Lisbon–Palermo on June 18 showed $220 but leaves at 6:55 AM, making an Algarve-to-Lisbon transfer the previous day necessary.",
+            "links": [
+              {
+                "query": "FAO-CTA-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDRkFPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FAO-CTA-18",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDRkFPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-18",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FAO-10_CTA-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkFPGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "PIT-FAO-10_CTA-PIT-22",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTEwagcIARIDUElUcgcIARIDRkFPGh4SCjIwMjctMDYtMjJqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "PIT-FAO-11_CTA-PIT-23",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTExagcIARIDUElUcgcIARIDRkFPGh4SCjIwMjctMDYtMjNqBwgBEgNDVEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&hl=en&curr=USD"
+              },
+              {
+                "query": "FAO-CTA-16",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE2agcIARIDRkFPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FAO-CTA-18",
+                "outcome": "Search did not return a usable fare",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDRkFPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "LIS-PMO-18",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDTElTcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-21",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIxagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              },
+              {
+                "query": "CTA-PIT-22",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              }
+            ]
+          },
+          "simplify": {
+            "detail": "Eurowings via Düsseldorf still has one connection and a same-day 6:25 PM Catania arrival. Palermo is closer to Cefalù, but the lower $909 Zürich result arrives June 18. The same-day Amsterdam/Rome option uses two stops.",
+            "links": [
+              {
+                "query": "FAO-CTA-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDRkFPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FAO-PMO-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDRkFPcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ],
+            "queries": [
+              {
+                "query": "FAO-CTA-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDRkFPcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en&curr=USD"
+              },
+              {
+                "query": "FAO-PMO-17",
+                "outcome": "Dated listings displayed",
+                "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE3agcIARIDRkFPcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD"
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "metrics": {

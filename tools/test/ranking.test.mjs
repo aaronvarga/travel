@@ -11,7 +11,7 @@ const defaults = Object.fromEntries(summary.axes.map((axis) => [axis.id, axis.we
 test('default appeal order keeps all active and reference trips visible', () => {
   const ordered = [...summary.trips].sort((a, b) => compareDefault(a, b, summary.axes, defaults, summary.budgetTargets));
   assert.equal(ordered.length, 35);
-  assert.deepEqual(ordered.slice(0, 4).map((trip) => trip.slug), ['sicily', 'madeira-mallorca', 'sicily-rome', 'slovenia-adriatic']);
+  assert.deepEqual(ordered.slice(0, 4).map((trip) => trip.slug), ['sicily', 'sicily-rome', 'slovenia-adriatic', 'venice-sicily']);
   assert.equal(ordered.filter((trip) => !trip.excluded).length, 26);
   assert.equal(ordered.filter((trip) => trip.excluded).length, 9);
 });
@@ -40,6 +40,29 @@ test('readiness never changes appeal data', () => {
   assert.equal(readiness(greece).bookable, false);
   assert.equal(greece.totalBaked, 38);
   assert.equal(greece.excluded, null);
+});
+
+test('booking readiness requires fresh protected airline checkout', () => {
+  const fact = {
+    id: 'route-readiness', verifiedAt: '2026-12-01', expiresAt: '2026-12-31',
+    value: { exact2027FlightsVerified: true, singleAirlineCheckoutVerified: true },
+  };
+  const trip = { routeReadiness: 'confirmed', evidence: { facts: [fact] } };
+  assert.equal(readiness(trip, '2026-12-01').label, 'Reprice flights');
+  fact.value.protectionVerified = true;
+  assert.equal(readiness(trip, '2026-12-01').bookable, true);
+  assert.equal(readiness(trip, '2026-12-02').bookable, false);
+  assert.equal(readiness(trip, '2027-01-01').label, 'Wait for an update');
+  assert.equal(readiness({ ...trip, routeReadiness: 'current-proxy' }, '2026-12-01').label, 'Wait for route check');
+  assert.equal(readiness({ ...trip, bookingStatus: 'travel-booked' }, '2027-01-01').label, 'Travel booked');
+});
+
+test('the Lisbon nonstop preserves twelve nights and June 23 as a buffer', () => {
+  const trip = summary.trips.find((option) => option.slug === 'portugal-sicily');
+  assert.deepEqual(trip.travelWindow, ['2027-06-09', '2027-06-22']);
+  assert.equal(trip.pto.nights, 12);
+  assert.equal(trip.axes.ease, 3);
+  assert.equal(trip.totalBaked, 38);
 });
 
 test('applying a shorter variant returns a new trip', () => {

@@ -10,6 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const scoreManifest = require('../../tools/scorecard.manifest.json');
 const flightAudits = require('./flightAudits.json');
+const {readiness} = require('../../assets/js/recommendation-engine.js');
 
 module.exports = function () {
   const dir = __dirname; // src/_data
@@ -45,6 +46,12 @@ module.exports = function () {
         .map((axis) => axis.label);
     }
     if (fs.existsSync(path.join(base, 'variants.json'))) trip.variants = readJson('variants.json');
+    trip.readiness = readiness({
+      excluded: main.excluded,
+      routeReadiness: trip.routeFact?.value?.status,
+      bookingStatus: trip.variants?.bookingStatus,
+      evidence: trip.evidence,
+    });
     return trip;
   });
 };

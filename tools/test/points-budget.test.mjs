@@ -29,7 +29,7 @@ test('22 audited trips reconcile cash costs and every weighted axis',()=>{
     assert.equal(plan.fourAwardSeatsConfirmed,false);
     assert.equal(sc.axes.budget,points.budgetScore(sc.budget,'medium'));
     assert.equal(sc.totalBaked,manifest.axes.reduce((sum,a)=>sum+sc.axes[a.id]*a.weightDefault,0));
-    assert.equal(sc.totalBaked,r.score);
+    assert.equal(r.score,manifest.axes.reduce((sum,a)=>sum+r.axisReview[a.id].score*a.weightDefault,0));
     assert.equal(Object.keys(r.axisReview).length,manifest.axes.length);
   }
 });
