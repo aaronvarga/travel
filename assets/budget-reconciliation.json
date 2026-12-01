@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T16:00:06.671Z",
+  "generatedAt": "2026-12-01T18:28:41.449Z",
   "trips": [
     {
       "slug": "albania",
@@ -1570,18 +1570,18 @@
     {
       "slug": "sardinia-corsica",
       "canonical": {
-        "lowUsd": 14180,
-        "highUsd": 20200,
-        "netLowUsd": 14180,
-        "netHighUsd": 20200
+        "lowUsd": 13830,
+        "highUsd": 20150,
+        "netLowUsd": 13830,
+        "netHighUsd": 20150
       },
       "status": "matched",
       "arithmetic": {
         "lineItems": 9,
-        "sumLowUsd": 14180,
-        "sumHighUsd": 20200,
-        "displayedLowUsd": 14180,
-        "displayedHighUsd": 20200,
+        "sumLowUsd": 13830,
+        "sumHighUsd": 20150,
+        "displayedLowUsd": 13830,
+        "displayedHighUsd": 20150,
         "deltaLowUsd": 0,
         "deltaHighUsd": 0,
         "displayedDeltaLowUsd": 0,
@@ -1590,49 +1590,49 @@
       },
       "lineItems": [
         {
-          "label": "Flights — PIT ↔ Sardinia open-jaw",
-          "text": "$6,700–$7,300",
-          "lowUsd": 6700,
-          "highUsd": 7300
+          "label": "Flights · two through tickets via Olbia",
+          "text": "$6,500–$7,500",
+          "lowUsd": 6500,
+          "highUsd": 7500
         },
         {
-          "label": "Lodging — 12 nights, apartments/pool-villa mix",
+          "label": "Lodging · 12 nights including two near Olbia",
           "text": "$3,200–$5,500",
           "lowUsd": 3200,
           "highUsd": 5500
         },
         {
-          "label": "Sardinia rental car — automatic, one-way",
-          "text": "$950–$1,700",
-          "lowUsd": 950,
-          "highUsd": 1700
+          "label": "Sardinia rental car · automatic, Olbia return",
+          "text": "$800–$1,450",
+          "lowUsd": 800,
+          "highUsd": 1450
         },
         {
-          "label": "Corsica ferry — foot-passenger family round trip",
+          "label": "Corsica ferry · four foot passengers round trip",
           "text": "$180–$350",
           "lowUsd": 180,
           "highUsd": 350
         },
         {
-          "label": "Corsica local taxis/boat/local rental",
+          "label": "Corsica taxis and local transport",
           "text": "$150–$350",
           "lowUsd": 150,
           "highUsd": 350
         },
         {
-          "label": "Food — groceries + casual dinners",
+          "label": "Food · groceries and casual dinners",
           "text": "$1,400–$2,200",
           "lowUsd": 1400,
           "highUsd": 2200
         },
         {
-          "label": "Activities — one premium boat day, caves, permits, ruins",
+          "label": "Activities · boat day, caves, and permits",
           "text": "$900–$1,600",
           "lowUsd": 900,
           "highUsd": 1600
         },
         {
-          "label": "Docs/extras — ETIAS, IDP, eSIM, parking buffers",
+          "label": "Documents, eSIM, and parking",
           "text": "$300–$500",
           "lowUsd": 300,
           "highUsd": 500
@@ -1642,6 +1642,91 @@
           "text": "$400–$700",
           "lowUsd": 400,
           "highUsd": 700
+        }
+      ],
+      "note": "Line-item low/high sums and the displayed Grand Total agree with the canonical planning band within the rounding tolerance."
+    },
+    {
+      "slug": "sardinia-sicily",
+      "canonical": {
+        "lowUsd": 11270,
+        "highUsd": 15770,
+        "netLowUsd": 11270,
+        "netHighUsd": 15770
+      },
+      "status": "matched",
+      "arithmetic": {
+        "lineItems": 10,
+        "sumLowUsd": 11270,
+        "sumHighUsd": 15770,
+        "displayedLowUsd": 11270,
+        "displayedHighUsd": 15770,
+        "deltaLowUsd": 0,
+        "deltaHighUsd": 0,
+        "displayedDeltaLowUsd": 0,
+        "displayedDeltaHighUsd": 0,
+        "toleranceUsd": 150
+      },
+      "lineItems": [
+        {
+          "label": "Flights · three purchases, seats and bags allowance",
+          "text": "$5,500–$6,600",
+          "lowUsd": 5500,
+          "highUsd": 6600
+        },
+        {
+          "label": "Santa Maria Navarrese · 4 nights",
+          "text": "$950–$1,560",
+          "lowUsd": 950,
+          "highUsd": 1560
+        },
+        {
+          "label": "Cagliari airport area · 1 night",
+          "text": "$150–$300",
+          "lowUsd": 150,
+          "highUsd": 300
+        },
+        {
+          "label": "Ortigia · 5 nights",
+          "text": "$1,100–$1,550",
+          "lowUsd": 1100,
+          "highUsd": 1550
+        },
+        {
+          "label": "Catania airport area · 1 night",
+          "text": "$220–$310",
+          "lowUsd": 220,
+          "highUsd": 310
+        },
+        {
+          "label": "Two automatic rentals, protection and one-way Sardinia fee",
+          "text": "$1,000–$1,700",
+          "lowUsd": 1000,
+          "highUsd": 1700
+        },
+        {
+          "label": "Fuel, parking and airport rides",
+          "text": "$250–$400",
+          "lowUsd": 250,
+          "highUsd": 400
+        },
+        {
+          "label": "Food · family groceries and casual dinners",
+          "text": "$1,200–$1,700",
+          "lowUsd": 1200,
+          "highUsd": 1700
+        },
+        {
+          "label": "Activities · Orosei boat, trail, and flexible Sicily outings",
+          "text": "$450–$850",
+          "lowUsd": 450,
+          "highUsd": 850
+        },
+        {
+          "label": "Insurance, documents and contingency",
+          "text": "$450–$800",
+          "lowUsd": 450,
+          "highUsd": 800
         }
       ],
       "note": "Line-item low/high sums and the displayed Grand Total agree with the canonical planning band within the rounding tolerance."
