@@ -100,25 +100,27 @@ test('Sicily preserves the historical checkout and displays both Palermo fares',
   assert.equal(document('#calendar .ev').toArray().filter(element=>document(element).text().includes('travel buffer')).length,3);
 });
 
-test('Sicily comes before Malta with two recovery days after the flight home',()=>{
+test('Western Sicily leads into four car-free Valletta nights',()=>{
   const slug='sicily-malta';
   const trip=read(`src/_data/${slug}/main.json`);
   const {tripWindows}=read('src/_data/decisionProfile.json');
   assert.deepEqual(tripWindows[slug],['2027-06-08','2027-06-21']);
   const sleeps=trip.itinerary.days.flatMap(day=>day.facts.filter(fact=>fact.label==='Sleep').map(fact=>fact.valueHtml));
-  assert.deepEqual(sleeps.slice(-3),[1,2,3].map(n=>`Valletta / Sliema · night ${n} of 3`));
+  assert.deepEqual(sleeps.slice(-4),[1,2,3,4].map(n=>`Valletta · night ${n} of 4`));
   assert.equal(sleeps.length,12);
-  assert.match(sleeps[0],/Cefalù/);
+  assert.match(sleeps[0],/Palermo/);
   const route=read(`src/_data/${slug}/evidence.json`).facts.find(fact=>fact.id==='route-readiness').value;
   assert.equal(route.homeArrival,'2027-06-21T21:26:00-04:00');
-  assert.equal(route.listedFamilyFareUsd,5307);
-  assert.match(route.selectedFlightPlan[1],/June 18.*CTA.*MLA/);
+  assert.equal(route.listedFamilyFareUsd,null);
+  assert.match(route.selectedFlightPlan[1],/June 17.*TPS.*MLA/);
+  assert.doesNotMatch(route.selectedFlightPlan.join(' '),/CTA|LHR/);
   const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
-  assert.equal($('#family-case-heading').text(),'Start in Sicily and fly home from Malta');
-  assert.match($('#family-case').text(),/nine nights across.*three car-free Malta nights/i);
-  assert.match($('#calendar').text(),/CTA 3:10 PM → MLA 4:00 PM/);
-  assert.equal($('#kids-favorites a').first().attr('href'),'#day11');
-  assert.match($('#day11').text(),/Blue Lagoon or Comino/);
+  assert.equal($('#family-case-heading').text(),'Western Sicily first, four nights in Valletta');
+  assert.match($('#family-case').text(),/eight nights across.*four car-free nights in Valletta/i);
+  assert.match($('#calendar').text(),/TPS 6:00 AM → MLA 6:55 AM/);
+  assert.equal($('#kids-favorites a').first().attr('href'),'#day6');
+  assert.match($('#day10').text(),/Fort St. Angelo/);
+  assert.match($('#getting-around').text(),/TD4.*Three Cities ferry.*Mdina/s);
 });
 
 test('Venice and Sicily keeps Venice, three coastal bases and Palermo flights',()=>{

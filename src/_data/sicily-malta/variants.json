@@ -1,12 +1,41 @@
 {
   "schemaVersion": 1,
   "slug": "sicily-malta",
-  "canonicalId": "catania-malta-jun8-21",
+  "canonicalId": "western-sicily-valletta-jun8-21",
   "variants": [
+    {
+      "id": "western-sicily-valletta-jun8-21",
+      "label": "Palermo · 2 nights + Scopello / Castellammare del Golfo · 2 nights + Trapani · 4 nights + Valletta · 4 nights · June 8–21",
+      "canonical": true,
+      "status": "documented-needs-live-quotes",
+      "nights": 12,
+      "ptoDays": 9,
+      "budget": {
+        "lowUsd": 12442,
+        "highUsd": 17790,
+        "distribution": "planning-band"
+      },
+      "removedExperiences": [],
+      "notes": "Eight nights in western Sicily and four in Valletta. Home June 21 with June 22 and 23 in reserve. Price all three tickets for four with bags and seats. Confirm after-hours rental return at Trapani, then book one Valletta stay. Check current transport schedules before departure.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "internal-itinerary",
+        "sicily-united-palermo-jun08-2026-12-01",
+        "sm-trapani-malta-jun17-2026-12-01",
+        "sm-delta-catania-malta-2026-12-01"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Western Sicily and Valletta day plan, lodging sequence, route and itemized cash table.",
+        "sicily-united-palermo-jun08-2026-12-01": "Four travelers: UA3456 and UA735 land 7:15 AM June 9 via Newark (1h36). United booking options $3,672 Basic or $4,152 Economy. First checked bag on Basic $90 per traveler.",
+        "sm-trapani-malta-jun17-2026-12-01": "Ryanair June fare calendar lists Thursday June 17, 2027 at 06:00–06:55 from TPS to MLA. The calendar showed €27.99 before extras for one traveler, not four seats.",
+        "sm-delta-catania-malta-2026-12-01": "June 21 segment of the previously observed four-traveler quote: MLA 10:20 AM → JFK 2:50 PM, connecting at 7:30 PM to PIT 9:26 PM. The price in this source bundled a different outbound and does not price this return alone."
+      }
+    },
     {
       "id": "catania-malta-jun8-21",
       "label": "Cefalù · 3 nights + Taormina coast · 3 nights + Ortigia · 3 nights + Valletta or Sliema · 3 nights · June 8–21",
-      "canonical": true,
+      "canonical": false,
       "status": "documented-needs-live-quotes",
       "nights": 12,
       "ptoDays": 9,
@@ -57,5 +86,5 @@
     }
   ],
   "alternateStatus": "not-needed",
-  "alternateNotes": "The former Malta-first plan is retained for comparison. The flight comparison includes the June 9–21 shorter plan and the Trapani/Palermo routing without Catania."
+  "alternateNotes": "Earlier island routes are preserved as historical comparisons. The current route and its budget are in the western Sicily and Valletta variant."
 }

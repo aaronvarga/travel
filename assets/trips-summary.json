@@ -3597,6 +3597,55 @@
       "publisher": "La Sicilia Tour",
       "tier": "operator",
       "scope": "Approximate 90-minute Palermo Airport to Cefalù drive in ordinary traffic."
+    },
+    "sm-trapani-malta-jun17-2026-12-01": {
+      "label": "June 17 Trapani to Malta nonstop",
+      "tier": "operator",
+      "url": "https://www.ryanair.com/gb/en/trip/flights/select?adults=2&teens=1&children=1&dateOut=2027-06-17&isReturn=false&originIata=TPS&destinationIata=MLA",
+      "publisher": "Ryanair",
+      "scope": "June 2027 fare calendar, flight schedule and booking search."
+    },
+    "sm-trapani-airport-return": {
+      "label": "Trapani Airport rental return",
+      "tier": "operator",
+      "url": "https://www.enterprise.com/en/car-rental-locations/it/trapani-airport-llaq.html",
+      "publisher": "Enterprise",
+      "scope": "Trapani Birgi location and after-hours key drop."
+    },
+    "sm-valletta-harbor-ferry": {
+      "label": "Valletta and Three Cities harbor ferry",
+      "tier": "operator",
+      "url": "https://www.vallettaferryservices.com/schedule/",
+      "publisher": "Valletta Ferry Services",
+      "scope": "Published seasonal harbor ferry schedule."
+    },
+    "sm-mdina-bus": {
+      "label": "Valletta buses to Rabat and Mdina",
+      "tier": "operator",
+      "url": "https://www.publictransport.com.mt/goaroundmaltabybus/rabat/",
+      "publisher": "Malta Public Transport",
+      "scope": "Route numbers and stops for Rabat and Mdina."
+    },
+    "sm-malta-airport-taxi": {
+      "label": "Malta airport taxis",
+      "tier": "operator",
+      "url": "https://help.maltairport.com/hc/en-us/articles/360021015579-Where-can-I-get-a-Taxi",
+      "publisher": "Malta International Airport",
+      "scope": "Prepaid fixed-rate airport taxi booth and 24-hour service."
+    },
+    "sm-valletta-airport-bus": {
+      "label": "Valletta airport direct bus TD4",
+      "tier": "operator",
+      "url": "https://www.publictransport.com.mt/route/TD4/",
+      "publisher": "Malta Public Transport",
+      "scope": "Airport to Valletta bus timetable and stop list."
+    },
+    "sm-esplora-directions": {
+      "label": "Getting to Esplora",
+      "tier": "operator",
+      "url": "https://esplora.org.mt/our-location/",
+      "publisher": "Esplora",
+      "scope": "Kalkara bus stop and boat directions."
     }
   },
   "trips": [
@@ -20933,9 +20982,9 @@
     {
       "slug": "sicily-malta",
       "token": "sicily",
-      "title": "Sicily + Malta — June 8–21, 2027",
+      "title": "Western Sicily + Malta — June 8–21, 2027",
       "displayName": "Sicily & Malta",
-      "blurb": "Twelve nights, with Sicily first and Malta last",
+      "blurb": "Palermo, Scopello and Trapani for eight nights, then four walkable Valletta nights",
       "recommended": false,
       "excluded": null,
       "axes": {
@@ -20965,8 +21014,8 @@
         "pto": 0
       },
       "budget": {
-        "floorUsd": 12906,
-        "ceilUsd": 17900,
+        "floorUsd": 12442,
+        "ceilUsd": 17790,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000
       },
@@ -20978,8 +21027,8 @@
         "continent": "europe",
         "maxConnections": 1,
         "swimTempF": [
-          72,
-          75
+          71,
+          73
         ],
         "noPassport": false,
         "singleTicket": false,
@@ -20990,7 +21039,7 @@
         "2027-06-08",
         "2027-06-21"
       ],
-      "routeReadiness": "confirmed",
+      "routeReadiness": "current-proxy",
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
@@ -20999,12 +21048,12 @@
         "limitingAxes": [
           "budget"
         ],
-        "evidenceBasis": "Exact June 2027 dates and four-seat fare listings alongside sourced local transport and historical climate/disruption evidence. Direct airline checkout, supplier quotes and local access remain open.",
+        "evidenceBasis": "Dated flight observations, official Malta ground transport, a cost allowance and local western Sicily sources. A combined four-person quote and hotel and rental prices remain pending.",
         "confidenceBasis": [
-          "Canonical day plan and itemized cash table",
-          "Historical climate and bathing-water sources",
-          "December 1 exact-date four-traveler flight listings",
-          "Airline checkout, regional extras and ferry contingency unverified"
+          "Dated United outbound and Delta return observations from separate searches",
+          "Published June 17 regional flight listing",
+          "Official Malta transit pages and local western Sicily evidence",
+          "Family airfare total and lodging and rental quotes pending"
         ],
         "confidence": {
           "id": "low",
@@ -21014,7 +21063,7 @@
         "axes": {
           "budget": {
             "score": 1,
-            "rationale": "The reconciled family cash band exceeds the $15,000 preferred maximum in the upper case. Airfare is dated, and lodging, bags and rental still need quotes.",
+            "rationale": "The fare to Palermo had an observed price for four. The standalone Malta return and the regional extras still need quotes, and the upper cash allowance exceeds $15,000.",
             "confidence": "low",
             "evidence": [
               "budget-band"
@@ -21022,7 +21071,7 @@
           },
           "weather": {
             "score": 4,
-            "rationale": "The route is mostly comfortable, with manageable heat planning on exposed ruins, Etna, Ortigia, and Malta days (4/5); historical conditions do not guarantee June 2027 weather.",
+            "rationale": "Historical June on the western coast and in Malta supports a 4/5 heat rating. Plan shade and indoor breaks during the hottest part of the day.",
             "confidence": "medium",
             "evidence": [
               "climate-proxy"
@@ -21038,7 +21087,7 @@
           },
           "swim": {
             "score": 4,
-            "rationale": "Beach or pool opportunities in each Sicily base plus Malta boating and Comino when seas are calm. June water is about 72–75°F in the historical data.",
+            "rationale": "Favignana, San Vito and a Scopello-area cove or Guidaloca are planned. Western Sicily June water averages about 71–73°F in the historical evidence.",
             "confidence": "medium",
             "evidence": [
               "swim-conditions"
@@ -21046,7 +21095,7 @@
           },
           "variety": {
             "score": 5,
-            "rationale": "Four bases explicitly schedule beaches/boats, historic towns, Etna, and Gozo/Comino nature; 5/5 is a direct itinerary derivation.",
+            "rationale": "The trip includes beaches, a coastal walk, markets, island ferries, historic towns and a hands-on science museum option.",
             "confidence": "high",
             "evidence": [
               "itinerary-structure"
@@ -21054,7 +21103,7 @@
           },
           "ease": {
             "score": 2,
-            "rationale": "Four bases, three moves, one regional flight and one stop in each direction. The 2¼-hour airport drive and 2h15–2h30 Cefalù–Taormina leg set the pace.",
+            "rationale": "Four bases and three moves with a short regional flight, a 6:00 AM airport departure and a 4h40 return connection. Valletta and Palermo work without a daily rental.",
             "confidence": "medium",
             "evidence": [
               "operational-load"
@@ -21062,19 +21111,19 @@
           },
           "food": {
             "score": 5,
-            "rationale": "Current first-party store pages independently document grocery/plain-food fallback coverage in Cefalu, Giardini Naxos, Siracusa, and Sliema. That supports Food 5/5; store hours and stock still need a pre-trip recheck.",
-            "confidence": "high",
+            "rationale": "Palermo and Valletta have pizza options and western Sicily has documented family-friendly menus.",
+            "confidence": "medium",
             "evidence": [
               "family-food-coverage"
             ]
           },
           "risk": {
             "score": 3,
-            "rationale": "Catania stays on the arrival and island-hop days. Malta keeps the long-haul departure away from Catania, with two days at home in reserve. Ash can reach Malta and the exact ferry backup remains open.",
+            "rationale": "The island hop and the long-haul return are separate purchases. Four Malta nights and two home buffer days provide room for delay.",
             "confidence": "medium",
             "evidence": [
               "route-readiness",
-              "etna-travel-disruption"
+              "operational-load"
             ]
           },
           "nights": {
@@ -21110,21 +21159,23 @@
             "confidence": "low",
             "claimType": "proxy",
             "value": {
-              "lowUsd": 12906,
-              "highUsd": 17900,
+              "lowUsd": 12442,
+              "highUsd": 17790,
               "paymentBasis": "cash"
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2026-12-31",
             "sourceRefs": [
               "internal-itinerary",
-              "sm-delta-catania-malta-2026-12-01",
-              "sm-catania-malta-ryanair-2026-12-01"
+              "sicily-united-palermo-jun08-2026-12-01",
+              "sm-trapani-malta-jun17-2026-12-01",
+              "sm-delta-catania-malta-2026-12-01"
             ],
             "sourceLocators": {
-              "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
-              "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
-              "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+              "internal-itinerary": "Western Sicily and Valletta day plan, lodging sequence, route and itemized cash table.",
+              "sicily-united-palermo-jun08-2026-12-01": "Four travelers: UA3456 and UA735 land 7:15 AM June 9 via Newark (1h36). United booking options $3,672 Basic or $4,152 Economy. First checked bag on Basic $90 per traveler.",
+              "sm-trapani-malta-jun17-2026-12-01": "Ryanair June fare calendar lists Thursday June 17, 2027 at 06:00–06:55 from TPS to MLA. The calendar showed €27.99 before extras for one traveler, not four seats.",
+              "sm-delta-catania-malta-2026-12-01": "June 21 segment of the previously observed four-traveler quote: MLA 10:20 AM → JFK 2:50 PM, connecting at 7:30 PM to PIT 9:26 PM. The price in this source bundled a different outbound and does not price this return alone."
             }
           },
           {
@@ -21156,23 +21207,19 @@
             "proxyStatus": "current-proxy",
             "confidence": "medium",
             "sourceRefs": [
-              "copernicus-climate",
-              "internal-itinerary"
+              "west-sicily-heat",
+              "copernicus-climate"
             ],
             "value": {
               "score": 4,
-              "temperatureF": [
-                68,
-                86
-              ],
-              "route": "Sicily & Malta",
-              "dateWindow": "2027-06-10 → 2027-06-23"
+              "route": "Western Sicily & Malta",
+              "dateWindow": "2027-06-09 → 2027-06-21"
             },
             "verifiedAt": "2026-07-09",
             "expiresAt": "2027-04-01",
             "sourceLocators": {
-              "copernicus-climate": "ERA5 June monthly means at Cefalù (38.04,14.02), Taormina (37.85,15.29), Siracusa (37.08,15.29), and Malta (35.90,14.51); historical planning proxy, not a forecast",
-              "internal-itinerary": "Sicily & Malta; canonical 2027-06-10 → 2027-06-23; source sections #totals, #itinerary, #air-travel, and #getting-around in main.json"
+              "west-sicily-heat": "Trapani row, June mean maximum 26.6°C, used as a historical air temperature proxy.",
+              "copernicus-climate": "ERA5 June monthly reanalysis for Malta at 35.90,14.51. Historical planning proxy for Malta, not a trip forecast."
             },
             "claimType": "proxy"
           },
@@ -21182,113 +21229,34 @@
             "proxyStatus": "current-proxy",
             "confidence": "medium",
             "sourceRefs": [
-              "noaa-oisst",
-              "eea-bathing-water",
-              "malta-blue-lagoon",
-              "internal-itinerary"
+              "west-sicily-water",
+              "west-sicily-favignana-beaches",
+              "west-sicily-san-vito",
+              "west-sicily-guidaloca"
             ],
             "value": {
               "score": 4,
               "temperatureF": [
-                72,
-                75
+                71,
+                73
               ],
               "hasSwim": true,
-              "route": "Sicily & Malta",
-              "dateWindow": "2027-06-09 → 2027-06-22",
+              "route": "Western Sicily",
+              "dateWindow": "2027-06-09 → 2027-06-17",
               "plannedSwimOpportunities": [
-                "2027-06-11",
+                "2027-06-12",
                 "2027-06-14",
-                "2027-06-16",
-                "2027-06-18",
-                "2027-06-19"
+                "2027-06-15"
               ],
-              "offshoreSample": {
-                "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
-                "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
-                "locations": {
-                  "Comino": {
-                    "cell": [
-                      36.125,
-                      14.375
-                    ],
-                    "days": 40,
-                    "meanF": 73.6,
-                    "middle80F": [
-                      70.7,
-                      77.1
-                    ],
-                    "dayMeanF": {
-                      "10": 72.2,
-                      "14": 72.9,
-                      "18": 74,
-                      "22": 75.2
-                    }
-                  },
-                  "Cefalu": {
-                    "cell": [
-                      38.125,
-                      14.125
-                    ],
-                    "days": 40,
-                    "meanF": 75.5,
-                    "middle80F": [
-                      72.2,
-                      78.4
-                    ],
-                    "dayMeanF": {
-                      "10": 73.9,
-                      "14": 75,
-                      "18": 75.8,
-                      "22": 77.1
-                    }
-                  },
-                  "Taormina": {
-                    "cell": [
-                      37.875,
-                      15.375
-                    ],
-                    "days": 40,
-                    "meanF": 72.1,
-                    "middle80F": [
-                      69.5,
-                      75.3
-                    ],
-                    "dayMeanF": {
-                      "10": 70.6,
-                      "14": 71.6,
-                      "18": 72.6,
-                      "22": 73.8
-                    }
-                  },
-                  "Siracusa": {
-                    "cell": [
-                      37.125,
-                      15.375
-                    ],
-                    "days": 40,
-                    "meanF": 73.1,
-                    "middle80F": [
-                      71,
-                      75.4
-                    ],
-                    "dayMeanF": {
-                      "10": 71.7,
-                      "14": 72.7,
-                      "18": 73.4,
-                      "22": 74.5
-                    }
-                  }
-                }
-              }
+              "note": "Sicily is the swim portion. Malta days focus on towns and the harbor."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2027-05-15",
             "sourceLocators": {
-              "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Comino near 36.125°, 14.375; Cefalu near 38.125°, 14.125; Taormina near 37.875°, 15.375; Siracusa near 37.125°, 15.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit.",
-              "eea-bathing-water": "2025 Italy and Malta assessment; exact 2027 beaches and day-of notices must still be checked",
-              "malta-blue-lagoon": "Transport Malta Local Notice 59/2026 designates the Blue Lagoon swimmer zone and requires vessels to stay at least 5 m outside it; live conditions still govern",
-              "internal-itinerary": "Scheduled coastal/swim activities in #calendar and #itinerary for 2027-06-09 through 2027-06-22. Optional swims and pool fallbacks depend on the day."
+              "west-sicily-water": "Trapani June mean 22°C; San Vito Lo Capo June mean 22.4°C.",
+              "west-sicily-favignana-beaches": "Lido Burrone shallow water and easy access. Cala Rossa terrain is rocky and entry is difficult.",
+              "west-sicily-san-vito": "San Vito section, sandy bay and water recreation.",
+              "west-sicily-guidaloca": "Beach description distinguishes west gravel and east rocky entry."
             },
             "claimType": "proxy"
           },
@@ -21303,15 +21271,16 @@
               "bases": 4,
               "baseMoves": 3,
               "components": [
-                "Cefalù · 3 nights",
-                "Taormina coast · 3 nights",
-                "Ortigia · 3 nights",
-                "Valletta or Sliema · 3 nights"
+                "Palermo · 2 nights",
+                "Scopello / Castellammare del Golfo · 2 nights",
+                "Trapani · 4 nights",
+                "Valletta · 4 nights"
               ],
               "modes": [
                 "water",
                 "town/culture",
-                "nature/hikes"
+                "nature/hikes",
+                "hands-on science"
               ]
             },
             "verifiedAt": "2026-12-01",
@@ -21320,7 +21289,7 @@
               "internal-itinerary"
             ],
             "sourceLocators": {
-              "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table."
+              "internal-itinerary": "Western Sicily and Valletta day plan, lodging sequence, route and itemized cash table."
             }
           },
           {
@@ -21335,93 +21304,108 @@
               "internalFlights": 1,
               "maxConnections": 1,
               "easeScore": 2,
-              "groundHours": 17.7,
-              "airHours": 24.049999999999997,
-              "airElapsedHours": 32.03333333333333,
-              "connectionHours": 7.983333333333333,
-              "longestTransferHours": 2.5,
+              "airHours": 23.75,
+              "airElapsedHours": 30.016666666666666,
+              "connectionHours": 6.266666666666667,
+              "longestTransferHours": 4.666666666666667,
               "singleTicket": false,
               "oneNightStops": 0,
-              "notes": "Four bases, three moves, one regional flight and one stop in each direction. The 2¼-hour airport drive and 2h15–2h30 Cefalù–Taormina leg set the pace."
+              "notes": "Early Trapani flight and 4h40 at JFK. Malta is car-free from one Valletta base. Rental timing and one-way fees are pending. Allow roughly 9½ hours of planned ground and local ferry rides across the trip, excluding parking, check-in and walking. Recheck actual traffic and schedules.",
+              "groundHours": 9.5
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2026-12-31",
             "sourceRefs": [
               "internal-itinerary",
+              "sicily-united-palermo-jun08-2026-12-01",
+              "sm-trapani-malta-jun17-2026-12-01",
               "sm-delta-catania-malta-2026-12-01",
-              "sm-catania-malta-ryanair-2026-12-01"
+              "sm-trapani-airport-return",
+              "sm-valletta-harbor-ferry",
+              "sm-mdina-bus",
+              "sm-malta-airport-taxi",
+              "sm-valletta-airport-bus",
+              "sm-esplora-directions"
             ],
             "sourceLocators": {
-              "internal-itinerary": "Canonical day plan, airport and ground sections, lodging sequence, and itemized cash table.",
-              "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
-              "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+              "internal-itinerary": "Western Sicily and Valletta day plan, lodging sequence, route and itemized cash table.",
+              "sicily-united-palermo-jun08-2026-12-01": "Four travelers: UA3456 and UA735 land 7:15 AM June 9 via Newark (1h36). United booking options $3,672 Basic or $4,152 Economy. First checked bag on Basic $90 per traveler.",
+              "sm-trapani-malta-jun17-2026-12-01": "Ryanair June fare calendar lists Thursday June 17, 2027 at 06:00–06:55 from TPS to MLA. The calendar showed €27.99 before extras for one traveler, not four seats.",
+              "sm-delta-catania-malta-2026-12-01": "June 21 segment of the previously observed four-traveler quote: MLA 10:20 AM → JFK 2:50 PM, connecting at 7:30 PM to PIT 9:26 PM. The price in this source bundled a different outbound and does not price this return alone.",
+              "sm-trapani-airport-return": "Trapani Airport location lists an in-terminal key drop for returns outside the desk’s 8 AM–11 PM hours.",
+              "sm-valletta-harbor-ferry": "Summer schedule: Valletta Lascaris to Cospicua on the Three Cities line.",
+              "sm-mdina-bus": "Valletta terminal to Rabat and Mdina by routes 50, 51, 52, 53 or 56.",
+              "sm-malta-airport-taxi": "Airport FAQ describes the 24-hour taxi service and fixed-rate ticket booth in the Welcomers’ Hall.",
+              "sm-valletta-airport-bus": "TD4 stop list connects Hal Luqa airport stops with Valletta B1 and Lascaris.",
+              "sm-esplora-directions": "Getting Here lists the public bus stop outside Esplora and boat options to Kalkara."
             }
           },
           {
             "id": "family-food-coverage",
             "category": "food",
             "proxyStatus": "current-proxy",
-            "confidence": "high",
-            "sourceRefs": [
-              "conad-cefalu",
-              "deco-giardini-naxos",
-              "conad-siracusa",
-              "welbees-sliema"
-            ],
+            "confidence": "medium",
+            "claimType": "proxy",
             "value": {
               "score": 5,
               "plainFoodRequired": true,
-              "basesWithIndependentGroceryCoverage": 4,
               "bases": [
-                "Cefalu",
-                "Taormina / Giardini Naxos",
-                "Siracusa / Ortigia",
-                "Valletta / Sliema"
+                "Palermo",
+                "Scopello / Castellammare del Golfo",
+                "Trapani",
+                "Valletta"
               ]
             },
-            "verifiedAt": "2026-07-10",
-            "expiresAt": "2027-04-01",
+            "verifiedAt": "2026-12-01",
+            "expiresAt": "2026-12-31",
+            "sourceRefs": [
+              "west-sicily-gulf-menu",
+              "west-sicily-trapani-menu",
+              "west-sicily-island-menu",
+              "internal-itinerary"
+            ],
             "sourceLocators": {
-              "conad-cefalu": "Official Cefalu store page: Contrada Gallizza, 90015 Cefalu",
-              "deco-giardini-naxos": "Official Gruppo Arena store page: Supermercati Deco, Via Naxos 157, Giardini Naxos",
-              "conad-siracusa": "Official Siracusa store page: Viale Santa Panagia 238; gastronomy, deli, produce and meat departments",
-              "welbees-sliema": "Official Welbee's locator: High Street, Sliema SLM1549; official catalog covers bakery, chilled, cupboard, frozen and produce"
-            },
-            "claimType": "proxy"
+              "west-sicily-gulf-menu": "Classic pizza and panini menu includes Margherita.",
+              "west-sicily-trapani-menu": "Old town Margherita in the current operator menu.",
+              "west-sicily-island-menu": "Favignana pizzeria menu lists Margherita.",
+              "internal-itinerary": "Palermo day lists Frida Pizzeria and market food. The Valletta day lists Casa Sotto and Sally Port Pizzeria for simple meals."
+            }
           },
           {
             "id": "route-readiness",
             "category": "route",
-            "proxyStatus": "confirmed",
+            "proxyStatus": "current-proxy",
             "confidence": "medium",
             "claimType": "observed",
             "value": {
-              "status": "confirmed",
+              "status": "current-proxy",
               "singleTicket": false,
               "maxConnections": 1,
               "exact2027FlightsVerified": true,
               "homeArrivalDate": "2027-06-21",
               "homeArrival": "2027-06-21T21:26:00-04:00",
-              "listedFamilyFareUsd": 5307,
-              "quoteStage": "Delta booking options showed $5,146 Main Basic or $6,106 Main Classic for four. Ryanair showed $161 for the separate Catania–Malta nonstop before bag and seat fees.",
+              "listedFamilyFareUsd": null,
+              "quoteStage": "United previously showed $4,152 Economy for the outbound for four. Ryanair’s calendar listed €27.99 for one traveler before extras. The Delta return is schedule evidence from a different bundle. The full route and the standalone return still need a four-person fare check.",
               "protectionVerified": false,
               "singleAirlineCheckoutVerified": false,
               "selectedFlightPlan": [
-                "June 8 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 9.",
-                "June 18 | Ryanair CTA 3:10 PM → MLA 4:00 PM, on a separate ticket.",
+                "June 8 | United PIT 1:15 PM → EWR (1h36) → PMO 7:15 AM June 9.",
+                "June 17 | Ryanair TPS 6:00 AM → MLA 6:55 AM on a separate ticket.",
                 "June 21 | Delta MLA 10:20 AM → JFK (4h40) → PIT 9:26 PM."
               ],
-              "bookingGate": "Confirm the combined Delta ticket directly and price the regional bags and seats. Return the Catania rental before the Malta flight. The three-night Malta stay and two days at home in reserve give time to recover from disruption. Etna ash has also disrupted flights at Malta Airport. Check Delta and airport notices on June 20."
+              "bookingGate": "Price all three tickets for four with bags and seats. Confirm after-hours rental return at Trapani, then book one Valletta stay. Check current transport schedules before departure."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2026-12-31",
             "sourceRefs": [
-              "sm-delta-catania-malta-2026-12-01",
-              "sm-catania-malta-ryanair-2026-12-01"
+              "sicily-united-palermo-jun08-2026-12-01",
+              "sm-trapani-malta-jun17-2026-12-01",
+              "sm-delta-catania-malta-2026-12-01"
             ],
             "sourceLocators": {
-              "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
-              "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
+              "sicily-united-palermo-jun08-2026-12-01": "Four travelers: UA3456 and UA735 land 7:15 AM June 9 via Newark (1h36). United booking options $3,672 Basic or $4,152 Economy. First checked bag on Basic $90 per traveler.",
+              "sm-trapani-malta-jun17-2026-12-01": "Ryanair June fare calendar lists Thursday June 17, 2027 at 06:00–06:55 from TPS to MLA. The calendar showed €27.99 before extras for one traveler, not four seats.",
+              "sm-delta-catania-malta-2026-12-01": "June 21 segment of the previously observed four-traveler quote: MLA 10:20 AM → JFK 2:50 PM, connecting at 7:30 PM to PIT 9:26 PM. The price in this source bundled a different outbound and does not price this return alone."
             }
           },
           {
@@ -21452,223 +21436,116 @@
             "sourceRefs": [
               "sicily-fire-history-2023",
               "sicily-fire-emergency-2026",
-              "effis-2024-fire-report",
-              "copernicus-fire-season"
+              "west-sicily-zingaro-fire"
             ],
             "value": {
               "score": 3,
-              "level": "Moderate",
-              "chanceBand": "5–10%",
-              "outcome": "A wildfire, smoke episode, evacuation, road closure, park closure, or flight disruption that materially changes the checked-in itinerary during its exact travel window.",
-              "estimateType": "A conservative planning band inferred from recent official evidence, historical fire records, seasonality, route exposure, and itinerary flexibility. It is not an actuarial forecast.",
-              "routeProfiles": [
-                {
-                  "id": "sicily-june",
-                  "name": "Sicily in June",
-                  "score": 3,
-                  "level": "Moderate",
-                  "chanceBand": "5–10%",
-                  "rationale": "Sicily is highly fire-prone and the July 2026 island-wide emergency confirms that the consequence can be severe. Timing matters: the regional 2023 analysis found no critical fire conditions from early summer through mid-July before a sharp late-July surge. June is meaningfully safer than July, but not low-risk."
-                },
-                {
-                  "id": "malta-june",
-                  "name": "Malta and Gozo in June",
-                  "score": 4,
-                  "level": "Low",
-                  "chanceBand": "2–5%",
-                  "rationale": "Malta has dry grass and brush fires, but limited forest cover and short road distances make landscape-scale travel disruption less likely than on Sicily or Sardinia. Smoke or a localized road closure is the more plausible impact."
-                }
-              ],
-              "routeNames": [
-                "Sicily in June",
-                "Malta and Gozo in June"
-              ],
-              "aggregation": "The trip inherits the lowest safety score among its route profiles so one exposed base cannot be hidden by a low-risk base.",
-              "monitoring": "Recheck official daily fire-danger maps and active incidents 14 days, 72 hours, and each morning before a rural drive or hike. A live red/extreme warning overrides this climatology."
+              "chanceBand": "Western Sicily has summer fire exposure",
+              "implication": "Zingaro can close. Keep a paved access option to Guidaloca or Playa and follow local road alerts."
             },
             "verifiedAt": "2026-07-22",
             "expiresAt": "2027-05-15",
             "sourceLocators": {
               "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
               "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania",
-              "effis-2024-fire-report": "EFFIS mapped no qualifying fires in Malta in 2024; small fires below the mapping threshold remain possible",
-              "copernicus-fire-season": "Mediterranean June–September fire-weather season provides the regional seasonal baseline"
+              "west-sicily-zingaro-fire": "Regional announcement of March 2026 reopening following the July 2025 wildfire."
             },
             "claimType": "inference"
           },
           {
-            "id": "travel-tuesday-airfare-2026-12-01",
+            "id": "west-malta-airfare-2026-12-01",
             "category": "price",
-            "proxyStatus": "confirmed",
-            "confidence": "medium",
-            "claimType": "observed",
-            "value": {
-              "stage": "Delta booking options showed $5,146 Main Basic or $6,106 Main Classic for four. Ryanair showed $161 for the separate Catania–Malta nonstop before bag and seat fees.",
-              "travelDates": [
-                "2027-06-08",
-                "2027-06-21"
-              ],
-              "pittsburghArrival": "2027-06-21T21:26:00-04:00",
-              "familyFareUsd": 5307,
-              "passengers": {
-                "adultFares": 3,
-                "childFares": 1
-              },
-              "summary": "Start in Sicily and fly home from Malta",
-              "options": [
-                "June 8 | Delta PIT 11:49 AM → JFK (3h19) → CTA 7:55 AM June 9.",
-                "June 18 | Ryanair CTA 3:10 PM → MLA 4:00 PM, on a separate ticket.",
-                "June 21 | Delta MLA 10:20 AM → JFK (4h40) → PIT 9:26 PM."
-              ],
-              "fares": {
-                "outerBasicUsd": 5146,
-                "outerClassicUsd": 6106,
-                "regionalBookingOptionUsd": 161,
-                "combinedBaseFareUsd": 5307,
-                "combinedClassicFareUsd": 6267
-              },
-              "searchUrls": {
-                "Delta booking options": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA4IiAKA1BJVBIKMjAyNy0wNi0wOBoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDgaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRphEgoyMDI3LTA2LTIxIh8KA01MQRIKMjAyNy0wNi0yMRoDSkZLKgJETDIDMzM1IiAKA0pGSxIKMjAyNy0wNi0yMRoDUElUKgJETDIENDk5NWoHCAESA01MQXIHCAESA1BJVEABQAFAAUACSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJV0VKMGNuUnhPVmhuYVRoQlFXUTVOMUZDUnkwdExTMHRMUzB0Y0dwaVoySXlORUZCUVVGQlIzTlFWRUZqUWt0UmJpMUJFZ3hFVERNek5YeEVURFE1T1RVYUN3ajhzeDhRQWhvRFZWTkVPQnh3L0xNZhICCAAiBgoBMAoBMQ&hl=en&gl=US&curr=USD",
-                "Ryanair June 18 booking options": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTE4Ih8KA0NUQRIKMjAyNy0wNi0xOBoDTUxBKgJGUjIDMzk2agcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CmhDalJJTVdzdGQybE5SRXBKTFZGQlFVRjFNbEZDUnkwdExTMHRMUzB0Y0daaWJHSXhOMEZCUVVGQlIzTlFWRUUwVEhaWWNGbEJFZ1ZHVWpNNU5ob0tDTEI5RUFJYUExVlRSRGdjY0xCORICCAAiAwoBMA&hl=en-GB&gl=us&curr=USD",
-                "Virtu Ferries calendar": "https://book.virtuferries.com/en/schedule/"
-              }
-            },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2026-12-31",
-            "sourceRefs": [
-              "sm-delta-catania-malta-2026-12-01",
-              "sm-catania-malta-ryanair-2026-12-01"
-            ],
-            "sourceLocators": {
-              "sm-delta-catania-malta-2026-12-01": "Dated four-passenger Delta booking options June 8–21: $5,146 Main Basic or $6,106 Main Classic with a first checked bag and seat selection each. Both connections at JFK.",
-              "sm-catania-malta-ryanair-2026-12-01": "June 18 CTA 3:10 PM to MLA 4:00 PM. Ryanair booking options listed $161 for four before paid bags and seats."
-            }
-          },
-          {
-            "id": "flight-alternatives-2026-12-01",
-            "category": "route",
             "proxyStatus": "current-proxy",
             "confidence": "medium",
             "claimType": "observed",
             "value": {
-              "headline": "Start in Sicily and fly home from Malta",
-              "verdict": "Nine nights in Sicily, then three in Malta. Home June 21 with two days in reserve.",
+              "stage": "United previously showed $4,152 Economy for the outbound for four. Ryanair’s calendar listed €27.99 for one traveler before extras. The Delta return is schedule evidence from a different bundle. The full route and the standalone return still need a four-person fare check.",
+              "travelDates": [
+                "2027-06-08",
+                "2027-06-17",
+                "2027-06-21"
+              ],
+              "selectedFlightPlan": [
+                "June 8 | United PIT 1:15 PM → EWR (1h36) → PMO 7:15 AM June 9.",
+                "June 17 | Ryanair TPS 6:00 AM → MLA 6:55 AM on a separate ticket.",
+                "June 21 | Delta MLA 10:20 AM → JFK (4h40) → PIT 9:26 PM."
+              ],
+              "listedUnitedEconomyFamilyUsd": 4152,
+              "listedRyanairOneTravelerEur": 27.99,
+              "listedCombinedFamilyFareUsd": null
+            },
+            "verifiedAt": "2026-12-01",
+            "expiresAt": "2026-12-31",
+            "sourceRefs": [
+              "sicily-united-palermo-jun08-2026-12-01",
+              "sm-trapani-malta-jun17-2026-12-01",
+              "sm-delta-catania-malta-2026-12-01"
+            ],
+            "sourceLocators": {
+              "sicily-united-palermo-jun08-2026-12-01": "Four travelers: UA3456 and UA735 land 7:15 AM June 9 via Newark (1h36). United booking options $3,672 Basic or $4,152 Economy. First checked bag on Basic $90 per traveler.",
+              "sm-trapani-malta-jun17-2026-12-01": "Ryanair June fare calendar lists Thursday June 17, 2027 at 06:00–06:55 from TPS to MLA. The calendar showed €27.99 before extras for one traveler, not four seats.",
+              "sm-delta-catania-malta-2026-12-01": "June 21 segment of the previously observed four-traveler quote: MLA 10:20 AM → JFK 2:50 PM, connecting at 7:30 PM to PIT 9:26 PM. The price in this source bundled a different outbound and does not price this return alone."
+            }
+          },
+          {
+            "id": "west-malta-flight-alternatives",
+            "category": "route",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "claimType": "proxy",
+            "value": {
+              "headline": "Western Sicily first, four nights in Valletta",
+              "verdict": "Eight nights in western Sicily and four in Valletta. Home June 21 with June 22 and 23 in reserve.",
+              "options": [
+                {
+                  "date": "2027-06-19",
+                  "description": "Trapani–Malta at 7:10 AM allows two nights in Valletta and the same return."
+                },
+                {
+                  "date": "2027-06-18",
+                  "description": "Catania–Malta at 3:10 PM allows three Malta nights, with a cross-island drive from Trapani."
+                }
+              ],
               "groups": {
                 "reverse": {
-                  "detail": "Malta first June 9–22 repriced at $5,177 before extras using separate fare listings. It has an 8h04 outbound wait at JFK and brings the family home from Catania. June 9–21 showed $5,150 Main Basic or $6,110 Main Classic with Delta, plus the $100 Ryanair hop and its extras.",
+                  "detail": "Malta first would let you fly to Trapani on June 13 and home from Palermo on June 22. The dated Delta outbound had an 8h04 wait at JFK.",
                   "links": [
                     {
                       "query": "June 9 Delta listing",
                       "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
                       "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    },
-                    {
-                      "query": "June 13 Ryanair booking options",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA01MQRIKMjAyNy0wNi0xMxoDQ1RBKgJGUjIDMzY3agcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CmhDalJJVjB4NFpIcHZaMnBLWjBGQlFUWjVlVUZDUnkwdExTMHRMUzB0TFhaMGFIQXhNMEZCUVVGQlIzTlFWRUpGUld4MFlrdEJFZ1ZHVWpNMk54b0tDSVJPRUFJYUExVlRSRGdjY0lSTxICCAAiAA&hl=en-GB&gl=us&curr=USD"
-                    }
-                  ],
-                  "queries": [
-                    {
-                      "query": "June 9 Delta listing",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    },
-                    {
-                      "query": "June 13 Ryanair booking options",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTA2LTEzIh8KA01MQRIKMjAyNy0wNi0xMxoDQ1RBKgJGUjIDMzY3agcIARIDTUxBcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&tfu=CmhDalJJVjB4NFpIcHZaMnBLWjBGQlFUWjVlVUZDUnkwdExTMHRMUzB0TFhaMGFIQXhNMEZCUVVGQlIzTlFWRUpGUld4MFlrdEJFZ1ZHVWpNMk54b0tDSVJPRUFJYUExVlRSRGdjY0lSTxICCAAiAA&hl=en-GB&gl=us&curr=USD"
                     }
                   ]
                 },
                 "airport": {
-                  "detail": "Avoid all Catania flights June 9–22 by flying to Malta first, Malta–Trapani June 13, then home from Palermo June 22. Outer flights listed for $5,266. Ryanair showed the nonstop from €27.99 per traveler, before bags. Use a Trapani-to-Palermo rental and finish in Cefalù. Delta outbound has an 8h04 JFK wait.",
+                  "detail": "For three Valletta nights, June 18 from Catania was listed at 3:10 PM. Allow roughly four hours from Trapani before the rental return and check-in. The selected Trapani route keeps the west-coast bases close to the departure airport.",
                   "links": [
                     {
-                      "query": "June 9 Delta listing",
+                      "query": "June 18 Catania–Malta",
                       "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    },
-                    {
-                      "query": "Ryanair Malta to Trapani",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.ryanair.com/gb/en/trip/flights/select?adults=2&tpAdults=2&teens=1&tpTeens=1&children=1&tpChildren=1&infants=0&tpInfants=0&dateOut=2027-06-13&tpStartDate=2027-06-13&isConnectedFlight=false&tpIsConnectedFlight=false&isReturn=false&tpIsReturn=false&originIata=MLA&tpOriginIata=MLA&destinationIata=TPS&tpDestinationIata=TPS"
-                    },
-                    {
-                      "query": "June 22 Palermo return",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    }
-                  ],
-                  "queries": [
-                    {
-                      "query": "June 9 Delta listing",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    },
-                    {
-                      "query": "Ryanair Malta to Trapani",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.ryanair.com/gb/en/trip/flights/select?adults=2&tpAdults=2&teens=1&tpTeens=1&children=1&tpChildren=1&infants=0&tpInfants=0&dateOut=2027-06-13&tpStartDate=2027-06-13&isConnectedFlight=false&tpIsConnectedFlight=false&isReturn=false&tpIsReturn=false&originIata=MLA&tpOriginIata=MLA&destinationIata=TPS&tpDestinationIata=TPS"
-                    },
-                    {
-                      "query": "June 22 Palermo return",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
                     }
                   ]
                 },
                 "dates": {
-                  "detail": "June 9–21 with Sicily first showed the same Delta fare one day later outbound. The arrival then leaves eight nights in Sicily and three in Malta. June 22 and 23 Malta returns surfaced $6,000-plus one-way fares, generally with two stops. The June 21 return gives two home buffer days.",
+                  "detail": "The June 19 Trapani departure at 7:10 AM would leave two Malta nights on the same Delta return. There was no June 18 Trapani departure in the Ryanair calendar.",
                   "links": [
                     {
-                      "query": "June 9 outbound to Catania",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
+                      "query": "Prior flexible-date flight search",
+                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
                     },
                     {
-                      "query": "June 9–21 Delta booking options",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRphEgoyMDI3LTA2LTIxIh8KA01MQRIKMjAyNy0wNi0yMRoDSkZLKgJETDIDMzM1IiAKA0pGSxIKMjAyNy0wNi0yMRoDUElUKgJETDIENDk5NWoHCAESA01MQXIHCAESA1BJVEABQAFAAUACSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJUVMxdWVVTkNNMDVhT0dkQlFVTlZYMEZDUnkwdExTMHRMUzB0Y0daaVptNHhOVUZCUVVGQlIzTlFWRUUwUVRkVmQwMUJFZ3hFVERNek5YeEVURFE1T1RVYUN3ajhzeDhRQWhvRFZWTkVPQnh3L0xNZhICCAAiBgoBMAoBMQ&hl=en-GB&gl=us&curr=USD"
-                    }
-                  ],
-                  "queries": [
-                    {
-                      "query": "June 9 outbound to Catania",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    },
-                    {
-                      "query": "June 9–21 Delta booking options",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA5IiAKA1BJVBIKMjAyNy0wNi0wORoDSkZLKgJETDIENTA4NiIfCgNKRksSCjIwMjctMDYtMDkaA0NUQSoCREwyAzI0NGoHCAESA1BJVHIHCAESA0NUQRphEgoyMDI3LTA2LTIxIh8KA01MQRIKMjAyNy0wNi0yMRoDSkZLKgJETDIDMzM1IiAKA0pGSxIKMjAyNy0wNi0yMRoDUElUKgJETDIENDk5NWoHCAESA01MQXIHCAESA1BJVEABQAFAAUACSAFwAYIBCwj___________8BmAED&tfu=CnRDalJJUVMxdWVVTkNNMDVhT0dkQlFVTlZYMEZDUnkwdExTMHRMUzB0Y0daaVptNHhOVUZCUVVGQlIzTlFWRUUwUVRkVmQwMUJFZ3hFVERNek5YeEVURFE1T1RVYUN3ajhzeDhRQWhvRFZWTkVPQnh3L0xNZhICCAAiBgoBMAoBMQ&hl=en-GB&gl=us&curr=USD"
+                      "query": "June 19 Trapani to Malta",
+                      "url": "https://www.ryanair.com/gb/en/trip/flights/select?adults=2&teens=1&children=1&dateOut=2027-06-19&isReturn=false&originIata=TPS&destinationIata=MLA"
                     }
                   ]
                 },
                 "simplify": {
-                  "detail": "Drop Cefalù to keep two Sicily bases and avoid the longest required drive. Or compare the Pozzallo ferry in place of the flight if ash affects Catania. Exact June 18 ferry times, space and fare still need confirmation.",
+                  "detail": "Combine Scopello and Trapani into a single six-night base in Trapani and visit Scopello as a day trip. That saves a hotel move and adds driving on the Zingaro day.",
                   "links": [
                     {
-                      "query": "June 18 Catania–Malta",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    },
-                    {
-                      "query": "Virtu Ferries schedule",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://book.virtuferries.com/en/schedule/"
-                    }
-                  ],
-                  "queries": [
-                    {
-                      "query": "June 18 Catania–Malta",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE4agcIARIDQ1RBcgcIARIDTUxBQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
-                    },
-                    {
-                      "query": "Virtu Ferries schedule",
-                      "outcome": "Observed listing or schedule. See the comparison for fare stage and gaps.",
-                      "url": "https://book.virtuferries.com/en/schedule/"
+                      "query": "Compare the earlier Palermo return option",
+                      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-GB&curr=USD&gl=us"
                     }
                   ]
                 }
@@ -21677,38 +21554,37 @@
             "verifiedAt": "2026-12-01",
             "expiresAt": "2026-12-31",
             "sourceRefs": [
-              "google-flights-2026-12-01-family-search"
+              "sm-trapani-malta-jun17-2026-12-01",
+              "sm-catania-malta-ryanair-2026-12-01"
             ],
             "sourceLocators": {
-              "google-flights-2026-12-01-family-search": "Round 2 flexible-date search for four. See docs/round-2-flexible-flight-audit-2026-12-01.md for source queries and outcomes."
+              "sm-trapani-malta-jun17-2026-12-01": "Ryanair June calendar lists June 19 at 07:10–08:05 and shows no June 18 Trapani departure.",
+              "sm-catania-malta-ryanair-2026-12-01": "Earlier June 18 Catania–Malta check listed departure 3:10 PM and arrival 4:00 PM."
             }
           },
           {
-            "id": "traveler-report-1",
-            "category": "itinerary",
+            "id": "west-activity-tariffs",
+            "category": "price",
             "proxyStatus": "current-proxy",
-            "confidence": "low",
+            "confidence": "medium",
             "sourceRefs": [
-              "firsthand-source-ab5c137567d0",
-              "firsthand-source-5f9d042f7f14",
-              "firsthand-source-6439624f819d",
-              "firsthand-source-241d8b8afc70"
+              "west-sicily-ferry-fares",
+              "west-sicily-zingaro-rules",
+              "west-sicily-cable-erice"
             ],
             "value": {
-              "title": "Visit Comino early and keep Gozo flexible",
-              "travelerNote": "A reporter on Comino in June 2026 found the early morning quieter, then saw the waterfront crowd by 11:30. A family arriving on a May 2018 Sunday found very little shore space by 11 and little shade. Another family enjoyed Gozo's Ramla Beach and Dwejra in June 2023.",
-              "planningTakeaway": "Choose an early Friday Comino landing and book the free timed pass if going ashore. Keep Saturday Gozo optional and check the ferry status before setting out."
+              "favignanaFamilyProxyEur": 88,
+              "zingaroStandardProxyEur": 5,
+              "ericeAdultProxyEur": 15
             },
             "verifiedAt": "2026-12-01",
-            "expiresAt": null,
+            "expiresAt": "2027-03-01",
             "sourceLocators": {
-              "firsthand-source-ab5c137567d0": "On-site observations describe organized entry in the morning and the return of crowding by 11:30 under timed entry.",
-              "firsthand-source-5f9d042f7f14": "The May 2018 family account describes the shore crowd by eleven, scarce shade and rocky beach conditions.",
-              "firsthand-source-6439624f819d": "Gozo Island section describes the family's Ramla Beach and Dwejra outing as well as Comino.",
-              "firsthand-source-241d8b8afc70": "The authority says private and commercial vessel visitors going ashore need a free advance reservation."
+              "west-sicily-ferry-fares": "Torre Lines June headline return tariff, €88 for three standard and one youth ticket.",
+              "west-sicily-zingaro-rules": "Reserve ticket €5 standard, €3 eligible students, free for under eights.",
+              "west-sicily-cable-erice": "Adult round trip €15 and published reduced eligibility ages 3–16."
             },
-            "claimType": "firsthand",
-            "firsthand": true
+            "claimType": "proxy"
           },
           {
             "id": "traveler-report-2",
@@ -21716,130 +21592,106 @@
             "proxyStatus": "current-proxy",
             "confidence": "low",
             "sourceRefs": [
-              "firsthand-source-e3db936a6356",
-              "firsthand-source-939c5c85e97d"
+              "west-sicily-family-favignana"
             ],
             "value": {
-              "title": "Have a Catania backup for the evening drive",
-              "travelerNote": "A family on Ryanair from Malta to Catania flew four hours late, found the rental counter shut and slept in Catania before picking up the car next day. Their departure was at night, later than ours.",
-              "planningTakeaway": "Give the rental desk your flight number, confirm its written late-arrival policy and identify a cancellable Catania hotel for a significant delay before attempting the Cefalù drive."
+              "title": "Give most of the island day to Lido Burrone",
+              "travelerNote": "A parent found Lido Burrone the easiest beach for the children because of its shallow sandy entry, and noted that it can fill up.",
+              "planningTakeaway": "Start at Lido Burrone and treat Cala Rossa as a viewpoint. Keep bicycles optional."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": null,
             "sourceLocators": {
-              "firsthand-source-e3db936a6356": "Travel to Malta–Catania section describes four hours of delay, a closed desk and a hotel booked before next-day pickup.",
-              "firsthand-source-939c5c85e97d": "After Hours Service says to provide the flight number and explains the maximum waiting window after branch closing."
+              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat."
             },
             "claimType": "firsthand",
             "firsthand": true
           },
           {
-            "id": "traveler-report-3",
+            "id": "traveler-report-1",
             "category": "itinerary",
             "proxyStatus": "current-proxy",
             "confidence": "low",
             "sourceRefs": [
-              "firsthand-source-c80ce94f7e85",
-              "firsthand-source-e9e904d6fff5"
+              "west-sicily-family-road-trip"
             ],
             "value": {
-              "title": "Park once and keep a second swim option",
-              "travelerNote": "A traveler who swam at Cefalù in late May or early June found the water cool but manageable, then waded at Isola Bella instead of swimming because of jellyfish. Another family took the toll highway after the winding coastal road caused carsickness.",
-              "planningTakeaway": "Keep the main Cefalù beach day and use the highway for the transfer. Treat the arrival swim as optional and choose a different beach or pool if access or water conditions change."
+              "title": "Give a quieter cove and a sandy bay separate days",
+              "travelerNote": "A family visiting western Sicily found Guidaloca more relaxed than San Vito Lo Capo and recommended going early for the popular sand.",
+              "planningTakeaway": "Use Guidaloca if Zingaro closes, and head to San Vito early on its own day."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": null,
             "sourceLocators": {
-              "firsthand-source-c80ce94f7e85": "The May 24 to June 7 visitor compares their Cefalù swim and choosing to wade at Isola Bella.",
-              "firsthand-source-e9e904d6fff5": "Day three explains why the family moved from the slower scenic coast road to the toll highway."
+              "west-sicily-family-road-trip": "Spiaggia di Guidaloca and I nostri consigli describe the quieter cove and early starts for San Vito."
             },
             "claimType": "firsthand",
             "firsthand": true
-          },
-          {
-            "id": "etna-travel-disruption",
-            "category": "logistics",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "claimType": "proxy",
-            "value": {
-              "historicalEffects": [
-                "Catania arrival and departures can be suspended",
-                "KM Malta confirmed Catania cancellations in August 2026",
-                "Ash blowing south also affected operations at Malta Airport in August 2026"
-              ],
-              "contingency": "If Ryanair is disrupted June 18, check Pozzallo sailings before returning the rental. The ferry may fill or be affected by sea conditions. Keep June 22 and 23 available for the return."
-            },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2027-05-22",
-            "sourceRefs": [
-              "etna-airport-restrictions-parliament-2026",
-              "km-malta-etna-2026",
-              "malta-airport-ash-2026",
-              "virtu-pozzallo-round2"
-            ],
-            "sourceLocators": {
-              "etna-airport-restrictions-parliament-2026": "November 18 response documents 53 days of Catania restrictions for 2021 to November 2026, including 24 in 2026.",
-              "km-malta-etna-2026": "Operator announcement of Catania flight cancellations due to volcanic activity and airspace restrictions.",
-              "malta-airport-ash-2026": "August 13 reporting relays airport confirmation of canceled Sicily flights and disruption at Malta Airport as ash drifted into Maltese flight paths.",
-              "virtu-pozzallo-round2": "Operator schedule for the marine crossing. Exact June 18, 2027 fare and space did not resolve in the search."
-            }
-          },
-          {
-            "id": "blue-lagoon-landing",
-            "category": "reservation",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "claimType": "proxy",
-            "value": {
-              "visitDate": "2027-06-19",
-              "landingReservationSeparateFromBoat": true,
-              "exactVisitSlotVerified": false
-            },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2027-05-19",
-            "sourceRefs": [
-              "blue-lagoon-landing-round2"
-            ],
-            "sourceLocators": {
-              "blue-lagoon-landing-round2": "Tourism authority describes the reservation and QR code that cover landing at Blue Lagoon. The boat is separate."
-            }
           }
         ]
       },
       "metrics": {
-        "airHours": 24.049999999999997,
-        "groundHours": 17.7,
+        "airHours": 23.75,
+        "connectionHours": 6.266666666666667,
+        "airElapsedHours": 30.016666666666666,
+        "groundHours": 9.5,
         "timeZones": 6,
         "baseMoves": 3,
-        "longestTransferHours": 2.5,
-        "highOutputDayStreak": 3,
-        "fallbackDays": 4,
+        "longestTransferHours": 4.666666666666667,
+        "highOutputDayStreak": 2,
+        "fallbackDays": 3,
         "childActivityFit": {
           "age13": "fits",
           "age8": "fits"
         },
         "lodgingComfort": {
-          "airConditioning": "required in all four bases",
-          "kitchen": "preferred for plain-food coverage",
-          "laundry": "preferred in Ortigia or Malta",
-          "realBeds": "required; property selection pending"
+          "airConditioning": "Confirm bedroom AC at all four bases.",
+          "kitchen": "Preferred on the western coast.",
+          "laundry": "Prefer in Trapani.",
+          "realBeds": "Confirm four usable beds."
         },
-        "waterSafety": "Use monitored beaches and day-of boat/flag checks; Blue Lagoon has a designated swimmer zone but conditions remain live.",
-        "crowdingPressure": "High at Taormina and Comino; timed access/early starts are required mitigations.",
-        "medicalAccess": "Urban bases have services, but exact facilities, insurance acceptance, and evacuation cover are not audited.",
+        "waterSafety": "Use monitored sandy beaches and check live flags and boat conditions. Cala Rossa is a rocky viewpoint.",
+        "crowdingPressure": "Go early for the ferry, reserve and beaches. Use a morning ferry across Valletta’s harbor and an indoor midday break.",
+        "medicalAccess": "City and town bases plus a day trip to Favignana. Specific facilities and coverage are pending.",
         "childActivityNotes": {
-          "age13": "fits documented Etna, towns, boats, and swim days; preferences remain incomplete",
-          "age8": "fits with lower-Etna, beach, and shorter Gozo alternatives; swim/mobility comfort unknown"
-        },
-        "airElapsedHours": 32.03333333333333,
-        "connectionHours": 7.983333333333333
+          "age13": "Ferry to Favignana, fort, Erice and optional Esplora.",
+          "age8": "Sandy beaches, short walks and interactive science."
+        }
       },
       "variants": [
         {
+          "id": "western-sicily-valletta-jun8-21",
+          "label": "Palermo · 2 nights + Scopello / Castellammare del Golfo · 2 nights + Trapani · 4 nights + Valletta · 4 nights · June 8–21",
+          "canonical": true,
+          "status": "documented-needs-live-quotes",
+          "nights": 12,
+          "ptoDays": 9,
+          "budget": {
+            "lowUsd": 12442,
+            "highUsd": 17790,
+            "distribution": "planning-band"
+          },
+          "removedExperiences": [],
+          "notes": "Eight nights in western Sicily and four in Valletta. Home June 21 with June 22 and 23 in reserve. Price all three tickets for four with bags and seats. Confirm after-hours rental return at Trapani, then book one Valletta stay. Check current transport schedules before departure.",
+          "confidence": "low",
+          "claimType": "derived",
+          "sourceRefs": [
+            "internal-itinerary",
+            "sicily-united-palermo-jun08-2026-12-01",
+            "sm-trapani-malta-jun17-2026-12-01",
+            "sm-delta-catania-malta-2026-12-01"
+          ],
+          "sourceLocators": {
+            "internal-itinerary": "Western Sicily and Valletta day plan, lodging sequence, route and itemized cash table.",
+            "sicily-united-palermo-jun08-2026-12-01": "Four travelers: UA3456 and UA735 land 7:15 AM June 9 via Newark (1h36). United booking options $3,672 Basic or $4,152 Economy. First checked bag on Basic $90 per traveler.",
+            "sm-trapani-malta-jun17-2026-12-01": "Ryanair June fare calendar lists Thursday June 17, 2027 at 06:00–06:55 from TPS to MLA. The calendar showed €27.99 before extras for one traveler, not four seats.",
+            "sm-delta-catania-malta-2026-12-01": "June 21 segment of the previously observed four-traveler quote: MLA 10:20 AM → JFK 2:50 PM, connecting at 7:30 PM to PIT 9:26 PM. The price in this source bundled a different outbound and does not price this return alone."
+          }
+        },
+        {
           "id": "catania-malta-jun8-21",
           "label": "Cefalù · 3 nights + Taormina coast · 3 nights + Ortigia · 3 nights + Valletta or Sliema · 3 nights · June 8–21",
-          "canonical": true,
+          "canonical": false,
           "status": "documented-needs-live-quotes",
           "nights": 12,
           "ptoDays": 9,
@@ -21889,7 +21741,7 @@
           }
         }
       ],
-      "canonicalVariantId": "catania-malta-jun8-21",
+      "canonicalVariantId": "western-sicily-valletta-jun8-21",
       "alternateStatus": "not-needed",
       "completeness": {
         "complete": 17,
@@ -21897,11 +21749,11 @@
       },
       "href": "locations/sicily-malta/index.html",
       "readiness": {
-        "id": "confirmed",
-        "label": "Reprice flights",
-        "tone": "info",
+        "id": "current-proxy",
+        "label": "Wait for route check",
+        "tone": "warn",
         "bookable": false,
-        "reason": "A dated route was found. Check the airline total, bags, seats and ticket protection."
+        "reason": "Confirm the exact flights and any connection that needs one ticket."
       }
     },
     {
