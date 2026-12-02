@@ -44,6 +44,35 @@
 #what-would-make-this-trip-easier [data-plan-status="backup"] > .eyebrow {
   color: var(--c2);
 }
+.day .day-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  margin: 0;
+  padding: 12px clamp(16px, 3vw, 24px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.day-transport strong {
+  color: var(--c1);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.day-transport span { flex: 1 1 15rem; }
+.stay-area {
+  margin: 12px 0;
+  padding: 10px 0 10px 12px;
+  border-left: 3px solid var(--c1);
+}
+#stays .stay-area p { margin: 0; }
+#stays .stay-area .eyebrow { color: var(--c1); }
+#stays .stay-area .stay-area-name { margin: 4px 0; font-weight: 750; }
 .stay-photo {
   display: block;
   width: 100%;

@@ -12,7 +12,12 @@ const { formatDisplayDates, formatCompactTravelWindow } = require('./tools/lib/d
 const { syncHeroCarousel } = require('./tools/lib/hero-carousel.cjs');
 const decisionProfile = require('./src/_data/decisionProfile.json');
 const { roundSlugs } = require('./src/_data/familyRounds.js');
-const instagramTrips = new Set(roundSlugs.slice(0, 2).flat());
+const shortlistTrips = new Set(roundSlugs.slice(0, 2).flat());
+const prioritySections = [
+  'family-case', 'overview', 'tradeoffs', 'air-travel', 'budget', 'totals',
+  'stays', 'getting-around', 'what-would-make-this-trip-easier', 'instagram',
+  'why-this-trip', 'kids-favorites', 'calendar', 'itinerary', 'map',
+];
 
 function addInstagramSection($) {
   const links = new Map();
@@ -53,18 +58,56 @@ function addInstagramSection($) {
   }
   const social = $('#social').first();
   (social.length ? social : $('#itinerary').first()).after(section);
-  const navLinks = $('nav.site-nav .site-nav-links').first();
-  const socialLink = navLinks.find('a[href="#social"]').first();
-  const instagramLink = $('<a href="#instagram">Instagram</a>');
-  if (socialLink.length) socialLink.after(instagramLink);
-  else navLinks.append(instagramLink);
-  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261202-instagram-nav');
+  $('nav.site-nav .site-nav-links').first().append('<a href="#instagram">Instagram</a>');
+}
+
+function addTripLogistics($, slug, { stays, transport }) {
+  $('#itinerary .day[id]').each((_, element) => {
+    const day = $(element);
+    const instructions = transport[day.attr('id')];
+    if (!instructions) throw new Error(`Missing transport for ${slug} ${day.attr('id')}`);
+    const note = $('<p class="day-transport"><strong>Transport</strong></p>');
+    note.append($('<span></span>').text(instructions));
+    day.children('.day-head').after(note);
+    const travelNote = day.find('.travel-note');
+    if (travelNote.text().includes('Travel day — no stops')) {
+      travelNote.text('Flight day. No sightseeing planned.');
+    }
+  });
+
+  const cards = $('#stays .plan-grid > .pcard, #stays .bases > .base');
+  if (cards.length !== stays.length) throw new Error(`Check the stay areas for ${slug}`);
+  cards.each((index, card) => {
+    const heading = $(card).find('h3, h4').first();
+    const { base, area, why } = stays[index];
+    if (!heading.text().trim().startsWith(base)) throw new Error(`Stay area for ${slug} does not match ${base}`);
+    const blurb = $('<div class="stay-area"><p class="eyebrow">Where to look</p></div>');
+    const map = $('<a></a>').attr({
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(area)}`,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    }).text(area);
+    blurb.append($('<p class="stay-area-name"></p>').append(map), $('<p></p>').text(why));
+    heading.after(blurb);
+  });
+}
+
+function prioritizeTripSections($) {
+  const main = $('main').first();
+  const sections = prioritySections.flatMap(id => main.children(`#${id}`).get());
+  main.prepend(sections);
+  const links = $('nav.site-nav .site-nav-links').first();
+  const orderedLinks = prioritySections.flatMap(id => links.children(`a[href="#${id}"]`).get());
+  links.children('.nav-home').after(orderedLinks);
+  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261202-trip-logistics');
 }
 
 module.exports = function (eleventyConfig) {
   let familyCases;
+  let tripLogistics;
   eleventyConfig.on('eleventy.before', () => {
     familyCases = JSON.parse(readFileSync('src/_data/familyCases.json', 'utf8'));
+    tripLogistics = JSON.parse(readFileSync('src/_data/tripLogistics.json', 'utf8'));
   });
   eleventyConfig.addPassthroughCopy({ 'assets/css': 'assets/css' });
   eleventyConfig.addPassthroughCopy({ 'assets/js': 'assets/js' });
@@ -126,7 +169,11 @@ module.exports = function (eleventyConfig) {
       $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261122-family-case-3');
     }
     const shortTrip = this.page.outputPath.includes('/locations/short-');
-    if (instagramTrips.has(slug)) addInstagramSection($);
+    if (shortlistTrips.has(slug)) {
+      addInstagramSection($);
+      addTripLogistics($, slug, tripLogistics[slug]);
+      prioritizeTripSections($);
+    }
     syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     return $.html();
   });

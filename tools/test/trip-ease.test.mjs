@@ -9,11 +9,54 @@ const rounds = require('../../src/_data/familyRounds.js')();
 const slugs = new Set(rounds.slice(0, 2).flatMap(round => round.trips.map(trip => trip.slug)));
 const id = 'what-would-make-this-trip-easier';
 const optionsBySlug = require('../../src/_data/tripEase.json');
+const logisticsBySlug = require('../../src/_data/tripLogistics.json');
 const planStatusLabels = {
   included: 'In the itinerary',
   backup: 'Backup in the itinerary',
   optional: 'Optional change',
 };
+
+test('shortlist trip pages put decisions and Instagram before the daily plan', () => {
+  for (const slug of slugs) {
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const sections = $('main > section[id]').map((_, section) => section.attribs.id).get();
+    const expected = ['family-case', 'overview', 'tradeoffs', 'air-travel', 'budget', 'totals',
+      'stays', 'getting-around', id, 'instagram', 'why-this-trip', 'kids-favorites', 'calendar',
+      'itinerary', 'map'].filter(section => !['family-case', 'tradeoffs'].includes(section) || $(`#${section}`).length);
+    assert.deepEqual(sections.slice(0, expected.length), expected, slug);
+    const nav = $('nav.site-nav .site-nav-links a[href^="#"]').map((_, link) => link.attribs.href.slice(1)).get();
+    const priorityLinks = expected.filter(section => section !== 'totals');
+    assert.deepEqual(nav.slice(0, priorityLinks.length), priorityLinks, slug);
+  }
+});
+
+test('each shortlist day and base has a specific logistics note', () => {
+  assert.deepEqual(new Set(Object.keys(logisticsBySlug)), slugs);
+  for (const slug of slugs) {
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const { stays, transport } = logisticsBySlug[slug];
+    const dayCards = $('#itinerary .day');
+    assert.deepEqual(dayCards.map((_, day) => day.attribs.id).get(), Object.keys(transport), slug);
+    dayCards.each((_, element) => {
+      const day = $(element);
+      const note = day.children('.day-head + .day-transport');
+      assert.equal(note.length, 1, slug);
+      assert.equal(note.children('strong').text(), 'Transport', slug);
+      assert.equal(note.children('span').text(), transport[day.attr('id')], slug);
+    });
+    const stayCards = $('#stays .plan-grid > .pcard, #stays .bases > .base');
+    assert.equal(stayCards.length, stays.length, slug);
+    stayCards.each((index, element) => {
+      const blurb = $(element).find('.stay-area');
+      const map = blurb.find('a');
+      assert.equal(blurb.length, 1, slug);
+      assert.equal(blurb.children('p').last().text(), stays[index].why, slug);
+      assert.equal(new URL(map.attr('href')).searchParams.get('query'), stays[index].area, slug);
+    });
+  }
+  const other = load(readFileSync('locations/albania/index.html', 'utf8'));
+  assert.equal(other('.day-transport, .stay-area').length, 0);
+});
 
 test('each Round 1 and Round 2 itinerary labels plan choices and trade-offs', () => {
   assert.ok(slugs.size > 0);
