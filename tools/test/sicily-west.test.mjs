@@ -17,6 +17,10 @@ test('Sicily West Coast has full itinerary sections and both detail guides', () 
   assert.equal($('#photo-guide .pg-spot').has('.pg-map').length, 15);
   assert.equal($('#food-guide .fg-spot').length, 13);
   assert.equal($('#food-guide .fg-spot').has('.fg-web').length, 13);
+  const destinationCards = $('#itinerary .spot').has('.spot-map');
+  assert.equal(destinationCards.length, 12);
+  assert.equal(destinationCards.has('.explore a.xi[href^="https://www.instagram.com/explore/tags/"]').length, destinationCards.length);
+  assert.equal($('#west-favignana').closest('.spot').find('a.xi').first().attr('href'), 'https://www.instagram.com/explore/tags/favignana/');
 });
 
 test('Sicily West Coast exposes 50–75 distinct self-hosted photos', () => {
