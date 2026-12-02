@@ -34,22 +34,31 @@ function addInstagramSection($) {
       instagramPath = instagramPath.toLowerCase();
     }
     const key = `https://www.instagram.com${instagramPath}/`;
-    const label = anchor.text().trim().replace(/^IG\s*[·:–-]\s*/i, '') || instagramPath.slice(1);
-    if (!links.has(key)) links.set(key, label);
+    const name = instagramPath.split('/').at(-1);
+    const label = anchor.text().trim().replace(/^IG\s*[·:–-]\s*/i, '');
+    const plainLabel = !label || label.replace(/^[#@]/, '').toLowerCase() === name;
+    if (!links.has(key) || (links.get(key).plainLabel && !plainLabel)) {
+      const prefix = instagramPath.startsWith('/explore/tags/') ? '#' : instagramPath === `/${name}` ? '@' : '';
+      links.set(key, { label: plainLabel ? `${prefix}${name}` : label, plainLabel });
+    }
   });
   if (!links.size) return;
 
   const section = $('<section id="instagram" class="divider" aria-labelledby="instagram-title"></section>');
-  section.append('<div class="section-label"><h2 id="instagram-title">Instagram</h2></div>');
-  const list = $('<ul class="alt-list instagram-links"></ul>').appendTo(section);
-  for (const [href, label] of links) {
+  section.append('<div class="section-label"><p class="eyebrow">Photos and reels</p><h2 id="instagram-title">Instagram</h2></div>');
+  const list = $('<ul class="instagram-links"></ul>').appendTo(section);
+  for (const [href, { label }] of links) {
     const link = $('<a></a>').attr({ href, target: '_blank', rel: 'noopener noreferrer' }).text(label);
     list.append($('<li></li>').append(link));
   }
   const social = $('#social').first();
   (social.length ? social : $('#itinerary').first()).after(section);
-  $('nav.site-nav').first().append('<a href="#instagram">Instagram</a>');
-  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261201-instagram-2');
+  const navLinks = $('nav.site-nav .site-nav-links').first();
+  const socialLink = navLinks.find('a[href="#social"]').first();
+  const instagramLink = $('<a href="#instagram">Instagram</a>');
+  if (socialLink.length) socialLink.after(instagramLink);
+  else navLinks.append(instagramLink);
+  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261202-instagram-nav');
 }
 
 module.exports = function (eleventyConfig) {

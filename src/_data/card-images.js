@@ -168,8 +168,8 @@ module.exports = {
     alt: 'Evening lights along Bonifacio’s citadel above the pale cliffs and sea',
   },
   'sicily-malta': {
-    path: 'assets/img/sicily-malta/google_egadi4_cala-rossa-from-above.jpg',
-    alt: 'Boats on the turquoise water below Favignana’s Cala Rossa limestone shore',
+    path: 'assets/img/sicily-malta/malta_water_comino_cave_swim.jpg',
+    alt: 'Swimmers float in vivid turquoise water beneath a broad limestone sea cave on Comino.',
   },
   'southern-france': {
     path: 'assets/img/southern-france/google_hero_calanques_cove.jpg',

@@ -39,7 +39,10 @@ test('Round 1 and 2 pages list each itinerary Instagram destination once', () =>
     const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
     const section = page('#instagram');
     assert.equal(section.length, 1, id);
-    assert.equal(page('nav.site-nav a[href="#instagram"]').length, 1, id);
+    assert.equal(section.closest('main').length, 1, id);
+    assert.equal(page('nav.site-nav .site-nav-links a[href="#instagram"]').length, 1, id);
+    assert.equal(page('nav.site-nav a[href="#social"] + a[href="#instagram"]').length, 1, id);
+    assert.equal(section.find('ul.instagram-links').length, 1, id);
     const listed = section.find('a').map((_, link) => page(link).attr('href')).get();
     assert.ok(listed.length > 0, id);
     assert.equal(listed.length, new Set(listed).size, id);
@@ -50,6 +53,8 @@ test('Round 1 and 2 pages list each itinerary Instagram destination once', () =>
     }).get();
     assert.deepEqual(listed, [...new Set(destinations)], id);
   }
+  const malta = load(fs.readFileSync('locations/sicily-malta/index.html', 'utf8'));
+  assert.equal(malta('#instagram a[href$="/bluelagoonmalta/"]').text(), 'Blue Lagoon');
   const other = load(fs.readFileSync('locations/albania/index.html', 'utf8'));
   assert.equal(other('#instagram').length, 0);
 });

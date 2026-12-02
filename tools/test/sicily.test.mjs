@@ -129,9 +129,12 @@ test('Malta swims lead into Trapani and Cefalù with no Catania flight',()=>{
   const dayPhotos=trip.itinerary.days.map(day=>day.spots.flatMap(spot=>spot.images.map(image=>image.src)));
   assert.equal(dayPhotos.length,14);
   assert.ok(dayPhotos.every(images=>images.length>=4));
+  assert.equal(new Set(dayPhotos.flat()).size,dayPhotos.flat().length);
+  assert.ok(new Set(dayPhotos.slice(0,6).flat()).size>=36);
   const heroPhotos=$('.pvcar .track img').map((_,image)=>image.attribs.src).get();
   assert.ok(heroPhotos.length>=50 && heroPhotos.length<=75);
   assert.equal(heroPhotos.length,new Set(heroPhotos).size);
+  assert.match(heroPhotos[0],/malta_water_comino_cave_swim/);
 });
 
 test('Venice and Sicily keeps Venice, three coastal bases and Palermo flights',()=>{

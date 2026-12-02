@@ -140,7 +140,7 @@ permalink: "/locations/{{ trip.slug }}/index.html"
 {%- if part.t == "raw" -%}
   {%- set html = part.html -%}
   {%- if easeOptions and loop.first -%}
-    {%- set html = html | replace('<a href="#itinerary">Day by Day</a>', '<a href="#what-would-make-this-trip-easier">Make It Easier</a><a href="#itinerary">Day by Day</a>') -%}
+    {%- set html = html | replace('<a href="#itinerary">Day by Day</a>', '<a href="#what-would-make-this-trip-easier">Plan &amp; Options</a><a href="#itinerary">Day by Day</a>') -%}
   {%- endif -%}
   {%- if trip.kidsFavorites and loop.first -%}
     {%- set kidsSection %}{% include "itinerary/kids-favorites.njk" %}{% endset -%}

@@ -1,17 +1,20 @@
 <section id="what-would-make-this-trip-easier" class="divider">
   <div class="section-label">
-    <h2>What would make this trip easier?</h2>
+    <h2>What’s planned and what could change?</h2>
+    <p>Each card shows whether the idea is in the itinerary, reserved as a backup, or offered as an optional change.</p>
     {%- set tripReview = firsthandReview.trips[trip.slug] %}
     {%- if tripReview %}
       <div id="firsthand-review">
-        <p><strong>What the reports changed.</strong> {{ tripReview.finding | escape }}</p>
+        <p><strong>What travelers reported.</strong> {{ tripReview.finding | escape }}</p>
         <p><strong>Ranking review on {{ firsthandReview.date | displayDate }}.</strong> {{ tripReview.rankingEffect | escape }}</p>
       </div>
     {%- endif %}
   </div>
+  {%- set statusLabels = { included: "In the itinerary", backup: "Backup in the itinerary", optional: "Optional change" } %}
   <div class="plan-grid">
     {% for option in easeOptions -%}
-      <article class="pcard">
+      <article class="pcard" data-plan-status="{{ option.status | escape }}">
+        <div class="eyebrow">{{ statusLabels[option.status] | escape }}</div>
         <h3>{{ option.title | escape }}</h3>
         <p>{{ option.change | escape }}</p>
         <p><strong>Trade-off.</strong> {{ option.tradeoff | escape }}</p>

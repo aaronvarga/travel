@@ -1,10 +1,49 @@
 .evidence-section{max-width:1320px;margin:0 auto;padding:54px clamp(18px,5vw,60px)}
 
 .instagram-links {
-  column-width: 14rem;
-  column-gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
-.instagram-links li { break-inside: avoid; }
+.instagram-links li { min-width: 0; }
+.instagram-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  min-height: 50px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.instagram-links a::after {
+  content: "↗";
+  color: var(--c1);
+}
+.instagram-links a:hover {
+  border-color: var(--c1);
+  color: var(--c1);
+}
+.instagram-links a:focus-visible {
+  outline: 2px solid var(--c1);
+  outline-offset: 2px;
+}
+#what-would-make-this-trip-easier [data-plan-status] > .eyebrow {
+  margin: 0;
+  color: var(--c1);
+}
+#what-would-make-this-trip-easier [data-plan-status="backup"] > .eyebrow {
+  color: var(--c2);
+}
 .stay-photo {
   display: block;
   width: 100%;
