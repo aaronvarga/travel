@@ -58,7 +58,7 @@ test('shortlisted trips have one populated kids’ activities section', () => {
     const section = page('#kids-favorites');
     assert.equal(section.length, 1, href);
     assert.ok(section.find('li,.pcard,.kid-pick').length >= 4 || section.text().trim().length >= 240, href);
-    for (const link of section.find('.kids-favorite-link[href^="#day"]').toArray()) {
+    for (const link of section.find('a[href^="#day"]').toArray()) {
       assert.equal(page(page(link).attr('href')).length, 1, href);
     }
   }
