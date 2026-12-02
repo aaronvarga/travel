@@ -136,20 +136,20 @@ permalink: "/locations/{{ trip.slug }}/index.html"
     </section>
 {%- endmacro -%}
 {%- set easeOptions = tripEase[trip.slug] -%}
-{%- set activities = kidsFavorites[trip.slug] -%}
 {%- for part in trip.main.parts -%}
 {%- if part.t == "raw" -%}
   {%- set html = part.html -%}
   {%- if easeOptions and loop.first -%}
     {%- set html = html | replace('<a href="#itinerary">Day by Day</a>', '<a href="#what-would-make-this-trip-easier">Make It Easier</a><a href="#itinerary">Day by Day</a>') -%}
   {%- endif -%}
-  {%- if activities and loop.first -%}
-    {%- set html = html | replace('<a href="#itinerary">', '<a href="#kids-favorites">Kids’ Favorites</a><a href="#itinerary">') -%}
+  {%- if trip.kidsFavorites and loop.first -%}
+    {%- set kidsSection %}{% include "itinerary/kids-favorites.njk" %}{% endset -%}
+    {%- set html = html | replace('<a href="#stays">', '<a href="#kids-favorites">Kids’ Favorites</a><a href="#stays">') -%}
+    {%- set html = html | replace('<section id="stays"', kidsSection ~ '<section id="stays"') -%}
   {%- endif -%}
   {{- html | safe -}}
 {%- elif part.t == "itinerary" -%}
   {%- if easeOptions -%}{% include "itinerary/trip-ease.njk" %}{%- endif -%}
-  {%- if activities -%}{% include "itinerary/kids-favorites.njk" %}{%- endif -%}
   {{ itinerary(trip.main.itinerary) }}
 {%- elif part.t == "todo" -%}{%- if trip.main.preDepartureTodos -%}{{ todo(trip.main.preDepartureTodos) }}{%- endif -%}
 {%- elif part.t == "entry" -%}{{ entry(trip.main, shared.countries) }}

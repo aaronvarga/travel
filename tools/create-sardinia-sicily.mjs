@@ -219,8 +219,7 @@ const chrome = shell.headBody.replace('</head>', `<style>
 }
 </style></head>`);
 const nav = shell.navToMain
-  .replace(/<a href="#(?:best-window|points|flight-details)">[^<]*<\/a>\s*/g, '')
-  .replace('<a href="#stays">', '<a href="#kids-favorites">Kids’ Favorites</a><a href="#stays">');
+  .replace(/<a href="#(?:best-window|points|flight-details)">[^<]*<\/a>\s*/g, '');
 const preview = H.preview({
   kicker: 'Family trip · June 9–21, 2027',
   h1Main: 'Sardinia + Sicily',
@@ -244,8 +243,6 @@ const why = section('why-this-trip','Why This Trip','A boat coast and a walkable
   grid([panel('Ogliastra','Walk to the boat harbor. Spend the best-weather day at the coves, with a second day available if the sea turns.'),
     panel('Ortigia','Keep one apartment for the old town, beach and Noto. Use Etna or Taormina as an optional outing from the same room.'),
     panel('Effort','Two short airport stays take the long drive and car return off the early flight mornings. There are still two rentals and a separate island flight.')]));
-const favorites = section('kids-favorites','Kids’ Favorites','Four days to protect','Keep slack around these so they stay fun.',
-  grid([[3,'Orosei boat and pebble coves'],[7,'Ortigia granita and seafront'],[9,'Fontane Bianche beach day'],[10,'Choose a volcano or a swim']].map(([i, name]) => panel(name, '<a href="#day' + i + '">' + days[i].eyebrow + '</a>'))));
 const stays = [
   ['4 nights · Jun 10–14','Santa Maria Navarrese','Ogliastra · 4 nights',band(950,1560),link('agugliastra') + ' and ' + link('nicoletta') + ' are leads. Confirm a four-person room or two rooms, AC and parking.'],
   ['1 night · Jun 14–15','Cagliari Airport area','Sardinia transfer night',band(150,300),link('cagliariStay') + ' is a lead. Confirm four beds, dinner hours and morning time to the return lot.'],
@@ -417,7 +414,7 @@ const main = {
   hasPhotoGuide: true, hasFoodGuide: true, mapPoints, mapColors: regions, scorecard, preDepartureTodos,
   itinerary: { className: 'divider', labelHtml: '<p class="eyebrow">Day by Day</p><h2>Eleven nights on the islands</h2><p>June 9 is the outbound red-eye. June 10 through June 20 are the eleven nights slept in Italy.</p>', daysClass: 'days', days },
   parts: [
-    { t: 'raw', html: chrome + preview + nav + overview + why + favorites + baseCards + calendar },
+    { t: 'raw', html: chrome + preview + nav + overview + why + baseCards + calendar },
     { t: 'itinerary' },
     { t: 'raw', html: map + air + ground },
     { t: 'entry' },

@@ -51,15 +51,25 @@ test('round cards show the same flight booking decision as their itinerary', () 
   }
 });
 
-test('shortlisted trips have one populated kids’ activities section', () => {
+test('each shortlisted trip uses the same ranked top eight with dated links', () => {
   const pages = new Set([...roundOne.toArray(), ...roundTwo.toArray()].map(card => $(card).attr('href')));
   for (const href of pages) {
     const page = load(fs.readFileSync(href, 'utf8'));
     const section = page('#kids-favorites');
     assert.equal(section.length, 1, href);
-    assert.ok(section.find('li,.pcard,.kid-pick').length >= 4 || section.text().trim().length >= 240, href);
-    for (const link of section.find('a[href^="#day"]').toArray()) {
-      assert.equal(page(page(link).attr('href')).length, 1, href);
+    assert.equal(section.find('h2').text(), 'Top 8 for ages 13 & 8', href);
+    assert.equal(section.nextAll('section[id]').first().attr('id'), 'stays', href);
+    assert.equal(page('.site-nav a[href="#kids-favorites"]').length, 1, href);
+    const links = section.find('ol > li > a.kids-favorite-link[href^="#day"]').toArray();
+    assert.equal(links.length, 8, href);
+    for (const [index, element] of links.entries()) {
+      const link = page(element);
+      const day = page(link.attr('href'));
+      assert.equal(day.length, 1, href);
+      assert.equal(link.find('span[aria-hidden]').text(), String(index + 1), href);
+      const dayDate = day.find('.eyebrow').first().text().replace(/^([A-Za-z]{3}),\s*/, '$1 · ')
+        .split(' · ').slice(0, 2).join(' · ');
+      assert.equal(link.find('small').text(), dayDate + ' →', href);
     }
   }
 });
