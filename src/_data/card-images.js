@@ -8,7 +8,7 @@
 module.exports = {
   'sicily': {path: 'assets/img/sicily/google_cefalu_sunset_panorama_01.jpg', alt: 'Golden-hour view over Cefalù cathedral and terracotta rooftops above the turquoise Tyrrhenian Sea'},
   'sicily-west': { path: 'assets/img/sicily-west/google_egadi4_cala-rossa-from-above.jpg', alt: 'Boats float in the turquoise water between Cala Rossa’s limestone shelves on Favignana.' },
-  'venice-sicily': { path: 'assets/img/venice-sicily/venice-grand-canal-overlook.jpg', alt: 'The setting sun lights the Grand Canal between dark Venetian rooftops and a stone balustrade.' },
+  'venice-sicily': { path: 'assets/img/venice-sicily/google_venice_accademia_glow_01.jpg', alt: 'Warm sunrise light over the Grand Canal and Santa Maria della Salute, seen from the Accademia bridge.' },
   'venice-rome-sicily': { path: 'assets/img/sicily-rome/venice.jpg', alt: 'Venice’s Grand Canal in warm sunset light before the short Rome stop and Sicily stay' },
   'sicily-rome': { path: 'assets/img/short-sicily/isola-bella-tombolo-aerial.jpg', alt: 'Isola Bella’s turquoise shallows below Taormina on the Sicily and Rome trip' },
   albania: {

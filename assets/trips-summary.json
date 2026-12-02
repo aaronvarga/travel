@@ -3590,6 +3590,13 @@
       "publisher": "ASM Taormina",
       "tier": "operator",
       "scope": "Standard tourist return fare for the Taormina–Mazzarò cable car"
+    },
+    "vs-pmo-cefalu-drive": {
+      "label": "La Sicilia Tour",
+      "url": "https://lasiciliatour.com/en/aeroporto-palermo-cefalu-guida",
+      "publisher": "La Sicilia Tour",
+      "tier": "operator",
+      "scope": "Approximate 90-minute Palermo Airport to Cefalù drive in ordinary traffic."
     }
   },
   "trips": [
@@ -27850,9 +27857,9 @@
     {
       "slug": "venice-sicily",
       "token": "venice-sicily",
-      "title": "Venice + Sicily · Venice Canals and Sicily’s Coast — June 2027",
+      "title": "Venice + Sicily · Canals and West Coast Beaches — June 2027",
       "displayName": "Venice + Sicily",
-      "blurb": "Three Venice nights, eight in Sicily and June 20 at home",
+      "blurb": "Three nights in Venice, then Cefalù, Scopello and four nights in Trapani",
       "recommended": true,
       "excluded": null,
       "axes": {
@@ -27861,7 +27868,7 @@
         "fireRisk": 3,
         "swim": 4,
         "variety": 5,
-        "ease": 2,
+        "ease": 3,
         "food": 5,
         "risk": 3,
         "nights": 4,
@@ -27882,8 +27889,8 @@
         "pto": 0
       },
       "budget": {
-        "floorUsd": 12420,
-        "ceilUsd": 16180,
+        "floorUsd": 12050,
+        "ceilUsd": 15850,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000
       },
@@ -27895,14 +27902,14 @@
         "continent": "europe",
         "maxConnections": 1,
         "swimTempF": [
-          72,
-          74
+          71,
+          73
         ],
         "noPassport": false,
         "singleTicket": false,
         "hasSwim": true
       },
-      "totalBaked": 37,
+      "totalBaked": 38,
       "travelWindow": [
         "2027-06-08",
         "2027-06-20"
@@ -27916,7 +27923,7 @@
         "limitingAxes": [
           "budget"
         ],
-        "evidenceBasis": "December 1 exact-date fare and schedule observations, historical climate and access conditions, and a reconciled 11-night cash budget. Final airline checkout and lodging remain open.",
+        "evidenceBasis": "December 1, 2026 flight evidence is retained for the same tickets and dates. The west-coast routing uses published destination and ferry information. Lodging and non-air amounts are planning allowances.",
         "confidence": {
           "id": "low",
           "value": 1,
@@ -27925,7 +27932,7 @@
         "axes": {
           "budget": {
             "score": 1,
-            "rationale": "The upper cash estimate exceeds the $15,000 preference. The fare snapshot and itemized allowances cover all eleven nights.",
+            "rationale": "The reconciled planning range extends above the $15,000 family preference. Flight observations and non-air allowances still need full family quotes.",
             "evidence": [
               "budget-band"
             ],
@@ -27933,7 +27940,7 @@
           },
           "weather": {
             "score": 4,
-            "rationale": "June temperatures generally support morning sightseeing and afternoon water time, with rest for hotter or wetter days.",
+            "rationale": "Typical June weather supports Venice morning walks and long Sicilian beach afternoons.",
             "evidence": [
               "climate-proxy"
             ],
@@ -27941,7 +27948,7 @@
           },
           "fireRisk": {
             "score": 3,
-            "rationale": "Uses the established moderate early-to-mid-June Sicily planning band with coastal bases and flexible outings.",
+            "rationale": "Use the western Sicily coastal proxy. Guidaloca or sandy Playa gives the family an alternative to a closed Zingaro trail.",
             "evidence": [
               "wildfire-exposure"
             ],
@@ -27949,23 +27956,23 @@
           },
           "swim": {
             "score": 4,
-            "rationale": "Ortigia and the Ionian shore plus two Cefalù nights give repeated swim opportunities in historically 72–74°F water.",
+            "rationale": "Cefalù, San Vito and Lido Burrone have sand and easier entries, with rocky coves as optional outings.",
             "evidence": [
               "swim-conditions"
             ],
-            "confidence": "high"
+            "confidence": "medium"
           },
           "variety": {
             "score": 5,
-            "rationale": "Three Venice nights followed by Ortigia, Giardini Naxos and Cefalù. The itinerary combines canals, historical towns, beach time and a conditional Etna outing.",
+            "rationale": "Three Venice nights add canals and vaporetti to walkable coastal towns, sandy beaches, a nature reserve and an island ferry.",
             "evidence": [
               "itinerary-structure"
             ],
             "confidence": "high"
           },
           "ease": {
-            "score": 2,
-            "rationale": "Three planned base moves, one separate regional ticket and one connection each way. About 3h15 from Palermo to Ortigia and 1h15–1h45 from Cefalù back.",
+            "score": 3,
+            "rationale": "Three base changes and separate air bookings remain. The longest lodging drive is about two hours and Trapani is roughly an hour from Palermo Airport.",
             "evidence": [
               "operational-load"
             ],
@@ -27973,7 +27980,7 @@
           },
           "food": {
             "score": 5,
-            "rationale": "All four bases have plain pizza or other familiar food. Ortigia and Giardini Naxos also have grocery options.",
+            "rationale": "Venice and each coastal base have familiar meal options and short walks to dinner. Grocery picnics give the beach days room to move.",
             "evidence": [
               "family-food-coverage"
             ],
@@ -27981,10 +27988,10 @@
           },
           "risk": {
             "score": 3,
-            "rationale": "The Wizz flight is on a separate ticket but eight nights ahead of flying home. Confirm the Ortigia late check-in, keep June 21–23 in reserve, and check weather, ash and motorway conditions.",
+            "rationale": "The separate Venice to Palermo flight is eight nights before the flight home. Both Sicily flights use Palermo. June 21–23 remain free for delays.",
             "evidence": [
               "route-readiness",
-              "etna-travel-disruption"
+              "wildfire-exposure"
             ],
             "confidence": "medium"
           },
@@ -27998,7 +28005,7 @@
           },
           "novelty": {
             "score": 5,
-            "rationale": "Venice and the planned southeast Sicily bases are outside the recorded visited list.",
+            "rationale": "The planned Venice and northwestern Sicily stays are outside the family’s recorded visited bases.",
             "evidence": [
               "visited-overlap"
             ],
@@ -28014,206 +28021,6 @@
           }
         },
         "facts": [
-          {
-            "id": "swim-conditions",
-            "category": "swim",
-            "proxyStatus": "current-proxy",
-            "confidence": "high",
-            "sourceRefs": [
-              "seatemperature-sicily-june",
-              "visit-sicily-sea",
-              "noaa-oisst"
-            ],
-            "value": {
-              "score": 4,
-              "temperatureF": [
-                72,
-                74
-              ],
-              "temperatureC": [
-                22,
-                23.5
-              ],
-              "hasSwim": true,
-              "beachTypes": "Ortigia sea decks if calm, San Lorenzo sand as an option, Isola Bella pebbles, Giardini Naxos coast and the Cefalù sandy beach.",
-              "warmWaterFallback": "Giardini Naxos pool if selected, with property and water temperature unconfirmed.",
-              "dateWindow": "2027-06-08 → 2027-06-20",
-              "plannedSwimOpportunities": [
-                "2027-06-14",
-                "2027-06-15",
-                "2027-06-17",
-                "2027-06-18",
-                "2027-06-19"
-              ],
-              "offshoreSample": {
-                "sampleDays": "June 10, 14, 18 and 22 in each year from 2017 through 2026",
-                "context": "Offshore grid-cell estimates. Local surf, sheltered shallows and beach flags can differ.",
-                "locations": {
-                  "Siracusa": {
-                    "cell": [
-                      37.125,
-                      15.375
-                    ],
-                    "days": 40,
-                    "meanF": 73.1,
-                    "middle80F": [
-                      71,
-                      75.4
-                    ],
-                    "dayMeanF": {
-                      "10": 71.7,
-                      "14": 72.7,
-                      "18": 73.4,
-                      "22": 74.5
-                    }
-                  },
-                  "Taormina": {
-                    "cell": [
-                      37.875,
-                      15.375
-                    ],
-                    "days": 40,
-                    "meanF": 72.1,
-                    "middle80F": [
-                      69.5,
-                      75.3
-                    ],
-                    "dayMeanF": {
-                      "10": 70.6,
-                      "14": 71.6,
-                      "18": 72.6,
-                      "22": 73.8
-                    }
-                  }
-                }
-              }
-            },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2027-05-15",
-            "sourceLocators": {
-              "seatemperature-sicily-june": "June averages: Siracusa about 22.8°C (~73°F), Taormina about 21.7–23.1°C (72–74°F)",
-              "visit-sicily-sea": "Official beach-character guidance for the Taormina and Giardini Naxos coast; not a live temperature report",
-              "noaa-oisst": "Daily AVHRR v2.1 netCDF files for June 10, 14, 18 and 22 in 2017–2026. Siracusa near 37.125°, 15.375; Taormina near 37.875°, 15.375. Forty SST values per cell, surface level 0 m, Celsius converted to Fahrenheit."
-            },
-            "claimType": "proxy"
-          },
-          {
-            "id": "etna-conditions",
-            "category": "logistics",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "sourceRefs": [
-              "etna-funivia",
-              "etna-guide-tariffs"
-            ],
-            "value": {
-              "cableCarRoundTripEur": {
-                "adult": 54,
-                "child5to10": 30
-              },
-              "cableCarPlus4x4Eur": {
-                "adult": 78,
-                "child5to10": 50
-              },
-              "tariffDate": "2026-03-01",
-              "familyEstimateEur": 284,
-              "accessNote": "Old prices only; operator now describes a guided Tour 3000. Exact 2027 tariff, permitted altitude and even lower-path access remain conditional."
-            },
-            "verifiedAt": "2026-07-16",
-            "expiresAt": "2027-03-01",
-            "sourceLocators": {
-              "etna-funivia": "Operator ticketing portal for the south-slope cable car",
-              "etna-guide-tariffs": "Official volcanological-guides price update effective March 1, 2026: €54/€30 cable car, €78/€50 with 4x4"
-            },
-            "claimType": "proxy"
-          },
-          {
-            "id": "visited-overlap",
-            "category": "novelty",
-            "proxyStatus": "derived",
-            "confidence": "high",
-            "sourceRefs": [
-              "decision-profile",
-              "scorecard-contract"
-            ],
-            "value": {
-              "score": 5,
-              "overlap": []
-            },
-            "verifiedAt": "2026-07-16",
-            "expiresAt": null,
-            "sourceLocators": {
-              "decision-profile": "decisionProfile.json family visited-place list; Sicily, Ortigia, Noto, Etna and Taormina are absent (Italy history is Puglia and the Amalfi coast)",
-              "scorecard-contract": "tools/scorecard.manifest.json novelty rubric and no-overlap 5/5 rule"
-            },
-            "claimType": "derived"
-          },
-          {
-            "id": "wildfire-exposure",
-            "category": "wildfire",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "sourceRefs": [
-              "sicily-fire-history-2023",
-              "sicily-fire-emergency-2026"
-            ],
-            "value": {
-              "score": 3,
-              "level": "Moderate",
-              "chanceBand": "5–10%",
-              "outcome": "A wildfire, smoke episode, evacuation, road closure, park closure, or flight disruption that materially changes the checked-in itinerary during its exact travel window.",
-              "estimateType": "A conservative planning band inferred from recent official evidence, historical fire records, seasonality, route exposure, and itinerary flexibility. It is not an actuarial forecast.",
-              "routeProfiles": [
-                {
-                  "id": "sicily-june",
-                  "name": "Sicily in June",
-                  "score": 3,
-                  "level": "Moderate",
-                  "chanceBand": "5–10%",
-                  "rationale": "Sicily is highly fire-prone and the July 2026 island-wide emergency confirms that the consequence can be severe. Timing matters: the regional 2023 analysis found no critical fire conditions from early summer through mid-July before a sharp late-July surge. June is meaningfully safer than July, but not low-risk."
-                }
-              ],
-              "routeNames": [
-                "Sicily in June"
-              ],
-              "aggregation": "The trip inherits the lowest safety score among its route profiles so one exposed base cannot be hidden by a low-risk base.",
-              "monitoring": "Recheck official daily fire-danger maps and active incidents 14 days, 72 hours, and each morning before a rural drive or hike. A live red/extreme warning overrides this climatology."
-            },
-            "verifiedAt": "2026-07-22",
-            "expiresAt": "2027-05-15",
-            "sourceLocators": {
-              "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
-              "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania"
-            },
-            "claimType": "inference"
-          },
-          {
-            "id": "etna-travel-disruption",
-            "category": "logistics",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "claimType": "proxy",
-            "value": {
-              "historicalEffects": [
-                "Catania air restrictions and diversions",
-                "Palermo reported normal scheduled operations and 710 additional Catania flights August 7–17, 2026",
-                "Ash can restrict roads and volcano access"
-              ],
-              "contingency": "Use Palermo for both Sicily flights, check local roads, preserve June 17 as an Etna backup day and keep June 21–23 available for Pittsburgh travel recovery."
-            },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2027-05-22",
-            "sourceRefs": [
-              "etna-airport-restrictions-parliament-2026",
-              "palermo-airport-etna-2026",
-              "etna-road-disruption-2024"
-            ],
-            "sourceLocators": {
-              "etna-airport-restrictions-parliament-2026": "November 18 response documents 53 days of Catania restrictions for 2021 to November 2026, including 24 in 2026.",
-              "palermo-airport-etna-2026": "Airport operator’s August 7–17 operating and diversion report.",
-              "etna-road-disruption-2024": "Road and motorway restrictions during heavy ashfall."
-            }
-          },
           {
             "id": "climate-proxy",
             "category": "climate",
@@ -28244,9 +28051,10 @@
             "confidence": "low",
             "claimType": "proxy",
             "value": {
-              "lowUsd": 12420,
-              "highUsd": 16180,
-              "paymentBasis": "cash"
+              "lowUsd": 12050,
+              "highUsd": 15850,
+              "paymentBasis": "cash",
+              "nonAirCostBasis": "planning allowances"
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2026-12-31",
@@ -28257,7 +28065,7 @@
               "sicily-ba-palermo-jun20-2026-12-01"
             ],
             "sourceLocators": {
-              "internal-itinerary": "Canonical flight, day-by-day and itemized family cash sections.",
+              "internal-itinerary": "The new itemized grand total for Venice and the three Sicilian bases.",
               "vs-ac-venice-jun08-2026-12-01": "Four travelers: AC8586 and AC818 land 9:10 AM June 9 via Montréal (2h14). Air Canada booking options $2,483 Basic ($90 per first bag) or $2,963 Standard.",
               "vs-wizz-palermo-jun12-2026-12-01": "W4 7107 2:45–4:20 PM showed $187 for four on the search page. Exact flight appeared at booking options with price hidden. Bag and seat charges are separate.",
               "sicily-ba-palermo-jun20-2026-12-01": "Four travelers: BA619 and BA171 reach PIT 7:25 PM via Heathrow (1h50). Booking options $2,820 Basic, $3,125 Standard with one checked bag each."
@@ -28287,116 +28095,6 @@
             }
           },
           {
-            "id": "itinerary-structure",
-            "category": "itinerary",
-            "proxyStatus": "derived",
-            "confidence": "high",
-            "claimType": "derived",
-            "value": {
-              "nights": 11,
-              "bases": 4,
-              "baseMoves": 3,
-              "components": [
-                "Venice · 3 nights",
-                "Ortigia · 3 nights",
-                "Giardini Naxos · 3 nights",
-                "Cefalù · 2 nights"
-              ],
-              "modes": [
-                "water",
-                "town/culture",
-                "nature/hikes"
-              ]
-            },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": null,
-            "sourceRefs": [
-              "internal-itinerary"
-            ],
-            "sourceLocators": {
-              "internal-itinerary": "Canonical flight, day-by-day and itemized family cash sections."
-            }
-          },
-          {
-            "id": "operational-load",
-            "category": "logistics",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "claimType": "proxy",
-            "value": {
-              "airElapsedHours": 26.666666666666668,
-              "connectionHours": 4.066666666666666,
-              "airHours": 22.6,
-              "groundHours": 19,
-              "bases": 4,
-              "baseMoves": 3,
-              "oneNightStops": 0,
-              "maxConnections": 1,
-              "singleTicket": false,
-              "longestTransferHours": 3.5,
-              "easeScore": 2,
-              "rentalCars": 1,
-              "internalFlights": 1,
-              "notes": "Three planned base moves, one separate regional ticket and one connection each way. About 3h15 from Palermo to Ortigia and 1h15–1h45 from Cefalù back."
-            },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2026-12-31",
-            "sourceRefs": [
-              "internal-itinerary",
-              "vs-ac-venice-jun08-2026-12-01",
-              "vs-wizz-palermo-jun12-2026-12-01",
-              "sicily-ba-palermo-jun20-2026-12-01",
-              "palermo-siracusa-drive",
-              "cefalu-palermo-airport-drive"
-            ],
-            "sourceLocators": {
-              "internal-itinerary": "Canonical flight, day-by-day and itemized family cash sections.",
-              "vs-ac-venice-jun08-2026-12-01": "Four travelers: AC8586 and AC818 land 9:10 AM June 9 via Montréal (2h14). Air Canada booking options $2,483 Basic ($90 per first bag) or $2,963 Standard.",
-              "vs-wizz-palermo-jun12-2026-12-01": "W4 7107 2:45–4:20 PM showed $187 for four on the search page. Exact flight appeared at booking options with price hidden. Bag and seat charges are separate.",
-              "sicily-ba-palermo-jun20-2026-12-01": "Four travelers: BA619 and BA171 reach PIT 7:25 PM via Heathrow (1h50). Booking options $2,820 Basic, $3,125 Standard with one checked bag each.",
-              "palermo-siracusa-drive": "Operator lists about 3h15 before any rental processing or stops.",
-              "cefalu-palermo-airport-drive": "Local travel information describes about 1h15 in light traffic."
-            }
-          },
-          {
-            "id": "family-food-coverage",
-            "category": "food",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "value": {
-              "bases": 4,
-              "knownOptions": [
-                "pizza",
-                "pasta",
-                "bakeries",
-                "kitchen groceries"
-              ],
-              "coveredBases": [
-                "Venice",
-                "Ortigia",
-                "Giardini Naxos",
-                "Cefalù"
-              ]
-            },
-            "claimType": "proxy",
-            "verifiedAt": "2026-11-22",
-            "expiresAt": "2026-12-22",
-            "sourceRefs": [
-              "vs-food-farini",
-              "vs-food-rosso",
-              "vs-food-schiticchio",
-              "vs-food-spelonca",
-              "vs-food-granduca"
-            ],
-            "sourceLocators": {
-              "vs-food-farini": "Venice bakery slices and plain choices",
-              "vs-food-rosso": "Venice menu lists classic pizza and pasta",
-              "vs-food-schiticchio": "Ortigia pizza and pasta at Piazza Duomo",
-              "vs-food-spelonca": "Giardini Naxos official classic pizza menu",
-              "vs-food-granduca": "Taormina wood-fired pizza and regional food"
-            }
-          },
-          {
             "id": "route-readiness",
             "category": "route",
             "proxyStatus": "confirmed",
@@ -28418,7 +28116,7 @@
                 "June 12 | Wizz Air Malta W4 7107 VCE 2:45 PM → PMO 4:20 PM.",
                 "June 20 | British Airways PMO 12:05 PM → LHR (1h50) → PIT 7:25 PM."
               ],
-              "bookingGate": "Reprice the Wizz cart for the selected departure. Confirm the Ortigia host accepts evening check-in and the rental desk holds the car if delayed. Eight nights separate the regional flight from the scheduled return."
+              "bookingGate": "Reprice all three bookings. Check combined Wizz bags and seats, Cefalù evening check-in and parking, the Palermo rental desk, and the June Favignana timetable."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2026-12-31",
@@ -28539,7 +28237,7 @@
               "verdict": "Three nights in Venice, eight in Sicily and June 21–23 at home in reserve.",
               "groups": {
                 "reverse": {
-                  "detail": "The previous Palermo-in and Venice-out plan had British Airways Basic at $5,660 plus a June 19 Palermo–Venice flight. It arrives in Palermo at 6:40 PM and adds a hotel near the airport before the cross-island drive.",
+                  "detail": "The previous Palermo-in and Venice-out plan showed British Airways Basic at $5,660 plus a separate June 19 Palermo–Venice flight. A 6:40 p.m. arrival makes a short transfer to a west-coast base a better fit. Lodging and rental desk hours need checking.",
                   "links": [
                     {
                       "query": "June 10 Palermo arrival",
@@ -28556,7 +28254,7 @@
                   ]
                 },
                 "airport": {
-                  "detail": "Delta into Catania and home from Venice showed $4,892 at return selection June 8–22, plus a $206 Catania–Venice listing on June 19. This adds two nights and uses Catania for both Sicily flights.",
+                  "detail": "The previously checked Catania-in and Venice-out option adds two nights and starts at the opposite end of Sicily. For this route, Palermo gives shorter drives to the northern and western bases.",
                   "links": [
                     {
                       "query": "June 19 Catania–Venice",
@@ -28573,7 +28271,7 @@
                   ]
                 },
                 "dates": {
-                  "detail": "The June 10 Air Canada outbound showed $3,183 and the June 14 Ryanair nonstop from Venice at 1:00 PM showed $373. With the approximately $2,820 June 22 BA return, budget about $6,376 before extras in separate fares.",
+                  "detail": "The previously checked June 10–22 window combined a $3,183 Air Canada outbound, a June 14 Ryanair nonstop listed at $373 and a British Airways return around $2,820. Exact schedules and the final family cart need rechecking.",
                   "links": [
                     {
                       "query": "June 10 Venice arrival",
@@ -28600,7 +28298,7 @@
                   ]
                 },
                 "simplify": {
-                  "detail": "Use Giardini Naxos for the six nights in eastern Sicily and choose an Ortigia day trip, or concentrate on the southeast and make Etna optional. This removes one hotel move and preserves the shorter last drive to Palermo.",
+                  "detail": "Keep Venice and spend Sicily in two stays: three nights in Castellammare del Golfo and five in Trapani. That skips Cefalù and removes one hotel move.",
                   "links": [
                     {
                       "query": "June 12 Venice–Palermo",
@@ -28653,24 +28351,135 @@
             "firsthand": true
           },
           {
+            "id": "swim-conditions",
+            "category": "swim",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "west-sicily-water",
+              "west-sicily-lido-cefalu",
+              "west-sicily-favignana-beaches",
+              "west-sicily-san-vito",
+              "west-sicily-taormina-beach",
+              "west-sicily-guidaloca"
+            ],
+            "value": {
+              "score": 4,
+              "temperatureF": [
+                71,
+                73
+              ],
+              "hasSwim": true,
+              "scheduledSwimDays": 8,
+              "seaNote": "Historical June sea averages are around 72°F (22°C) off Trapani and San Vito. The particular cove can feel cooler with wind; check the flag and sea state."
+            },
+            "verifiedAt": "2026-12-01",
+            "expiresAt": "2027-05-15",
+            "sourceLocators": {
+              "west-sicily-water": "Trapani June mean 22°C; San Vito Lo Capo June mean 22.4°C.",
+              "west-sicily-lido-cefalu": "Lido di Cefalù overview, sandy beach and a gently sloping seabed.",
+              "west-sicily-favignana-beaches": "Lido Burrone shallow water and easy access. Cala Rossa terrain is rocky and entry is difficult.",
+              "west-sicily-san-vito": "San Vito section, sandy bay and water recreation.",
+              "west-sicily-taormina-beach": "Beach guidance contrasts Isola Bella’s rocky entry with sand at Giardini Naxos.",
+              "west-sicily-guidaloca": "Beach description distinguishes west gravel and east rocky entry."
+            },
+            "claimType": "proxy"
+          },
+          {
+            "id": "wildfire-exposure",
+            "category": "wildfire",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "sicily-fire-history-2023",
+              "sicily-fire-emergency-2026",
+              "west-sicily-zingaro-fire"
+            ],
+            "value": {
+              "score": 3,
+              "chanceBand": "Western Sicily has summer fire exposure",
+              "implication": "Zingaro can close. Keep a paved access option to Guidaloca or Playa and follow local road alerts."
+            },
+            "verifiedAt": "2026-07-22",
+            "expiresAt": "2027-05-15",
+            "sourceLocators": {
+              "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
+              "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania",
+              "west-sicily-zingaro-fire": "Regional announcement of March 2026 reopening following the July 2025 wildfire."
+            },
+            "claimType": "inference"
+          },
+          {
+            "id": "operational-load",
+            "category": "logistics",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "west-sicily-drive-west",
+              "west-sicily-drive-airport",
+              "west-sicily-ferry-times",
+              "vs-pmo-cefalu-drive"
+            ],
+            "value": {
+              "easeScore": 3,
+              "maxConnections": 1,
+              "singleTicket": false,
+              "baseMoves": 3,
+              "longestTransferHours": 2
+            },
+            "verifiedAt": "2026-12-01",
+            "expiresAt": "2027-02-01",
+            "sourceLocators": {
+              "west-sicily-drive-west": "Drive summary gives about 44 minutes between Castellammare and Trapani.",
+              "west-sicily-drive-airport": "Drive summary gives about 1h04 from Trapani to PMO.",
+              "west-sicily-ferry-times": "June seasonal departures and 45-minute crossing; exact June 2027 sailing is unverified.",
+              "vs-pmo-cefalu-drive": "The airport transfer operator estimates roughly 90 minutes in ordinary traffic."
+            },
+            "claimType": "proxy"
+          },
+          {
+            "id": "family-food-coverage",
+            "category": "food",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "west-sicily-gulf-menu",
+              "west-sicily-trapani-menu",
+              "west-sicily-island-menu",
+              "vs-food-farini"
+            ],
+            "value": {
+              "score": 5,
+              "plainFoodRequired": true,
+              "coverage": "Venice and each Sicilian base have familiar meal options. Trapani also supports picnic packing for the ferry."
+            },
+            "verifiedAt": "2026-12-01",
+            "expiresAt": "2027-04-01",
+            "sourceLocators": {
+              "west-sicily-gulf-menu": "Classic pizza and panini menu includes Margherita.",
+              "west-sicily-trapani-menu": "Old town Margherita in the current operator menu.",
+              "west-sicily-island-menu": "Favignana pizzeria menu lists Margherita.",
+              "vs-food-farini": "Venice bakery slices and plain choices"
+            },
+            "claimType": "proxy"
+          },
+          {
             "id": "traveler-report-2",
             "category": "itinerary",
             "proxyStatus": "current-proxy",
             "confidence": "low",
             "sourceRefs": [
-              "firsthand-source-d47858aaae78",
-              "firsthand-source-38f4aa58d321"
+              "west-sicily-family-road-trip"
             ],
             "value": {
-              "title": "Give the Sicily coast a real swim day",
-              "travelerNote": "One mid-June traveler swam from their Ortigia waterfront stay and enjoyed the Taormina coast most by boat. Another family found busy Taormina worth visiting even though garage parking added time and cost.",
-              "planningTakeaway": "Use San Lorenzo for a sand day and give Isola Bella its own time or pair it with a short theatre visit. Allow for rocks at Ortigia and keep the last water day flexible for an Etna retry."
+              "title": "Give a quieter cove and a sandy bay separate days",
+              "travelerNote": "A family visiting western Sicily found Guidaloca more relaxed than San Vito Lo Capo and recommended going early for the popular sand.",
+              "planningTakeaway": "Use Guidaloca if Zingaro closes, and head to San Vito early on its own day."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": null,
             "sourceLocators": {
-              "firsthand-source-d47858aaae78": "Original rproct itinerary and follow-up about visiting Etna for views rather than hiking. Author swam in Ortigia and found that a boat changed their experience of busy Taormina.",
-              "firsthand-source-38f4aa58d321": "Beautiful Taormina section compares their two August visits and describes Porta Catania garage parking and the theatre itself."
+              "west-sicily-family-road-trip": "Spiaggia di Guidaloca and I nostri consigli describe the quieter cove and early starts for San Vito."
             },
             "claimType": "firsthand",
             "firsthand": true
@@ -28681,74 +28490,94 @@
             "proxyStatus": "current-proxy",
             "confidence": "low",
             "sourceRefs": [
-              "firsthand-source-395673c29763",
-              "firsthand-source-7596c3499da4"
+              "west-sicily-family-favignana"
             ],
             "value": {
-              "title": "Keep the Venice to Sicily flight day light",
-              "travelerNote": "Venice travelers found that getting from the apartment to transport with bags took real work. Another Sicily traveler had a Catania departure canceled on the day and moved to the following day during an ash event.",
-              "planningTakeaway": "Plan the airport transfer in advance, leave the Catania rental and Ortigia check-in as your only commitments after landing, and keep the June 23, 2027 home buffer."
+              "title": "Give most of the island day to Lido Burrone",
+              "travelerNote": "A parent found Lido Burrone the easiest beach for the children because of its shallow sandy entry, and noted that it can fill up.",
+              "planningTakeaway": "Start at Lido Burrone and treat Cala Rossa as a viewpoint. Keep bicycles optional."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": null,
             "sourceLocators": {
-              "firsthand-source-395673c29763": "Day 3 describes carrying a stroller, suitcase and backpacks over several stepped bridges en route to Venezia Santa Lucia.",
-              "firsthand-source-7596c3499da4": "Firsthand reply about a 9 PM departure canceled during the afternoon and moved to the following day. Another reply describes a diversion to Rome."
+              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat."
             },
             "claimType": "firsthand",
             "firsthand": true
           },
           {
-            "id": "ortigia-market-plan",
+            "id": "itinerary-structure",
             "category": "itinerary",
-            "proxyStatus": "current-proxy",
-            "confidence": "medium",
-            "claimType": "proxy",
+            "claimType": "derived",
+            "proxyStatus": "derived",
+            "confidence": "high",
             "value": {
-              "marketVisitDate": "2027-06-14",
-              "marketClosedSunday": true
+              "score": 5,
+              "hotelNights": 11,
+              "bases": [
+                {
+                  "name": "Venice",
+                  "nights": 3
+                },
+                {
+                  "name": "Cefalù",
+                  "nights": 2
+                },
+                {
+                  "name": "Castellammare del Golfo",
+                  "nights": 2
+                },
+                {
+                  "name": "Trapani",
+                  "nights": 4
+                }
+              ],
+              "favignanaDates": [
+                17,
+                18,
+                19
+              ]
             },
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2027-05-25",
             "sourceRefs": [
-              "ortigia-market-hours"
+              "internal-itinerary"
             ],
             "sourceLocators": {
-              "ortigia-market-hours": "The street market generally operates in the mornings on Monday through Saturday. Check live opening hours before travel."
-            }
+              "internal-itinerary": "Calendar and day-by-day from Venice through Cefalù, Castellammare del Golfo and Trapani."
+            },
+            "verifiedAt": "2026-12-01",
+            "expiresAt": null
           },
           {
-            "id": "festival-calendars",
-            "category": "logistics",
-            "value": {
-              "inda2027": "Filottete June 12–22, 2027. Check daytime archaeological access for Neapolis.",
-              "taobuk2027": "June 17–21 in Taormina. Allow for crowds and verify day-of theatre access.",
-              "taorminaFilmFest2027": "Exact 2027 dates not confirmed in this check."
-            },
-            "proxyStatus": "confirmed",
+            "id": "visited-overlap",
+            "category": "novelty",
+            "claimType": "derived",
+            "proxyStatus": "derived",
             "confidence": "high",
-            "claimType": "observed",
-            "verifiedAt": "2026-12-01",
-            "expiresAt": "2027-05-15",
+            "value": {
+              "score": 5,
+              "basis": "Three Venice nights and eight nights in northwestern Sicily are outside the recorded visited bases."
+            },
             "sourceRefs": [
-              "inda-2027-ticket-calendar",
-              "taobuk-2027-calendar"
+              "decision-profile",
+              "scorecard-contract"
             ],
             "sourceLocators": {
-              "inda-2027-ticket-calendar": "Filottete 12–22 June 2027 performance block on official box office page.",
-              "taobuk-2027-calendar": "17–21 June 2027 listed on festival homepage."
-            }
+              "decision-profile": "Listed prior family trips and destinations.",
+              "scorecard-contract": "Novelty scoring based on visited places."
+            },
+            "verifiedAt": "2026-12-01",
+            "expiresAt": null
           }
         ]
       },
       "metrics": {
         "airHours": 22.6,
-        "groundHours": 19,
+        "groundHours": 12,
         "airElapsedHours": 26.666666666666668,
         "connectionHours": 4.066666666666666,
         "timeZones": 6,
         "baseMoves": 3,
-        "longestTransferHours": 3.5,
+        "longestTransferHours": 2,
         "highOutputDayStreak": 2,
         "fallbackDays": 2,
         "childActivityFit": {
@@ -28757,33 +28586,35 @@
         },
         "lodgingComfort": {
           "airConditioning": "Check air conditioning in all four bases. Cà Luisa lists it in its quadruple room.",
-          "kitchen": "Preferred in both Sicily bases. Confirm the apartments before booking.",
-          "laundry": "Preferred at one Sicily base; availability unknown.",
+          "kitchen": "Preferred in each of the three Sicily stays.",
+          "laundry": "Preferred in Trapani.",
           "realBeds": "Confirm four bed spaces in all four bases. Cà Luisa lists a double and two twins."
         },
-        "waterSafety": "Check sea flags and favor staffed beaches. Cefalù adds sand. Use water shoes at Isola Bella and keep the Naxos pool as an option.",
-        "crowdingPressure": "Start early in Rialto, San Marco and Taormina. Keep midday breaks in all three bases.",
-        "medicalAccess": "Confirm insurance and local care contacts before booking. Use road-served, officially open Etna routes.",
+        "waterSafety": "Public sandy entries at Cefalù, San Vito and Lido Burrone; check wind and flags. Cala Rossa is a rocky viewpoint.",
+        "crowdingPressure": "Use early Rialto and San Marco walks and aim for San Vito before the beach fills.",
+        "medicalAccess": "Use mainland bases for all stays. Favignana is a day trip and depends on ferry access.",
         "childActivityNotes": {
-          "age13": "Public boats, Neapolis and the Taormina theatre. Etna is conditional.",
-          "age8": "Short walks, pool or beach breaks and plain-food options in every base."
+          "age13": "Grand Canal vaporetto, Zingaro and Favignana viewpoints.",
+          "age8": "Canal spotting, short town walks and sandy beaches with easy entries."
         }
       },
       "variants": [
         {
-          "id": "venice-palermo-jun8-20",
-          "label": "Venice · 3 nights + Ortigia · 3 nights + Giardini Naxos · 3 nights + Cefalù · 2 nights · June 8–20",
+          "id": "venice-west-palermo-jun8-20",
+          "label": "Venice 3 · Cefalù 2 · Castellammare del Golfo 2 · Trapani 4 · June 8–20",
           "canonical": true,
           "status": "documented-needs-live-quotes",
           "nights": 11,
           "ptoDays": 8,
           "budget": {
-            "lowUsd": 12420,
-            "highUsd": 16180,
+            "lowUsd": 12050,
+            "highUsd": 15850,
             "distribution": "planning-band"
           },
-          "removedExperiences": [],
-          "notes": "Three nights in Venice, eight in Sicily and June 21–23 at home in reserve. Reprice the Wizz cart for the selected departure. Confirm the Ortigia host accepts evening check-in and the rental desk holds the car if delayed. Eight nights separate the regional flight from the scheduled return.",
+          "removedExperiences": [
+            "Ortigia, Giardini Naxos, Taormina and Etna moved off the main route."
+          ],
+          "notes": "Eight nights in Sicily. Keep two days that can absorb a weather-delayed Favignana crossing and June 21–23 in Pittsburgh for delays.",
           "confidence": "low",
           "claimType": "derived",
           "sourceRefs": [
@@ -28793,7 +28624,36 @@
             "sicily-ba-palermo-jun20-2026-12-01"
           ],
           "sourceLocators": {
-            "internal-itinerary": "Canonical flight, day-by-day and itemized family cash sections.",
+            "internal-itinerary": "Current calendar, stays, route and itemized cash total.",
+            "vs-ac-venice-jun08-2026-12-01": "Four travelers: AC8586 and AC818 land 9:10 AM June 9 via Montréal (2h14). Air Canada booking options $2,483 Basic ($90 per first bag) or $2,963 Standard.",
+            "vs-wizz-palermo-jun12-2026-12-01": "W4 7107 2:45–4:20 PM showed $187 for four on the search page. Exact flight appeared at booking options with price hidden. Bag and seat charges are separate.",
+            "sicily-ba-palermo-jun20-2026-12-01": "Four travelers: BA619 and BA171 reach PIT 7:25 PM via Heathrow (1h50). Booking options $2,820 Basic, $3,125 Standard with one checked bag each."
+          }
+        },
+        {
+          "id": "venice-palermo-jun8-20",
+          "label": "Venice · 3 nights + Ortigia · 3 nights + Giardini Naxos · 3 nights + Cefalù · 2 nights · June 8–20",
+          "canonical": false,
+          "status": "documented-needs-live-quotes",
+          "nights": 11,
+          "ptoDays": 8,
+          "budget": {
+            "lowUsd": 12420,
+            "highUsd": 16180,
+            "distribution": "planning-band"
+          },
+          "removedExperiences": [],
+          "notes": "Previous east-coast route. The price range is a historical allowance for its original stays and flights.",
+          "confidence": "low",
+          "claimType": "derived",
+          "sourceRefs": [
+            "internal-itinerary",
+            "vs-ac-venice-jun08-2026-12-01",
+            "vs-wizz-palermo-jun12-2026-12-01",
+            "sicily-ba-palermo-jun20-2026-12-01"
+          ],
+          "sourceLocators": {
+            "internal-itinerary": "Superseded Venice and eastern Sicily plan retained as an alternate.",
             "vs-ac-venice-jun08-2026-12-01": "Four travelers: AC8586 and AC818 land 9:10 AM June 9 via Montréal (2h14). Air Canada booking options $2,483 Basic ($90 per first bag) or $2,963 Standard.",
             "vs-wizz-palermo-jun12-2026-12-01": "W4 7107 2:45–4:20 PM showed $187 for four on the search page. Exact flight appeared at booking options with price hidden. Bag and seat charges are separate.",
             "sicily-ba-palermo-jun20-2026-12-01": "Four travelers: BA619 and BA171 reach PIT 7:25 PM via Heathrow (1h50). Booking options $2,820 Basic, $3,125 Standard with one checked bag each."
@@ -28854,7 +28714,7 @@
           }
         }
       ],
-      "canonicalVariantId": "venice-palermo-jun8-20",
+      "canonicalVariantId": "venice-west-palermo-jun8-20",
       "alternateStatus": "not-needed",
       "completeness": {
         "complete": 17,

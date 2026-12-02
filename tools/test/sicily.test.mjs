@@ -121,13 +121,15 @@ test('Sicily comes before Malta with two recovery days after the flight home',()
   assert.match($('#day11').text(),/Blue Lagoon or Comino/);
 });
 
-test('Venice and Sicily starts in Venice and flies home from Palermo',()=>{
+test('Venice and Sicily keeps Venice, three coastal bases and Palermo flights',()=>{
   const slug='venice-sicily';
   const trip=read(`src/_data/${slug}/main.json`);
   const sleeps=trip.itinerary.days.flatMap(day=>day.facts.filter(fact=>fact.label==='Sleep').map(fact=>fact.valueHtml));
   assert.equal(sleeps.length,11);
   assert.deepEqual(sleeps.slice(0,3),[1,2,3].map(n=>`Venice · night ${n} of 3`));
-  assert.deepEqual(sleeps.slice(-2),[1,2].map(n=>`Cefalù · night ${n} of 2`));
+  assert.deepEqual(sleeps.slice(3,5),[1,2].map(n=>`Cefalù · night ${n} of 2`));
+  assert.deepEqual(sleeps.slice(5,7),[1,2].map(n=>`Castellammare del Golfo · night ${n} of 2`));
+  assert.deepEqual(sleeps.slice(-4),[1,2,3,4].map(n=>`Trapani · night ${n} of 4`));
   const route=read(`src/_data/${slug}/evidence.json`).facts.find(fact=>fact.id==='route-readiness').value;
   assert.equal(route.homeArrival,'2027-06-20T19:25:00-04:00');
   assert.equal(route.protectionVerified,false);
@@ -138,5 +140,14 @@ test('Venice and Sicily starts in Venice and flies home from Palermo',()=>{
   assert.match($('#air-travel article').text(),/fare was hidden at booking options/);
   assert.equal($('#map [data-region="palermo"]').length,1);
   assert.equal($('#map [data-region="cefalu"]').length,1);
-  assert.match($('#food-guide').text(),/Cefalù/);
+  assert.equal($('#map [data-region="west"]').length,1);
+  assert.match($('#food-guide').text(),/Cefalù.*Trapani/s);
+  assert.match($('#photo-guide').text(),/Venice.*Favignana/s);
+  const photos = $('.pvcar .track img').map((_,el)=>el.attribs.src).get();
+  assert.equal(new Set(photos).size, photos.length);
+  assert.ok(photos.length >= 50 && photos.length <= 75);
+  assert.match(photos[0],/venice-sicily\/google_venice_accademia_glow_01/);
+  assert.ok(photos.some(src=>src.includes('/sicily-west/')));
+  const spots = $('#itinerary .spot').has('.spot-map');
+  assert.equal(spots.has('.explore a.xi[href^="https://www.instagram.com/"]').length,spots.length);
 });

@@ -26,7 +26,7 @@ test('Round 1 uses the full trip card markup and canonical order', () => {
 });
 
 test('Round 2 contains both Sicily routes and the other family picks and Round 3 has no selections', () => {
-  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily-west', 'sicily', 'sicily-malta', 'venice-sicily']);
+  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily-west', 'venice-sicily', 'sicily', 'sicily-malta']);
   assert.equal($('#round-3 .sl-card').length, 0);
   assert.match($('#round-3').text(), /No trips selected/);
   assert.deepEqual($('.trip-switcher a').map((_, el) => $(el).attr('href')).get(),
@@ -48,6 +48,19 @@ test('round cards show the same flight booking decision as their itinerary', () 
     const booking = page('#recommendation-readiness .evidence-summary-grid article').eq(1);
     assert.ok(status, slug(card));
     assert.equal(status, booking.find('strong').text().trim(), slug(card));
+  }
+});
+
+test('shortlisted trips have one populated kids’ activities section', () => {
+  const pages = new Set([...roundOne.toArray(), ...roundTwo.toArray()].map(card => $(card).attr('href')));
+  for (const href of pages) {
+    const page = load(fs.readFileSync(href, 'utf8'));
+    const section = page('#kids-favorites');
+    assert.equal(section.length, 1, href);
+    assert.ok(section.find('li,.pcard,.kid-pick').length >= 4 || section.text().trim().length >= 240, href);
+    for (const link of section.find('.kids-favorite-link[href^="#day"]').toArray()) {
+      assert.equal(page(page(link).attr('href')).length, 1, href);
+    }
   }
 });
 
