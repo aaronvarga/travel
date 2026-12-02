@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "slug": "sicily-coast-to-coast",
+  "reviewedAt": "2026-12-02",
+  "axes": {
+    "budget": {
+      "score": 1,
+      "rationale": "Thirteen nights and a four-person long-haul fare put the top of the planning band above the preferred ceiling.",
+      "evidence": [
+        "budget-band"
+      ],
+      "confidence": "low"
+    },
+    "weather": {
+      "score": 4,
+      "rationale": "Historical coastal warmth supports outdoor days. Mountain conditions are more variable.",
+      "evidence": [
+        "climate-proxy"
+      ],
+      "confidence": "medium"
+    },
+    "fireRisk": {
+      "score": 3,
+      "rationale": "Summer fires can restrict paths or roads. Zingaro has a mainland beach substitute.",
+      "evidence": [
+        "wildfire-exposure"
+      ],
+      "confidence": "medium"
+    },
+    "swim": {
+      "score": 4,
+      "rationale": "Frequent sandy and rocky entries, with historical water near 72°F and wind-dependent crossings.",
+      "evidence": [
+        "swim-conditions"
+      ],
+      "confidence": "medium"
+    },
+    "variety": {
+      "score": 5,
+      "rationale": "Egadi island swims, Taormina and Ortigia, Cefalù and an optional Etna outing.",
+      "evidence": [
+        "itinerary-structure"
+      ],
+      "confidence": "high"
+    },
+    "ease": {
+      "score": 3,
+      "rationale": "One rental and a short first drive. Three lodging moves include a 4h45 cross-island drive.",
+      "evidence": [
+        "operational-load"
+      ],
+      "confidence": "medium"
+    },
+    "food": {
+      "score": 5,
+      "rationale": "Sicilian food with plain-pizza and self-catering fallbacks.",
+      "evidence": [
+        "family-food-coverage"
+      ],
+      "confidence": "medium"
+    },
+    "risk": {
+      "score": 3,
+      "rationale": "Palermo arrival and departure avoid relying on Catania during ash disruptions. June 23 is the home buffer.",
+      "evidence": [
+        "route-readiness"
+      ],
+      "confidence": "medium"
+    },
+    "nights": {
+      "score": 5,
+      "rationale": "Thirteen nights in Sicily.",
+      "evidence": [
+        "trip-window"
+      ],
+      "confidence": "high"
+    },
+    "novelty": {
+      "score": 5,
+      "rationale": "The three north/west bases add beach towns and the Egadi Islands.",
+      "evidence": [
+        "visited-overlap"
+      ],
+      "confidence": "high"
+    },
+    "pto": {
+      "score": 1,
+      "rationale": "Ten PTO days assuming the June 18 observed holiday applies.",
+      "evidence": [
+        "trip-window"
+      ],
+      "confidence": "high"
+    }
+  },
+  "facts": [
+    {
+      "id": "budget-band",
+      "category": "budget",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "internal-itinerary",
+        "coast-to-coast-outbound",
+        "coast-to-coast-return"
+      ],
+      "value": {
+        "lowUsd": 12029,
+        "highUsd": 15773,
+        "paymentBasis": "cash",
+        "nonAirCostBasis": "planning allowances",
+        "lodgingAndCarQuotes": "unverified"
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "sourceLocators": {
+        "internal-itinerary": "Budget categories and allowances.",
+        "coast-to-coast-outbound": "June 8 United via Newark, 1h36 connection.",
+        "coast-to-coast-return": "June 22 British Airways via Heathrow, 1h40 connection."
+      },
+      "claimType": "proxy"
+    },
+    {
+      "id": "trip-window",
+      "category": "dates",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "sourceRefs": [
+        "decision-profile"
+      ],
+      "value": {
+        "depart": "2027-06-08",
+        "return": "2027-06-22",
+        "hotelNights": 13,
+        "ptoDays": 10
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "decision-profile": "Sicily Coast to Coast dates and the June 24–26 Pittsburgh commitment."
+      },
+      "claimType": "derived"
+    },
+    {
+      "id": "climate-proxy",
+      "category": "climate",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "west-sicily-heat"
+      ],
+      "value": {
+        "score": 4,
+        "temperatureF": [
+          64,
+          80
+        ],
+        "juneMeanHighC": 26.6,
+        "forecast": false
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-04-01",
+      "sourceLocators": {
+        "west-sicily-heat": "Trapani row, June mean maximum 26.6°C, used as a historical air temperature proxy."
+      },
+      "claimType": "proxy"
+    },
+    {
+      "id": "wildfire-exposure",
+      "category": "wildfire",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "sicily-fire-history-2023",
+        "sicily-fire-emergency-2026",
+        "west-sicily-zingaro-fire",
+        "trapani-fires-july-2025",
+        "sicily-a19-fires-july-2026",
+        "cefalu-wildfire-evacuation-2023",
+        "palermo-airport-wildfire-2023",
+        "palermo-a29-wildfire-2023",
+        "sicily-live-fire-bulletins",
+        "west-sicily-zingaro-rules"
+      ],
+      "value": {
+        "score": 3,
+        "chanceBand": "Western Sicily has summer fire exposure",
+        "implication": "Recent fires closed Zingaro, nearby roads and Palermo Airport in separate incidents. Check daily bulletins and reserve access before hiking, and use the beach backup only when local access is open."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": "2027-05-15",
+      "sourceLocators": {
+        "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
+        "sicily-fire-emergency-2026": "July 19–20 update, Province of Trapani section, lists active fires at Marsala (Contrada Ragalia) and Marinella di Selinunte (Contrada Cavallaro).",
+        "west-sicily-zingaro-fire": "March 11, 2026 regional notice confirms the March 14 partial reopening through the south entrance after the July 2025 fire.",
+        "trapani-fires-july-2025": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso.",
+        "sicily-a19-fires-july-2026": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli.",
+        "cefalu-wildfire-evacuation-2023": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall.",
+        "palermo-airport-wildfire-2023": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind.",
+        "palermo-a29-wildfire-2023": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi.",
+        "sicily-live-fire-bulletins": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip.",
+        "west-sicily-zingaro-rules": "Current published visitor tariffs, cashless payment and access instructions"
+      },
+      "claimType": "inference"
+    },
+    {
+      "id": "swim-conditions",
+      "category": "swim",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "west-sicily-water",
+        "west-sicily-lido-cefalu",
+        "west-sicily-favignana-beaches",
+        "west-sicily-san-vito",
+        "west-sicily-taormina-beach",
+        "west-sicily-guidaloca"
+      ],
+      "value": {
+        "score": 4,
+        "temperatureF": [
+          71,
+          73
+        ],
+        "hasSwim": true,
+        "scheduledSwimDays": 8,
+        "seaNote": "Historical June sea averages are around 72°F (22°C) off Trapani and San Vito. The particular cove can feel cooler with wind; check the flag and sea state."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-05-15",
+      "sourceLocators": {
+        "west-sicily-water": "Trapani June mean 22°C; San Vito Lo Capo June mean 22.4°C.",
+        "west-sicily-lido-cefalu": "Lido di Cefalù overview, sandy beach and a gently sloping seabed.",
+        "west-sicily-favignana-beaches": "Lido Burrone shallow water and easy access. Cala Rossa terrain is rocky and entry is difficult.",
+        "west-sicily-san-vito": "San Vito section, sandy bay and water recreation.",
+        "west-sicily-taormina-beach": "Beach guidance contrasts Isola Bella’s rocky entry with sand at Giardini Naxos.",
+        "west-sicily-guidaloca": "Beach description distinguishes west gravel and east rocky entry."
+      },
+      "claimType": "proxy"
+    },
+    {
+      "id": "itinerary-structure",
+      "category": "itinerary",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "sourceRefs": [
+        "internal-itinerary"
+      ],
+      "value": {
+        "score": 5,
+        "hotelNights": 13,
+        "bases": [
+          {
+            "name": "Castellammare del Golfo",
+            "nights": 2
+          },
+          {
+            "name": "Trapani",
+            "nights": 4
+          },
+          {
+            "name": "Giardini Naxos",
+            "nights": 4
+          },
+          {
+            "name": "Cefalù",
+            "nights": 3
+          }
+        ],
+        "etnaDates": [
+          18
+        ],
+        "favignanaDates": [
+          12,
+          13,
+          14
+        ]
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "internal-itinerary": "Sections headed Stays, Day by day, Ground transfers and the family budget."
+      },
+      "claimType": "derived"
+    },
+    {
+      "id": "operational-load",
+      "category": "logistics",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "coast-to-coast-trapani-naxos",
+        "west-sicily-drive-west"
+      ],
+      "value": {
+        "easeScore": 3,
+        "maxConnections": 1,
+        "singleTicket": false,
+        "baseMoves": 3,
+        "longestTransferHours": 4.75
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-02-01",
+      "sourceLocators": {
+        "coast-to-coast-trapani-naxos": "Road routing estimates 4h45 before stops.",
+        "west-sicily-drive-west": "Castellammare to Trapani, about 45 minutes."
+      },
+      "claimType": "proxy"
+    },
+    {
+      "id": "family-food-coverage",
+      "category": "food",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "west-sicily-naxos-menu",
+        "west-sicily-gulf-menu",
+        "west-sicily-trapani-menu",
+        "west-sicily-island-menu"
+      ],
+      "value": {
+        "score": 5,
+        "plainFoodRequired": true,
+        "coverage": "Menu anchors on the east coast, western bases and Favignana."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-04-01",
+      "sourceLocators": {
+        "west-sicily-naxos-menu": "Classic pizzas, Margherita €9 and ingredients listed.",
+        "west-sicily-gulf-menu": "Classic pizza and panini menu includes Margherita.",
+        "west-sicily-trapani-menu": "Old town Margherita in the current operator menu.",
+        "west-sicily-island-menu": "Favignana pizzeria menu lists Margherita."
+      },
+      "claimType": "proxy"
+    },
+    {
+      "id": "route-readiness",
+      "category": "route",
+      "proxyStatus": "confirmed",
+      "confidence": "medium",
+      "claimType": "observed",
+      "value": {
+        "status": "confirmed",
+        "maxConnections": 1,
+        "singleTicket": false,
+        "exact2027FlightsVerified": true,
+        "protectionVerified": false,
+        "singleAirlineCheckoutVerified": false,
+        "homeArrivalDate": "2027-06-22",
+        "homeArrival": "2027-06-22T19:25:00-04:00",
+        "listedFamilyFareUsd": 6299,
+        "quoteStage": "December 2 Google Flights booking options for four showed United Basic $3,484 or Economy $3,964, and BA Basic $2,815 or Standard $3,119. The combined $6,299 Basic fare excludes checked bags. Budget $7,083 with four first checked bags in United Economy and BA Standard, before optional BA seats. The booking-options quotes were not airline checkout totals.",
+        "selectedFlightPlan": [
+          "June 8 · PIT 1:15 PM → Newark (1h36) → Palermo 7:15 AM June 9.",
+          "June 22 · Palermo 12:15 PM → Heathrow (1h40) → PIT 7:25 PM."
+        ],
+        "bookingGate": "Book each direction as a through itinerary. Recheck fare and seats for four before paying."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": "2026-12-31",
+      "sourceRefs": [
+        "coast-to-coast-outbound",
+        "coast-to-coast-return"
+      ],
+      "sourceLocators": {
+        "coast-to-coast-outbound": "June 8 United via Newark, 1h36 connection.",
+        "coast-to-coast-return": "June 22 British Airways via Heathrow, 1h40 connection."
+      }
+    },
+    {
+      "id": "visited-overlap",
+      "category": "novelty",
+      "proxyStatus": "derived",
+      "confidence": "high",
+      "sourceRefs": [
+        "decision-profile",
+        "scorecard-contract"
+      ],
+      "value": {
+        "score": 5,
+        "basis": "Most nights are in northwestern and western Sicily."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "decision-profile": "Sicily West date window and June 24–26 Pittsburgh commitment.",
+        "scorecard-contract": "Novelty rubric and previously visited family destinations."
+      },
+      "claimType": "derived"
+    },
+    {
+      "id": "west-activity-tariffs",
+      "category": "price",
+      "proxyStatus": "current-proxy",
+      "confidence": "medium",
+      "sourceRefs": [
+        "west-sicily-ferry-fares",
+        "west-sicily-zingaro-rules",
+        "west-sicily-cable-taormina",
+        "west-sicily-cable-etna",
+        "west-sicily-cable-erice"
+      ],
+      "value": {
+        "favignanaFamilyProxyEur": 88,
+        "etnaAdultProxyEur": 54,
+        "taorminaCableRoundTripProxyEur": 15,
+        "zingaroStandardProxyEur": 5,
+        "ericeAdultProxyEur": 15
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": "2027-03-01",
+      "sourceLocators": {
+        "west-sicily-ferry-fares": "Torre Lines June headline return tariff, €88 for three standard and one youth ticket.",
+        "west-sicily-zingaro-rules": "Reserve ticket €5 standard, €3 eligible students, free for under eights.",
+        "west-sicily-cable-taormina": "Standard tourist round-trip tariff of €15 on the Mazzarò cable car.",
+        "west-sicily-cable-etna": "2,500-meter round-trip adult fare €54; child rate and operating status need a check.",
+        "west-sicily-cable-erice": "Adult round trip €15 and published reduced eligibility ages 3–16."
+      },
+      "claimType": "proxy"
+    },
+    {
+      "id": "traveler-report-1",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "west-sicily-family-road-trip"
+      ],
+      "value": {
+        "title": "Give a quieter cove and a sandy bay separate days",
+        "travelerNote": "A family visiting western Sicily found Guidaloca more relaxed than San Vito Lo Capo and recommended going early for the popular sand.",
+        "planningTakeaway": "Use Guidaloca if Zingaro closes, and head to San Vito early on its own day."
+      },
+      "verifiedAt": "2026-12-01",
+      "expiresAt": null,
+      "sourceLocators": {
+        "west-sicily-family-road-trip": "Spiaggia di Guidaloca and I nostri consigli describe the quieter cove and early starts for San Vito."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-2",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "confidence": "low",
+      "sourceRefs": [
+        "west-sicily-family-favignana",
+        "firsthand-favignana-burrone-2026",
+        "firsthand-favignana-rocky-entry"
+      ],
+      "value": {
+        "title": "Swim at Lido Burrone and look down on Cala Rossa",
+        "travelerNote": "June 2026 Tripadvisor visitors described sand, services and an easy family swim at Lido Burrone. A Reddit visitor loved Cala Rossa’s water but described sharp rocks on the way down. Claire in Sicily also found the sandy beach easier with children.",
+        "planningTakeaway": "Give Lido Burrone the long stop and check the beach flags. Take the Cala Rossa photos from above if the scramble or swell looks wrong for either kid. Plan town and the ferry on foot and decide on island transport once you know how far you want to go."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat.",
+        "firsthand-favignana-burrone-2026": "June 2026 reviews describe sand, family use, places for food and options for shade.",
+        "firsthand-favignana-rocky-entry": "A visitor describes sharp rocks on the way down to Cala Rossa and contrasts the approach with sand and beach clubs at Lido Burrone."
+      },
+      "claimType": "firsthand",
+      "firsthand": true
+    },
+    {
+      "id": "traveler-report-zingaro-short",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "claimType": "firsthand",
+      "confidence": "low",
+      "firsthand": true,
+      "sourceRefs": [
+        "firsthand-zingaro-family-short",
+        "local-zingaro-scopello",
+        "firsthand-zingaro-video"
+      ],
+      "value": {
+        "title": "Walk to one Zingaro cove and turn around",
+        "travelerNote": "A parent who walked it with children stopped at Cala Capreria. A Scopello-area host describes the pebbly beach, and the trail video shows the footing on the coastal path.",
+        "planningTakeaway": "Use the south entrance for Cala Capreria, about 1.4 km each way. Bring grippy shoes for the path and water shoes for the pebbles. If the gate is closed, check whether Guidaloca is open before changing plans."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-zingaro-family-short": "The author and children chose Cala Capreria, the first cove from the Scopello entrance.",
+        "local-zingaro-scopello": "A local host’s guide maps the order of the coves and describes the pebbly shore at Cala Capreria.",
+        "firsthand-zingaro-video": "Video records a coastal hike through the reserve and identifies Cala Capreria, the other coves, and the route. Footage predates the 2025 wildfire."
+      }
+    }
+  ],
+  "evidenceBasis": "Dated four-person flight listings plus historical regional weather, local operators and route estimates. Costs outside flights are planning allowances.",
+  "metrics": {
+    "airHours": 21.9,
+    "connectionHours": 3.27,
+    "airElapsedHours": 25.17,
+    "groundHours": 14,
+    "timeZones": 6,
+    "baseMoves": 3,
+    "longestTransferHours": 4.75,
+    "highOutputDayStreak": 2,
+    "fallbackDays": 2,
+    "childActivityFit": {
+      "age13": "fits",
+      "age8": "fits"
+    },
+    "lodgingComfort": {
+      "airConditioning": "Confirm bedroom AC in each property.",
+      "kitchen": "Preferred for four.",
+      "laundry": "Prefer in Trapani.",
+      "realBeds": "Confirm four usable bed spaces."
+    },
+    "waterSafety": "Public sandy entries at Cefalù, San Vito and Lido Burrone; check wind and flags. Cala Rossa is a rocky viewpoint.",
+    "crowdingPressure": "Get to the popular beaches early and choose a late-day harbor walk.",
+    "medicalAccess": "Urban bases on the mainland; the island day depends on ferry access.",
+    "childActivityNotes": {
+      "age13": "Island bike ride if practical and an optional Etna cable car.",
+      "age8": "Sandy beaches, short harbor walks and a short walk into Zingaro."
+    }
+  },
+  "overallConfidence": "low"
+}

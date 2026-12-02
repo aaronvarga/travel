@@ -6,6 +6,7 @@
  */
 module.exports = {
   'sicily': 'Lands in Palermo in the morning, starts in Ortigia, and flies home June 20 after three nights in Cefalù.',
+  'sicily-coast-to-coast': 'Start with a short drive to Castellammare, stay four nights near Favignana, and spend a full east-coast stretch around Taormina before finishing in Cefalù.',
   'sicily-west': 'Spend separate days on Etna and in Taormina, swim in Cefalù, and stay four nights in Trapani for Favignana and San Vito Lo Capo.',
   'venice-sicily': 'Three nights in Venice, then Cefalù and western Sicily for Scopello coves, Favignana and four nights in Trapani.',
   'venice-rome-sicily': 'Spends two nights each in Venice and Rome and seven in Sicily, with a direct Rome flight and a June 22 return through Newark.',

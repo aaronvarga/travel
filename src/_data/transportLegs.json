@@ -140,5 +140,20 @@
     ["road", "Ortigia → Catania airport area", 60, "Return the rental and stay near the airport on June 20."],
     ["road", "Airport hotel → Catania Airport", null, "Confirm the early taxi or shuttle."],
     ["air", "Catania Airport → JFK → PIT", 1051, "Includes 5h10 for the JFK connection, U.S. entry and bag recheck."]
+  ],
+  "sicily-coast-to-coast": [
+    ["air", "PIT → Newark", 94],
+    ["wait", "Newark layover", 96],
+    ["air", "Newark → Palermo Airport", 530],
+    ["road", "Palermo Airport → Castellammare del Golfo", 45, "Allow 35–45 minutes after rental pickup."],
+    ["road", "Castellammare del Golfo → Trapani", 45],
+    ["sea", "Trapani ↔ Favignana", 90, "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."],
+    ["road", "Trapani → Giardini Naxos", 285, "Allow time for a proper lunch break."],
+    ["road", "Giardini Naxos ↔ Ortigia", 210, "Optional day trip, about 1h45 each way."],
+    ["road", "Giardini Naxos → Cefalù", 210],
+    ["road", "Cefalù → Palermo Airport", 105, "Allow 1h20–1h45 plus fuel and car return."],
+    ["air", "Palermo Airport → Heathrow", 195],
+    ["wait", "Heathrow layover", 100],
+    ["air", "Heathrow → PIT", 495]
   ]
 }

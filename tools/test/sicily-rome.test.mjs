@@ -9,7 +9,7 @@ const profile=require('../../src/_data/decisionProfile.json');
 
 test('Round 1 retains the selected Sicily options, Madeira–Mallorca and Sardinia–Corsica',()=>{
   const [{ trips }]=require('../../src/_data/familyRounds.js')();
-  const all=fs.readdirSync('src/_data').filter(slug=>slug.includes('sicily')&&slug!=='switzerland-sicily'&&fs.existsSync(`src/_data/${slug}/main.json`));
+  const all=fs.readdirSync('src/_data').filter(slug=>slug.includes('sicily')&&!['switzerland-sicily','sicily-coast-to-coast'].includes(slug)&&fs.existsSync(`src/_data/${slug}/main.json`));
   assert.deepEqual(trips.map(t=>t.slug).sort(),[...all,'madeira-mallorca','sardinia-corsica'].sort());
   assert.equal(new Set(trips.map(t=>t.slug)).size,trips.length);
 });

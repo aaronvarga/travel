@@ -165,6 +165,40 @@
           "pass": "You lose Taormina and Isola Bella along with Etna. It needs a fresh night split and lodging quote. Try the three-base version first if Taormina still matters."
         }
       ]
+    },
+    "sicily-coast-to-coast": {
+      "name": "Sicily Coast to Coast",
+      "summary": [
+        "Start on the west coast after a short drive from Palermo. Keep four nights near the Favignana ferry and a separate San Vito beach day. Then cross Sicily for Taormina and Isola Bella, an Ortigia day trip and an optional Etna outing. Finish with three nights in walkable Cefalù.",
+        "This is the broadest Sicily-only plan in Round 2. It takes 13 nights and ten PTO days, and the family spends about 4h45 on the road on the day it crosses the island. The four bases keep the drives out of arrival day and the longer drive away from flight day."
+      ],
+      "alternatives": [
+        {
+          "title": "Fly June 6–20 via Heathrow",
+          "choose": "The checked-bag fares are $816 less for four and you get two extra full days at home.",
+          "pass": "The outbound layover is 5h05 and Palermo arrival is 6:40 PM. Confirm late pickup and check-in."
+        },
+        {
+          "title": "Fly into Catania and out of Palermo",
+          "choose": "A shorter Newark connection and easier first drive work if you start on the east coast.",
+          "pass": "It reintroduces Catania’s ash disruption risk and needs a different rental quote. The Palermo return was early on the audited United options."
+        },
+        {
+          "title": "Keep Palermo and travel for 12 nights",
+          "choose": "Save one night of lodging and shorten the east coast stay.",
+          "pass": "With two full east-coast days, drop Etna or Ortigia to preserve swim time."
+        },
+        {
+          "title": "Use three bases and skip the Castellammare check-in",
+          "choose": "Drive straight to Trapani and visit Scopello from there. This saves one pack-up.",
+          "pass": "The arrival drive is longer and Scopello takes more time in the car."
+        },
+        {
+          "title": "Trade Etna for Naxos beach time",
+          "choose": "The mountain is optional and keeping the plan by the beach adds flexibility.",
+          "pass": "The family loses its one planned opportunity for a volcano walk."
+        }
+      ]
     }
   },
   "matchups": [
@@ -203,6 +237,30 @@
       "right": "sicily",
       "leftCase": "Choose Venice + Sicily for two full Venice days and a western beach finish with Favignana. The regional flight and extra check-in buy a kind of city experience and coast the other route skips.",
       "rightCase": "Choose Sicily East Coast & Cefalù for eleven nights in Sicily, three bases and less flight logistics. Ortigia and the Taormina coast can fill days without chasing another airport. You give up Venice as well as the western swims."
+    },
+    {
+      "left": "sicily-coast-to-coast",
+      "right": "sicily",
+      "leftCase": "Choose the longer loop for Favignana, sandy western beaches and a short arrival drive.",
+      "rightCase": "Choose the East Coast trip for evenings in Ortigia, fewer hotels and two fewer nights away."
+    },
+    {
+      "left": "sicily-coast-to-coast",
+      "right": "sicily-west",
+      "leftCase": "Choose the longer loop for a daylight harbor arrival, Ortigia and a third Cefalù night.",
+      "rightCase": "Choose West Coast for two fewer PTO days and lower lodging costs if the 3¾-hour arrival drive is acceptable."
+    },
+    {
+      "left": "sicily-coast-to-coast",
+      "right": "sicily-malta",
+      "leftCase": "Choose the Sicily loop for Taormina and Ortigia with one rental and Palermo both ways.",
+      "rightCase": "Choose Malta for the Blue Lagoon and three bases. You keep Favignana and Cefalù, with an extra island flight."
+    },
+    {
+      "left": "sicily-coast-to-coast",
+      "right": "venice-sicily",
+      "leftCase": "Choose the Sicily loop if your biggest priorities are swimming and seeing both coasts.",
+      "rightCase": "Choose Venice for canals and a city stay, then spend the Sicily portion in the northwest and west."
     }
   ]
 }

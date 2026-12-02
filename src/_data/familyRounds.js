@@ -4,7 +4,7 @@ const hub = require('./hub.js');
 const shortTrips = require('./shortTrips.js');
 const roundSlugs = [
   ['sicily', 'sicily-west', 'venice-rome-sicily', 'venice-sicily', 'sicily-rome', 'portugal-sicily', 'madeira-sicily', 'portugal-algarve-sicily', 'sicily-malta', 'short-sicily', 'madeira-mallorca', 'sardinia-corsica', 'sardinia-sicily'],
-  ['sicily', 'venice-sicily', 'sicily-malta', 'sicily-west'],
+  ['sicily', 'venice-sicily', 'sicily-malta', 'sicily-west', 'sicily-coast-to-coast'],
   [],
 ];
 module.exports = () => {
