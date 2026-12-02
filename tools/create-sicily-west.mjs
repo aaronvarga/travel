@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import * as H from '../.codex/skills/travel-itinerary/scripts/itinerary-helpers.mjs';
 import { deriveEvidenceConfidence } from './lib/evidence-confidence.mjs';
+import { westGuides } from './lib/sicily-west-guides.mjs';
 
 const slug = 'sicily-west';
+const dir = `src/_data/${slug}`;
 const title = 'Sicily only · West Coast Beaches & Etna — June 2027';
 const read = (path) => JSON.parse(fs.readFileSync(path, 'utf8'));
 const write = (path, value) => fs.writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
@@ -56,22 +58,12 @@ const urls = {
 const link = (name, url) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`;
 const money = (amount) => '$' + amount.toLocaleString('en-US');
 const band = ([lo, hi]) => `${money(lo)}–${money(hi)}`;
-const photo = (name, alt, photographer, license = 'Unsplash') =>
-  H.img(`../../assets/img/${slug}/${name}.jpg`, alt, `${photographer} · ${license} License`);
-const photos = {
-  favignana: photo('favignana-coast', 'Boats at anchor in translucent turquoise water off Favignana', 'Marcreation'),
-  calaRossa: photo('favignana-cala-rossa', 'Boats float above clear turquoise water at Cala Rossa, Favignana', 'Marcreation'),
-  salt: photo('marsala-salt-pans', 'A windmill at dusk at the Marsala salt pans', 'Joshua Kettle'),
-  cefalu: photo('cefalu-waterfront', 'Cefalù’s old waterfront between the sandy beach and La Rocca', 'Anne Laure P'),
-  erice: photo('erice-lanes', 'A lamplit cobblestone lane in Erice', 'Hanlin Sun'),
-  gulf: photo('castellammare-harbor', 'A sweep of old houses and moored boats in Castellammare del Golfo', 'Dmitry Romanoff'),
-  scopello: photo('scopello-coast', 'Limestone sea stacks and clear blue water beneath Scopello', 'Antonino Giangrasso', 'Pexels'),
-  cliffs: photo('scopello-cliffs', 'A boat below the limestone cliffs at Scopello', 'Anton Cherednichenko', 'Pexels'),
-  sanVito: photo('san-vito-beach', 'Golden-hour light along the sandy bay at San Vito Lo Capo', 'Martino Grua', 'Pexels'),
-  isolaBella: photo('isola-bella', 'The green island and blue coves of Isola Bella below Taormina', 'Yael Hofnung'),
-  etna: photo('etna-crater', 'A Silvestri crater and lava slopes on Mount Etna', 'Aron Marinelli'),
-  etnaSunset: photo('etna-sunset', 'Mount Etna from the countryside at sunset', 'Daniel J. Schwarz'),
-};
+const {carousels} = read(`assets/img/${slug}/_photo-plan.json`);
+const photos = Object.fromEntries(Object.entries(carousels).map(([id, images]) => [
+  id, images.map(({file, captionTitle, credit, alt}) => ({
+    ...H.img(`../../assets/img/${slug}/${file}`, captionTitle, credit), alt,
+  })),
+]));
 const seaNote = 'Historical June sea averages are around 72°F (22°C) off Trapani and San Vito. The particular cove can feel cooler with wind; check the flag and sea state.';
 const meals = {
   naxos: [link('La Spelonca', urls.naxosPizza) + ' lists €9 Margherita.', link('Ottospikki', urls.naxosPizza2) + ' lists plain pizza and a fries-topped option.'],
@@ -80,43 +72,57 @@ const meals = {
   trapani: [link('Calvino', urls.trapaniPizza) + ' lists a Margherita in the old town.', 'Stock apartment breakfast and take a grocery picnic for beach days.'],
   island: [link('Nautilus', urls.islandPizza) + ' lists Margherita. Check lunchtime opening before leaving for the island.', 'Pack a sandwich lunch from Trapani for a flexible beach stop.'],
 };
-const spot = (id, name, lat, lng, images, cost, food, save, splurge, links, alts = [], climate = seaNote) =>
-  H.mkSpot({name, carouselId:id, lat, lng, images, cost, climateLabel:'June conditions', climate, save, splurge,
+const spot = (id, name, lat, lng, cost, food, save, splurge, links, alts = [], climate = seaNote) =>
+  H.mkSpot({name, carouselId:id, lat, lng, images:photos[id], cost, climateLabel:'June conditions', climate, save, splurge,
     restos:food, alts, blogs:links.map(([label, href]) => ({label, href}))});
 const spots = {
-  etna: spot('west-etna', 'Etna South · Rifugio Sapienza', 37.6992, 15.0001, [photos.etna,photos.etnaSunset], 'Open lower paths have no attraction ticket. The cable car to 2,500 m currently lists €54 standard round trip; recheck child fare, parking and access.',
+  naxos: spot('west-naxos', 'Giardini Naxos promenade and beach', 37.8297, 15.2702,
+    'The promenade is free. Beach clubs charge for loungers and umbrellas.', meals.naxos,
+    'Walk the seafront and take a short dip from public sand if the conditions are good.', 'Ask a lido about shade for a short stay.',
+    [['Giardini Naxos beach', urls.isolaBella]], ['If the family is tired after the flight, save the swim for tomorrow.'], 'Check sea conditions and flags on arrival.'),
+  etna: spot('west-etna', 'Etna South · Rifugio Sapienza', 37.6992, 15.0001, 'Open lower paths have no attraction ticket. The cable car to 2,500 m currently lists €54 standard round trip; recheck child fare, parking and access.',
     meals.naxos, 'Start with the lower Silvestri craters if local authorities allow access.', 'Choose the 2,500 m cable car if it is running and visibility is good.',
     [['Civil Protection guidance', urls.etnaAccess], ['Cable car and tariff', urls.cableEtna]], ['Swap the two days if June 11 has better conditions for Etna.'],
     'Temperatures and wind exposure change with elevation. Check the mountain forecast and bring a warm layer.'),
-  taormina: spot('west-taormina', 'Taormina old town and Isola Bella', 37.8508, 15.3006, [photos.isolaBella],
+  taormina: spot('west-taormina', 'Taormina old town and Isola Bella', 37.8508, 15.3006,
     'The old-town walk and public beach are free. ASM currently lists €15 round trip for the Mazzarò cable car. Check service and rates before leaving.', meals.naxos,
     'Walk Corso Umberto to Piazza IX Aprile and picnic by the sea.', 'Use the cable car to connect town and coast if it is running.',
     [['Town walks', urls.taormina], ['Cable car and tariff', urls.cableTaormina], ['Isola Bella beach', urls.isolaBella]],
     ['If the pebbly cove is rough, use the sandy stretches of Giardini Naxos or the lodging pool.'], 'Check wind and beach flags. Bring water shoes for the pebbly entry.'),
-  cefalu: spot('west-cefalu', 'Cefalù old harbor and sandy lido', 38.0376, 14.0182, [photos.cefalu], 'The public sand and the old-town walk are free.', meals.cefalu,
+  cefalu: spot('west-cefalu', 'Cefalù old harbor and sandy lido', 38.0376, 14.0182, 'The public sand and the old-town walk are free.', meals.cefalu,
     'Bring a towel and swim from the public sand.', 'Price an umbrella and loungers at a lido if everyone wants shade for the day.',
     [['Official beach guide', urls.cefalu]], ['Use a pool or do a lane-and-gelato afternoon if the bay is rough.']),
-  gulf: spot('west-gulf', 'Castellammare del Golfo harbor', 38.0301, 12.8846, [photos.gulf], 'Free harbor walk and public stretches at Playa. Paid parking and lido service vary.', meals.gulf,
+  gulf: spot('west-gulf', 'Castellammare del Golfo harbor', 38.0301, 12.8846, 'Free harbor walk and public stretches at Playa. Paid parking and lido service vary.', meals.gulf,
     'Take pizza to the harbor or walk to Cala Petrolo for a look at the water.', 'Choose a harbor-view dinner and allow time for the sun to drop behind the hillside.',
     [['Town and beaches', urls.castellammare]]),
-  zingaro: spot('west-zingaro', 'Zingaro coves and Scopello', 38.0830, 12.8156, [photos.scopello, photos.cliffs],
+  zingaro: spot('west-zingaro', 'Zingaro coves and Scopello', 38.0830, 12.8156,
     'The reserve posts €5 standard and €3 eligible students, card only. Children under 8 are free; ask about any student discount at ages 8 and 13.', meals.gulf,
     'Walk from the south gate to Cala Capreria and back if open, then have lunch in Scopello village.', 'For a shorter day, price parking and an umbrella at Guidaloca.',
     [['Reserve tariffs and rules', urls.zingaro], ['Reserve trail map', urls.zingaroMap], ['Guidaloca entry', urls.guidaloca]],
     ['Guidaloca’s western side has white pebbles. Use it if the trail closes or the kids want less walking.', 'Playa is the sandy option if everyone wants an easier entry.']),
-  favignana: spot('west-favignana', 'Favignana · Lido Burrone and Cala Rossa', 37.9184, 12.3384, [photos.calaRossa],
+  trapani: spot('west-trapani', 'Trapani old town and sea walls', 38.0179, 12.4971,
+    'Public waterfront and town walks are free.', meals.trapani,
+    'Walk from Corso Vittorio Emanuele toward Torre di Ligny, stopping wherever the family is ready for dinner.',
+    'Sit down for an old-town seafood dinner.', [['Old town and Torre di Ligny', urls.trapani]],
+    ['In strong onshore wind, stay on the sheltered streets.'], 'The end of the peninsula can be windy after dusk.'),
+  favignana: spot('west-favignana', 'Favignana · Lido Burrone and Cala Rossa', 37.9184, 12.3384,
     'Torre Lines publishes €25 per adult and €13 ages 5–12 round trip in June, including the entry fee. That is €88 for two adults and kids 13 and 8. Exact 2027 departures and rates need checking.', meals.island,
     'Leave the rental in Trapani and stick to the village and sandy Lido Burrone. A full island loop is optional.', 'Rent well-fitted bikes with helmets if everyone is comfortable, or ask about a short island taxi ride.',
     [['Island beaches and entries', urls.favignana], ['Torre Lines timetable', urls.ferryTimes], ['Torre Lines fares', urls.ferryPrices]],
     ['Cala Rossa is the viewpoint with a difficult rocky entry. Swim at Lido Burrone when conditions are suitable.', 'Move the crossing to June 18 or 19 if June 17 is rough.']),
-  sanVito: spot('west-san-vito', 'San Vito Lo Capo sandy bay', 38.1760, 12.7391, [photos.sanVito], 'Public sand is free; paid parking and lido prices need a date-specific check.', meals.trapani,
+  sanVito: spot('west-san-vito', 'San Vito Lo Capo sandy bay', 38.1760, 12.7391, 'Public sand is free; paid parking and lido prices need a date-specific check.', meals.trapani,
     'Arrive early, use the public sand and pack a picnic.', 'Rent shade from a lido if you plan to stay through midday.',
     [['Visit Sicily beach and town guide', urls.sanVito]], ['Use San Giuliano for a shorter run from Trapani.']),
-  erice: spot('west-erice', 'Erice stone lanes and sea views', 38.0367, 12.5867, [photos.erice,photos.salt], 'The town walk is free. The cable car lists €15 adult round trip, with a reduced fare for children aged 3–16. Check service and wind before driving to the station.', meals.trapani,
+  erice: spot('west-erice', 'Erice stone lanes and sea views', 38.0367, 12.5867, 'The town walk is free. The cable car lists €15 adult round trip, with a reduced fare for children aged 3–16. Check service and wind before driving to the station.', meals.trapani,
     'Wander the lanes, try a warm genovese pastry and pause at the viewpoint.', 'Ride the cable car if clear, then choose a sunset stop by the salt pans.',
     [['Old town and pastries', urls.erice], ['Cable car tariffs', urls.cableErice], ['Trapani salt pans', urls.salt]],
     ['If Erice is cloudy or the cable car stops, use the old-town waterfront or the salt-pan perimeter.'],
     'The hilltop can feel cooler and windier than Trapani. Carry a light layer.'),
+  saline: spot('west-saline', 'Trapani and Paceco salt pans', 37.9910, 12.4971,
+    'Check opening and admission separately for the salt museum and any guided visit.', meals.trapani,
+    'Stop near the Nubia windmill for the late light and use permitted public viewpoints.',
+    'Book a guided visit if it fits the sunset timing.', [['Trapani and Paceco reserve', urls.salt]],
+    ['Skip the evening drive if everyone wants a last dinner in Trapani.'], 'Calmer evenings give the best reflections.'),
 };
 const bases = [
   {name:'Giardini Naxos', nights:3, dates:'June 9–12', range:[220,310], focus:'Stay by the sand or promenade in Recanati. Ask for luggage drop after the morning arrival, with parking, air conditioning, and four confirmed bed spaces.'},
@@ -134,7 +140,7 @@ function addDay(date, base, night, heading, feel, details, note, ...daySpots) {
     note, daySpots));
 }
 addDay(9,0,1,'Land in Palermo and drive to Giardini Naxos','First afternoon by the sea',[['Arrival','7:15 a.m. at PMO'],['Drive','About 3¾ hours before breaks']],
-  'Pick up the Palermo rental after breakfast and take a proper driving break. Drop bags at the first stay. Keep the afternoon to a promenade walk and a short swim if everyone is awake enough.');
+  'Pick up the Palermo rental after breakfast and take a proper driving break. Drop bags at the first stay. Keep the afternoon to a promenade walk and a short swim if everyone is awake enough.', spots.naxos);
 addDay(10,0,2,'Etna in the morning, coast in the afternoon','One day for the volcano',[['Drive','Allow 75–90 minutes each way'],['Go if','Road and lower paths are open, wind and visibility cooperate']],
   'Start at Rifugio Sapienza and judge conditions at the lower craters. Make the cable car optional. Come back to the Naxos beach or pool after lunch. If June 11 has better conditions, swap today with Taormina. If Etna remains closed, keep a beach or pool morning.', spots.etna);
 addDay(11,0,3,'Taormina old town and an Isola Bella swim','Lanes, sea views and a pebble cove',[['Morning','Corso Umberto and Piazza IX Aprile'],['Swim','Isola Bella if the cove is calm']],
@@ -148,13 +154,13 @@ addDay(14,2,1,'Cefalù to Castellammare del Golfo','Harbor dinner after the move
 addDay(15,2,2,'Zingaro cove swim and lunch in Scopello','Clear water under limestone cliffs',[['First choice','South gate to Cala Capreria if the path is open'],['Easy backup','Guidaloca or sandy Playa']],
   'Go early and walk about 1.4 km each way to the first cove. Bring shade, water and shoes with grip. Check current trail and swimming access. The Scopello village stop and Guidaloca work even if the private Tonnara cannot be visited.', spots.zingaro);
 addDay(16,3,1,'Castellammare to Trapani','Four nights near the ferry',[['Drive','About 45 minutes']],
-  'Park at the new base and walk the old-town lanes, sea walls and harbor. Check tomorrow’s sea state and ferry. Fit in a short nearby beach visit only if the family wants it.');
+  'Park at the new base and walk the old-town lanes, sea walls and harbor. Check tomorrow’s sea state and ferry. Fit in a short nearby beach visit only if the family wants it.', spots.trapani);
 addDay(17,3,2,'Favignana sand and limestone coves','The first calm ferry window',[['Crossing','Direct hydrofoil about 30 minutes or Torre Lines about 45 minutes'],['Backup days','June 18 or 19']],
   'Leave the rental ashore. Take a morning sailing and give Lido Burrone most of the swim time. See Cala Rossa if the walk or ride suits the kids, then finish with a harbor snack. Aim for an afternoon return with time before the last sailing.', spots.favignana);
 addDay(18,3,3,'San Vito Lo Capo sand day','The longest swim block of the trip',[['Drive','About 45–55 minutes each way']],
   'Go before the beach fills, settle on the sand and keep lunch flexible. Use the shorter San Giuliano beach option if the group wants a late start.', spots.sanVito);
 addDay(19,3,4,'Erice lanes and a salt-pan sunset','An old town above the coast',[['If seas improve','Swap this day with Favignana']],
-  'Go up to Erice for the cobblestones, views and pastries. Spend the afternoon at San Giuliano beach or the apartment. If everyone has energy, see the salt-pan windmills near sunset. If this becomes the ferry day, return before the last crossing and sleep in Trapani.', spots.erice);
+  'Go up to Erice for the cobblestones, views and pastries. Spend the afternoon at San Giuliano beach or the apartment. If everyone has energy, see the salt-pan windmills near sunset. If this becomes the ferry day, return before the last crossing and sleep in Trapani.', spots.erice, spots.saline);
 days.push(H.travelDay('day12', 'Travel', 'Sun, Jun 20', 'Trapani to Palermo Airport to Pittsburgh', 'Drive straight to the airport', dayBudget,
   [H.fact('Drive','About 1h05 before traffic. Leave around 7:30 a.m. for fuel and rental return.'), ...template.itinerary.days.at(-1).facts.slice(1)],
   'Aim to be in the terminal around 9:05 a.m. Keep the two British Airways segments on one ticket. The itinerary has June 21–23 at home as recovery time.'));
@@ -199,7 +205,6 @@ const scorecard = {
 scorecard.totalBaked = scoreManifest.axes.reduce((total,axis) => total + scorecard.axes[axis.id] * axis.weightDefault,0);
 
 const {headBody, navToMain} = H.sliceChrome(template.parts[0].html,title);
-const nav = navToMain.replace(/<a href="#(?:photo|food)-guide">[^<]+<\/a>/g,'');
 const section = (id, eyebrow, heading, content, sub = '') =>
   `<section id="${id}" class="divider">${H.sectionLabel(eyebrow,heading,sub)}${content}</section>`;
 const grid = (...cards) => `<div class="plan-grid">${cards.map(([heading,html]) => H.card(heading,html)).join('')}</div>`;
@@ -227,8 +232,13 @@ const hero = H.preview({
   lead:'Start with Etna and Taormina, then spend eight nights on the north and west coasts. Four nights in Trapani leave room to shift the Favignana ferry day.',
   stats:[['11','Nights in Sicily'],['4','Nights in Trapani'],['8','PTO days'],[band(grand),'Family planning band']],
   split:[[60,'Beaches & swimming','water'],[25,'Old towns','town'],[15,'Nature','nature']],
-  images:[[photos.favignana,'June 17 · Favignana','The coast of Favignana'],[photos.gulf,'June 14–16','Castellammare harbor'],
-    [photos.scopello,'June 15','The coast below Scopello']].map(([p,date,name]) => [p.src,date,name,`${p.alt} · ${p.credit}`]),
+  images:[
+    [photos['west-favignana'][0], 'June 17 · Favignana'],
+    [photos['west-cefalu'][0], 'June 12–14 · Cefalù'],
+    [photos['west-zingaro'][4], 'June 15 · Scopello'],
+    [photos['west-trapani'][0], 'June 16–20 · Trapani'],
+    [photos['west-san-vito'][0], 'June 18 · San Vito Lo Capo'],
+  ].map(([p,date]) => [p.src,date,p.captionTitle,`${p.alt} · ${p.credit}`]),
 });
 const overview = section('overview','Sicily only','Swim time comes first',
   `<div class="tldr" data-audit-rank="0"><b>${scorecard.displayName} · ${scorecard.totalBaked}/55.</b> Eleven nights with Etna, Cefalù and four nights in Trapani. Family cash allowance ${band(grand)}.</div>` + grid(
@@ -241,9 +251,11 @@ const why = section('why-this-trip','What you get','Sand, coves and harbor towns
   ['Best rocky cove',para('Walk to Cala Capreria from the Zingaro south gate if open. Guidaloca is the shorter pebble-cove day. Bring water shoes for both.')],
   ['Where it takes extra effort',para('Four stays mean three changes of lodging. The 3¾-hour arrival drive buys a dedicated Etna day. The last four nights are in Trapani.')],
 ));
-const stays = section('stays','Where we stay','Four stays, four nights near the ferry',grid(...bases.map((base) => [
-  `${base.name} · ${base.nights} nights`, H.prow(base.dates,`${band(base.range)} per night`) + para(base.focus),
-])), 'Nightly figures are family search allowances. Exact availability and taxes still need a quote.');
+const stays = section('stays','Where we stay','Four stays, four nights near the ferry',grid(...bases.map((base, index) => {
+  const photo = photos[['west-naxos','west-cefalu','west-gulf','west-trapani'][index]][0];
+  const image = `<img class="bimg" style="width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block" src="${photo.src}" alt="${photo.alt}" loading="lazy">`;
+  return [`${base.name} · ${base.nights} nights`, image + H.prow(base.dates,`${band(base.range)} per night`) + para(base.focus)];
+})), 'Nightly figures are family search allowances. Exact availability and taxes still need a quote.');
 const mapMarkup = template.parts[2].html.match(/<div class="mapstage">.*?(?=<\/section>)/s)[0];
 const map = section('map','Where you will go','Etna to Favignana',
   `<div class="tripmap-wrap"><div class="mapbtns">${Object.entries(regions).map(([key,[name,color]]) =>
@@ -290,12 +302,13 @@ const status = section('status','Status','Before you book',grid(
 const main = {
   recommended:true, slug, lang:'en', title, countries:template.countries, packingTags:['beach','hiking','heat'],
   overrides:{packing:['Water shoes for the rocky coves and pebbles.', 'A light warm layer and closed shoes for Etna and Erice.', 'A small dry bag, sun shade and refillable water bottles for beach and ferry days.']},
-  hasPhotoGuide:false, hasFoodGuide:false, mapPoints, mapColors,
+  hasPhotoGuide:true, hasFoodGuide:true, mapPoints, mapColors,
   itinerary:{className:'divider',labelHtml:H.sectionLabel('Day by day','From Etna to the Egadi Islands','Three nights in Giardini Naxos, two each in Cefalù and Castellammare del Golfo, then four in Trapani.'),daysClass:'days',days},
   parts:[
-    {t:'raw',html:headBody+hero+nav+overview+why+stays+calendar},{t:'itinerary'},
+    {t:'raw',html:headBody+hero+navToMain+overview+why+stays+calendar},{t:'itinerary'},
     {t:'raw',html:map+air+ground},{t:'entry'},{t:'raw',html:health+timing},{t:'todo'},
-    {t:'raw',html:budget+totals+tips},{t:'packing'},{t:'raw',html:social+balance+status+'<footer><p>Western Sicily family plan · December 2026 research.</p></footer>'},
+    {t:'raw',html:budget+totals+tips},{t:'packing'},{t:'photoGuide'},{t:'foodGuide'},
+    {t:'raw',html:social+balance+status+'<footer><p>Western Sicily family plan · December 2026 research.</p></footer>'},
     template.parts.find((part) => part.t === 'lib'),
     {t:'raw',html:H.mapScripts(template.parts.at(-1).html,mapPoints,mapColors)},
   ],
@@ -456,9 +469,11 @@ const variants = {
 };
 const sharedSources = read(evidenceSourcesPath);
 for (const [key,[url,publisher,tier,scope]] of Object.entries(sources)) sharedSources[key] = {label:publisher,url,publisher,tier,scope};
-const dir = `src/_data/${slug}`;
 fs.mkdirSync(dir,{recursive:true});
 write(`${dir}/main.json`,main);
 write(`${dir}/evidence.json`,evidence);
 write(`${dir}/variants.json`,variants);
+for (const [kind, html] of Object.entries(westGuides(photos, urls))) {
+  write(`${dir}/${kind}Guide.json`, {html});
+}
 write(evidenceSourcesPath,sharedSources);
