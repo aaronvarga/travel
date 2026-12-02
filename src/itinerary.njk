@@ -74,8 +74,8 @@ permalink: "/locations/{{ trip.slug }}/index.html"
           {%- if block.note %}<p class="todo-note">{{ block.note | safe }}</p>{% endif %}
           <ul>{% for item in block.items %}<li>{{ item | safe }}</li>{% endfor %}</ul>
         </article>{% endfor %}
-      </div>
-      {% if td.callout %}<div class="todo-callout">{{ td.callout | safe }}</div>{% endif %}
+      </div>{% if td.callout %}
+      <div class="todo-callout">{{ td.callout | safe }}</div>{% endif %}
     </section>
 {%- endmacro -%}
 

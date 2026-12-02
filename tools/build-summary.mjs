@@ -25,6 +25,7 @@ const ignoredSlugs = new Set(['smoketest']);
 // directory slug -> scoreboard data-trip token used in index.html markup
 const TOKEN = {
   'sicily': 'sicily-only',
+  'sicily-west': 'sicily-west',
   'venice-sicily': 'venice-sicily',
   'venice-rome-sicily': 'venice-rome-sicily',
   'sicily-rome': 'sicily-rome',
