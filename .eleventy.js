@@ -49,7 +49,7 @@ function addInstagramSection($) {
   const social = $('#social').first();
   (social.length ? social : $('#itinerary').first()).after(section);
   $('nav.site-nav').first().append('<a href="#instagram">Instagram</a>');
-  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261201-instagram');
+  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261201-instagram-2');
 }
 
 module.exports = function (eleventyConfig) {
