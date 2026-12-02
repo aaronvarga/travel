@@ -38,7 +38,7 @@ module.exports = {
   'portugal-sicily': 'Pairs Cascais and Lisbon with Cefalù and the Ionian coast. Fly nonstop to Palermo and spend June 23 at home in reserve.',
   'sardinia-sicily': 'Sardinia’s Gulf of Orosei and walkable Ortigia anchor eleven nights in Italy, with a midday island flight and home two days early.',
   'sardinia-corsica': 'Sardinia’s coves and two nights in cliffside Bonifacio. One stop each way through Olbia, with June 22 and 23 free for travel recovery.',
-  'sicily-malta': 'Spends eight nights in western Sicily and four in Valletta, then flies home June 21 with two days in reserve.',
+  'sicily-malta': 'Five nights for Malta’s beaches, four in Trapani for Favignana and three in Cefalù, with a June 22 return via Heathrow.',
   'southern-france': 'Moves from Nice to Cassis and Aix for Riviera beaches, Calanques hiking, Provençal markets, polished towns, and a comfortable three-base pace.',
   spain: 'Links Seville, Granada, and the Costa del Sol for landmark architecture, tapas, white villages, mountain scenery, and a relaxed beach finish.',
   'turkish-riviera': 'Follows Antalya, Kaş, and Fethiye for warm turquoise water, boat days, ancient ruins, dramatic coastal hikes, and strong overall value.',

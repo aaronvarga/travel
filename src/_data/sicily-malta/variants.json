@@ -1,12 +1,41 @@
 {
   "schemaVersion": 1,
   "slug": "sicily-malta",
-  "canonicalId": "western-sicily-valletta-jun8-21",
+  "canonicalId": "malta-trapani-cefalu-jun9-22",
   "variants": [
+    {
+      "id": "malta-trapani-cefalu-jun9-22",
+      "label": "Mellieħa · 5 nights + Trapani · 4 nights + Cefalù · 3 nights · June 9–22",
+      "canonical": true,
+      "status": "documented-needs-live-quotes",
+      "nights": 12,
+      "ptoDays": 9,
+      "budget": {
+        "lowUsd": 12910,
+        "highUsd": 15850,
+        "distribution": "planning-band"
+      },
+      "removedExperiences": [],
+      "notes": "Keep Favignana and the Blue Lagoon as day outings. Fly into Malta, onward to Trapani and home from Palermo on June 22, with June 23 at home. Confirm all three flight carts and the lodging total.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "internal-itinerary",
+        "sm-pit-malta-jun09-2026-12-02",
+        "sm-malta-trapani-jun15-2026-12-02",
+        "sm-palermo-pit-jun22-2026-12-02"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Malta-first day plan, three lodging windows, airport and ground sections, and itemized cash table.",
+        "sm-pit-malta-jun09-2026-12-02": "$3,256 for four on the matching Delta outbound listing, PIT 11:49 AM Wednesday June 9, 3h39 JFK, arriving in Malta at 8:20 AM June 10.",
+        "sm-malta-trapani-jun15-2026-12-02": "FR 7005 on the June 15 booking-details screen, 12:35 PM to 1:30 PM nonstop. Four passengers listed at $152 to $153 before bags and seats across captures.",
+        "sm-palermo-pit-jun22-2026-12-02": "June 22 four-passenger BA listing at $2,821. PMO 12:15 PM to PIT 7:25 PM with 1h40 at Heathrow."
+      }
+    },
     {
       "id": "western-sicily-valletta-jun8-21",
       "label": "Palermo · 2 nights + Scopello / Castellammare del Golfo · 2 nights + Trapani · 4 nights + Valletta · 4 nights · June 8–21",
-      "canonical": true,
+      "canonical": false,
       "status": "documented-needs-live-quotes",
       "nights": 12,
       "ptoDays": 9,
@@ -85,6 +114,11 @@
       }
     }
   ],
-  "alternateStatus": "not-needed",
-  "alternateNotes": "Earlier island routes are preserved as historical comparisons. The current route and its budget are in the western Sicily and Valletta variant."
+  "alternateStatus": "historical",
+  "alternateNotes": "Earlier routes are retained in planning history. The trade-offs section compares the eastern Sicily route and nearby dates.",
+  "historicalVariantIds": [
+    "western-sicily-valletta-jun8-21",
+    "catania-malta-jun8-21",
+    "canonical"
+  ]
 }

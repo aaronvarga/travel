@@ -122,7 +122,7 @@ const flights = [
     watch: 'Edelweiss/SWISS sells the exact June 14 nonstop. Catania’s larger airport and short Taormina transfer keep this the calmer Alps-to-island handoff.',
   },
   {
-    route: 'Trapani → Malta',
+    route: 'Malta → Trapani',
     trips: [
       { label: 'Sicily & Malta', href: 'locations/sicily-malta/index.html' },
     ],
@@ -130,7 +130,7 @@ const flights = [
     timeValue: 55 / 60,
     complexity: 2,
     risk: 2,
-    watch: 'Ryanair lists June 17 at 6:00 AM. Arrange the Trapani rental return before the desk opens, or return the car the night before.',
+    watch: 'Ryanair lists June 15 from 12:35 PM to 1:30 PM. Confirm the family bag total, then collect the Sicily rental at Trapani and return it at Palermo.',
   },
   {
     route: 'Honolulu → Kona',

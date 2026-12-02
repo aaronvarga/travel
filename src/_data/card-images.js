@@ -168,8 +168,8 @@ module.exports = {
     alt: 'Evening lights along Bonifacio’s citadel above the pale cliffs and sea',
   },
   'sicily-malta': {
-    path: 'assets/img/sicily-malta/google_scopello_sunrise_sea_stacks.jpg',
-    alt: 'Warm light over Scopello’s sea stacks and historic tonnara on the western Sicilian coast.',
+    path: 'assets/img/sicily-malta/google_egadi4_cala-rossa-from-above.jpg',
+    alt: 'Boats on the turquoise water below Favignana’s Cala Rossa limestone shore',
   },
   'southern-france': {
     path: 'assets/img/southern-france/google_hero_calanques_cove.jpg',

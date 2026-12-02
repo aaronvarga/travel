@@ -100,27 +100,38 @@ test('Sicily preserves the historical checkout and displays both Palermo fares',
   assert.equal(document('#calendar .ev').toArray().filter(element=>document(element).text().includes('travel buffer')).length,3);
 });
 
-test('Western Sicily leads into four car-free Valletta nights',()=>{
+test('Malta swims lead into Trapani and Cefalù with no Catania flight',()=>{
   const slug='sicily-malta';
   const trip=read(`src/_data/${slug}/main.json`);
   const {tripWindows}=read('src/_data/decisionProfile.json');
-  assert.deepEqual(tripWindows[slug],['2027-06-08','2027-06-21']);
+  assert.deepEqual(tripWindows[slug],['2027-06-09','2027-06-22']);
   const sleeps=trip.itinerary.days.flatMap(day=>day.facts.filter(fact=>fact.label==='Sleep').map(fact=>fact.valueHtml));
-  assert.deepEqual(sleeps.slice(-4),[1,2,3,4].map(n=>`Valletta · night ${n} of 4`));
-  assert.equal(sleeps.length,12);
-  assert.match(sleeps[0],/Palermo/);
+  assert.deepEqual(sleeps,[
+    ...[1,2,3,4,5].map(n=>`Mellieħa · night ${n} of 5`),
+    ...[1,2,3,4].map(n=>`Trapani · night ${n} of 4`),
+    ...[1,2,3].map(n=>`Cefalù · night ${n} of 3`)
+  ]);
   const route=read(`src/_data/${slug}/evidence.json`).facts.find(fact=>fact.id==='route-readiness').value;
-  assert.equal(route.homeArrival,'2027-06-21T21:26:00-04:00');
-  assert.equal(route.listedFamilyFareUsd,null);
-  assert.match(route.selectedFlightPlan[1],/June 17.*TPS.*MLA/);
-  assert.doesNotMatch(route.selectedFlightPlan.join(' '),/CTA|LHR/);
+  assert.equal(route.homeArrival,'2027-06-22T19:25:00-04:00');
+  assert.equal(route.listedFamilyFareUsd,6230);
+  assert.match(route.selectedFlightPlan[0],/PIT.*JFK.*MLA.*3h39/);
+  assert.match(route.selectedFlightPlan[1],/June 15.*MLA.*TPS.*nonstop/);
+  assert.match(route.selectedFlightPlan[2],/PMO.*LHR.*PIT.*1h40/);
+  assert.doesNotMatch(route.selectedFlightPlan.join(' '),/CTA/);
   const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
-  assert.equal($('#family-case-heading').text(),'Western Sicily first, four nights in Valletta');
-  assert.match($('#family-case').text(),/eight nights across.*four car-free nights in Valletta/i);
-  assert.match($('#calendar').text(),/TPS 6:00 AM → MLA 6:55 AM/);
-  assert.equal($('#kids-favorites a').first().attr('href'),'#day6');
-  assert.match($('#day10').text(),/Fort St. Angelo/);
-  assert.match($('#getting-around').text(),/TD4.*Three Cities ferry.*Mdina/s);
+  assert.equal($('#family-case-heading').text(),'Blue Lagoon, Favignana and Cefalù at an easier pace');
+  assert.match($('#calendar').text(),/MLA 12:35 PM → TPS 1:30 PM/);
+  assert.equal($('#kids-favorites a').first().attr('href'),'#day7');
+  assert.match($('#day3').text(),/Blue Lagoon/);
+  assert.match($('#day7').text(),/Favignana/);
+  for (const section of ['tradeoffs','photo-guide','food-guide','instagram']) assert.equal($('#'+section).length,1,section);
+  assert.match($('#tradeoffs').text(),/3h39 at JFK.*Ortigia.*Gozo.*Palermo.*6\/22\/2027/s);
+  const dayPhotos=trip.itinerary.days.map(day=>day.spots.flatMap(spot=>spot.images.map(image=>image.src)));
+  assert.equal(dayPhotos.length,14);
+  assert.ok(dayPhotos.every(images=>images.length>=4));
+  const heroPhotos=$('.pvcar .track img').map((_,image)=>image.attribs.src).get();
+  assert.ok(heroPhotos.length>=50 && heroPhotos.length<=75);
+  assert.equal(heroPhotos.length,new Set(heroPhotos).size);
 });
 
 test('Venice and Sicily keeps Venice, three coastal bases and Palermo flights',()=>{
