@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicily + Malta | June 2027 flight comparison</title>
+<style>
+:root{color-scheme:light;--paper:#f5f1e8;--surface:#fffdf7;--ink:#172f31;--muted:#4a5d59;--accent:#155d60;--line:#d6ded4;--warm:#8b492c;--warm-bg:#f6e8d8;--white:#fffdf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 "Avenir Next",Avenir,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:.18em}
+a:hover{color:var(--warm)}
+a:focus-visible,summary:focus-visible{outline:3px solid #a25932;outline-offset:4px;border-radius:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(3.1rem,7vw,6rem);line-height:1.01;letter-spacing:-.055em}
+h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.12;letter-spacing:-.045em}
+h3{font-size:1.35rem;line-height:1.2}
+.wrap{width:min(1140px,calc(100% - 48px));margin-inline:auto}
+.mast{background:#173c3e;color:var(--white);padding:clamp(2.5rem,6vw,5rem) 0 2rem;border-bottom:5px solid #ba7650}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;font-weight:800}
+.mast .eyebrow{color:#c6dfd6;margin-bottom:.65rem}
+.mast p:not(.eyebrow){color:#e0ebe2;max-width:63ch;margin-top:.9rem}
+.mast nav{display:flex;gap:.55rem 1.4rem;flex-wrap:wrap;margin-top:1.2rem}
+.mast a{color:#fffdf6;font-weight:650}
+main{padding:1.6rem 0 3.5rem}
+section{scroll-margin-top:1rem;margin-top:2.7rem}
+section.hero{margin-top:0}
+.headline{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.15rem}
+.pick{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:1.1rem 1.25rem}
+.pick.alt{border-top-color:#ba7650}
+.pick .eyebrow{color:var(--accent);margin-bottom:.3rem}
+.pick.alt .eyebrow{color:var(--warm)}
+.pick h2{font-size:clamp(1.6rem,3.5vw,2.35rem);margin-bottom:.45rem}
+.pick p:not(.eyebrow){color:var(--muted);margin-bottom:.65rem}
+.jump{font-size:.88rem;font-weight:680}
+.section-intro{color:var(--muted);max-width:82ch;margin-top:.45rem;margin-bottom:.9rem}
+.comparison{padding:0;margin:0;list-style:none;border-top:2px solid var(--accent);background:var(--surface)}
+.comparison li{display:grid;grid-template-columns:2rem minmax(178px,1.05fr) minmax(180px,1.3fr) minmax(155px,.7fr);gap:.85rem;align-items:start;padding:.82rem .9rem;border-bottom:1px solid var(--line)}
+.number{display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;background:var(--accent);color:white;border-radius:50%;font-weight:700;font-size:.83rem}
+.comparison strong{display:block;font-size:.99rem}
+.comparison .sub,.price-note,.small{display:block;color:var(--muted);font-size:.83rem}
+.compare-note{font-size:.92rem}
+.exposure{margin-top:.24rem;font-weight:680}
+.money{font-size:1.25rem;font-weight:750;line-height:1.18;font-variant-numeric:tabular-nums}
+.option{border:1px solid var(--line);background:var(--surface);margin-top:.65rem}
+summary{display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto;gap:.7rem;padding:.86rem 1rem;cursor:pointer;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--accent)}
+details[open]>summary::after{content:"−"}
+summary strong{font-size:1rem}
+summary span.small{margin-top:.06rem}
+.option-body{padding:0 1rem 1rem}
+.bases{padding:.7rem .8rem;background:#e9efe6;margin-bottom:.2rem;font-size:.92rem}
+.legs{padding:0;margin:0;list-style:none}
+.leg{display:grid;grid-template-columns:minmax(102px,.55fr) minmax(0,2.05fr) minmax(140px,1fr);gap:.65rem;padding:.8rem 0;border-bottom:1px solid var(--line);align-items:center}
+.leg .date{font-weight:750}
+.airport-flow{display:flex;align-items:center;gap:.48rem .75rem;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.airport-flow .point{display:inline-flex;align-items:baseline;gap:.28rem;white-space:nowrap;font-size:.89rem}
+.airport-flow em{font-style:normal;font-size:.73rem;font-weight:820;letter-spacing:.07em;color:var(--accent)}
+.airport-flow .arrow{color:var(--muted)}
+.leg .route{margin-bottom:.18rem;font-weight:650}
+.leg .connection{font-size:.87rem;font-weight:700}
+.gotcha{background:var(--warm-bg);color:#60351e;border-left:3px solid #a65c38;padding:.63rem .75rem;margin-top:.85rem}
+.option-body p:not(.bases):not(.gotcha){margin-top:.6rem}
+.option-body .extra-links a{display:inline-block;margin-right:1rem}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.85rem}
+.notes article{border-top:2px solid var(--accent);padding-top:.65rem}
+.notes p{color:var(--muted);margin-top:.4rem}
+.footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;padding:1rem 0 0;margin-top:2rem}
+@media(max-width:730px){.wrap{width:calc(100% - 28px)}.headline,.notes{grid-template-columns:1fr}.comparison li{grid-template-columns:1.65rem minmax(0,1fr) minmax(98px,.55fr);gap:.35rem .62rem}.comparison .compare-note{grid-column:2/-1;grid-row:2}.comparison .price{grid-column:3;grid-row:1}.money{font-size:1rem}.leg{grid-template-columns:minmax(0,1fr) auto;gap:.25rem .45rem}.leg .flight{grid-column:1/-1;grid-row:2}.leg .status{grid-column:2;grid-row:1;text-align:right}.leg .route{font-size:.91rem}.airports,.airline{font-size:.79rem}.airport-flow{gap:.25rem .45rem}.airport-flow .point{font-size:.83rem}.gotcha{font-size:.92rem}}
+@media(prefers-reduced-motion:no-preference){a{transition:color .15s ease}}
+@media print{body{background:white}.mast{color:var(--ink);background:white;padding:1rem 0;border-bottom:2px solid var(--accent)}.mast .eyebrow,.mast p:not(.eyebrow){color:var(--muted)}nav{display:none!important}.wrap{width:100%}.comparison li,.leg,.pick{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="mast">
+ <div class="wrap">
+  <p class="eyebrow">June 2027 · Family of four</p>
+  <h1>Sicily + Malta</h1>
+  <p>Eight ways to get there and back from Pittsburgh. Every itinerary shown has at most one flight connection between destinations.</p>
+  <nav aria-label="On this page"><a href="#compare">Compare prices</a><a href="#flight-details">Flight details</a><a href="#booking-notes">Booking notes</a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero" aria-label="Recommended options">
+  <div class="headline">
+   <article class="pick">
+    <p class="eyebrow">My pick given the Etna concern</p>
+    <h2>June 9–22</h2>
+    <p>Start in Malta and use Trapani and Palermo for Sicily. You get three nights in Cefalù and one island flight. The trade-off is an 11:49 am departure from PIT.</p>
+    <a class="jump" href="#option-2">See the route that avoids Catania ↓</a>
+   </article>
+   <article class="pick alt">
+    <p class="eyebrow">My pick for a later flight out</p>
+    <h2>June 7–20</h2>
+    <p>Leave PIT at 4:25 pm and fly overnight from Newark at 8:25 pm. Save $184 over leaving Sunday. This route uses Catania twice.</p>
+    <a class="jump" href="#option-7">See the 12-night route ↓</a>
+   </article>
+  </div>
+ </section>
+ <section id="compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">Compare the eight options</h2>
+  <p class="section-intro">Ranked for Catania exposure, flight timing, time in Sicily, and the 12–13 night target. Prices cover transportation for four and exclude lodging, rental cars and ground transfers. A tilde indicates an estimate.</p>
+  <ol class="comparison"><li><span class="number" aria-label="Rank 1">1</span>
+        <div><strong><a href="#option-2">Simplest ground trip</a></strong><span class="sub">June 9–22 · 12 nights</span></div>
+        <div class="compare-note">Three bases, one island flight, and three nights in Cefalù. PIT departure is 11:49 am.<span class="small exposure">Avoids Catania Airport</span></div>
+        <div class="price"><div class="money">~$7,120–$7,340</div><span class="price-note">With bags. Lower end uses BA seat assignment.</span></div></li>
+<li><span class="number" aria-label="Rank 2">2</span>
+        <div><strong><a href="#option-7">Afternoon departure, 12 nights</a></strong><span class="sub">June 7–20 · 12 nights</span></div>
+        <div class="compare-note">Same flight times as June 6–20 and $184 less in airfare. Three full days at home before June 24.<span class="small exposure">Catania on 2 flight days</span></div>
+        <div class="price"><div class="money">~$7,500</div><span class="price-note">With bags. BA advance seats extra.</span></div></li>
+<li><span class="number" aria-label="Rank 3">3</span>
+        <div><strong><a href="#option-8">More time in western Sicily</a></strong><span class="sub">June 7–22 · 14 nights</span></div>
+        <div class="compare-note">Same observed airfare as June 7–20. One extra night each in Trapani and Cefalù. One full day at home.<span class="small exposure">Catania on 2 flight days</span></div>
+        <div class="price"><div class="money">~$7,500</div><span class="price-note">With bags. Two extra nights priced separately.</span></div></li>
+<li><span class="number" aria-label="Rank 4">4</span>
+        <div><strong><a href="#option-1">An extra night in Ortigia</a></strong><span class="sub">June 6–20 · 13 nights</span></div>
+        <div class="compare-note">One more Ortigia night and $184 more in airfare than June 7–20. Same crossings and return.<span class="small exposure">Catania on 2 flight days</span></div>
+        <div class="price"><div class="money">~$7,680</div><span class="price-note">With bags. BA advance seats extra.</span></div></li>
+<li><span class="number" aria-label="Rank 5">5</span>
+        <div><strong><a href="#option-4">Evening departure, no Catania</a></strong><span class="sub">June 6–20 · 13 nights</span></div>
+        <div class="compare-note">PIT leaves at 9:10 pm. Outbound waits 5h05 at Heathrow and the Malta return leaves at dawn.<span class="small exposure">Avoids Catania Airport</span></div>
+        <div class="price"><div class="money">~$7,100–$7,540</div><span class="price-note">Reported bundle and estimated extras.</span></div></li>
+<li><span class="number" aria-label="Rank 6">6</span>
+        <div><strong><a href="#option-3">Both long-hauls on United</a></strong><span class="sub">June 6–20 · 13 nights</span></div>
+        <div class="compare-note">One airline for the long-hauls. Early Palermo departure and customs during the Newark connection.<span class="small exposure">Catania on 2 flight days</span></div>
+        <div class="price"><div class="money">~$7,588</div><span class="price-note">Matched United flights. Extras estimated.</span></div></li>
+<li><span class="number" aria-label="Rank 7">7</span>
+        <div><strong><a href="#option-5">Fastest outbound</a></strong><span class="sub">June 8–22 · 13 nights</span></div>
+        <div class="compare-note">11h30 outbound. The Montréal connection is only 1h04 and Malta gets three nights.<span class="small exposure">Catania on 2 flight days</span></div>
+        <div class="price"><div class="money">~$7,376</div><span class="price-note">Reported bundle and estimated extras.</span></div></li>
+<li><span class="number" aria-label="Rank 8">8</span>
+        <div><strong><a href="#option-6">Malta-last benchmark</a></strong><span class="sub">June 6–19 · 12 nights</span></div>
+        <div class="compare-note">One island flight and four Malta nights. The return takes 17h06 with 4h40 at JFK.<span class="small exposure">Catania on 1 flight day</span></div>
+        <div class="price"><div class="money">~$6,679</div><span class="price-note">Reported bundle and estimated extras.</span></div></li></ol>
+ </section>
+ <section id="flight-details" aria-labelledby="details-title">
+  <h2 id="details-title">Flight details</h2>
+  <p class="section-intro">Times are local. At the connection airport, the first clock is arrival and the second is departure. Base fares are for four. Buy each connecting flight day on one ticket.</p>
+  <details class="option" id="option-2" open>
+      <summary><span class="number" aria-label="Rank 1">1</span><span><strong>Simplest ground trip</strong>
+        <span class="small">Malta → Trapani → Cefalù · June 9–22 · 12 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Valletta 5 · Trapani 4 · Cefalù 3</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 9–10</span><span class="small"><a href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTA2LTA5KAFqBwgBEgNQSVRyBwgBEgNNTEFAAUABQAFAAkgBcAGCAQsI____________AZgBAg&amp;hl=en&amp;gl=US&amp;curr=USD">Delta</a></span></div><div class="flight"><p class="route">Pittsburgh → Malta</p><div class="airport-flow"><span class="point"><em>PIT</em> 11:49 am</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>JFK</em> 1:26 pm / 5:05 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 8:20 am Jun 10</span></div></div><div class="status"><span class="connection">1 stop · JFK 3h39</span><span class="small">14h31 total · $3,256 base</span></div></li><li class="leg"><div><span class="date">Jun 15</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-15&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">Ryanair</a></span></div><div class="flight"><p class="route">Malta → Trapani</p><div class="airport-flow"><span class="point"><em>MLA</em> 12:35 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>TPS</em> 1:30 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $153 base</span></div></li><li class="leg"><div><span class="date">Jun 22</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTIyIh8KA1BNTxIKMjAyNy0wNi0yMhoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMhoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUWt3eWRWQXRRVTgyYW1kQlFWOUZSRkZDUnkwdExTMHRMUzEyZEcxNk5TMXVNa0ZCUVVGQlIzTlFVRWROU1hVNGJGVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENJK1pFUkFDR2dOVlUwUTRISENQbVJFPRICCAAiAA&amp;hl=en-GB&amp;curr=USD&amp;gl=us">British Airways</a></span></div><div class="flight"><p class="route">Palermo → Pittsburgh</p><div class="airport-flow"><span class="point"><em>PMO</em> 12:15 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>LHR</em> 2:30 pm / 4:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 7:25 pm</span></div></div><div class="status"><span class="connection">1 stop · Heathrow 1h40</span><span class="small">13h10 total · $2,821 base</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · The outbound starts before lunch and the long flight leaves JFK at 5:05 pm. You also give up Ortigia. Cefalù still gets two full days.</p>
+        <p><strong>$6,230 base · ~$7,120–$7,340 with bags and seats as noted.</strong> Comparison uses the two exact one-way listings and the Ryanair hop. The lower $5,798 multi-city headline was excluded because the return choices shown at that price had two connections. Bags and seats are estimated for the full option. <a href="https://www.britishairways.com/content/en/us/information/seating/reserving-your-seat">BA seat policy</a></p>
+
+      </div>
+    </details>
+<details class="option" id="option-7" open>
+      <summary><span class="number" aria-label="Rank 2">2</span><span><strong>Afternoon departure, 12 nights</strong>
+        <span class="small">East Sicily → Malta → West Sicily · June 7–20 · 12 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Ortigia Jun 8–11 (3) · Valletta Jun 11–15 (4) · Trapani Jun 15–18 (3) · Cefalù Jun 18–20 (2)</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 7–8</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA3IiAKA1BJVBIKMjAyNy0wNi0wNxoDRVdSKgJVQTIEMzY5MiIfCgNFV1ISCjIwMjctMDYtMDcaA0NUQSoCVUEyAzI1MGoHCAESA1BJVHIHCAESA0NUQUABQAFAAUACSAFwAYIBCwj___________8BmAEC&amp;tfu=CnRDalJJVTJSRGVuY3laekJEV0d0QlJYRjROMUZDUnkwdExTMHRMUzB0TFhaMFltZGxOa0ZCUVVGQlIzTlJSekE0UjB4UloydEJFZ3hWUVRNMk9USjhWVUV5TlRBYUN3aVF4QlFRQWhvRFZWTkVPQnh3a01RVRICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">United</a></span></div><div class="flight"><p class="route">Pittsburgh → Catania</p><div class="airport-flow"><span class="point"><em>PIT</em> 4:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>EWR</em> 5:59 pm / 8:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>CTA</em> 11:35 am Jun 8</span></div></div><div class="status"><span class="connection">1 stop · Newark 2h26</span><span class="small">13h10 total · $3,364 base</span></div></li><li class="leg"><div><span class="date">Jun 11</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-11&amp;isReturn=false&amp;originIata=CTA&amp;destinationIata=MLA">Ryanair</a></span></div><div class="flight"><p class="route">Catania → Malta</p><div class="airport-flow"><span class="point"><em>CTA</em> 5:30 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 6:20 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">50 min total · $111 base</span></div></li><li class="leg"><div><span class="date">Jun 15</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-15&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">Ryanair</a></span></div><div class="flight"><p class="route">Malta → Trapani</p><div class="airport-flow"><span class="point"><em>MLA</em> 12:35 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>TPS</em> 1:30 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $153 base</span></div></li><li class="leg"><div><span class="date">Jun 20</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTIwIh8KA1BNTxIKMjAyNy0wNi0yMBoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMBoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUkZCUlkzZDBlV1J1ZEdkQlFXbDZTRUZDUnkwdExTMHRMUzB0TFMxMmQzTndNMEZCUVVGQlIzTlFWbWM0VFRndE0zVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENPaWFFUkFDR2dOVlUwUTRISERvbWhFPRICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">British Airways</a></span></div><div class="flight"><p class="route">Palermo → Pittsburgh</p><div class="airport-flow"><span class="point"><em>PMO</em> 12:05 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>LHR</em> 2:20 pm / 4:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 7:25 pm</span></div></div><div class="status"><span class="connection">1 stop · Heathrow 1h50</span><span class="small">13h20 total · $2,821 base</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · Catania is used twice. The June 11 Pozzallo ferry is a fallback if there is enough notice for port check-in, seats are available and sea conditions allow it. Check United’s rebooking options if the arrival flight is disrupted. Allow time to get from Cefalù to Palermo Airport and return the rental.</p>
+        <p><strong>$6,449 base · ~$7,500 with bags and seats as noted.</strong> Family fare options observed separately: United Economy $3,844, British Airways Standard $3,125, and Ryanair Family Plus €227.35 + €257.91. The total uses €1 ≈ $1.09. BA advance seats cost extra.</p>
+        <p>June 7 replaces one Ortigia night with a day at home. You still get four nights in Malta and one full day in Cefalù.</p><p class="extra-links"><a href="https://www.virtuferries.com/orario/6">Virtu ferry timetable</a></p>
+      </div>
+    </details>
+<details class="option" id="option-8">
+      <summary><span class="number" aria-label="Rank 3">3</span><span><strong>More time in western Sicily</strong>
+        <span class="small">East Sicily → Malta → West Sicily · June 7–22 · 14 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Ortigia Jun 8–11 (3) · Valletta Jun 11–15 (4) · Trapani Jun 15–19 (4) · Cefalù Jun 19–22 (3)</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 7–8</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTA3IiAKA1BJVBIKMjAyNy0wNi0wNxoDRVdSKgJVQTIEMzY5MiIfCgNFV1ISCjIwMjctMDYtMDcaA0NUQSoCVUEyAzI1MGoHCAESA1BJVHIHCAESA0NUQUABQAFAAUACSAFwAYIBCwj___________8BmAEC&amp;tfu=CnRDalJJVTJSRGVuY3laekJEV0d0QlJYRjROMUZDUnkwdExTMHRMUzB0TFhaMFltZGxOa0ZCUVVGQlIzTlJSekE0UjB4UloydEJFZ3hWUVRNMk9USjhWVUV5TlRBYUN3aVF4QlFRQWhvRFZWTkVPQnh3a01RVRICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">United</a></span></div><div class="flight"><p class="route">Pittsburgh → Catania</p><div class="airport-flow"><span class="point"><em>PIT</em> 4:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>EWR</em> 5:59 pm / 8:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>CTA</em> 11:35 am Jun 8</span></div></div><div class="status"><span class="connection">1 stop · Newark 2h26</span><span class="small">13h10 total · $3,364 base</span></div></li><li class="leg"><div><span class="date">Jun 11</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-11&amp;isReturn=false&amp;originIata=CTA&amp;destinationIata=MLA">Ryanair</a></span></div><div class="flight"><p class="route">Catania → Malta</p><div class="airport-flow"><span class="point"><em>CTA</em> 5:30 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 6:20 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">50 min total · $111 base</span></div></li><li class="leg"><div><span class="date">Jun 15</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-15&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">Ryanair</a></span></div><div class="flight"><p class="route">Malta → Trapani</p><div class="airport-flow"><span class="point"><em>MLA</em> 12:35 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>TPS</em> 1:30 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $153 base</span></div></li><li class="leg"><div><span class="date">Jun 22</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTIyIh8KA1BNTxIKMjAyNy0wNi0yMhoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMhoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUWt3eWRWQXRRVTgyYW1kQlFWOUZSRkZDUnkwdExTMHRMUzEyZEcxNk5TMXVNa0ZCUVVGQlIzTlFVRWROU1hVNGJGVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENJK1pFUkFDR2dOVlUwUTRISENQbVJFPRICCAAiAA&amp;hl=en-GB&amp;curr=USD&amp;gl=us">British Airways</a></span></div><div class="flight"><p class="route">Palermo → Pittsburgh</p><div class="airport-flow"><span class="point"><em>PMO</em> 12:15 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>LHR</em> 2:30 pm / 4:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 7:25 pm</span></div></div><div class="status"><span class="connection">1 stop · Heathrow 1h40</span><span class="small">13h10 total · $2,821 base</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · Catania is used twice. The June 11 Pozzallo ferry is a fallback if there is enough notice for port check-in, seats are available and sea conditions allow it. Check United’s rebooking options if the arrival flight is disrupted. Allow time to get from Cefalù to Palermo Airport and return the rental. June 23 is your only full day at home before June 24.</p>
+        <p><strong>$6,449 base · ~$7,500 with bags and seats as noted.</strong> Family fare options observed separately: United Economy $3,844, British Airways Standard $3,125, and Ryanair Family Plus €227.35 + €257.91. The total uses €1 ≈ $1.09. BA advance seats cost extra.</p>
+        <p>The 12:15 pm Palermo flight connects at Heathrow for 1h40. The extra days buy another full day in western Sicily and a second full day in Cefalù. Lodging and other daily costs are additional.</p><p class="extra-links"><a href="https://www.virtuferries.com/orario/6">Virtu ferry timetable</a></p>
+      </div>
+    </details>
+<details class="option" id="option-1">
+      <summary><span class="number" aria-label="Rank 4">4</span><span><strong>An extra night in Ortigia</strong>
+        <span class="small">East Sicily → Malta → West Sicily · June 6–20 · 13 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Ortigia 4 · Valletta 4 · Trapani 3 · Cefalù 2</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 6–7</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpjEgoyMDI3LTA2LTA2IiAKA1BJVBIKMjAyNy0wNi0wNhoDRVdSKgJVQTIEMzY5MiIfCgNFV1ISCjIwMjctMDYtMDYaA0NUQSoCVUEyAzI1MCgBagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUkdWc09ESmFZUzAzY1RCQlJHYzViSGRDUnkwdExTMHRMUzB0TFMxMmQydHZPVUZCUVVGQlIzTlJSekE0Um5KUVJXZEJFZ3hWUVRNMk9USjhWVUV5TlRBYUN3ancweFVRQWhvRFZWTkVPQnh3OE5NVhICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">United</a></span></div><div class="flight"><p class="route">Pittsburgh → Catania</p><div class="airport-flow"><span class="point"><em>PIT</em> 4:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>EWR</em> 5:59 pm / 8:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>CTA</em> 11:35 am Jun 7</span></div></div><div class="status"><span class="connection">1 stop · Newark 2h26</span><span class="small">13h10 total · $3,548 base</span></div></li><li class="leg"><div><span class="date">Jun 11</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-11&amp;isReturn=false&amp;originIata=CTA&amp;destinationIata=MLA">Ryanair</a></span></div><div class="flight"><p class="route">Catania → Malta</p><div class="airport-flow"><span class="point"><em>CTA</em> 5:30 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 6:20 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">50 min total · $111 base</span></div></li><li class="leg"><div><span class="date">Jun 15</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-15&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">Ryanair</a></span></div><div class="flight"><p class="route">Malta → Trapani</p><div class="airport-flow"><span class="point"><em>MLA</em> 12:35 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>TPS</em> 1:30 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $153 base</span></div></li><li class="leg"><div><span class="date">Jun 20</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTIwIh8KA1BNTxIKMjAyNy0wNi0yMBoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMBoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUkZCUlkzZDBlV1J1ZEdkQlFXbDZTRUZDUnkwdExTMHRMUzB0TFMxMmQzTndNMEZCUVVGQlIzTlFWbWM0VFRndE0zVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENPaWFFUkFDR2dOVlUwUTRISERvbWhFPRICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">British Airways</a></span></div><div class="flight"><p class="route">Palermo → Pittsburgh</p><div class="airport-flow"><span class="point"><em>PMO</em> 12:05 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>LHR</em> 2:20 pm / 4:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 7:25 pm</span></div></div><div class="status"><span class="connection">1 stop · Heathrow 1h50</span><span class="small">13h20 total · $2,821 base</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · Catania is used twice. The June 11 ferry is a viable fallback only if you have enough notice to reach Pozzallo in time for check-in and seats are available. From Cefalù, leave time for the drive to Palermo Airport and the rental return on June 20.</p>
+        <p><strong>$6,633 base · ~$7,680 with bags and seats as noted.</strong> Family fare options observed separately: United Economy $4,028, British Airways Standard $3,125, and Ryanair Family Plus €227.35 + €257.91. The shown total uses the research’s €1 ≈ $1.09. The independent estimate with advance BA seats was about $7,910.</p>
+        <p>This is the 13-night version. The earlier arrival adds a night in Ortigia while the Malta and western Sicily dates stay the same.</p><p class="extra-links"><a href="https://www.virtuferries.com/orario/6">Virtu ferry timetable</a></p>
+      </div>
+    </details>
+<details class="option" id="option-4">
+      <summary><span class="number" aria-label="Rank 5">5</span><span><strong>Evening departure, no Catania</strong>
+        <span class="small">Trapani → Malta → Cefalù · June 6–20 · 13 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Trapani 6 · Valletta 4 · Cefalù 3</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 6–7</span><span class="small"><a href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTA2LTA2KAFqBwgBEgNQSVRyBwgBEgNQTU9AAUABQAFAAkgBcAGCAQsI____________AZgBAg&amp;hl=en&amp;gl=US&amp;curr=USD">British Airways</a></span></div><div class="flight"><p class="route">Pittsburgh → Palermo</p><div class="airport-flow"><span class="point"><em>PIT</em> 9:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>LHR</em> 9:35 am / 2:40 pm Jun 7</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PMO</em> 6:40 pm Jun 7</span></div></div><div class="status"><span class="connection">1 stop · Heathrow 5h05</span><span class="small">15h30 total · BA round trip</span></div></li><li class="leg"><div><span class="date">Jun 13</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-13&amp;isReturn=false&amp;originIata=TPS&amp;destinationIata=MLA">Ryanair</a></span></div><div class="flight"><p class="route">Trapani → Malta</p><div class="airport-flow"><span class="point"><em>TPS</em> 2:45 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 3:40 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $124 base</span></div></li><li class="leg"><div><span class="date">Jun 17</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-17&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">Ryanair</a></span></div><div class="flight"><p class="route">Malta → Trapani</p><div class="airport-flow"><span class="point"><em>MLA</em> 7:20 am</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>TPS</em> 8:15 am</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $124 base</span></div></li><li class="leg"><div><span class="date">Jun 20</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTIwIh8KA1BNTxIKMjAyNy0wNi0yMBoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMBoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUkZCUlkzZDBlV1J1ZEdkQlFXbDZTRUZDUnkwdExTMHRMUzB0TFMxMmQzTndNMEZCUVVGQlIzTlFWbWM0VFRndE0zVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENPaWFFUkFDR2dOVlUwUTRISERvbWhFPRICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">British Airways</a></span></div><div class="flight"><p class="route">Palermo → Pittsburgh</p><div class="airport-flow"><span class="point"><em>PMO</em> 12:05 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>LHR</em> 2:20 pm / 4:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 7:25 pm</span></div></div><div class="status"><span class="connection">1 stop · Heathrow 1h50</span><span class="small">13h20 total · BA round trip</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · You land in Palermo at 6:40 pm before continuing to Trapani. On June 17, a 7:20 am flight means a very early Valletta checkout.</p>
+        <p><strong>$6,076 base · ~$7,100–$7,540 with bags and seats as noted.</strong> The research used $5,828 round trip on British Airways and $248 in regional base fares. Reprice with the June 20 return selected. The quoted round-trip example also covered June 19, which would shorten the trip by one night.</p>
+
+      </div>
+    </details>
+<details class="option" id="option-3">
+      <summary><span class="number" aria-label="Rank 6">6</span><span><strong>Both long-hauls on United</strong>
+        <span class="small">East Sicily → Malta → Cefalù → Trapani · June 6–20 · 13 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Ortigia 4 · Valletta 4 · Cefalù 2 · Trapani 3</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 6–7</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpjEgoyMDI3LTA2LTA2IiAKA1BJVBIKMjAyNy0wNi0wNhoDRVdSKgJVQTIEMzY5MiIfCgNFV1ISCjIwMjctMDYtMDYaA0NUQSoCVUEyAzI1MCgBagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUkdWc09ESmFZUzAzY1RCQlJHYzViSGRDUnkwdExTMHRMUzB0TFMxMmQydHZPVUZCUVVGQlIzTlJSekE0Um5KUVJXZEJFZ3hWUVRNMk9USjhWVUV5TlRBYUN3ancweFVRQWhvRFZWTkVPQnh3OE5NVhICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">United</a></span></div><div class="flight"><p class="route">Pittsburgh → Catania</p><div class="airport-flow"><span class="point"><em>PIT</em> 4:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>EWR</em> 5:59 pm / 8:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>CTA</em> 11:35 am Jun 7</span></div></div><div class="status"><span class="connection">1 stop · Newark 2h26</span><span class="small">13h10 total · United bundle</span></div></li><li class="leg"><div><span class="date">Jun 11</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-11&amp;isReturn=false&amp;originIata=CTA&amp;destinationIata=MLA">Ryanair</a></span></div><div class="flight"><p class="route">Catania → Malta</p><div class="airport-flow"><span class="point"><em>CTA</em> 5:30 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 6:20 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">50 min total · $111 base</span></div></li><li class="leg"><div><span class="date">Jun 15</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-15&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">Ryanair</a></span></div><div class="flight"><p class="route">Malta → Trapani</p><div class="airport-flow"><span class="point"><em>MLA</em> 12:35 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>TPS</em> 1:30 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $153 base</span></div></li><li class="leg"><div><span class="date">Jun 20</span><span class="small"><a href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTA2LTIwKAFqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAg&amp;hl=en&amp;gl=US&amp;curr=USD">United</a></span></div><div class="flight"><p class="route">Palermo → Pittsburgh</p><div class="airport-flow"><span class="point"><em>PMO</em> 9:45 am</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>EWR</em> 2:05 pm / 4:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 5:44 pm</span></div></div><div class="status"><span class="connection">1 stop · Newark 2h05</span><span class="small">13h59 total · United bundle</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · The 9:45 am departure makes Trapani the better final base. At Newark, the family must clear U.S. customs and recheck any checked bags before the flight to Pittsburgh.</p>
+        <p><strong>$6,488 base · ~$7,588 with bags and seats as noted.</strong> Google Flights showed $6,224 for the selected United outbound and the 9:45 am Newark return, plus $264 for both regional base fares. Confirm the combined fare and ticket in United checkout.</p>
+        <p class="extra-links"><a href="https://www.google.com/travel/flights/search?tfs=CBwQAhpjEgoyMDI3LTA2LTA2IiAKA1BJVBIKMjAyNy0wNi0wNhoDRVdSKgJVQTIEMzY5MiIfCgNFV1ISCjIwMjctMDYtMDYaA0NUQSoCVUEyAzI1MCgBagcIARIDUElUcgcIARIDQ1RBGh4SCjIwMjctMDYtMjBqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAw&amp;tfu=CnRDalJJWkZaeU9USXhPVnBsVjJkQlJVaFpNRUZDUnkwdExTMHRMWGRpWTJ0bk5TMXVNa0ZCUVVGQlIzTlJUSGcwVERGM1RqQkJFZ3hWUVRNMk9USjhWVUV5TlRBYUN3aXkvaVVRQWhvRFZWTkVPQnh3c3Y0bBICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">United multi-city search</a></p>
+      </div>
+    </details>
+<details class="option" id="option-5">
+      <summary><span class="number" aria-label="Rank 7">7</span><span><strong>Fastest outbound</strong>
+        <span class="small">East Sicily → Malta → Trapani → Cefalù · June 8–22 · 13 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Ortigia 3 · Valletta 3 · Trapani 4 · Cefalù 3</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 8–9</span><span class="small"><a href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTA2LTA4KAFqBwgBEgNQSVRyBwgBEgNDVEFAAUABQAFAAkgBcAGCAQsI____________AZgBAg&amp;hl=en-GB&amp;gl=US&amp;curr=USD">Air Canada</a></span></div><div class="flight"><p class="route">Pittsburgh → Catania</p><div class="airport-flow"><span class="point"><em>PIT</em> 3:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>YUL</em> 4:56 pm / 6:00 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>CTA</em> 8:55 am Jun 9</span></div></div><div class="status"><span class="connection">1 stop · Montréal 1h04</span><span class="small">11h30 total · Transatlantic quote</span></div></li><li class="leg"><div><span class="date">Jun 12</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-12&amp;isReturn=false&amp;originIata=CTA&amp;destinationIata=MLA">Ryanair</a></span></div><div class="flight"><p class="route">Catania → Malta</p><div class="airport-flow"><span class="point"><em>CTA</em> 5:50 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 6:40 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">50 min total · $272 base</span></div></li><li class="leg"><div><span class="date">Jun 15</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-15&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">Ryanair</a></span></div><div class="flight"><p class="route">Malta → Trapani</p><div class="airport-flow"><span class="point"><em>MLA</em> 12:35 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>TPS</em> 1:30 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $153 base</span></div></li><li class="leg"><div><span class="date">Jun 22</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTIyIh8KA1BNTxIKMjAyNy0wNi0yMhoDTEhSKgJCQTIDNjE5Ih8KA0xIUhIKMjAyNy0wNi0yMhoDUElUKgJCQTIDMTcxagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUWt3eWRWQXRRVTgyYW1kQlFWOUZSRkZDUnkwdExTMHRMUzEyZEcxNk5TMXVNa0ZCUVVGQlIzTlFVRWROU1hVNGJGVkJFZ3RDUVRZeE9YeENRVEUzTVJvTENJK1pFUkFDR2dOVlUwUTRISENQbVJFPRICCAAiAA&amp;hl=en-GB&amp;curr=USD&amp;gl=us">British Airways</a></span></div><div class="flight"><p class="route">Palermo → Pittsburgh</p><div class="airport-flow"><span class="point"><em>PMO</em> 12:15 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>LHR</em> 2:30 pm / 4:10 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 7:25 pm</span></div></div><div class="status"><span class="connection">1 stop · Heathrow 1h40</span><span class="small">13h10 total · Transatlantic quote</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · The 1h04 connection goes from a regional flight to a seasonal transatlantic flight. A delay leaving Pittsburgh can cost more time than this route saves. Three Malta nights give you two full days.</p>
+        <p><strong>$6,096 base · ~$7,376 with bags and seats as noted.</strong> The research estimated $7,376 with bags and seats for June 8–22. The combined transatlantic price needs confirmation with both exact flights selected.</p>
+        <p>The reported June 10–23 budget variant was about $6,650 estimated. It pairs a June 14 Pozzallo ferry at 1:30 pm with the June 17 7:20 am flight to Trapani, a 1h15 Heathrow connection on June 23, and no full day at home before June 24. Reprice before comparing it to the main options.</p><p class="extra-links"><a href="https://www.virtuferries.com/orario/6">Virtu ferry timetable</a> <a href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTA2LTIzKAFqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAg&amp;hl=en&amp;gl=US&amp;curr=USD">June 23 return</a></p>
+      </div>
+    </details>
+<details class="option" id="option-6">
+      <summary><span class="number" aria-label="Rank 8">8</span><span><strong>Malta-last benchmark</strong>
+        <span class="small">Ortigia → Cefalù → Trapani → Malta · June 6–19 · 12 nights</span></span></summary>
+      <div class="option-body">
+        <p class="bases"><strong>Nights</strong> · Ortigia 3 · Cefalù 2 · Trapani 3 · Valletta 4</p>
+        <ol class="legs" aria-label="Flights and layovers"><li class="leg"><div><span class="date">Jun 6–7</span><span class="small"><a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpjEgoyMDI3LTA2LTA2IiAKA1BJVBIKMjAyNy0wNi0wNhoDRVdSKgJVQTIEMzY5MiIfCgNFV1ISCjIwMjctMDYtMDYaA0NUQSoCVUEyAzI1MCgBagcIARIDUElUcgcIARIDQ1RBQAFAAUABQAJIAXABggELCP___________wGYAQI&amp;tfu=CnRDalJJUkdWc09ESmFZUzAzY1RCQlJHYzViSGRDUnkwdExTMHRMUzB0TFMxMmQydHZPVUZCUVVGQlIzTlJSekE0Um5KUVJXZEJFZ3hWUVRNMk9USjhWVUV5TlRBYUN3ancweFVRQWhvRFZWTkVPQnh3OE5NVhICCAAiAA&amp;hl=en-US&amp;gl=US&amp;curr=USD">United</a></span></div><div class="flight"><p class="route">Pittsburgh → Catania</p><div class="airport-flow"><span class="point"><em>PIT</em> 4:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>EWR</em> 5:59 pm / 8:25 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>CTA</em> 11:35 am Jun 7</span></div></div><div class="status"><span class="connection">1 stop · Newark 2h26</span><span class="small">13h10 total · Transatlantic quote</span></div></li><li class="leg"><div><span class="date">Jun 15</span><span class="small"><a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-15&amp;isReturn=false&amp;originIata=TPS&amp;destinationIata=MLA">Ryanair</a></span></div><div class="flight"><p class="route">Trapani → Malta</p><div class="airport-flow"><span class="point"><em>TPS</em> 1:55 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>MLA</em> 2:50 pm</span></div></div><div class="status"><span class="connection">Nonstop</span><span class="small">55 min total · $124 base</span></div></li><li class="leg"><div><span class="date">Jun 19</span><span class="small"><a href="https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTA2LTE5KAFqBwgBEgNNTEFyBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAg&amp;hl=en&amp;gl=US&amp;curr=USD">Delta</a></span></div><div class="flight"><p class="route">Malta → Pittsburgh</p><div class="airport-flow"><span class="point"><em>MLA</em> 10:20 am</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>JFK</em> 2:50 pm / 7:30 pm</span><span class="arrow" aria-hidden="true">→</span><span class="point"><em>PIT</em> 9:26 pm</span></div></div><div class="status"><span class="connection">1 stop · JFK 4h40</span><span class="small">17h06 total · Transatlantic quote</span></div></li></ol>
+        <p class="gotcha"><strong>Watch for</strong> · The JFK wait includes U.S. customs and bag recheck. It is still the longest return among these six choices.</p>
+        <p><strong>$5,749 base · ~$6,679 with bags and seats as noted.</strong> The research estimated $6,679 with bags and seats using an unconfirmed multi-city price. Verify the exact match at booking, especially because the displayed standalone June 19 Delta fare was higher.</p>
+
+      </div>
+    </details>
+ </section>
+ <section id="booking-notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">Booking notes</h2>
+  <div class="notes">
+    <article><h3>What to check before paying</h3>
+      <p>The fares were checked December 2, 2026. Re-select every flight and reprice for four with the actual bags and seats. A multi-city headline can change once both directions are selected. BA Standard includes checked bags. Check seat assignment for all four, particularly the 13-year-old. <a href="https://www.britishairways.com/content/en/us/information/seating/reserving-your-seat">BA seat policy</a></p>
+    </article>
+    <article><h3>What the research ruled out</h3>
+      <p>London airport changes, long same-airport waits to Malta, unprotected Dublin transfers, and routes requiring two connections. No dated Palermo–Malta nonstop was verified for these options. Some June 23 flights leave little recovery time before June 24.</p>
+    </article>
+    <article><h3>Etna and the June 11 ferry</h3>
+      <p>Ash suspended flights at Catania in July 2024 and forced a multi-day closure in August 2026. Routes through Trapani and Palermo avoid relying on Catania Airport. <a href="https://www.ansa.it/english/news/2024/07/23/etna-erupts-again-catania-airport-flights-suspended_19ccf0e8-7d07-4580-a347-a70e305cf4cd.html">2024 suspension</a> · <a href="https://apnews.com/article/italy-etna-volcano-airport-closure-catania-3bf869c7cf923ef2e9a2a56719e462e3">2026 closure</a></p>
+      <p>Virtu’s 7:30 pm and 9:30 pm sailings from Pozzallo can cover the Sicily-to-Malta leg if there’s time for check-in, space aboard, and favorable seas. For a disruption on the flight into Catania, check rebooking with United. <a href="https://www.virtuferries.com/orario/6">Virtu ferry timetable</a></p>
+    </article>
+    <article><h3>West-coast timing</h3>
+      <p>Keep a full day for Cefalù and allow time for the rental return at Palermo Airport. Ryanair also lists afternoon Malta → Trapani service on selected Sundays, including June 13 and 20. A different crossing date can change how the trip fits. <a href="https://www.ryanair.com/gb/en/trip/flights/select?adults=2&amp;teens=1&amp;children=1&amp;dateOut=2027-06-13&amp;isReturn=false&amp;originIata=MLA&amp;destinationIata=TPS">June 13 Ryanair search</a></p>
+    </article>
+  </div>
+ </section>
+ <footer class="footer">Family flight research · Two adults and children aged 13 and 8 · One connection maximum per travel leg · Pittsburgh arrival by June 23</footer>
+</main>
+<script>
+function openLinkedOption() {
+  const option = document.getElementById(location.hash.slice(1));
+  if (option instanceof HTMLDetailsElement) option.open = true;
+}
+addEventListener('hashchange', openLinkedOption);
+openLinkedOption();
+</script>
+</body>
+</html>
