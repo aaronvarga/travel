@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "sardinia-sicily",
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-02",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
@@ -207,7 +207,7 @@
       ],
       "sourceLocators": {
         "copernicus-climate": "June land normals for Sardinia core stops, inherited from Sardinia & Corsica.",
-        "weather-atlas-sicily-june": "Historical Syracuse June low and high, inherited from Sicily only."
+        "weather-atlas-sicily-june": "Historical Syracuse June low and high, inherited from Sicily East Coast & Cefalù."
       },
       "value": {
         "score": 4,
@@ -534,6 +534,29 @@
       },
       "claimType": "firsthand",
       "firsthand": true
+    },
+    {
+      "id": "traveler-report-baunei-landings",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "claimType": "firsthand",
+      "confidence": "low",
+      "firsthand": true,
+      "sourceRefs": [
+        "local-baunei-goloritze-access",
+        "local-baunei-boat-stops"
+      ],
+      "value": {
+        "title": "Ask which coves the boat actually lands at",
+        "travelerNote": "Baunei’s tourism office treats Cala Goloritzé as a booked walk with a return on foot. A local boat operator lists separate Gulf swim stops such as Mariolu and Biriala.",
+        "planningTakeaway": "Ask the skipper which stops put the family ashore, which are swim-from-boat stops, and whether there is a ladder. Book the coastal cruise for the swims, and treat the Goloritzé arch as a view unless you choose its separate hike."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "local-baunei-goloritze-access": "The local tourism office describes the trail reservation and forbids returning from the beach by boat.",
+        "local-baunei-boat-stops": "A shoreline operator lists swim coves on the route, including Cala Mariolu, Cala Biriala and Cala Gabbiani."
+      }
     }
   ],
   "metrics": {

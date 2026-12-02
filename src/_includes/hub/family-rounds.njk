@@ -1,4 +1,5 @@
 {%- from "hub/trip-card.njk" import tripCard %}
+{%- from "itinerary/round-2-arguments.njk" import matchupArguments %}
 {% for round in familyRounds %}
   <section id="{{ round.id }}" class="shortlist trip-view">
     <div class="sl-head">
@@ -6,6 +7,19 @@
       {%- if not round.trips.length %}
       <p>No trips selected for {{ round.label }} yet.</p>{%- endif %}
     </div>
+    {%- if round.id == "round-2" %}
+      <section class="round-2-matchups" aria-labelledby="round-2-comparison-title">
+        <h3 id="round-2-comparison-title">The case for each choice</h3>
+        <p><strong>Sicily West Coast</strong> is the best fit for the beaches, Favignana and old-town evenings we keep coming back to. It has the lowest planning range, and one rental takes care of the whole route. Its hardest day is the long arrival drive to Giardini Naxos. <strong>Sicily East Coast &amp; Cefalù</strong> trades the western swims for four nights in Ortigia and fewer lodging moves.</p>
+        <p><strong>Venice + Sicily</strong> swaps the eastern coast for two full days on the canals and keeps the same western stays. <strong>Malta &amp; Sicily</strong> swaps the eastern coast for a swim-first second island, keeps Favignana and gives Cefalù a third night. Both add a regional flight. The six matchups below show what each trade buys.</p>
+        {%- for match in round2Decisions.matchups %}
+          <details class="round-2-matchup">
+            <summary>{{ round2Decisions.trips[match.left].name }} vs. {{ round2Decisions.trips[match.right].name }}</summary>
+            {{ matchupArguments(match, round2Decisions.trips, 'locations/') }}
+          </details>
+        {%- endfor %}
+      </section>
+    {%- endif %}
     {%- if round.trips.length %}
       <div class="sl-grid">
       {%- for trip in round.trips %}

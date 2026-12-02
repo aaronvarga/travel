@@ -1,0 +1,37 @@
+<section id="unique-experience-guide" class="divider" aria-labelledby="unique-experience-title">
+  <div class="section-label">
+    <h2 id="unique-experience-title">Unique Experience Guide</h2>
+    <p>{{ trip.experienceGuide.intro }}</p>
+  </div>
+  <div class="plan-grid">
+    {%- for photo in trip.experienceGuide.photos %}
+      <figure style="margin:0">
+        <img src="../../{{ photo.src }}" alt="{{ photo.alt }}" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px" loading="lazy" decoding="async">
+        <figcaption style="font-size:.82rem;color:var(--muted);margin-top:6px">
+          {{ photo.caption }}
+          {%- if photo.credit %}
+            <small style="display:block">
+              {%- if photo.source %}<a href="{{ photo.source }}" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}
+              {%- if photo.license %} · <a href="{{ photo.license }}" target="_blank" rel="noopener noreferrer">CC {{ photo.licenseLabel }}</a> · cropped for display{% endif %}
+            </small>
+          {%- endif %}
+        </figcaption>
+      </figure>
+    {%- endfor %}
+  </div>
+  <div class="plan-grid">
+    {%- for experience in trip.experienceGuide.experiences %}
+      <article class="pcard">
+        <p class="eyebrow">{{ experience.place }}</p>
+        <h3>{{ experience.title }}</h3>
+        <p>{{ experience.description }}</p>
+        <p><strong>With the kids.</strong> {{ experience.family }}</p>
+        <p><a href="#{{ experience.dayId }}">{{ experience.fit }}</a></p>
+        <p class="sources">
+          <a href="{{ experience.traveler.url }}" target="_blank" rel="noopener noreferrer">{{ experience.traveler.label }}</a>
+          {%- if experience.visit %} · <a href="{{ experience.visit }}" target="_blank" rel="noopener noreferrer">Official visitor info</a>{% endif %}
+        </p>
+      </article>
+    {%- endfor %}
+  </div>
+</section>

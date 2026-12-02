@@ -9,7 +9,7 @@ const sectionIds = ($) => $('section[id]').map((_, element) => element.attribs.i
 
 test('Sicily West Coast has full itinerary sections and both detail guides', () => {
   const $ = page('sicily-west');
-  assert.deepEqual(sectionIds($), sectionIds(page('sicily')));
+  assert.deepEqual(sectionIds($), [...sectionIds(page('sicily')), 'wildfire-evidence'].sort());
   assert.equal($('#stays img.bimg').length, 4);
   assert.equal($('nav a[href="#photo-guide"]').length, 1);
   assert.equal($('nav a[href="#food-guide"]').length, 1);

@@ -1,0 +1,47 @@
+{%- from "itinerary/round-2-arguments.njk" import matchupArguments -%}
+{%- set decision = round2Decisions.trips[trip.slug] -%}
+{%- set pitch = familyCases[trip.slug] -%}
+{%- set scorecard = trip.main.scorecard -%}
+<section id="family-case" class="family-case round-2-trip-case" aria-labelledby="round-2-decision-title">
+  <div class="round-2-trip-intro">
+    <p class="eyebrow">Round 2 decision</p>
+    <h2 id="round-2-decision-title">What you get and what you trade</h2>
+    <p class="round-2-trip-facts"><strong>{{ scorecard.pto.nights }} nights</strong> · {{ scorecard.pto.days }} PTO days · {{ scorecard.budget.floorUsd | money }}–{{ scorecard.budget.ceilUsd | money }} estimated for four</p>
+    {% for paragraph in decision.summary %}<p>{{ paragraph }}</p>{% endfor %}
+  </div>
+  <article class="family-case-card" aria-labelledby="family-case-heading">
+    <p class="eyebrow">Why you should choose this trip</p>
+    <h3 id="family-case-heading">{{ pitch.headline }}</h3>
+    <p>{{ pitch.caseFor }}</p>
+  </article>
+  <article class="family-case-card" aria-labelledby="family-pass-heading">
+    <p class="eyebrow">Why you should not choose this trip</p>
+    <h3 id="family-pass-heading">{{ pitch.againstHeadline }}</h3>
+    <p>{{ pitch.caseAgainst }}</p>
+  </article>
+  <details class="round-2-trip-details">
+    <summary>Compare with the other Round 2 trips</summary>
+    {%- for match in round2Decisions.matchups %}
+      {%- if trip.slug == match.left or trip.slug == match.right %}
+        <article class="round-2-case-row">
+          {{ matchupArguments(match, round2Decisions.trips, '../') }}
+        </article>
+      {%- endif %}
+    {%- endfor %}
+    <p><a href="../../index.html#round-2">See all six Round 2 matchups</a></p>
+  </details>
+  <details class="round-2-trip-details">
+    <summary>Other ways to take this trip</summary>
+    <p>These alternatives use earlier research and route ideas. Recheck the exact dates, flights and family cost before booking.</p>
+    {%- for option in decision.alternatives %}
+      <article class="round-2-case-row">
+        <h4>{{ option.title }}</h4>
+        <div class="round-2-arguments">
+          <div><p><strong>Choose it if</strong></p><p>{{ option.choose }}</p></div>
+          <div><p><strong>Skip it if</strong></p><p>{{ option.pass }}</p></div>
+        </div>
+      </article>
+    {%- endfor %}
+    <p><a href="#air-travel">Flight dates and sources</a> · <a href="#planning-variants">Planning versions and estimates</a>{% if trip.slug == "sicily-malta" %} · <a href="../../docs/research/sicily-malta-flight-comparison.html">Eight-option Malta flight study</a>{% endif %}</p>
+  </details>
+</section>

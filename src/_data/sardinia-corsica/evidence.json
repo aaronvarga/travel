@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "sardinia-corsica",
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-02",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
@@ -753,6 +753,27 @@
       },
       "claimType": "firsthand",
       "firsthand": true
+    },
+    {
+      "id": "traveler-report-bonifacio-train",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "claimType": "firsthand",
+      "confidence": "low",
+      "firsthand": true,
+      "sourceRefs": [
+        "local-bonifacio-little-train"
+      ],
+      "value": {
+        "title": "Ride up from Bonifacio harbor and save your legs for the citadel",
+        "travelerNote": "Travelers describe an uphill haul with bags. Bonifacio’s tourism office lists a little train between the marina and the upper town, and says to keep your ticket for the return.",
+        "planningTakeaway": "Drop bags near the harbor first. Take the train up for the citadel if it’s running, and decide whether to ride back after seeing how the kids feel. Keep a taxi as the luggage fallback."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "local-bonifacio-little-train": "The local tourism office identifies the port-to-upper-town tourist train and says to keep the ticket for the return."
+      }
     }
   ],
   "metrics": {

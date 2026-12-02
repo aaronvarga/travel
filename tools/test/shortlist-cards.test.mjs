@@ -33,6 +33,37 @@ test('Round 2 contains both Sicily routes and the other family picks and Round 3
     ['#all-trips', '#round-1', '#round-2', '#round-3']);
 });
 
+test('Round 2 covers every pairing and gives each trip its own decision summary and alternatives', () => {
+  const selected = roundTwo.toArray().map(slug).sort();
+  const expected = selected.flatMap((left, index) => selected.slice(index + 1).map(right => [left, right].join('/'))).sort();
+  const pairs = $('#round-2 .round-2-matchup');
+  const actual = pairs.map((_, pair) => {
+    const links = $(pair).find('h4 a').toArray();
+    assert.equal(links.length, 2);
+    assert.equal($(pair).find('.round-2-arguments > div > p').length, 2);
+    return links.map(slug).sort().join('/');
+  }).get().sort();
+  assert.deepEqual(actual, expected);
+  assert.equal($('#round-1 .round-2-matchups').length, 0);
+
+  for (const id of selected) {
+    const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
+    const section = page('main > #family-case').first();
+    assert.equal(page('#family-case').length, 1, id);
+    assert.equal(page('main > section').not('#extend-stay').first().attr('id'), 'family-case', id);
+    assert.equal(section.find('.round-2-trip-intro > p').not('.eyebrow, .round-2-trip-facts').length, 2, id);
+    assert.deepEqual(section.find('.family-case-card .eyebrow').map((_, el) => page(el).text()).get(),
+      ['Why you should choose this trip', 'Why you should not choose this trip'], id);
+    const [comparisons, variants] = section.find('details').toArray();
+    assert.equal(page(comparisons).find('.round-2-case-row').length, selected.length - 1, id);
+    const choices = page(variants).find('article');
+    assert.ok(choices.length >= 5, id);
+    choices.each((_, option) => {
+      assert.equal(page(option).find('.round-2-arguments div p + p').length, 2, id);
+    });
+  }
+});
+
 test('Round 1 and 2 pages list each itinerary Instagram destination once', () => {
   const selected = new Set([...roundOne.toArray(), ...roundTwo.toArray()].map(slug));
   for (const id of selected) {

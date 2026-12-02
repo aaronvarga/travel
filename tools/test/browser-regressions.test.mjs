@@ -21,6 +21,23 @@ test('readiness renders the flight booking status and wildfire fact',()=>{
  assert.match(fire,/Moderate/);assert.match(fire,/5–10%/);
 });
 
+test('western Sicily trips link each wildfire disruption to its sources', () => {
+  const {incidents} = require('../../src/_data/shared/westSicilyWildfires.json');
+  const sources = require('../../src/_data/shared/evidenceSources.json');
+  for (const slug of ['sicily-west', 'venice-sicily', 'sicily-malta']) {
+    const $ = load(fs.readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const section = $('main > #wildfire-evidence');
+    assert.equal(section.find('li').length, incidents.length, slug);
+    assert.equal($('.site-nav a[href="#wildfire-evidence"]').length, 1, slug);
+    assert.equal($('.evidence-summary-grid a[href="#wildfire-evidence"]').length, 1, slug);
+    section.find('li').each((index, incident) => {
+      assert.ok($(incident).text().includes(formatDisplayDates(incidents[index].impact)), slug);
+      assert.deepEqual($(incident).find('a').map((_, a) => a.attribs.href).get(),
+        incidents[index].sources.map(id => sources[id].url), slug);
+    });
+  }
+});
+
 function worker(fetch,caches){
  const context={self:{addEventListener(){}},fetch,caches};
  vm.runInNewContext(fs.readFileSync('sw.js','utf8'),context);

@@ -28,10 +28,11 @@
       </article>
     {% endfor -%}
   </div>
-  {%- set travelerNotes = trip.evidence.facts | selectattr("firsthand") | list %}
-  {%- if travelerNotes.length %}
-    <details class="verification-log" id="firsthand-travel-reports">
-      <summary>What travelers noticed</summary>
+</section>
+{%- set travelerNotes = trip.evidence.facts | selectattr("firsthand") | list %}
+  {%- if travelerNotes.length -%}
+    <section class="divider" id="firsthand-travel-reports">
+      <div class="section-label"><h2>Tips from travelers and locals</h2></div>
       <div class="plan-grid">
         {%- for fact in travelerNotes %}
           <div class="pcard">
@@ -47,6 +48,5 @@
           </div>
         {%- endfor %}
       </div>
-    </details>
+    </section>
   {%- endif %}
-</section>

@@ -61,7 +61,7 @@
     "tier": "official",
     "url": "https://travel-europe.europa.eu/en/etias",
     "publisher": "European Union",
-    "scope": "Official launch status and requirements. As of July 10, 2026, ETIAS is scheduled for the last quarter of 2026 but the exact launch date has not been announced; recheck before booking and departure."
+    "scope": "Official travel authorization status and requirements. The launch date and transition rules determine what applies to the exact trip dates."
   },
   "eu-ees": {
     "label": "Official European Union Entry/Exit System guidance",
@@ -3389,11 +3389,53 @@
     "scope": "Current published visitor tariffs, cashless payment and access instructions"
   },
   "west-sicily-zingaro-fire": {
-    "label": "Regione Siciliana",
+    "label": "Regione Siciliana · Zingaro reopening",
     "url": "https://www.regione.sicilia.it/la-regione-informa/riserva-zingaro-sabato-14-marzo-riapre-dopo-l-incendio-estate-scorsa",
     "publisher": "Regione Siciliana",
     "tier": "official",
     "scope": "March 2026 reopening after the summer 2025 fire"
+  },
+  "trapani-fires-july-2025": {
+    "label": "Trapani Prefecture · fire and road report",
+    "tier": "official",
+    "url": "https://prefettura.interno.gov.it/it/prefetture/trapani/notizie/centro-coordinamento-soccorsi-incendi-provincia-trapani",
+    "publisher": "Prefettura di Trapani",
+    "scope": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso."
+  },
+  "sicily-a19-fires-july-2026": {
+    "label": "RAI · A19 closures",
+    "tier": "secondary",
+    "url": "https://www.rainews.it/tgr/sicilia/articoli/2026/07/la-sicilia-in-fiamme-db7ac03e-8c37-4fb4-93cf-eff33cf2f196.html",
+    "publisher": "RAI TGR Sicilia",
+    "scope": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli."
+  },
+  "cefalu-wildfire-evacuation-2023": {
+    "label": "Sicilian Civil Protection · Cefalù evacuation",
+    "tier": "official",
+    "url": "https://www.protezionecivilesicilia.it/it/12404-aggiornamento-incendi-in-sicilia--autocolonna-volontari-di-enna-arrivata-a--cefalu-in-aggiunta-alle-odv-locali-e-in-supporto-di-cfrs-e-vvf.asp",
+    "publisher": "Dipartimento Regionale della Protezione Civile Sicilia",
+    "scope": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall."
+  },
+  "palermo-airport-wildfire-2023": {
+    "label": "ANSA · Palermo Airport operator update",
+    "tier": "secondary",
+    "url": "https://www.ansa.it/english/news/general_news/2023/07/25/palermo-reopens-to-departing-flights_42b6b107-6c03-45e9-838f-98acc82d2211.html",
+    "publisher": "ANSA, reporting GESAP's announcement",
+    "scope": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind."
+  },
+  "palermo-a29-wildfire-2023": {
+    "label": "La Repubblica · Cinisi fire and A29 exits",
+    "tier": "secondary",
+    "url": "https://palermo.repubblica.it/cronaca/2023/07/25/news/incendi_sicilia_chiuso_aeroporto_palermo_punta_raisi-408898292/",
+    "publisher": "La Repubblica",
+    "scope": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi."
+  },
+  "sicily-live-fire-bulletins": {
+    "label": "Sicilian Civil Protection · daily wildfire bulletins",
+    "tier": "official",
+    "url": "https://www.protezionecivilesicilia.it/it/news/?pageid=80",
+    "publisher": "Dipartimento Regionale della Protezione Civile Sicilia",
+    "scope": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip."
   },
   "west-sicily-favignana-beaches": {
     "label": "Visit Sicily",
@@ -3666,5 +3708,187 @@
     "path": "docs/research/sicily-malta-flight-comparison.html",
     "tier": "internal-derived",
     "scope": "Eight dated options and the exact four-passenger booking comparison."
+  },
+  "local-venice-ormesini": {
+    "label": "Venice resident Claudia · favorite Cannaregio stops",
+    "tier": "anecdotal",
+    "url": "https://mayvenice.com/en/journal/tips-from-the-chicks-claudia/",
+    "publisher": "MAY Venice",
+    "scope": "A longtime resident recommends Torrefazione Cannaregio on Fondamenta degli Ormesini for the first coffee of the day."
+  },
+  "firsthand-venice-family-2026": {
+    "label": "Reddit · Venice report with ages 9, 10 and 13",
+    "tier": "anecdotal",
+    "url": "https://www.reddit.com/r/Venezia/comments/1y1go56/trip_report_11181120/",
+    "publisher": "r/Venezia",
+    "scope": "November 2026 family trip describes tired children on a palace tour and a favorite gondola ride from Ponte dei Santi Apostoli."
+  },
+  "firsthand-venice-guglie-bags": {
+    "label": "Rick Steves forum · Guglie versus the airport bus with bags",
+    "tier": "anecdotal",
+    "url": "https://community.ricksteves.com/travel-forum/italy/venice-train-station-to-airport-with-luggage",
+    "publisher": "Rick Steves Travel Forum",
+    "scope": "Repeat visitor used Guglie, while a different traveler describes taking the airport bus and walking from Piazzale Roma."
+  },
+  "firsthand-favignana-burrone-2026": {
+    "label": "Tripadvisor · June 2026 Lido Burrone visits",
+    "tier": "anecdotal",
+    "url": "https://www.tripadvisor.com/Attraction_Review-g657290-d4744000-Reviews-or10-Lido_Burrone-Isola_di_Favignana_Aegadian_Islands_Islands_of_Sicily_Sicily.html",
+    "publisher": "Tripadvisor",
+    "scope": "June 2026 reviews describe sand, family use, places for food and options for shade."
+  },
+  "firsthand-favignana-rocky-entry": {
+    "label": "Reddit · Cala Rossa rocks and Lido Burrone sand",
+    "tier": "anecdotal",
+    "url": "https://www.reddit.com/r/sicily/comments/1wsut5t/favignana_and_palermo_recommendations/",
+    "publisher": "r/sicily",
+    "scope": "A visitor describes sharp rocks on the way down to Cala Rossa and contrasts the approach with sand and beach clubs at Lido Burrone."
+  },
+  "firsthand-zingaro-family-short": {
+    "label": "Caffeblog · a family’s first Zingaro cove",
+    "tier": "anecdotal",
+    "url": "https://www.caffeblog.it/2020/08/31/resoconto-del-mio-viaggio-in-sicilia-orientale-con-bimbi-a-seguito/",
+    "publisher": "Caffeblog",
+    "scope": "The author and children chose Cala Capreria, the first cove from the Scopello entrance."
+  },
+  "local-zingaro-scopello": {
+    "label": "Scopello-area host · Zingaro from the south gate",
+    "tier": "secondary",
+    "url": "https://www.vimanexperience.com/en/guides/zingaro-nature-reserve/",
+    "publisher": "VIMAN Experience",
+    "scope": "A local host’s guide maps the order of the coves and describes the pebbly shore at Cala Capreria."
+  },
+  "firsthand-zingaro-video": {
+    "label": "YouTube · footage of the Zingaro coastal trail",
+    "tier": "anecdotal",
+    "url": "https://www.youtube.com/watch?v=cIJY4xft24o",
+    "publisher": "CHIU HIKING",
+    "scope": "Video records a coastal hike through the reserve and identifies Cala Capreria, the other coves, and the route. Footage predates the 2025 wildfire."
+  },
+  "local-ortigia-market": {
+    "label": "Sicilia Lovers · Ortigia market walk",
+    "tier": "secondary",
+    "url": "https://sicilialovers.com/en/visit-market-ortigia-syracuse/",
+    "publisher": "Sicilia Lovers",
+    "scope": "The market guide documents the stalls by the Temple of Apollo and lists morning visits Monday through Saturday."
+  },
+  "local-cefalu-parking": {
+    "label": "Visit Cefalù · parking outside the old-town ZTL",
+    "tier": "secondary",
+    "url": "https://www.visitcefalu.com/en/getting-around/",
+    "publisher": "Visit Cefalù",
+    "scope": "The town guide describes the restricted traffic area and lists external parking options."
+  },
+  "local-rome-borghese": {
+    "label": "Romewise · Villa Borghese with kids",
+    "tier": "secondary",
+    "url": "https://romewise.com/things-to-do-in-rome/my-top-advice-for-how-to-explore-rome-with-kids/",
+    "publisher": "Romewise",
+    "scope": "The Rome guide lists family bike rentals at Villa Borghese and Explora as another children’s outing."
+  },
+  "local-cascais-sintra": {
+    "label": "Cascais local guide · direct bus and hilltop queues",
+    "tier": "secondary",
+    "url": "https://www.cascais-portugal.com/Guides/cascais-to-sintra.html",
+    "publisher": "Cascais-Portugal",
+    "scope": "The guide compares direct buses with rail via Lisbon and notes summertime queues for the uphill 434 bus."
+  },
+  "firsthand-algarve-boat-parking": {
+    "label": "Rug.gal travel diary · Benagil beach approach",
+    "tier": "anecdotal",
+    "url": "https://rug.gal/en/portugal/algarve-in-two-days/",
+    "publisher": "Rug.gal",
+    "scope": "The traveler describes the hilltop parking lot and a bottleneck on the narrow road to the beach in August."
+  },
+  "local-portimao-benagil": {
+    "label": "Portuguese Maritime Authority · supervised beaches",
+    "tier": "official",
+    "url": "https://www.amn.pt/AMN/Epocabalnear/Documents/Portaria%20n.%C2%BA204_A_2026_1%2C%20de%2030%20de%20abril.pdf",
+    "publisher": "Portuguese Maritime Authority",
+    "scope": "The bathing-season order identifies the supervised beaches at Benagil and Carvoeiro."
+  },
+  "local-portimao-benagil-landing": {
+    "label": "Portimão harbor authority · cave landing restriction",
+    "tier": "official",
+    "url": "https://www.amn.pt/DGAM/Capitanias/Portimao/Lists/Documentos_AMN/20240730%20Edital%20019-2024%20-%20Instru%C3%A7%C3%A3o%20Navega%C3%A7%C3%A3o%20Grutas%20de%20Benagil_signed.pdf#page=8",
+    "publisher": "Portuguese Maritime Authority",
+    "scope": "The Portimão navigation notice prohibits landing on or swimming from the sand inside the cave."
+  },
+  "local-madeira-ridge-camera": {
+    "label": "Webcam Madeira · ridge and trail cameras",
+    "tier": "secondary",
+    "url": "https://www.webcammadeira.com/en-US/trails",
+    "publisher": "Webcam Madeira",
+    "scope": "Independent Madeira guide links mountain webcams and shows how footing and cloud conditions vary by trail."
+  },
+  "local-madeira-pr1-status": {
+    "label": "IFCN Madeira · short PR1 and official trail status",
+    "tier": "official",
+    "url": "https://ifcn.madeira.gov.pt/?Itemid=100&id=46&lang=pt&option=com_content&view=category",
+    "publisher": "IFCN Madeira",
+    "scope": "Official trail notice identifies the two-way Pico do Areeiro–Pedra Rija section and where the entry slot begins."
+  },
+  "local-mallorca-muro-wind": {
+    "label": "Mallorca Under the Sun · a local’s Muro beach notes",
+    "tier": "anecdotal",
+    "url": "https://mallorcaunderthesun.com/things-to-do-in-playa-de-muro-majorca/",
+    "publisher": "Mallorca Under the Sun",
+    "scope": "The local author says Muro gets choppy in wind and describes the shore walk toward Port d’Alcúdia or Can Picafort."
+  },
+  "firsthand-mellieha-walk-video": {
+    "label": "MaltaWalks · film of the village-to-bay walk",
+    "tier": "anecdotal",
+    "url": "https://www.youtube.com/watch?v=napFKedG75o",
+    "publisher": "MaltaWalks",
+    "scope": "The 2019 walking video shows the descent on Marfa Road from the hilltop village to the bay. See 12:48 for the descent."
+  },
+  "local-mellieha-base": {
+    "label": "Malta Info Guide · choose the village or the bay",
+    "tier": "secondary",
+    "url": "https://www.maltainfoguide.com/where-to-stay-in-mellieha-malta.html",
+    "publisher": "Malta Info Guide",
+    "scope": "The local guide distinguishes the hilltop village from the bay lodging and favors the bay for ready beach access."
+  },
+  "firsthand-ghadira-review": {
+    "label": "Tripadvisor · Għadira Bay beach reviews",
+    "tier": "anecdotal",
+    "url": "https://www.tripadvisor.com/Attraction_Review-g230152-d15038256-Reviews-Ghadira_Bay-Mellieha_Island_of_Malta.html",
+    "publisher": "Tripadvisor",
+    "scope": "Visitors describe a shallow sandy entry and limited parking directly in front of the beach."
+  },
+  "firsthand-comino-morning": {
+    "label": "Reddit · early Blue Lagoon trip report",
+    "tier": "anecdotal",
+    "url": "https://www.reddit.com/r/malta/comments/vticlw/",
+    "publisher": "r/malta",
+    "scope": "A summer visitor describes arriving early, crowds building by midmorning and leaving on the next return boat."
+  },
+  "local-comino-landing-pass": {
+    "label": "Malta Tourism Authority · timed landing passes",
+    "tier": "official",
+    "url": "https://www.mta.com.mt/news/new-visitor-booking-system-cominos-blue-lagoon/",
+    "publisher": "Malta Tourism Authority",
+    "scope": "The official booking notice requires a separate free reservation for visitors stepping ashore at the Blue Lagoon."
+  },
+  "local-bonifacio-little-train": {
+    "label": "Bonifacio tourism office · harbor to citadel train",
+    "tier": "official",
+    "url": "https://bonifacio.fr/sejourner/venir-en-corse-et-se-deplacer-a-bonifacio/se-deplacer-a-bonifacio/petit-train-touristique/",
+    "publisher": "Office de Tourisme de Bonifacio",
+    "scope": "The local tourism office identifies the port-to-upper-town tourist train and says to keep the ticket for the return."
+  },
+  "local-baunei-goloritze-access": {
+    "label": "Baunei tourism office · Cala Goloritzé access",
+    "tier": "official",
+    "url": "https://www.turismobaunei.eu/en/services/excursion-to-cala-goloritze",
+    "publisher": "Tourism Baunei",
+    "scope": "The local tourism office describes the trail reservation and forbids returning from the beach by boat."
+  },
+  "local-baunei-boat-stops": {
+    "label": "Santa Maria Navarrese operator · Gulf boat stops",
+    "tier": "operator",
+    "url": "https://www.turismobaunei.eu/en/services/sardinia-natural-park-tours",
+    "publisher": "Tourism Baunei / Sardinia Natural Park Tours",
+    "scope": "A shoreline operator lists swim coves on the route, including Cala Mariolu, Cala Biriala and Cala Gabbiani."
   }
 }

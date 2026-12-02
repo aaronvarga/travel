@@ -5,7 +5,7 @@ import { westGuides } from './lib/sicily-west-guides.mjs';
 
 const slug = 'sicily-west';
 const dir = `src/_data/${slug}`;
-const title = 'Sicily only · West Coast Beaches & Etna — June 2027';
+const title = 'Sicily West Coast · Beaches & Etna — June 2027';
 const read = (path) => JSON.parse(fs.readFileSync(path, 'utf8'));
 const write = (path, value) => fs.writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
 const template = read('src/_data/sicily/main.json');
@@ -214,7 +214,7 @@ const costs = [
 ];
 const grand = costs.reduce(([lo,hi],[,[low,high]]) => [lo+low,hi+high],[0,0]);
 const scorecard = {
-  ...template.scorecard, displayName:'Sicily only · West Coast', blurb:'Cefalù, Taormina, Etna, and four nights in Trapani for the sandy beaches and Egadi Islands',
+  ...template.scorecard, displayName:'Sicily West Coast', blurb:'Cefalù, Taormina, Etna, and four nights in Trapani for the sandy beaches and Egadi Islands',
   axes:{...template.scorecard.axes,budget:2,swim:4,variety:5,ease:3,risk:3},
   budget:{...template.scorecard.budget,floorUsd:grand[0],ceilUsd:grand[1]},
   facets:{...template.scorecard.facets,swimTempF:[71,73]},
@@ -245,7 +245,7 @@ const calendar = H.calendarGrid({window:[2027,6,8,6,20],tripDays:calendarData.ma
   date:[6,i+8], blocks:items.map(([act,start,end,label]) => ({act,start,end,label})),
 })), intro:'Blocks show the order of the day in local time. Use the flight panel for exact times. Etna and Taormina can swap June 10–11. June 18–19 can trade places with the Favignana day.'});
 const hero = H.preview({
-  kicker:'Sicily only · June 8–20, 2027', h1Main:'Sicily’s west coast', h1Sub:'Beaches, old towns & Etna',
+  kicker:'Sicily · June 8–20, 2027', h1Main:'Sicily West Coast', h1Sub:'Beaches, old towns & Etna',
   lead:'Start with Etna and Taormina, then spend eight nights on the north and west coasts. Four nights in Trapani leave room to shift the Favignana ferry day.',
   stats:[['11','Nights in Sicily'],['4','Nights in Trapani'],['8','PTO days'],[band(grand),'Family planning band']],
   split:[[60,'Beaches & swimming','water'],[25,'Old towns','town'],[15,'Nature','nature']],
@@ -259,12 +259,12 @@ const hero = H.preview({
     [photos['west-san-vito'][3], 'June 18 · San Vito Lo Capo'],
   ].map(([p,date]) => [p.src,date,p.captionTitle,`${p.alt} · ${p.credit}`]),
 });
-const overview = section('overview','Sicily only','Swim time comes first',
+const overview = section('overview','Sicily West Coast','Swim time comes first',
   `<div class="tldr" data-audit-rank="0"><b>${scorecard.displayName} · ${scorecard.totalBaked}/55.</b> Eleven nights with Etna, Cefalù and four nights in Trapani. Family cash allowance ${band(grand)}.</div>` + grid(
   ['Western days with room to move',para('Stay four nights in Trapani. Give Favignana the first calm crossing, San Vito a full beach day and Erice a morning. Keep two days that can absorb a ferry change.')],
   ['A town to walk every evening',para('From Cefalù’s fishing harbor to Castellammare’s waterfront and Trapani’s stone lanes, each northern and western base has somewhere to walk for dinner and gelato.')],
   ['Three nights for Etna and Taormina',para('After the morning Palermo arrival, settle into Giardini Naxos. Give Etna and Taormina separate days and swap them if mountain conditions improve on the second day.')],
-) + para('Compare the ' + link('original Sicily-only route', '../sicily/index.html') + ' for more nights in Ortigia and on the Taormina coast.'));
+) + para('Compare ' + link('Sicily East Coast & Cefalù', '../sicily/index.html') + ' for more nights in Ortigia and on the Taormina coast.'));
 const why = section('why-this-trip','What you get','Sand, coves and harbor towns',grid(
   ['Best easy entries',para('Cefalù’s sandy lido, San Vito Lo Capo and Lido Burrone in Favignana. Choose a beach with favorable flags and a simple way into the water.')],
   ['Best rocky cove',para('Walk to Cala Capreria from the Zingaro south gate if open. Guidaloca is the shorter pebble-cove day. Bring water shoes for both.')],
@@ -287,7 +287,7 @@ const flightAlternatives = `<details id="flight-alternatives" class="verificatio
   ['Remove a flight or hotel move','Keep the same flights, combine the Castellammare nights into the Trapani stay, and visit Scopello as a day trip.',flightOptions.simplify.links[0]],
 ].map(([heading,detail,{query,url}]) => `<li><b>${heading}</b>${para(detail)}${para(link(query,url.replace(/&/g,'&amp;')))}</li>`).join('')}</ul></div></details>`;
 const air = template.parts[2].html.match(/<section id="air-travel".*?(?=<details id="flight-alternatives")/s)[0]
-  + para('These are the same June 8 and 20 flights as the original Sicily-only plan. On arrival, collect the car and go to Giardini Naxos. Fly home after the last night in Trapani.') + flightAlternatives + '</section>';
+  + para('These are the same June 8 and 20 flights as the Sicily East Coast & Cefalù plan. On arrival, collect the car and go to Giardini Naxos. Fly home after the last night in Trapani.') + flightAlternatives + '</section>';
 const ground = section('getting-around','Getting around','One rental, one island ferry',grid(
   ['June 9 · Palermo Airport to Giardini Naxos',H.prow('Allow','3¾ hours plus rest stops') + para(link('Drive estimate',urls.driveNaxos) + ' from the airport. Use the ' + link('arrivals-hall rental desks',urls.rentals) + ' and confirm a luggage drop at the apartment.')],
   ['June 12–16 · Drive west between stays',H.prow('Naxos to Cefalù','2½–3½ hours') + H.prow('Cefalù to Castellammare','1¾–2 hours') + H.prow('Castellammare to Trapani','45 minutes')],
@@ -458,7 +458,7 @@ const axes = Object.fromEntries(Object.entries({
 }).map(([axis,[id,rationale]]) => [axis,{score:scorecard.axes[axis],rationale,evidence:[id]}]));
 const evidence = {
   schemaVersion:1,slug,reviewedAt:asOf,axes,facts,
-  evidenceBasis:'December 1, 2026 flight check from the same Sicily-only route plus current local operator pages and historical coast climate; hotel and rental quotes still open.',
+  evidenceBasis:'December 1, 2026 flight check from the Sicily East Coast & Cefalù route plus current local operator pages and historical coast climate; hotel and rental quotes still open.',
   metrics:{
     airHours:baseline.metrics.airHours,connectionHours:baseline.metrics.connectionHours,airElapsedHours:baseline.metrics.airElapsedHours,
     groundHours:14,timeZones:6,baseMoves:3,longestTransferHours:3.8,highOutputDayStreak:2,fallbackDays:2,
@@ -484,7 +484,7 @@ const variants = {
     confidence:'low',claimType:'derived',sourceRefs:['internal-itinerary','decision-profile'],
     sourceLocators:{'internal-itinerary':mapSource,'decision-profile':profileSource},
   }],
-  alternateStatus:'not-needed',alternateNotes:'The original Sicily-only route has its own separate itinerary page.',
+  alternateStatus:'not-needed',alternateNotes:'The Sicily East Coast & Cefalù has its own separate itinerary page.',
 };
 const sharedSources = read(evidenceSourcesPath);
 for (const [key,[url,publisher,tier,scope]] of Object.entries(sources)) sharedSources[key] = {label:publisher,url,publisher,tier,scope};

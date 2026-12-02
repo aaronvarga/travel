@@ -1,0 +1,12 @@
+{%- macro matchupArguments(match, trips, tripRoot) -%}
+<div class="round-2-arguments">
+  <div>
+    <h4><a href="{{ tripRoot }}{{ match.left }}/index.html#family-case">{{ trips[match.left].name }}</a></h4>
+    <p>{{ match.leftCase }}</p>
+  </div>
+  <div>
+    <h4><a href="{{ tripRoot }}{{ match.right }}/index.html#family-case">{{ trips[match.right].name }}</a></h4>
+    <p>{{ match.rightCase }}</p>
+  </div>
+</div>
+{%- endmacro -%}

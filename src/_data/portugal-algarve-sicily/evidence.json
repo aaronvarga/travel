@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "portugal-algarve-sicily",
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-02",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
@@ -858,6 +858,31 @@
       },
       "claimType": "firsthand",
       "firsthand": true
+    },
+    {
+      "id": "traveler-report-benagil-boat",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "claimType": "firsthand",
+      "confidence": "low",
+      "firsthand": true,
+      "sourceRefs": [
+        "firsthand-algarve-boat-parking",
+        "local-portimao-benagil-landing",
+        "local-portimao-benagil"
+      ],
+      "value": {
+        "title": "Book a cave viewing trip and swim at a regular beach",
+        "travelerNote": "A traveler found the narrow road down to Benagil backed up in August and used the upper lot. The Portimão harbor notice prohibits landing on the sand inside the cave.",
+        "planningTakeaway": "Ask the operator where to meet and what happens if swell cancels. When staying in Carvoeiro, choose a nearby pickup if it serves the outing you want. Give swimming time to Carvoeiro or another supervised beach."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-algarve-boat-parking": "The traveler describes the hilltop parking lot and a bottleneck on the narrow road to the beach in August.",
+        "local-portimao-benagil-landing": "The Portimão navigation notice prohibits landing on or swimming from the sand inside the cave.",
+        "local-portimao-benagil": "The bathing-season order identifies the supervised beaches at Benagil and Carvoeiro."
+      }
     }
   ],
   "metrics": {

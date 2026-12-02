@@ -2,7 +2,7 @@
  * trips.js — pagination index for src/itinerary.njk.
  * Reads the per-trip sidecar files written by tools/extract.mjs:
  *   src/_data/<slug>/main.json   (required)
- *   src/_data/<slug>/photoGuide.json / foodGuide.json (optional)
+ *   src/_data/<slug>/photoGuide.json / foodGuide.json / experienceGuide.json (optional)
  *   src/_data/<slug>/evidence.json / variants.json (recommendation sidecars)
  * Returns an array of trip records with optional guides, activities and evidence.
  */
@@ -47,6 +47,7 @@ module.exports = function () {
     }
     if (fs.existsSync(path.join(base, 'photoGuide.json'))) trip.photoGuide = readJson('photoGuide.json');
     if (fs.existsSync(path.join(base, 'foodGuide.json'))) trip.foodGuide = readJson('foodGuide.json');
+    if (fs.existsSync(path.join(base, 'experienceGuide.json'))) trip.experienceGuide = readJson('experienceGuide.json');
     if (fs.existsSync(path.join(base, 'evidence.json'))) {
       trip.evidence = readJson('evidence.json');
       trip.routeFact = trip.evidence.facts.find((fact) => fact.id === 'route-readiness');

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "sicily-west",
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-02",
   "axes": {
     "budget": {
       "score": 2,
@@ -174,19 +174,33 @@
       "sourceRefs": [
         "sicily-fire-history-2023",
         "sicily-fire-emergency-2026",
-        "west-sicily-zingaro-fire"
+        "west-sicily-zingaro-fire",
+        "trapani-fires-july-2025",
+        "sicily-a19-fires-july-2026",
+        "cefalu-wildfire-evacuation-2023",
+        "palermo-airport-wildfire-2023",
+        "palermo-a29-wildfire-2023",
+        "sicily-live-fire-bulletins",
+        "west-sicily-zingaro-rules"
       ],
       "value": {
         "score": 3,
         "chanceBand": "Western Sicily has summer fire exposure",
-        "implication": "Zingaro can close. Keep a paved access option to Guidaloca or Playa and follow local road alerts."
+        "implication": "Recent fires closed Zingaro, nearby roads and Palermo Airport in separate incidents. Check daily bulletins and reserve access before hiking, and use the beach backup only when local access is open."
       },
-      "verifiedAt": "2026-07-22",
+      "verifiedAt": "2026-12-02",
       "expiresAt": "2027-05-15",
       "sourceLocators": {
         "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
-        "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania",
-        "west-sicily-zingaro-fire": "Regional announcement of March 2026 reopening following the July 2025 wildfire."
+        "sicily-fire-emergency-2026": "July 19–20 update, Province of Trapani section, lists active fires at Marsala (Contrada Ragalia) and Marinella di Selinunte (Contrada Cavallaro).",
+        "west-sicily-zingaro-fire": "March 11, 2026 regional notice confirms the March 14 partial reopening through the south entrance after the July 2025 fire.",
+        "trapani-fires-july-2025": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso.",
+        "sicily-a19-fires-july-2026": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli.",
+        "cefalu-wildfire-evacuation-2023": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall.",
+        "palermo-airport-wildfire-2023": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind.",
+        "palermo-a29-wildfire-2023": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi.",
+        "sicily-live-fire-bulletins": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip.",
+        "west-sicily-zingaro-rules": "Current published visitor tariffs, cashless payment and access instructions"
       },
       "claimType": "inference"
     },
@@ -485,23 +499,52 @@
       "proxyStatus": "current-proxy",
       "confidence": "low",
       "sourceRefs": [
-        "west-sicily-family-favignana"
+        "west-sicily-family-favignana",
+        "firsthand-favignana-burrone-2026",
+        "firsthand-favignana-rocky-entry"
       ],
       "value": {
-        "title": "Give most of the island day to Lido Burrone",
-        "travelerNote": "A parent found Lido Burrone the easiest beach for the children because of its shallow sandy entry, and noted that it can fill up.",
-        "planningTakeaway": "Start at Lido Burrone and treat Cala Rossa as a viewpoint. Keep bicycles optional."
+        "title": "Swim at Lido Burrone and look down on Cala Rossa",
+        "travelerNote": "June 2026 Tripadvisor visitors described sand, services and an easy family swim at Lido Burrone. A Reddit visitor loved Cala Rossa’s water but described sharp rocks on the way down. Claire in Sicily also found the sandy beach easier with children.",
+        "planningTakeaway": "Give Lido Burrone the long stop and check the beach flags. Take the Cala Rossa photos from above if the scramble or swell looks wrong for either kid. Plan town and the ferry on foot and decide on island transport once you know how far you want to go."
       },
-      "verifiedAt": "2026-12-01",
+      "verifiedAt": "2026-12-02",
       "expiresAt": null,
       "sourceLocators": {
-        "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat."
+        "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat.",
+        "firsthand-favignana-burrone-2026": "June 2026 reviews describe sand, family use, places for food and options for shade.",
+        "firsthand-favignana-rocky-entry": "A visitor describes sharp rocks on the way down to Cala Rossa and contrasts the approach with sand and beach clubs at Lido Burrone."
       },
       "claimType": "firsthand",
       "firsthand": true
+    },
+    {
+      "id": "traveler-report-zingaro-short",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "claimType": "firsthand",
+      "confidence": "low",
+      "firsthand": true,
+      "sourceRefs": [
+        "firsthand-zingaro-family-short",
+        "local-zingaro-scopello",
+        "firsthand-zingaro-video"
+      ],
+      "value": {
+        "title": "Walk to one Zingaro cove and turn around",
+        "travelerNote": "A parent who walked it with children stopped at Cala Capreria. A Scopello-area host describes the pebbly beach, and the trail video shows the footing on the coastal path.",
+        "planningTakeaway": "Use the south entrance for Cala Capreria, about 1.4 km each way. Bring grippy shoes for the path and water shoes for the pebbles. If the gate is closed, check whether Guidaloca is open before changing plans."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "firsthand-zingaro-family-short": "The author and children chose Cala Capreria, the first cove from the Scopello entrance.",
+        "local-zingaro-scopello": "A local host’s guide maps the order of the coves and describes the pebbly shore at Cala Capreria.",
+        "firsthand-zingaro-video": "Video records a coastal hike through the reserve and identifies Cala Capreria, the other coves, and the route. Footage predates the 2025 wildfire."
+      }
     }
   ],
-  "evidenceBasis": "December 1, 2026 flight check from the same Sicily-only route plus current local operator pages and historical coast climate; hotel and rental quotes still open.",
+  "evidenceBasis": "December 1, 2026 flight check from the Sicily East Coast & Cefalù route plus current local operator pages and historical coast climate; hotel and rental quotes still open.",
   "metrics": {
     "airHours": 21.9,
     "connectionHours": 3.4333333333333336,

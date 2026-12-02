@@ -1,8 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { load } from 'cheerio';
+import { ptoDays } from '../composer/estimate-scorecard.mjs';
 
 const require = createRequire(import.meta.url);
 const rounds = require('../../src/_data/familyRounds.js')();
@@ -10,6 +11,9 @@ const slugs = new Set(rounds.slice(0, 2).flatMap(round => round.trips.map(trip =
 const id = 'what-would-make-this-trip-easier';
 const optionsBySlug = require('../../src/_data/tripEase.json');
 const logisticsBySlug = require('../../src/_data/tripLogistics.json');
+const schengenAirports = require('../../src/_data/schengenAirports.json');
+const extensions = require('../../src/_data/stayExtensions.json');
+const { tripWindows } = require('../../src/_data/decisionProfile.json');
 const planStatusLabels = {
   included: 'In the itinerary',
   backup: 'Backup in the itinerary',
@@ -20,14 +24,77 @@ test('shortlist trip pages put decisions and Instagram before the daily plan', (
   for (const slug of slugs) {
     const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
     const sections = $('main > section[id]').map((_, section) => section.attribs.id).get();
-    const expected = ['family-case', 'overview', 'tradeoffs', 'air-travel', 'budget', 'totals',
-      'stays', 'getting-around', id, 'instagram', 'why-this-trip', 'kids-favorites', 'calendar',
-      'itinerary', 'map'].filter(section => !['family-case', 'tradeoffs'].includes(section) || $(`#${section}`).length);
+    const expected = ['extend-stay', 'family-case', 'overview', 'tradeoffs', 'air-travel', 'budget', 'totals',
+      'stays', 'getting-around', 'wildfire-evidence', id, 'social', 'instagram', 'why-this-trip', 'kids-favorites', 'calendar',
+      'itinerary', 'map'].filter(section => !['family-case', 'extend-stay', 'tradeoffs', 'wildfire-evidence'].includes(section) || $(`#${section}`).length);
     assert.deepEqual(sections.slice(0, expected.length), expected, slug);
     const nav = $('nav.site-nav .site-nav-links a[href^="#"]').map((_, link) => link.attribs.href.slice(1)).get();
     const priorityLinks = expected.filter(section => section !== 'totals');
     assert.deepEqual(nav.slice(0, priorityLinks.length), priorityLinks, slug);
   }
+});
+
+test('optional stay extensions match the added nights and PTO on the shortlist calendar', () => {
+  for (const [slug, option] of Object.entries(extensions)) {
+    assert.ok(slugs.has(slug), slug);
+    const [baseDepart, baseReturn] = tripWindows[slug];
+    const nights = (Date.parse(option.return) - Date.parse(option.depart)) / 86_400_000 - 1;
+    const baseNights = (Date.parse(baseReturn) - Date.parse(baseDepart)) / 86_400_000 - 1;
+    const addedPto = ptoDays(option.depart, option.return) - ptoDays(baseDepart, baseReturn);
+    assert.equal(nights - baseNights, option.extraNights, slug);
+    assert.equal(addedPto, option.extraPto, slug);
+    assert.ok(option.return <= '2027-06-23', slug);
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    assert.equal($('main > #extend-stay time').first().attr('datetime'), option.depart, slug);
+    assert.equal($('main > #extend-stay time').last().attr('datetime'), option.return, slug);
+    assert.match($('#extend-stay-title').text(), new RegExp(`^${nights} nights for ${addedPto} more PTO`), slug);
+  }
+  assert.equal(extensions['sicily-west'].return, '2027-06-22');
+});
+
+test('each shortlist itinerary explains the family border checks for its air route', () => {
+  assert.deepEqual(new Set(Object.keys(schengenAirports)), slugs);
+  for (const slug of slugs) {
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const {arrival, departure} = schengenAirports[slug];
+    const note = $('#air-travel .schengen-airports');
+    assert.equal(note.length, 1, slug);
+    assert.ok(note.text().includes(`Entry at ${arrival}. Exit at ${departure}.`), slug);
+    assert.equal(note.find('a').attr('href'), '#schengen-entry', slug);
+    const documents = $('#entry #schengen-entry');
+    assert.match(documents.text(), /13-year-old is fingerprinted.*8-year-old is registered with a face image/s, slug);
+    assert.match(documents.text(), /Q2 2027.*optional for at least the first six months/s, slug);
+    assert.doesNotMatch($('#entry').text(), /ETIAS.*late 2026/s, slug);
+  }
+});
+
+test('each shortlist itinerary renders one transport panel with matching route details', () => {
+  const transportLegs = require('../../src/_data/transportLegs.json');
+  assert.deepEqual(new Set(Object.keys(transportLegs)), slugs);
+  for (const slug of slugs) {
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const panel = $('#getting-around > .transport-panel');
+    assert.equal(panel.length, 1, slug);
+    assert.equal($('#getting-around > .plan-grid, #getting-around > style').length, 0, slug);
+    assert.deepEqual(panel.find('.tt-route li > strong').map((_, element) => $(element).text()).get(),
+      transportLegs[slug].map(([, label]) => label), slug);
+    assert.deepEqual(panel.find('.tt-bar .seg').map((_, element) =>
+      Number($(element).attr('data-minutes')) || 0).get(),
+    transportLegs[slug].map(([, , minutes]) => minutes ?? 0), slug);
+    assert.equal(panel.find('.plan-grid > .pcard').first().find('a').attr('href'), '#air-travel', slug);
+  }
+});
+
+test('Instagram links in rendered trip pages open hashtag searches', () => {
+  let checked = 0;
+  for (const file of readdirSync('locations', { recursive: true }).filter(path => path.endsWith('.html'))) {
+    const $ = load(readFileSync(`locations/${file}`, 'utf8'));
+    $('a[href*="instagram.com"]').each((_, link) => {
+      assert.match(link.attribs.href, /^https:\/\/www\.instagram\.com\/explore\/tags\/[^/?#]+\/$/, file);
+      checked += 1;
+    });
+  }
+  assert.ok(checked > 0);
 });
 
 test('each shortlist day and base has a specific logistics note', () => {
@@ -89,10 +156,13 @@ test('each researched itinerary explains its ranking review and links the firsth
     assert.equal(review.length, 1, slug);
     assert.match(review.find('p').first().text(), /^What travelers reported\. .+/, slug);
     assert.match(review.find('p').last().text(), /^Ranking review on 12\/1\/2026\. .*(?:#\d+|S\d+)/, slug);
-    const reports = $(`#${id} details#firsthand-travel-reports`);
+    const reports = $('main > #social');
     assert.equal(reports.length, 1, slug);
-    assert.ok(reports.find('.pcard').length >= 2, slug);
-    for (const card of reports.find('.pcard').toArray()) {
+    assert.equal(reports.find('h2').text(), 'Tips from travelers and locals', slug);
+    assert.equal($('.site-nav a[href="#social"]').text(), 'Traveler & Local Tips', slug);
+    const cards = reports.find('> .plan-grid').first().children('.pcard');
+    assert.ok(cards.length >= 3, slug);
+    for (const card of cards.toArray()) {
       assert.match($(card).find('p').eq(1).text(), /^For this trip\. .+/);
       assert.match($(card).find('a').first().attr('href'), /^https:\/\//);
     }

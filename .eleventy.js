@@ -10,13 +10,16 @@ const { readFileSync } = require('node:fs');
 const { load } = require('cheerio');
 const { formatDisplayDates, formatCompactTravelWindow } = require('./tools/lib/display-date.cjs');
 const { syncHeroCarousel } = require('./tools/lib/hero-carousel.cjs');
+const { addTransportPanel } = require('./tools/lib/transport-panel.cjs');
 const decisionProfile = require('./src/_data/decisionProfile.json');
+const countries = require('./src/_data/shared/countries.json');
+const schengenAirports = require('./src/_data/schengenAirports.json');
 const { roundSlugs } = require('./src/_data/familyRounds.js');
 const shortlistTrips = new Set(roundSlugs.slice(0, 2).flat());
 const prioritySections = [
-  'family-case', 'overview', 'tradeoffs', 'air-travel', 'budget', 'totals',
-  'stays', 'getting-around', 'what-would-make-this-trip-easier', 'instagram',
-  'why-this-trip', 'kids-favorites', 'calendar', 'itinerary', 'map',
+  'extend-stay', 'family-case', 'overview', 'tradeoffs', 'air-travel', 'budget', 'totals',
+  'stays', 'getting-around', 'wildfire-evidence', 'what-would-make-this-trip-easier', 'social', 'instagram',
+  'why-this-trip', 'kids-favorites', 'calendar', 'itinerary', 'map', 'unique-experience-guide',
 ];
 
 function addInstagramSection($) {
@@ -33,18 +36,14 @@ function addInstagramSection($) {
     }
     if (!['https:', 'http:'].includes(url.protocol) ||
         !['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(url.hostname)) return;
-    let instagramPath = url.pathname.replace(/\/+$/, '');
-    if (!instagramPath) return;
-    if (instagramPath.startsWith('/explore/tags/') || !instagramPath.slice(1).includes('/')) {
-      instagramPath = instagramPath.toLowerCase();
-    }
+    const instagramPath = url.pathname.replace(/\/+$/, '').toLowerCase();
+    if (!/^\/explore\/tags\/[^/]+$/.test(instagramPath)) return;
     const key = `https://www.instagram.com${instagramPath}/`;
     const name = instagramPath.split('/').at(-1);
     const label = anchor.text().trim().replace(/^IG\s*[·:–-]\s*/i, '');
     const plainLabel = !label || label.replace(/^[#@]/, '').toLowerCase() === name;
     if (!links.has(key) || (links.get(key).plainLabel && !plainLabel)) {
-      const prefix = instagramPath.startsWith('/explore/tags/') ? '#' : instagramPath === `/${name}` ? '@' : '';
-      links.set(key, { label: plainLabel ? `${prefix}${name}` : label, plainLabel });
+      links.set(key, { label: plainLabel ? `#${name}` : label, plainLabel });
     }
   });
   if (!links.size) return;
@@ -99,15 +98,19 @@ function prioritizeTripSections($) {
   const links = $('nav.site-nav .site-nav-links').first();
   const orderedLinks = prioritySections.flatMap(id => links.children(`a[href="#${id}"]`).get());
   links.children('.nav-home').after(orderedLinks);
-  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261202-trip-logistics');
+  const cssVersion = main.children('#extend-stay').length ? 'stay-extension-2' :
+    main.children('.round-2-trip-case').length ? 'round-2-decisions' : 'trip-logistics';
+  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', `../../assets/css/itinerary.css?v=20261202-${cssVersion}-transport`);
 }
 
 module.exports = function (eleventyConfig) {
   let familyCases;
   let tripLogistics;
+  let transportLegs;
   eleventyConfig.on('eleventy.before', () => {
     familyCases = JSON.parse(readFileSync('src/_data/familyCases.json', 'utf8'));
     tripLogistics = JSON.parse(readFileSync('src/_data/tripLogistics.json', 'utf8'));
+    transportLegs = JSON.parse(readFileSync('src/_data/transportLegs.json', 'utf8'));
   });
   eleventyConfig.addPassthroughCopy({ 'assets/css': 'assets/css' });
   eleventyConfig.addPassthroughCopy({ 'assets/js': 'assets/js' });
@@ -137,6 +140,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('money', (value) => `$${Number(value).toLocaleString('en-US')}`);
   eleventyConfig.addFilter('roundHours', (value) => Math.round(Number(value)));
   eleventyConfig.addFilter('displayDate', formatDisplayDates);
+  eleventyConfig.addFilter('usesEes', (slugs = []) => slugs.some((slug) => countries[slug]?.ees));
   eleventyConfig.addFilter('jsonForScript', (value) => JSON.stringify(value)
     .replace(/</g, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
@@ -148,7 +152,10 @@ module.exports = function (eleventyConfig) {
     const $ = load(content, { decodeEntities: false });
     const slug = this.page.outputPath.match(/\/locations\/([^/]+)\/index\.html$/)?.[1];
     const familyCase = familyCases[slug];
-    if (familyCase) {
+    const round2Section = $('.round-2-trip-case').first();
+    if (round2Section.length) {
+      $('main').first().prepend(round2Section);
+    } else if (familyCase) {
       const section = $('<section id="family-case" class="family-case" aria-label="The case for and against this trip"></section>');
       const positions = [
         ['family-case-heading', 'Why we’d pick this trip', familyCase.headline, familyCase.caseFor],
@@ -162,7 +169,8 @@ module.exports = function (eleventyConfig) {
         section.append(card);
       }
       $('main').first().prepend(section);
-
+    }
+    if (familyCase || round2Section.length) {
       const nav = $('nav.site-nav').first();
       nav.find('.nav-home').after('<a href="#family-case">Why We’d Pick or Pass</a>');
       nav.find('a[href="#why-this-trip"]').text('Route Highlights');
@@ -170,9 +178,40 @@ module.exports = function (eleventyConfig) {
     }
     const shortTrip = this.page.outputPath.includes('/locations/short-');
     if (shortlistTrips.has(slug)) {
+      const border = schengenAirports[slug];
+      if (border) {
+        const note = $('<p class="tip schengen-airports"></p>');
+        note.append($('<strong></strong>').text('Schengen passport control.'));
+        note.append(` Entry at ${border.arrival}. Exit at ${border.departure}. ${border.note} `);
+        note.append($('<a href="#schengen-entry">Family EES and ETIAS details</a>'));
+        $('#air-travel > .section-label').first().after(note);
+      }
+      const extension = $('#extend-stay');
+      if (extension.length) {
+        $('main').first().prepend(extension);
+        $('nav.site-nav .site-nav-links').first().append('<a href="#extend-stay">Stay Longer</a>');
+      }
+      const reports = $('#firsthand-travel-reports');
+      const social = $('#social');
+      if (reports.length && social.length) {
+        reports.append(social.children().not('.section-label').has('a[href]'));
+        social.replaceWith(reports.attr('id', 'social'));
+        $('nav.site-nav .site-nav-links a[href="#social"]').text('Traveler & Local Tips');
+      }
       addInstagramSection($);
       addTripLogistics($, slug, tripLogistics[slug]);
+      addTransportPanel($, slug, transportLegs[slug]);
+      const wildfire = $('#wildfire-evidence');
+      if (wildfire.length) {
+        $('main').first().prepend(wildfire);
+        $('nav.site-nav .site-nav-links').first().append('<a href="#wildfire-evidence">Wildfire Evidence</a>');
+      }
+      if ($('#unique-experience-guide').length) {
+        $('nav.site-nav .site-nav-links').first().append('<a href="#unique-experience-guide">Unique Experience Guide</a>');
+      }
       prioritizeTripSections($);
+      $('main > #photo-guide').before($('main > #unique-experience-guide'));
+      $('nav.site-nav a[href="#photo-guide"]').before($('nav.site-nav a[href="#unique-experience-guide"]'));
     }
     syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     return $.html();

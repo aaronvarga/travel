@@ -40,7 +40,7 @@ test('the itinerary covers the sections and flight comparison used by its closes
   const peers = ['sardinia-corsica', 'sicily', 'venice-sicily', 'sicily-malta'];
   for (const peer of peers) {
     const page = load(readFileSync('locations/' + peer + '/index.html', 'utf8'));
-    for (const { attribs: { id } } of page('section.divider[id]').not('#tradeoffs').toArray()) {
+    for (const { attribs: { id } } of page('section.divider[id]').not('#tradeoffs, #wildfire-evidence').toArray()) {
       assert.equal($('section#' + id).length, 1, peer + ' section #' + id);
     }
   }

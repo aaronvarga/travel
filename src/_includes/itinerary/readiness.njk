@@ -1,4 +1,4 @@
-{% set fireFact = trip.fireFact %}
+{% set fireFact = trip.fireFact %}{% set fireHistory = shared.westSicilyWildfires if "west-sicily-zingaro-fire" in fireFact.sourceRefs %}
 <section id="recommendation-readiness" class="divider evidence-section">
   <div class="section-label"><p class="eyebrow">How It Stacks Up</p><h2>Family fit and booking status</h2>{% if trip.variants.bookingStatus == "travel-booked" %}<p>Confirm the remaining Airbnb total and recheck flight schedules before departure.</p>{% endif %}</div>
   <div class="evidence-summary-grid">
@@ -6,19 +6,30 @@
     <article><span>Flight booking</span><strong>{{ trip.readiness.label }}</strong><p>{{ trip.readiness.reason }}</p></article>
     <article><span>How solid are the estimates?</span><strong>{{ trip.evidence.overallConfidence | title }}</strong><p>Reviewed {{ trip.evidence.reviewedAt | displayDate }}.{% if trip.evidence.overallConfidence != "high" and trip.evidence.limitingAxes.length %} The least certain areas are {{ trip.evidence.limitingAxes | join(", ") }}.{% endif %}</p></article>
     <article><span>Expected family total</span><strong>{% if trip.main.scorecard.budget.ceilUsd <= 12000 %}At/below target{% elif trip.main.scorecard.budget.ceilUsd <= 15000 %}Within $15k preference{% elif trip.main.scorecard.budget.floorUsd <= 15000 %}Range crosses $15k{% else %}Likely above $15k{% endif %}</strong><p>{{ trip.main.scorecard.budget.floorUsd | moneyK }}&ndash;{{ trip.main.scorecard.budget.ceilUsd | moneyK }} estimated range.</p></article>
-    <article><span>Wildfire disruption</span><strong>{{ fireFact.value.level }} · {{ fireFact.value.chanceBand }}</strong><p>Planning chance for these dates; live warnings override history.</p></article>
+    <article><span>Wildfire disruption</span><strong>{% if fireFact.value.level %}{{ fireFact.value.level }} · {% endif %}{{ fireFact.value.chanceBand }}</strong>{% if fireHistory %}<p><a href="#wildfire-evidence">See what closed, where and when</a></p>{% else %}<p>Planning chance for these dates; live warnings override history.</p>{% endif %}</article>
   </div>
-{% if trip.flightAudit %}<article class="flight-audit-card">
+{% if fireHistory %}
+<section id="wildfire-evidence" class="divider" aria-labelledby="wildfire-evidence-title">
+    <div class="section-label"><p class="eyebrow">Wildfire evidence</p><h2 id="wildfire-evidence-title">What recent wildfires disrupted in Sicily</h2></div>
+    <ul>
+      {%- for incident in fireHistory.incidents %}
+        <li><p><strong>{{ incident.title }}</strong> — {{ incident.impact }} {% for id in incident.sources %}{% set source = shared.evidenceSources[id] %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p></li>
+      {%- endfor %}
+    </ul>
+    <p><strong>For this June trip.</strong> Use live alerts for June 2027 decisions. Check local road and reserve notices before driving to Zingaro. If the reserve closes and authorities confirm the roads and beach are open, use Guidaloca or Playa instead. Check airline and airport notices if fires affect Palermo or its approach roads.</p>
+    <p><a href="{{ shared.evidenceSources['sicily-live-fire-bulletins'].url }}" target="_blank" rel="noopener noreferrer">Daily Sicilian wildfire bulletins</a> · <a href="{{ shared.evidenceSources['west-sicily-zingaro-rules'].url }}" target="_blank" rel="noopener noreferrer">Zingaro visitor information</a></p>
+</section>
+{% endif %}{% if trip.flightAudit %}<article class="flight-audit-card">
     <span>Current flight check · {{ trip.flightAudit.reviewedAt | displayDate }}</span>
     <strong>{{ trip.flightAudit.headline }}</strong>
     <p>{{ trip.flightAudit.detail }}</p>
   </article>{% endif %}
-  <details class="verification-log fire-risk-log">
+{% if not fireHistory %}  <details class="verification-log fire-risk-log">
     <summary>See wildfire evidence for every stop</summary>
     <p>{{ fireFact.value.outcome }} The trip uses the least-safe route segment as its overall rating.</p>
     <ul>{%- for profile in fireFact.value.routeProfiles -%}<li><b>{{ profile.name }}</b> &mdash; {{ profile.level }} ({{ profile.chanceBand }}): {{ profile.rationale }}</li>{%- endfor -%}</ul>
     <p><b>How to use this:</b> {{ fireFact.value.monitoring }} These are evidence-based planning bands, not actuarial forecasts.</p>
-  </details>
+  </details>{% endif %}
   <details class="verification-log">
     <summary>See recent planning updates</summary>
     <ul>{%- for event in verificationLog.events -%}{% if event.scope == "all" or event.scope == trip.slug %}<li><time datetime="{{ event.date }}">{{ event.date }}</time> &mdash; {{ event.summary }}</li>{% endif %}{%- endfor -%}</ul>

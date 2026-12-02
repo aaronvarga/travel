@@ -403,7 +403,7 @@ const blueEyeSarandeSpot = mkSpot({
   splurge: 'A half-day RIB boat to the sea caves and Tongo Island with snorkeling — the trip highlight for water-loving kids.',
   restos: [
     '<a href="https://www.google.com/maps/search/Sarande+waterfront+restaurant+pizza" target="_blank" rel="noreferrer"><b>Sarande waterfront (Hasan Tahsini)</b></a> — al-fresco dining with pizza/pasta options and the evening promenade',
-    '<a href="https://www.instagram.com/veranda_by_apollonia/" target="_blank" rel="noreferrer"><b>Veranda Apollonia, Ksamil</b></a> — rooftop sea views; pizza, risotto, grilled fish',
+    '<a href="https://www.instagram.com/explore/tags/verandaapollonia/" target="_blank" rel="noreferrer"><b>Veranda Apollonia, Ksamil</b></a> — rooftop sea views; pizza, risotto, grilled fish',
   ],
   alts: [
     '<b>Shared boat trip</b> to the coves and sea caves instead of a private charter.',

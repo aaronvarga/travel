@@ -99,12 +99,42 @@
 }
 .family-case-card + .family-case-card { --case-accent: #99412e; }
 .family-case-card > .eyebrow { margin: 0 0 8px; color: var(--case-accent); }
-.family-case-card > h2 {
+.family-case-card > :is(h2,h3) {
   margin: 0 0 12px;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   line-height: 1.14;
 }
 .family-case-card > p:where(:not(.eyebrow)) { margin: 0; line-height: 1.55; }
+.stay-extension {
+  --case-accent: #28623d;
+  margin-block: 0 clamp(32px, 5vw, 60px);
+  border-color: #adccb1;
+  border-inline-start-color: var(--case-accent);
+  background: #edf6eb;
+}
+.stay-extension > p:not(.eyebrow) + p { margin-top: 8px; }
+.stay-extension :is(.stay-extension-dates, a) { color: var(--case-accent); }
+.round-2-trip-case { row-gap: 16px; }
+.round-2-trip-intro, .round-2-trip-details { grid-column: 1 / -1; }
+.round-2-trip-intro { max-width: 78ch; }
+.round-2-trip-intro h2 { margin: 0 0 8px; }
+.round-2-trip-intro p:not(.eyebrow) { margin: 0 0 10px; }
+.round-2-trip-intro .round-2-trip-facts { color: var(--muted); }
+.round-2-trip-details {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.round-2-trip-details summary { cursor: pointer; font-weight: 750; color: var(--c1); }
+.round-2-trip-details > p { margin: 12px 0 2px; }
+.round-2-case-row { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.round-2-case-row :is(h4,p) { margin: 0 0 4px; }
+.round-2-arguments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px 22px;
+}
 @media (min-width: 1050px) {
   .family-case { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -461,3 +491,90 @@ body > header.legacy-trip-hero .legacy-pvcar .dots { z-index: 3; }
 .current-flight-callout span{display:block;margin-bottom:5px;color:var(--muted);font-size:.68rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
 .current-flight-callout strong{display:block;font-size:1rem;line-height:1.35}
 .current-flight-callout p{margin:7px 0 0;color:var(--muted);font-size:.88rem;line-height:1.55}
+
+#getting-around .transport-panel {
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.transport-panel .tt-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: .73rem;
+  font-weight: 800;
+}
+.transport-panel .tt-h p {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.transport-panel .tt-bar {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  border-radius: 9px;
+}
+.transport-panel .seg {
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  min-width: 54px;
+  min-height: 48px;
+  padding: 4px;
+  color: #fff;
+  text-align: center;
+  font-size: .73rem;
+}
+.transport-panel .seg b { white-space: nowrap; }
+.transport-panel .seg:not([data-minutes]) b { white-space: normal; }
+.transport-panel .seg.air { background: #2c679a; }
+.transport-panel .seg.road { background: #af4a30; }
+.transport-panel .seg.sea { background: #247885; }
+.transport-panel .seg.rail, .transport-panel .seg.wait { background: #646b79; }
+.transport-panel .tt-note {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+.transport-panel .tt-route { font-size: .88rem; }
+.transport-panel .tt-route summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--accent, inherit);
+  font-weight: 700;
+  cursor: pointer;
+}
+.transport-panel .tt-route ol {
+  margin: 4px 0 0;
+  padding-inline-start: 1.4rem;
+}
+.transport-panel .tt-route li { padding: 6px 0; }
+.transport-panel .tt-route li + li { border-top: 1px solid var(--line); }
+.transport-panel .tt-route li span {
+  display: inline-block;
+  margin-inline-start: .5rem;
+  color: var(--muted);
+}
+.transport-panel .tt-route li p { margin: 2px 0 0; }
+#getting-around .transport-panel .plan-grid {
+  display: block;
+  margin: 16px 0 0;
+}
+#getting-around .transport-panel .pcard {
+  margin: 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#getting-around .transport-panel .pcard + .pcard { margin-top: 16px; }
+#getting-around .transport-panel .pcard h4 { margin: 0 0 8px; }

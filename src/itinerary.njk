@@ -87,12 +87,13 @@ permalink: "/locations/{{ trip.slug }}/index.html"
         <h2>Passports and essentials</h2>
         <p>Documents, driving, money, health, and connectivity for this trip. Time-sensitive items (especially <b>ETIAS</b>) can change — re-check the linked official sources close to departure.</p>
       </div>
+      {%- if main.countries | usesEes %}{% include "itinerary/schengen-entry.njk" %}{% endif %}
       <div class="plan-grid">
       {%- for slug in main.countries -%}{%- set c = countries[slug] -%}{%- if c -%}
         <div class="pcard">
           <h4><span class="dot"></span>{{ c.name | safe }}</h4>
           {% if c.passportRule %}<div class="prow"><span>Passport</span><strong>{{ c.passportRule | safe }}</strong></div>{% endif %}
-          {% if c.etias and c.etias.status %}<div class="prow"><span>ETIAS</span><strong>{{ c.etias.status | safe }}{% if c.etias.fee %} — {{ c.etias.fee | safe }}{% endif %}</strong></div>{% endif %}
+{% if c.etias and c.etias.status %}          <div class="prow"><span>ETIAS</span><strong>{{ c.etias.status | safe }}{% if c.etias.fee %} — {{ c.etias.fee | safe }}{% endif %}</strong></div>{% endif %}
           {% if c.visa %}<div class="prow"><span>Visa</span><strong>{{ c.visa | safe }}</strong></div>{% endif %}
           {% if c.idp %}<div class="prow"><span>Driving permit</span><strong>{{ c.idp | safe }}</strong></div>{% endif %}
           {% if c.driving %}<div class="prow"><span>Rental cars</span><strong>{{ c.driving | safe }}</strong></div>{% endif %}
@@ -102,7 +103,7 @@ permalink: "/locations/{{ trip.slug }}/index.html"
           {% if c.water %}<div class="prow"><span>Tap water</span><strong>{{ c.water | safe }}</strong></div>{% endif %}
           {% if c.emergency %}<div class="prow"><span>Emergency</span><strong>{{ c.emergency | safe }}</strong></div>{% endif %}
           {% if c.esim %}<div class="prow"><span>Connectivity</span><strong>{{ c.esim | safe }}</strong></div>{% endif %}
-          {% if c.etias and c.etias.note %}<div class="tip">{{ c.etias.note | safe }}</div>{% endif %}
+{% if c.etias and c.etias.note %}          <div class="tip">{{ c.etias.note | safe }}</div>{% endif %}
           {% if c.sources %}<p class="sources">Sources: {% for s in c.sources %}<a href="{{ s.url | safe }}" target="_blank" rel="noreferrer">{{ s.label | safe }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
         </div>
       {%- endif -%}{%- endfor -%}
@@ -150,6 +151,7 @@ permalink: "/locations/{{ trip.slug }}/index.html"
   {{- html | safe -}}
 {%- elif part.t == "itinerary" -%}
   {%- if easeOptions -%}{% include "itinerary/trip-ease.njk" %}{%- endif -%}
+  {%- if trip.experienceGuide -%}{% include "itinerary/experience-guide.njk" %}{%- endif -%}
   {{ itinerary(trip.main.itinerary) }}
 {%- elif part.t == "todo" -%}{%- if trip.main.preDepartureTodos -%}{{ todo(trip.main.preDepartureTodos) }}{%- endif -%}
 {%- elif part.t == "entry" -%}{{ entry(trip.main, shared.countries) }}
@@ -159,6 +161,8 @@ permalink: "/locations/{{ trip.slug }}/index.html"
 {%- elif part.t == "lib" -%}<script>{{ chrome.leafletLibs[part.key] | safe }}</script>
 {%- endif -%}
 {%- endfor -%}
+{%- if round2Decisions.trips[trip.slug] -%}{% include "itinerary/round-2-decision.njk" %}{%- endif -%}
+{%- if stayExtensions[trip.slug] -%}{% include "itinerary/stay-extension.njk" %}{%- endif -%}
 {%- if trip.evidence -%}{% include "itinerary/readiness.njk" %}{% include "itinerary/evidence.njk" %}{%- endif -%}
 {%- if trip.variants -%}{% include "itinerary/variants.njk" %}{%- endif -%}
 <link rel="stylesheet" href="../../assets/css/itinerary.css?v=20260710-travel-frame-all">

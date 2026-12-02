@@ -458,7 +458,7 @@ const facts = [
       paymentBasis: 'cash', lineItems: items.map(([label, lowUsd, highUsd]) => ({ label, lowUsd, highUsd })) }, reprice),
   f('trip-window','dates','derived','high', { 'decision-profile': 'June 9–21; no travel June 24–26. Count the Wednesday midday departure and Monday return, with June 18 observed.' },
     { depart: departure, return: home, hotelNights: nights, ptoDays: pto, overnightFlights: 1, sardiniaNights: 5, sicilyNights: 6 }),
-  f('climate-proxy','climate','current-proxy','medium', { 'copernicus-climate': 'June land normals for Sardinia core stops, inherited from Sardinia & Corsica.', 'weather-atlas-sicily-june': 'Historical Syracuse June low and high, inherited from Sicily only.' },
+  f('climate-proxy','climate','current-proxy','medium', { 'copernicus-climate': 'June land normals for Sardinia core stops, inherited from Sardinia & Corsica.', 'weather-atlas-sicily-june': 'Historical Syracuse June low and high, inherited from Sicily East Coast & Cefalù.' },
     { score: axes.weather, sardiniaHistoricalF: [63,84], syracuseF: [64,83], forecast: false }, '2027-04-01', '2026-07-16'),
   f('wildfire-exposure','wildfire','current-proxy','medium', Object.fromEntries(
     fireFacts.flatMap(x => Object.entries(x.sourceLocators).filter(([source]) => source !== 'france-forest-fire' && source !== 'effis-2024-fire-report'))),

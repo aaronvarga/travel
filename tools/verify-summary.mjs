@@ -91,14 +91,14 @@ if (siteMode) {
     const readPage = load(fs.readFileSync(page, 'utf8'));
     const cards = readPage('#family-case > .family-case-card');
     if (readPage('#family-case').length !== 1 ||
-        readPage('main').first().children().first().attr('id') !== 'family-case' ||
+        readPage('main').first().children().not('#extend-stay').first().attr('id') !== 'family-case' ||
         readPage('nav.site-nav a[href="#family-case"]').length !== 1 ||
         cards.length !== 2 ||
         cards.first().find('#family-case-heading').text() !== formatDisplayDates(expected.headline) ||
-        cards.first().find('h2 + p').text() !== formatDisplayDates(expected.caseFor) ||
+        cards.first().find('#family-case-heading + p').text() !== formatDisplayDates(expected.caseFor) ||
         cards.last().find('#family-pass-heading').text() !== formatDisplayDates(expected.againstHeadline) ||
-        cards.last().find('h2 + p').text() !== formatDisplayDates(expected.caseAgainst)) {
-      bad.push(`${slug}: both family arguments must lead the main content and share a navigation link`);
+        cards.last().find('#family-pass-heading + p').text() !== formatDisplayDates(expected.caseAgainst)) {
+      bad.push(`${slug}: both family arguments must follow any stay extension and share a navigation link`);
     }
   }
 }

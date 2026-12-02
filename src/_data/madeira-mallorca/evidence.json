@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "madeira-mallorca",
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-02",
   "overallConfidence": "medium",
   "axes": {
     "budget": {
@@ -805,6 +805,50 @@
       },
       "claimType": "firsthand",
       "firsthand": true
+    },
+    {
+      "id": "traveler-report-madeira-ridge-camera",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "claimType": "firsthand",
+      "confidence": "low",
+      "firsthand": true,
+      "sourceRefs": [
+        "local-madeira-ridge-camera",
+        "local-madeira-pr1-status"
+      ],
+      "value": {
+        "title": "Check the ridge camera before driving up from Funchal",
+        "travelerNote": "Webcam Madeira shows conditions up on the ridge. Madeira’s trail authority specifies a two-way short walk to Pedra Rija and starts the clock at Pico do Areeiro, before the upper gate.",
+        "planningTakeaway": "Check the summit webcam before leaving and bring a warm layer. Start at Pico do Areeiro at your booked time and turn back at Pedra Rija. If the ridge is socked in, use Funchal or the pool and move the hike only if you can rebook the slot."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "local-madeira-ridge-camera": "Independent Madeira guide links mountain webcams and shows how footing and cloud conditions vary by trail.",
+        "local-madeira-pr1-status": "Official trail notice identifies the two-way Pico do Areeiro–Pedra Rija section and where the entry slot begins."
+      }
+    },
+    {
+      "id": "traveler-report-muro-wind",
+      "category": "itinerary",
+      "proxyStatus": "current-proxy",
+      "claimType": "firsthand",
+      "confidence": "low",
+      "firsthand": true,
+      "sourceRefs": [
+        "local-mallorca-muro-wind"
+      ],
+      "value": {
+        "title": "Use Muro’s beach flags to choose the afternoon",
+        "travelerNote": "A Mallorca-based writer found that wind can make the water choppy. She also walked the beach north toward Port d’Alcúdia and south toward Can Picafort, with the bus as an option back.",
+        "planningTakeaway": "Keep the Muro base for easy swims. If flags or chop spoil that day’s swim, keep the pool or walk one way along the shore and check the return bus before leaving."
+      },
+      "verifiedAt": "2026-12-02",
+      "expiresAt": null,
+      "sourceLocators": {
+        "local-mallorca-muro-wind": "The local author says Muro gets choppy in wind and describes the shore walk toward Port d’Alcúdia or Can Picafort."
+      }
     }
   ],
   "metrics": {
