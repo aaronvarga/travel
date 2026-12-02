@@ -10,7 +10,7 @@ const anchor = (className, url, label) =>
 export function westGuides(photos, urls) {
   const photoAreas = [
     ['Giardini Naxos, Etna and Taormina', 'June 9–12', [
-      ['June 9 or another Naxos morning', 'Giardini Naxos promenade', 'Lungomare Tysandros Giardini Naxos', 'naxos', [0,1],
+      ['June 9 or another Naxos morning', 'Giardini Naxos promenade', 'Lungomare Tysandros Giardini Naxos', 'naxos', [0,2,3,4],
         'Start on the public seafront. Look for the stone planters where the walkway follows the bend of the bay.',
         'Early for the sun coming up over the Ionian Sea, or late for warm light on the façades.',
         'Use the line of planters as a foreground. At the beach, put the ridge behind a small figure to show the scale of the bay.',
@@ -32,7 +32,7 @@ export function westGuides(photos, urls) {
         'Mazzarò cable car', urls.cableTaormina],
     ]],
     ['Cefalù', 'June 12–14', [
-      ['June 12 or 13', 'Cefalù sand and old harbor', 'Porta Pescara Cefalù', 'cefalu', [0,2,3,6],
+      ['June 12 or 13', 'Cefalù sand and old harbor', 'Porta Pescara Cefalù', 'cefalu', [0,1,2,5],
         'Walk from Lungomare Giardina toward the old harbor and Porta Pescara. Use the beach to include both the town and La Rocca.',
         'Late light and blue hour for the waterfront. Early for a quiet harbor and softer light in the lanes.',
         'Bring the curve of the surf in from one corner. Try a tighter frame with the cathedral above the houses once their lights come on.',
@@ -71,7 +71,7 @@ export function westGuides(photos, urls) {
         'Morning works for boats. Brighter light helps show where the sand meets the shallow water.',
         'Frame fishing boats with the harbor buildings behind them. At the beach, keep the sand, shallows and ridge in view to show the shape of the bay.',
         'Favignana beaches and island access', urls.favignana],
-      ['June 17, 18 or 19', 'Cala Rossa from shore', 'Cala Rossa Favignana', 'favignana', [0,1,2,9],
+      ['June 17, 18 or 19', 'Cala Rossa from shore', 'Cala Rossa Favignana', 'favignana', [0,2,5,9],
         'Use a stable set-back viewpoint above Cala Rossa along the established approach. Plan the family swim for Lido Burrone.',
         'Clear midday light makes the pale seabed and blue water stand out.',
         'Shoot wide with a strip of limestone at the bottom, then zoom in on a few anchored boats. The aerial samples show the shape of the cove.',

@@ -92,6 +92,11 @@ const spots = {
   cefalu: spot('west-cefalu', 'Cefalù old harbor and sandy lido', 38.0376, 14.0182, 'The public sand and the old-town walk are free.', meals.cefalu,
     'Bring a towel and swim from the public sand.', 'Price an umbrella and loungers at a lido if everyone wants shade for the day.',
     [['Official beach guide', urls.cefalu]], ['Use a pool or do a lane-and-gelato afternoon if the bay is rough.']),
+  cefaluArrival: spot('west-cefalu-arrival', 'First afternoon on Cefalù’s sandy waterfront', 38.0349, 14.0141,
+    'The public beach is free. Lidos charge for chairs and shade.', meals.cefalu,
+    'Drop the bags and walk down to the beach with towels.', 'Rent shade if the family wants to stay out through the afternoon.',
+    [['Official beach guide', urls.cefalu]], ['If the water is rough, walk the Lungomare and have dinner in town.'],
+    'Check the beach flag after the drive. Wind and surf can change through the afternoon.'),
   gulf: spot('west-gulf', 'Castellammare del Golfo harbor', 38.0301, 12.8846, 'Free harbor walk and public stretches at Playa. Paid parking and lido service vary.', meals.gulf,
     'Take pizza to the harbor or walk to Cala Petrolo for a look at the water.', 'Choose a harbor-view dinner and allow time for the sun to drop behind the hillside.',
     [['Town and beaches', urls.castellammare]]),
@@ -131,8 +136,16 @@ const bases = [
   {name:'Trapani', nights:4, dates:'June 16–20', range:[180,260], focus:`Stay near the old town and ferry pier, with secure parking outside restricted streets. ${link('Badia Nuova', urls.loftTrapani)} has four-person layouts. Compare bed types and pick a pool property if a pool is more important than walking to the ferry.`},
 ];
 const dayBudget = 'Included in the family allowances below.';
-const days = [H.travelDay('day0', 'Travel', 'Tue, Jun 8', 'Pittsburgh to Palermo via Newark', 'Overnight to Sicily', dayBudget,
-  template.itinerary.days[0].facts, 'Book both United segments together. Palermo arrival is 7:15 a.m. on June 9.')];
+const travelGallery = (carouselId, name, picks, caption) => ({
+  carouselId, name, images:picks.map(([id, index]) => photos[id][index]),
+  rawAfterCarousel:`<p class="note">${caption}</p>`,
+});
+const outbound = H.travelDay('day0', 'Travel', 'Tue, Jun 8', 'Pittsburgh to Palermo via Newark', 'Overnight to Sicily', dayBudget,
+  template.itinerary.days[0].facts, 'Book both United segments together. Palermo arrival is 7:15 a.m. on June 9.');
+outbound.spots.push(travelGallery('west-flight-out', 'A first look at Sicily', [
+  ['west-naxos',0], ['west-etna',3], ['west-cefalu-arrival',0], ['west-favignana',0],
+], 'A preview of the stops later in the trip.'));
+const days = [outbound];
 function addDay(date, base, night, heading, feel, details, note, ...daySpots) {
   const stamp = new Intl.DateTimeFormat('en-US', {weekday:'short', month:'short', day:'numeric', timeZone:'UTC'}).format(new Date(Date.UTC(2027,5,date)));
   days.push(H.day(`day${date-8}`, `c${base+1}`, String(date-8), stamp, heading, feel, dayBudget,
@@ -146,7 +159,7 @@ addDay(10,0,2,'Etna in the morning, coast in the afternoon','One day for the vol
 addDay(11,0,3,'Taormina old town and an Isola Bella swim','Lanes, sea views and a pebble cove',[['Morning','Corso Umberto and Piazza IX Aprile'],['Swim','Isola Bella if the cove is calm']],
   'Walk the old town early, have lunch, then take the cable car down to Mazzarò if running. Swim at Isola Bella if conditions suit or return to Naxos for sand. Swap with June 10 if Etna has a better window today.', spots.taormina);
 addDay(12,1,1,'Drive the north coast to Cefalù','Check in and walk to the beach',[['Drive','Allow 2½–3½ hours plus stops']],
-  'Take the north-coast route via Messina. Drop bags outside the restricted zone and head for the sand if conditions are good. Leave the rest of the day open.');
+  'Take the north-coast route via Messina. Drop bags outside the restricted zone and head for the sand if conditions are good. Leave the rest of the day open.', spots.cefaluArrival);
 addDay(13,1,2,'Cefalù lanes and a long beach afternoon','One full day on foot',[['Swim','Public sand at Lungomare Giardina']],
   'Walk the old harbor before it gets busy, get granita near the cathedral square, then leave most of the day for swimming and shade. La Rocca is optional if the kids ask for a view.', spots.cefalu);
 addDay(14,2,1,'Cefalù to Castellammare del Golfo','Harbor dinner after the move',[['Drive','About 1¾–2 hours before traffic or stops']],
@@ -161,9 +174,13 @@ addDay(18,3,3,'San Vito Lo Capo sand day','The longest swim block of the trip',[
   'Go before the beach fills, settle on the sand and keep lunch flexible. Use the shorter San Giuliano beach option if the group wants a late start.', spots.sanVito);
 addDay(19,3,4,'Erice lanes and a salt-pan sunset','An old town above the coast',[['If seas improve','Swap this day with Favignana']],
   'Go up to Erice for the cobblestones, views and pastries. Spend the afternoon at San Giuliano beach or the apartment. If everyone has energy, see the salt-pan windmills near sunset. If this becomes the ferry day, return before the last crossing and sleep in Trapani.', spots.erice, spots.saline);
-days.push(H.travelDay('day12', 'Travel', 'Sun, Jun 20', 'Trapani to Palermo Airport to Pittsburgh', 'Drive straight to the airport', dayBudget,
+const inbound = H.travelDay('day12', 'Travel', 'Sun, Jun 20', 'Trapani to Palermo Airport to Pittsburgh', 'Drive straight to the airport', dayBudget,
   [H.fact('Drive','About 1h05 before traffic. Leave around 7:30 a.m. for fuel and rental return.'), ...template.itinerary.days.at(-1).facts.slice(1)],
-  'Aim to be in the terminal around 9:05 a.m. Keep the two British Airways segments on one ticket. The itinerary has June 21–23 at home as recovery time.'));
+  'Aim to be in the terminal around 9:05 a.m. Keep the two British Airways segments on one ticket. The itinerary has June 21–23 at home as recovery time.');
+inbound.spots.push(travelGallery('west-flight-home', 'One last look at the west coast', [
+  ['west-trapani',0], ['west-saline',0], ['west-zingaro',4], ['west-san-vito',3],
+], 'A look back at the coast before the flight home.'));
+days.push(inbound);
 
 const regions = {naxos:['Taormina coast + Etna','#1f6f78'], cefalu:['Cefalù','#c25a3a'], gulf:['Castellammare + Scopello','#3f7d4e'], west:['Trapani + Egadi','#3a6ea5'], airport:['Palermo Airport','#7d5ba6']};
 const mapColors = Object.fromEntries(Object.entries(regions).map(([key,[,color]]) => [key,color]));
@@ -234,10 +251,12 @@ const hero = H.preview({
   split:[[60,'Beaches & swimming','water'],[25,'Old towns','town'],[15,'Nature','nature']],
   images:[
     [photos['west-favignana'][0], 'June 17 · Favignana'],
-    [photos['west-cefalu'][0], 'June 12–14 · Cefalù'],
+    [photos['west-cefalu-arrival'][0], 'June 12 · Cefalù'],
     [photos['west-zingaro'][4], 'June 15 · Scopello'],
+    [photos['west-naxos'][0], 'June 9 · Giardini Naxos'],
+    [photos['west-etna'][3], 'June 10 · Etna'],
     [photos['west-trapani'][0], 'June 16–20 · Trapani'],
-    [photos['west-san-vito'][0], 'June 18 · San Vito Lo Capo'],
+    [photos['west-san-vito'][3], 'June 18 · San Vito Lo Capo'],
   ].map(([p,date]) => [p.src,date,p.captionTitle,`${p.alt} · ${p.credit}`]),
 });
 const overview = section('overview','Sicily only','Swim time comes first',
@@ -252,7 +271,7 @@ const why = section('why-this-trip','What you get','Sand, coves and harbor towns
   ['Where it takes extra effort',para('Four stays mean three changes of lodging. The 3¾-hour arrival drive buys a dedicated Etna day. The last four nights are in Trapani.')],
 ));
 const stays = section('stays','Where we stay','Four stays, four nights near the ferry',grid(...bases.map((base, index) => {
-  const photo = photos[['west-naxos','west-cefalu','west-gulf','west-trapani'][index]][0];
+  const photo = photos[['west-naxos','west-cefalu-arrival','west-gulf','west-trapani'][index]][0];
   const image = `<img class="bimg" style="width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block" src="${photo.src}" alt="${photo.alt}" loading="lazy">`;
   return [`${base.name} · ${base.nights} nights`, image + H.prow(base.dates,`${band(base.range)} per night`) + para(base.focus)];
 })), 'Nightly figures are family search allowances. Exact availability and taxes still need a quote.');

@@ -34,6 +34,13 @@ test('Sicily West Coast exposes 50–75 distinct self-hosted photos', () => {
   assert.equal(gallery.length, files.length);
   assert.equal(new Set(gallery).size, gallery.length);
   assert.deepEqual(new Set(gallery), new Set(dayPhotos));
+  const days = $('#itinerary .days > .day').toArray();
+  assert.equal(days.length, 13);
+  for (const day of days) {
+    assert.ok($(day).find('.carousel .track img').length >= 4, day.attribs.id);
+  }
+  assert.equal($('#day1 #west-naxos .track img').length, 5);
+  assert.equal($('#day4 #west-cefalu-arrival .track img').length, 5);
   for (const src of guidePhotos) assert.ok(gallery.includes(src), src);
   for (const src of gallery) {
     assert.match(src, /^\.\.\/\.\.\/assets\/generated\/images\/sicily-west\//);
