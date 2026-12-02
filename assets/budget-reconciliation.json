@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T20:46:39.539Z",
+  "generatedAt": "2026-12-02T23:25:41.677Z",
   "trips": [
     {
       "slug": "albania",
@@ -2495,6 +2495,67 @@
           "text": "$600–$900",
           "lowUsd": 600,
           "highUsd": 900
+        }
+      ],
+      "note": "Line-item low/high sums and the displayed Grand Total agree with the canonical planning band within the rounding tolerance."
+    },
+    {
+      "slug": "sicily-coast-to-coast",
+      "canonical": {
+        "lowUsd": 12029,
+        "highUsd": 15773,
+        "netLowUsd": 12029,
+        "netHighUsd": 15773
+      },
+      "status": "matched",
+      "arithmetic": {
+        "lineItems": 6,
+        "sumLowUsd": 12029,
+        "sumHighUsd": 15773,
+        "displayedLowUsd": 12029,
+        "displayedHighUsd": 15773,
+        "deltaLowUsd": 0,
+        "deltaHighUsd": 0,
+        "displayedDeltaLowUsd": 0,
+        "displayedDeltaHighUsd": 0,
+        "toleranceUsd": 150
+      },
+      "lineItems": [
+        {
+          "label": "Flights for four",
+          "text": "$6,299–$7,083",
+          "lowUsd": 6299,
+          "highUsd": 7083
+        },
+        {
+          "label": "Lodging for 13 nights",
+          "text": "$2,640–$3,770",
+          "lowUsd": 2640,
+          "highUsd": 3770
+        },
+        {
+          "label": "Rental, fuel, tolls and parking",
+          "text": "$950–$1,420",
+          "lowUsd": 950,
+          "highUsd": 1420
+        },
+        {
+          "label": "Meals and groceries",
+          "text": "$1,500–$2,130",
+          "lowUsd": 1500,
+          "highUsd": 2130
+        },
+        {
+          "label": "Ferry, beach gear and outings",
+          "text": "$240–$620",
+          "lowUsd": 240,
+          "highUsd": 620
+        },
+        {
+          "label": "Seats, local taxes and contingency",
+          "text": "$400–$750",
+          "lowUsd": 400,
+          "highUsd": 750
         }
       ],
       "note": "Line-item low/high sums and the displayed Grand Total agree with the canonical planning band within the rounding tolerance."
