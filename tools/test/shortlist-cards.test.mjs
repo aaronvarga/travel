@@ -33,6 +33,27 @@ test('Round 2 contains both Sicily routes and the other family picks and Round 3
     ['#all-trips', '#round-1', '#round-2', '#round-3']);
 });
 
+test('Round 1 and 2 pages list each itinerary Instagram destination once', () => {
+  const selected = new Set([...roundOne.toArray(), ...roundTwo.toArray()].map(slug));
+  for (const id of selected) {
+    const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
+    const section = page('#instagram');
+    assert.equal(section.length, 1, id);
+    assert.equal(page('nav.site-nav a[href="#instagram"]').length, 1, id);
+    const listed = section.find('a').map((_, link) => page(link).attr('href')).get();
+    assert.ok(listed.length > 0, id);
+    assert.equal(listed.length, new Set(listed).size, id);
+    section.remove();
+    const destinations = page('body a[href*="instagram.com/"]').map((_, link) => {
+      const { pathname } = new URL(page(link).attr('href'));
+      return 'https://www.instagram.com' + pathname.replace(/\/+$/, '') + '/';
+    }).get();
+    assert.deepEqual(listed, [...new Set(destinations)], id);
+  }
+  const other = load(fs.readFileSync('locations/albania/index.html', 'utf8'));
+  assert.equal(other('#instagram').length, 0);
+});
+
 test('the one-week Sicily option stays visible with its separate short-trip rank', () => {
   const card = roundOne.filter('[href="locations/short-sicily/index.html"]');
   assert.equal(card.length, 1);

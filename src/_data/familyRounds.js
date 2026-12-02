@@ -23,3 +23,4 @@ module.exports = () => {
     trips: trips.filter(trip => slugs.includes(trip.slug)),
   }));
 };
+module.exports.roundSlugs = roundSlugs;

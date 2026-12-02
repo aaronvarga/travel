@@ -1,5 +1,19 @@
 .evidence-section{max-width:1320px;margin:0 auto;padding:54px clamp(18px,5vw,60px)}
 
+.instagram-links {
+  column-width: 14rem;
+  column-gap: 2rem;
+}
+.instagram-links li { break-inside: avoid; }
+.stay-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
 .family-case {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -11,6 +11,46 @@ const { load } = require('cheerio');
 const { formatDisplayDates, formatCompactTravelWindow } = require('./tools/lib/display-date.cjs');
 const { syncHeroCarousel } = require('./tools/lib/hero-carousel.cjs');
 const decisionProfile = require('./src/_data/decisionProfile.json');
+const { roundSlugs } = require('./src/_data/familyRounds.js');
+const instagramTrips = new Set(roundSlugs.slice(0, 2).flat());
+
+function addInstagramSection($) {
+  const links = new Map();
+  $('body a[href]').each((_, element) => {
+    const anchor = $(element);
+    const href = anchor.attr('href');
+    if (!href.includes('instagram.com')) return;
+    let url;
+    try {
+      url = new URL(href, 'https://www.instagram.com');
+    } catch {
+      return;
+    }
+    if (!['https:', 'http:'].includes(url.protocol) ||
+        !['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(url.hostname)) return;
+    let instagramPath = url.pathname.replace(/\/+$/, '');
+    if (!instagramPath) return;
+    if (instagramPath.startsWith('/explore/tags/') || !instagramPath.slice(1).includes('/')) {
+      instagramPath = instagramPath.toLowerCase();
+    }
+    const key = `https://www.instagram.com${instagramPath}/`;
+    const label = anchor.text().trim().replace(/^IG\s*[·:–-]\s*/i, '') || instagramPath.slice(1);
+    if (!links.has(key)) links.set(key, label);
+  });
+  if (!links.size) return;
+
+  const section = $('<section id="instagram" class="divider" aria-labelledby="instagram-title"></section>');
+  section.append('<div class="section-label"><h2 id="instagram-title">Instagram</h2></div>');
+  const list = $('<ul class="alt-list instagram-links"></ul>').appendTo(section);
+  for (const [href, label] of links) {
+    const link = $('<a></a>').attr({ href, target: '_blank', rel: 'noopener noreferrer' }).text(label);
+    list.append($('<li></li>').append(link));
+  }
+  const social = $('#social').first();
+  (social.length ? social : $('#itinerary').first()).after(section);
+  $('nav.site-nav').first().append('<a href="#instagram">Instagram</a>');
+  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261201-instagram');
+}
 
 module.exports = function (eleventyConfig) {
   let familyCases;
@@ -77,6 +117,7 @@ module.exports = function (eleventyConfig) {
       $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', '../../assets/css/itinerary.css?v=20261122-family-case-3');
     }
     const shortTrip = this.page.outputPath.includes('/locations/short-');
+    if (instagramTrips.has(slug)) addInstagramSection($);
     syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     return $.html();
   });
