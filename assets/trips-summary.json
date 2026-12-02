@@ -124,7 +124,7 @@
       "tier": "official",
       "url": "https://travel-europe.europa.eu/en/etias",
       "publisher": "European Union",
-      "scope": "Official launch status and requirements. As of July 10, 2026, ETIAS is scheduled for the last quarter of 2026 but the exact launch date has not been announced; recheck before booking and departure."
+      "scope": "Official travel authorization status and requirements. The launch date and transition rules determine what applies to the exact trip dates."
     },
     "eu-ees": {
       "label": "Official European Union Entry/Exit System guidance",
@@ -3452,11 +3452,53 @@
       "scope": "Current published visitor tariffs, cashless payment and access instructions"
     },
     "west-sicily-zingaro-fire": {
-      "label": "Regione Siciliana",
+      "label": "Regione Siciliana · Zingaro reopening",
       "url": "https://www.regione.sicilia.it/la-regione-informa/riserva-zingaro-sabato-14-marzo-riapre-dopo-l-incendio-estate-scorsa",
       "publisher": "Regione Siciliana",
       "tier": "official",
       "scope": "March 2026 reopening after the summer 2025 fire"
+    },
+    "trapani-fires-july-2025": {
+      "label": "Trapani Prefecture · fire and road report",
+      "tier": "official",
+      "url": "https://prefettura.interno.gov.it/it/prefetture/trapani/notizie/centro-coordinamento-soccorsi-incendi-provincia-trapani",
+      "publisher": "Prefettura di Trapani",
+      "scope": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso."
+    },
+    "sicily-a19-fires-july-2026": {
+      "label": "RAI · A19 closures",
+      "tier": "secondary",
+      "url": "https://www.rainews.it/tgr/sicilia/articoli/2026/07/la-sicilia-in-fiamme-db7ac03e-8c37-4fb4-93cf-eff33cf2f196.html",
+      "publisher": "RAI TGR Sicilia",
+      "scope": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli."
+    },
+    "cefalu-wildfire-evacuation-2023": {
+      "label": "Sicilian Civil Protection · Cefalù evacuation",
+      "tier": "official",
+      "url": "https://www.protezionecivilesicilia.it/it/12404-aggiornamento-incendi-in-sicilia--autocolonna-volontari-di-enna-arrivata-a--cefalu-in-aggiunta-alle-odv-locali-e-in-supporto-di-cfrs-e-vvf.asp",
+      "publisher": "Dipartimento Regionale della Protezione Civile Sicilia",
+      "scope": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall."
+    },
+    "palermo-airport-wildfire-2023": {
+      "label": "ANSA · Palermo Airport operator update",
+      "tier": "secondary",
+      "url": "https://www.ansa.it/english/news/general_news/2023/07/25/palermo-reopens-to-departing-flights_42b6b107-6c03-45e9-838f-98acc82d2211.html",
+      "publisher": "ANSA, reporting GESAP's announcement",
+      "scope": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind."
+    },
+    "palermo-a29-wildfire-2023": {
+      "label": "La Repubblica · Cinisi fire and A29 exits",
+      "tier": "secondary",
+      "url": "https://palermo.repubblica.it/cronaca/2023/07/25/news/incendi_sicilia_chiuso_aeroporto_palermo_punta_raisi-408898292/",
+      "publisher": "La Repubblica",
+      "scope": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi."
+    },
+    "sicily-live-fire-bulletins": {
+      "label": "Sicilian Civil Protection · daily wildfire bulletins",
+      "tier": "official",
+      "url": "https://www.protezionecivilesicilia.it/it/news/?pageid=80",
+      "publisher": "Dipartimento Regionale della Protezione Civile Sicilia",
+      "scope": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip."
     },
     "west-sicily-favignana-beaches": {
       "label": "Visit Sicily",
@@ -3729,6 +3771,188 @@
       "path": "docs/research/sicily-malta-flight-comparison.html",
       "tier": "internal-derived",
       "scope": "Eight dated options and the exact four-passenger booking comparison."
+    },
+    "local-venice-ormesini": {
+      "label": "Venice resident Claudia · favorite Cannaregio stops",
+      "tier": "anecdotal",
+      "url": "https://mayvenice.com/en/journal/tips-from-the-chicks-claudia/",
+      "publisher": "MAY Venice",
+      "scope": "A longtime resident recommends Torrefazione Cannaregio on Fondamenta degli Ormesini for the first coffee of the day."
+    },
+    "firsthand-venice-family-2026": {
+      "label": "Reddit · Venice report with ages 9, 10 and 13",
+      "tier": "anecdotal",
+      "url": "https://www.reddit.com/r/Venezia/comments/1y1go56/trip_report_11181120/",
+      "publisher": "r/Venezia",
+      "scope": "November 2026 family trip describes tired children on a palace tour and a favorite gondola ride from Ponte dei Santi Apostoli."
+    },
+    "firsthand-venice-guglie-bags": {
+      "label": "Rick Steves forum · Guglie versus the airport bus with bags",
+      "tier": "anecdotal",
+      "url": "https://community.ricksteves.com/travel-forum/italy/venice-train-station-to-airport-with-luggage",
+      "publisher": "Rick Steves Travel Forum",
+      "scope": "Repeat visitor used Guglie, while a different traveler describes taking the airport bus and walking from Piazzale Roma."
+    },
+    "firsthand-favignana-burrone-2026": {
+      "label": "Tripadvisor · June 2026 Lido Burrone visits",
+      "tier": "anecdotal",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g657290-d4744000-Reviews-or10-Lido_Burrone-Isola_di_Favignana_Aegadian_Islands_Islands_of_Sicily_Sicily.html",
+      "publisher": "Tripadvisor",
+      "scope": "June 2026 reviews describe sand, family use, places for food and options for shade."
+    },
+    "firsthand-favignana-rocky-entry": {
+      "label": "Reddit · Cala Rossa rocks and Lido Burrone sand",
+      "tier": "anecdotal",
+      "url": "https://www.reddit.com/r/sicily/comments/1wsut5t/favignana_and_palermo_recommendations/",
+      "publisher": "r/sicily",
+      "scope": "A visitor describes sharp rocks on the way down to Cala Rossa and contrasts the approach with sand and beach clubs at Lido Burrone."
+    },
+    "firsthand-zingaro-family-short": {
+      "label": "Caffeblog · a family’s first Zingaro cove",
+      "tier": "anecdotal",
+      "url": "https://www.caffeblog.it/2020/08/31/resoconto-del-mio-viaggio-in-sicilia-orientale-con-bimbi-a-seguito/",
+      "publisher": "Caffeblog",
+      "scope": "The author and children chose Cala Capreria, the first cove from the Scopello entrance."
+    },
+    "local-zingaro-scopello": {
+      "label": "Scopello-area host · Zingaro from the south gate",
+      "tier": "secondary",
+      "url": "https://www.vimanexperience.com/en/guides/zingaro-nature-reserve/",
+      "publisher": "VIMAN Experience",
+      "scope": "A local host’s guide maps the order of the coves and describes the pebbly shore at Cala Capreria."
+    },
+    "firsthand-zingaro-video": {
+      "label": "YouTube · footage of the Zingaro coastal trail",
+      "tier": "anecdotal",
+      "url": "https://www.youtube.com/watch?v=cIJY4xft24o",
+      "publisher": "CHIU HIKING",
+      "scope": "Video records a coastal hike through the reserve and identifies Cala Capreria, the other coves, and the route. Footage predates the 2025 wildfire."
+    },
+    "local-ortigia-market": {
+      "label": "Sicilia Lovers · Ortigia market walk",
+      "tier": "secondary",
+      "url": "https://sicilialovers.com/en/visit-market-ortigia-syracuse/",
+      "publisher": "Sicilia Lovers",
+      "scope": "The market guide documents the stalls by the Temple of Apollo and lists morning visits Monday through Saturday."
+    },
+    "local-cefalu-parking": {
+      "label": "Visit Cefalù · parking outside the old-town ZTL",
+      "tier": "secondary",
+      "url": "https://www.visitcefalu.com/en/getting-around/",
+      "publisher": "Visit Cefalù",
+      "scope": "The town guide describes the restricted traffic area and lists external parking options."
+    },
+    "local-rome-borghese": {
+      "label": "Romewise · Villa Borghese with kids",
+      "tier": "secondary",
+      "url": "https://romewise.com/things-to-do-in-rome/my-top-advice-for-how-to-explore-rome-with-kids/",
+      "publisher": "Romewise",
+      "scope": "The Rome guide lists family bike rentals at Villa Borghese and Explora as another children’s outing."
+    },
+    "local-cascais-sintra": {
+      "label": "Cascais local guide · direct bus and hilltop queues",
+      "tier": "secondary",
+      "url": "https://www.cascais-portugal.com/Guides/cascais-to-sintra.html",
+      "publisher": "Cascais-Portugal",
+      "scope": "The guide compares direct buses with rail via Lisbon and notes summertime queues for the uphill 434 bus."
+    },
+    "firsthand-algarve-boat-parking": {
+      "label": "Rug.gal travel diary · Benagil beach approach",
+      "tier": "anecdotal",
+      "url": "https://rug.gal/en/portugal/algarve-in-two-days/",
+      "publisher": "Rug.gal",
+      "scope": "The traveler describes the hilltop parking lot and a bottleneck on the narrow road to the beach in August."
+    },
+    "local-portimao-benagil": {
+      "label": "Portuguese Maritime Authority · supervised beaches",
+      "tier": "official",
+      "url": "https://www.amn.pt/AMN/Epocabalnear/Documents/Portaria%20n.%C2%BA204_A_2026_1%2C%20de%2030%20de%20abril.pdf",
+      "publisher": "Portuguese Maritime Authority",
+      "scope": "The bathing-season order identifies the supervised beaches at Benagil and Carvoeiro."
+    },
+    "local-portimao-benagil-landing": {
+      "label": "Portimão harbor authority · cave landing restriction",
+      "tier": "official",
+      "url": "https://www.amn.pt/DGAM/Capitanias/Portimao/Lists/Documentos_AMN/20240730%20Edital%20019-2024%20-%20Instru%C3%A7%C3%A3o%20Navega%C3%A7%C3%A3o%20Grutas%20de%20Benagil_signed.pdf#page=8",
+      "publisher": "Portuguese Maritime Authority",
+      "scope": "The Portimão navigation notice prohibits landing on or swimming from the sand inside the cave."
+    },
+    "local-madeira-ridge-camera": {
+      "label": "Webcam Madeira · ridge and trail cameras",
+      "tier": "secondary",
+      "url": "https://www.webcammadeira.com/en-US/trails",
+      "publisher": "Webcam Madeira",
+      "scope": "Independent Madeira guide links mountain webcams and shows how footing and cloud conditions vary by trail."
+    },
+    "local-madeira-pr1-status": {
+      "label": "IFCN Madeira · short PR1 and official trail status",
+      "tier": "official",
+      "url": "https://ifcn.madeira.gov.pt/?Itemid=100&id=46&lang=pt&option=com_content&view=category",
+      "publisher": "IFCN Madeira",
+      "scope": "Official trail notice identifies the two-way Pico do Areeiro–Pedra Rija section and where the entry slot begins."
+    },
+    "local-mallorca-muro-wind": {
+      "label": "Mallorca Under the Sun · a local’s Muro beach notes",
+      "tier": "anecdotal",
+      "url": "https://mallorcaunderthesun.com/things-to-do-in-playa-de-muro-majorca/",
+      "publisher": "Mallorca Under the Sun",
+      "scope": "The local author says Muro gets choppy in wind and describes the shore walk toward Port d’Alcúdia or Can Picafort."
+    },
+    "firsthand-mellieha-walk-video": {
+      "label": "MaltaWalks · film of the village-to-bay walk",
+      "tier": "anecdotal",
+      "url": "https://www.youtube.com/watch?v=napFKedG75o",
+      "publisher": "MaltaWalks",
+      "scope": "The 2019 walking video shows the descent on Marfa Road from the hilltop village to the bay. See 12:48 for the descent."
+    },
+    "local-mellieha-base": {
+      "label": "Malta Info Guide · choose the village or the bay",
+      "tier": "secondary",
+      "url": "https://www.maltainfoguide.com/where-to-stay-in-mellieha-malta.html",
+      "publisher": "Malta Info Guide",
+      "scope": "The local guide distinguishes the hilltop village from the bay lodging and favors the bay for ready beach access."
+    },
+    "firsthand-ghadira-review": {
+      "label": "Tripadvisor · Għadira Bay beach reviews",
+      "tier": "anecdotal",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g230152-d15038256-Reviews-Ghadira_Bay-Mellieha_Island_of_Malta.html",
+      "publisher": "Tripadvisor",
+      "scope": "Visitors describe a shallow sandy entry and limited parking directly in front of the beach."
+    },
+    "firsthand-comino-morning": {
+      "label": "Reddit · early Blue Lagoon trip report",
+      "tier": "anecdotal",
+      "url": "https://www.reddit.com/r/malta/comments/vticlw/",
+      "publisher": "r/malta",
+      "scope": "A summer visitor describes arriving early, crowds building by midmorning and leaving on the next return boat."
+    },
+    "local-comino-landing-pass": {
+      "label": "Malta Tourism Authority · timed landing passes",
+      "tier": "official",
+      "url": "https://www.mta.com.mt/news/new-visitor-booking-system-cominos-blue-lagoon/",
+      "publisher": "Malta Tourism Authority",
+      "scope": "The official booking notice requires a separate free reservation for visitors stepping ashore at the Blue Lagoon."
+    },
+    "local-bonifacio-little-train": {
+      "label": "Bonifacio tourism office · harbor to citadel train",
+      "tier": "official",
+      "url": "https://bonifacio.fr/sejourner/venir-en-corse-et-se-deplacer-a-bonifacio/se-deplacer-a-bonifacio/petit-train-touristique/",
+      "publisher": "Office de Tourisme de Bonifacio",
+      "scope": "The local tourism office identifies the port-to-upper-town tourist train and says to keep the ticket for the return."
+    },
+    "local-baunei-goloritze-access": {
+      "label": "Baunei tourism office · Cala Goloritzé access",
+      "tier": "official",
+      "url": "https://www.turismobaunei.eu/en/services/excursion-to-cala-goloritze",
+      "publisher": "Tourism Baunei",
+      "scope": "The local tourism office describes the trail reservation and forbids returning from the beach by boat."
+    },
+    "local-baunei-boat-stops": {
+      "label": "Santa Maria Navarrese operator · Gulf boat stops",
+      "tier": "operator",
+      "url": "https://www.turismobaunei.eu/en/services/sardinia-natural-park-tours",
+      "publisher": "Tourism Baunei / Sardinia Natural Park Tours",
+      "scope": "A shoreline operator lists swim coves on the route, including Cala Mariolu, Cala Biriala and Cala Gabbiani."
     }
   },
   "trips": [
@@ -12822,7 +13046,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "medium",
         "limitingAxes": [
           "budget",
@@ -13643,6 +13867,50 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-madeira-ridge-camera",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-madeira-ridge-camera",
+              "local-madeira-pr1-status"
+            ],
+            "value": {
+              "title": "Check the ridge camera before driving up from Funchal",
+              "travelerNote": "Webcam Madeira shows conditions up on the ridge. Madeira’s trail authority specifies a two-way short walk to Pedra Rija and starts the clock at Pico do Areeiro, before the upper gate.",
+              "planningTakeaway": "Check the summit webcam before leaving and bring a warm layer. Start at Pico do Areeiro at your booked time and turn back at Pedra Rija. If the ridge is socked in, use Funchal or the pool and move the hike only if you can rebook the slot."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-madeira-ridge-camera": "Independent Madeira guide links mountain webcams and shows how footing and cloud conditions vary by trail.",
+              "local-madeira-pr1-status": "Official trail notice identifies the two-way Pico do Areeiro–Pedra Rija section and where the entry slot begins."
+            }
+          },
+          {
+            "id": "traveler-report-muro-wind",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-mallorca-muro-wind"
+            ],
+            "value": {
+              "title": "Use Muro’s beach flags to choose the afternoon",
+              "travelerNote": "A Mallorca-based writer found that wind can make the water choppy. She also walked the beach north toward Port d’Alcúdia and south toward Can Picafort, with the bus as an option back.",
+              "planningTakeaway": "Keep the Muro base for easy swims. If flags or chop spoil that day’s swim, keep the pool or walk one way along the shore and check the return bus before leaving."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-mallorca-muro-wind": "The local author says Muro gets choppy in wind and describes the shore walk toward Port d’Alcúdia or Can Picafort."
+            }
           }
         ]
       },
@@ -13778,7 +14046,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "medium",
         "limitingAxes": [
           "budget",
@@ -14679,6 +14947,29 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-madeira-ridge-camera",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-madeira-ridge-camera",
+              "local-madeira-pr1-status"
+            ],
+            "value": {
+              "title": "Check the ridge camera before driving up from Funchal",
+              "travelerNote": "Webcam Madeira shows conditions up on the ridge. Madeira’s trail authority specifies a two-way short walk to Pedra Rija and starts the clock at Pico do Areeiro, before the upper gate.",
+              "planningTakeaway": "Check the summit webcam before leaving and bring a warm layer. Start at Pico do Areeiro at your booked time and turn back at Pedra Rija. If the ridge is socked in, use Funchal or the pool and move the hike only if you can rebook the slot."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-madeira-ridge-camera": "Independent Madeira guide links mountain webcams and shows how footing and cloud conditions vary by trail.",
+              "local-madeira-pr1-status": "Official trail notice identifies the two-way Pico do Areeiro–Pedra Rija section and where the entry slot begins."
+            }
           }
         ]
       },
@@ -16051,7 +16342,7 @@
       "bookingStatus": null,
       "budgetStatus": "likely-over-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "medium",
         "limitingAxes": [
           "budget",
@@ -16927,6 +17218,31 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-benagil-boat",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "firsthand-algarve-boat-parking",
+              "local-portimao-benagil-landing",
+              "local-portimao-benagil"
+            ],
+            "value": {
+              "title": "Book a cave viewing trip and swim at a regular beach",
+              "travelerNote": "A traveler found the narrow road down to Benagil backed up in August and used the upper lot. The Portimão harbor notice prohibits landing on the sand inside the cave.",
+              "planningTakeaway": "Ask the operator where to meet and what happens if swell cancels. When staying in Carvoeiro, choose a nearby pickup if it serves the outing you want. Give swimming time to Carvoeiro or another supervised beach."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "firsthand-algarve-boat-parking": "The traveler describes the hilltop parking lot and a bottleneck on the narrow road to the beach in August.",
+              "local-portimao-benagil-landing": "The Portimão navigation notice prohibits landing on or swimming from the sand inside the cave.",
+              "local-portimao-benagil": "The bathing-season order identifies the supervised beaches at Benagil and Carvoeiro."
+            }
           }
         ]
       },
@@ -17631,7 +17947,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "medium",
         "limitingAxes": [
           "budget",
@@ -18457,6 +18773,27 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-sintra-from-cascais",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-cascais-sintra"
+            ],
+            "value": {
+              "title": "Start for Sintra from Cascais without backtracking through Lisbon",
+              "travelerNote": "A Cascais guide compares the direct bus with changing stations in Lisbon for two trains. It also warns that the uphill 434 line can have a summer queue.",
+              "planningTakeaway": "On the Sintra morning, check the direct bus or price one early taxi for all four. Leave time between arriving in Sintra, reaching the park gate and reaching the timed palace door."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-cascais-sintra": "The guide compares direct buses with rail via Lisbon and notes summertime queues for the uphill 434 bus."
+            }
           }
         ]
       },
@@ -18592,7 +18929,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "medium",
         "limitingAxes": [
           "budget",
@@ -19362,6 +19699,27 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-bonifacio-train",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-bonifacio-little-train"
+            ],
+            "value": {
+              "title": "Ride up from Bonifacio harbor and save your legs for the citadel",
+              "travelerNote": "Travelers describe an uphill haul with bags. Bonifacio’s tourism office lists a little train between the marina and the upper town, and says to keep your ticket for the return.",
+              "planningTakeaway": "Drop bags near the harbor first. Take the train up for the citadel if it’s running, and decide whether to ride back after seeing how the kids feel. Keep a taxi as the luggage fallback."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-bonifacio-little-train": "The local tourism office identifies the port-to-upper-town tourist train and says to keep the ticket for the return."
+            }
           }
         ]
       },
@@ -19497,7 +19855,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "medium",
         "limitingAxes": [
           "budget",
@@ -19717,7 +20075,7 @@
             ],
             "sourceLocators": {
               "copernicus-climate": "June land normals for Sardinia core stops, inherited from Sardinia & Corsica.",
-              "weather-atlas-sicily-june": "Historical Syracuse June low and high, inherited from Sicily only."
+              "weather-atlas-sicily-june": "Historical Syracuse June low and high, inherited from Sicily East Coast & Cefalù."
             },
             "value": {
               "score": 4,
@@ -20044,6 +20402,29 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-baunei-landings",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-baunei-goloritze-access",
+              "local-baunei-boat-stops"
+            ],
+            "value": {
+              "title": "Ask which coves the boat actually lands at",
+              "travelerNote": "Baunei’s tourism office treats Cala Goloritzé as a booked walk with a return on foot. A local boat operator lists separate Gulf swim stops such as Mariolu and Biriala.",
+              "planningTakeaway": "Ask the skipper which stops put the family ashore, which are swim-from-boat stops, and whether there is a ladder. Book the coastal cruise for the swims, and treat the Goloritzé arch as a view unless you choose its separate hike."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-baunei-goloritze-access": "The local tourism office describes the trail reservation and forbids returning from the beach by boat.",
+              "local-baunei-boat-stops": "A shoreline operator lists swim coves on the route, including Cala Mariolu, Cala Biriala and Cala Gabbiani."
+            }
           }
         ]
       },
@@ -20120,8 +20501,8 @@
     {
       "slug": "sicily",
       "token": "sicily-only",
-      "title": "Sicily · Ortigia, Etna + Cefalù — June 2027",
-      "displayName": "Sicily only",
+      "title": "Sicily East Coast & Cefalù — June 2027",
+      "displayName": "Sicily East Coast & Cefalù",
       "blurb": "Morning Palermo arrival and eleven nights across three Sicily bases",
       "recommended": true,
       "excluded": null,
@@ -20181,7 +20562,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "low",
         "limitingAxes": [
           "budget"
@@ -20859,18 +21240,20 @@
             "confidence": "low",
             "sourceRefs": [
               "firsthand-source-59012da02047",
-              "firsthand-source-172b53f952eb"
+              "firsthand-source-172b53f952eb",
+              "local-cefalu-parking"
             ],
             "value": {
               "title": "Keep Cefalù if easy beach days matter",
               "travelerNote": "A family with three children wanted fewer hotel changes after its road trip, but would return to both Cefalù and Taormina. The town beach gave them a different break from hilltop sightseeing.",
-              "planningTakeaway": "Keep the three Cefalù nights for walkable sand and downtime. If the extra drive and hotel change matter more, stay east. Pack grippy closed shoes for the optional La Rocca walk."
+              "planningTakeaway": "Keep three Cefalù nights for walkable sand and downtime. Ask the host for the permitted approach to a car park outside the old-town ZTL. Pack grippy closed shoes for the optional La Rocca walk."
             },
-            "verifiedAt": "2026-12-01",
+            "verifiedAt": "2026-12-02",
             "expiresAt": null,
             "sourceLocators": {
               "firsthand-source-59012da02047": "Days 7–10 and the final reflection describe the remote hotel, transfer via the coast, and why the family would keep Taormina and Cefalù but use fewer hotels.",
-              "firsthand-source-172b53f952eb": "Access, public hours and additional information sections specify 8 AM opening, accompanied minors, and no open or smooth-soled footwear."
+              "firsthand-source-172b53f952eb": "Access, public hours and additional information sections specify 8 AM opening, accompanied minors, and no open or smooth-soled footwear.",
+              "local-cefalu-parking": "The town guide describes the restricted traffic area and lists external parking options."
             },
             "claimType": "firsthand",
             "firsthand": true
@@ -20888,7 +21271,7 @@
             "value": {
               "title": "Put a single outdoor outing before the heat",
               "travelerNote": "A family in eastern Sicily felt the late-June 2025 heat. A family with a 13-year-old in August 2026 liked one main outing and pool time each day. Catania recorded six consecutive heat-alert days in the second half of June 2025.",
-              "planningTakeaway": "Start exposed sites early and leave room for a swim or rest. Keep the Catania airport night before the morning flight."
+              "planningTakeaway": "Start exposed sites early and leave room for a swim or rest. For the noon Palermo flight, ask the host about the morning route out of Cefalù and budget time for fuel and returning the rental."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": null,
@@ -20940,6 +21323,29 @@
             ],
             "sourceLocators": {
               "ortigia-market-hours": "The street market generally operates in the mornings on Monday through Saturday. Check live opening hours before travel."
+            }
+          },
+          {
+            "id": "traveler-report-ortigia-market",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-ortigia-market",
+              "firsthand-source-59012da02047"
+            ],
+            "value": {
+              "title": "Go to Ortigia’s market before lunch",
+              "travelerNote": "The Sicilia Lovers walk puts the stalls just past the Temple of Apollo and lists morning hours Monday through Saturday. One family blog reported arriving too late to see the market at its best.",
+              "planningTakeaway": "Walk to Via Emanuele De Benedictis on a full Ortigia morning. Let the kids pick a snack from the stalls and get them back to the water by lunchtime."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-ortigia-market": "The market guide documents the stalls by the Temple of Apollo and lists morning visits Monday through Saturday.",
+              "firsthand-source-59012da02047": "Firsthand account. Travel date and relevance are scoped in the itinerary note."
             }
           }
         ]
@@ -21002,7 +21408,7 @@
         },
         {
           "id": "palermo-jun10-22",
-          "label": "Sicily only · 11 nights · Jun 10–22",
+          "label": "Sicily East Coast & Cefalù · 11 nights · Jun 10–22",
           "canonical": false,
           "status": "documented-needs-live-quotes",
           "nights": 11,
@@ -21025,7 +21431,7 @@
         },
         {
           "id": "canonical",
-          "label": "Sicily only · 12 nights · Jun 10–23",
+          "label": "Sicily East Coast & Cefalù · 12 nights · Jun 10–23",
           "canonical": false,
           "status": "documented-needs-live-quotes",
           "nights": 12,
@@ -21519,19 +21925,33 @@
             "sourceRefs": [
               "sicily-fire-history-2023",
               "sicily-fire-emergency-2026",
-              "west-sicily-zingaro-fire"
+              "west-sicily-zingaro-fire",
+              "trapani-fires-july-2025",
+              "sicily-a19-fires-july-2026",
+              "cefalu-wildfire-evacuation-2023",
+              "palermo-airport-wildfire-2023",
+              "palermo-a29-wildfire-2023",
+              "sicily-live-fire-bulletins",
+              "west-sicily-zingaro-rules"
             ],
             "value": {
               "score": 3,
               "chanceBand": "Western Sicily has summer fire exposure",
-              "implication": "Zingaro can close. Keep a paved access option to Guidaloca or Playa and follow local road alerts."
+              "implication": "Recent fires closed Zingaro, nearby roads and Palermo Airport in separate incidents. Check daily bulletins and reserve access before hiking, and use the beach backup only when local access is open."
             },
-            "verifiedAt": "2026-07-22",
+            "verifiedAt": "2026-12-02",
             "expiresAt": "2027-05-15",
             "sourceLocators": {
               "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
-              "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania",
-              "west-sicily-zingaro-fire": "Regional announcement of March 2026 reopening following the July 2025 wildfire."
+              "sicily-fire-emergency-2026": "July 19–20 update, Province of Trapani section, lists active fires at Marsala (Contrada Ragalia) and Marinella di Selinunte (Contrada Cavallaro).",
+              "west-sicily-zingaro-fire": "March 11, 2026 regional notice confirms the March 14 partial reopening through the south entrance after the July 2025 fire.",
+              "trapani-fires-july-2025": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso.",
+              "sicily-a19-fires-july-2026": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli.",
+              "cefalu-wildfire-evacuation-2023": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall.",
+              "palermo-airport-wildfire-2023": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind.",
+              "palermo-a29-wildfire-2023": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi.",
+              "sicily-live-fire-bulletins": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip.",
+              "west-sicily-zingaro-rules": "Current published visitor tariffs, cashless payment and access instructions"
             },
             "claimType": "inference"
           },
@@ -21728,17 +22148,21 @@
             "proxyStatus": "current-proxy",
             "confidence": "low",
             "sourceRefs": [
-              "west-sicily-family-favignana"
+              "west-sicily-family-favignana",
+              "firsthand-favignana-burrone-2026",
+              "firsthand-favignana-rocky-entry"
             ],
             "value": {
-              "title": "Give most of the island day to Lido Burrone",
-              "travelerNote": "A parent found Lido Burrone the easiest beach for the children because of its shallow sandy entry, and noted that it can fill up.",
-              "planningTakeaway": "Start at Lido Burrone and treat Cala Rossa as a viewpoint. Keep bicycles optional."
+              "title": "Swim at Lido Burrone and look down on Cala Rossa",
+              "travelerNote": "June 2026 Tripadvisor visitors described sand, services and an easy family swim at Lido Burrone. A Reddit visitor loved Cala Rossa’s water but described sharp rocks on the way down. Claire in Sicily also found the sandy beach easier with children.",
+              "planningTakeaway": "Give Lido Burrone the long stop and check the beach flags. Take the Cala Rossa photos from above if the scramble or swell looks wrong for either kid. Plan town and the ferry on foot and decide on island transport once you know how far you want to go."
             },
-            "verifiedAt": "2026-12-01",
+            "verifiedAt": "2026-12-02",
             "expiresAt": null,
             "sourceLocators": {
-              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat."
+              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat.",
+              "firsthand-favignana-burrone-2026": "June 2026 reviews describe sand, family use, places for food and options for shade.",
+              "firsthand-favignana-rocky-entry": "A visitor describes sharp rocks on the way down to Cala Rossa and contrasts the approach with sand and beach clubs at Lido Burrone."
             },
             "claimType": "firsthand",
             "firsthand": true
@@ -21763,6 +22187,54 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-mellieha-hill",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-mellieha-base",
+              "firsthand-mellieha-walk-video",
+              "firsthand-ghadira-review"
+            ],
+            "value": {
+              "title": "Book by the beach if you want swims straight from the room",
+              "travelerNote": "A local Malta guide separates hilltop Mellieħa village from the bay. MaltaWalks films the downhill walk via Marfa Road. TripAdvisor visitors liked the shallow sand and mentioned limited waterfront parking.",
+              "planningTakeaway": "Search on the bay side near Għadira, and have the host confirm a walking route to the sand. Treat dinner up in the village as a separate outing when the kids still have energy."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-mellieha-base": "The local guide distinguishes the hilltop village from the bay lodging and favors the bay for ready beach access.",
+              "firsthand-mellieha-walk-video": "The 2019 walking video shows the descent on Marfa Road from the hilltop village to the bay. See 12:48 for the descent.",
+              "firsthand-ghadira-review": "Visitors describe a shallow sandy entry and limited parking directly in front of the beach."
+            }
+          },
+          {
+            "id": "traveler-report-comino-landing",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "firsthand-comino-morning",
+              "local-comino-landing-pass"
+            ],
+            "value": {
+              "title": "Match the early Comino boat to the landing pass",
+              "travelerNote": "One summer visitor left after crowds built by late morning. Malta’s tourism authority now requires a free timed reservation for anyone stepping ashore at the Blue Lagoon.",
+              "planningTakeaway": "Choose a morning boat with a flexible return if schedules allow. Match it to the free landing slot, give the lagoon a short swim window, and use Għadira for the rest of the beach day if everyone is ready to leave."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "firsthand-comino-morning": "A summer visitor describes arriving early, crowds building by midmorning and leaving on the next return boat.",
+              "local-comino-landing-pass": "The official booking notice requires a separate free reservation for visitors stepping ashore at the Blue Lagoon."
+            }
           }
         ]
       },
@@ -21985,7 +22457,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "low",
         "limitingAxes": [
           "budget"
@@ -22776,6 +23248,29 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-rome-park",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-rome-borghese",
+              "firsthand-source-496971d79347"
+            ],
+            "value": {
+              "title": "Use Villa Borghese when the kids have had enough stone",
+              "travelerNote": "Romewise points out family bike rentals inside the park. A Rome family account already in this itinerary found a room break after lunch more useful than adding a second midday sight.",
+              "planningTakeaway": "After the Colosseum day, let the kids pick between a park ride and a hotel break. If everyone is hot and tired, keep the park for a cooler morning or evening."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-rome-borghese": "The Rome guide lists family bike rentals at Villa Borghese and Explora as another children’s outing.",
+              "firsthand-source-496971d79347": "Firsthand account. Travel date and relevance are scoped in the itinerary note."
+            }
           }
         ]
       },
@@ -22844,8 +23339,8 @@
     {
       "slug": "sicily-west",
       "token": "sicily-west",
-      "title": "Sicily only · West Coast Beaches & Etna — June 2027",
-      "displayName": "Sicily only · West Coast",
+      "title": "Sicily West Coast · Beaches & Etna — June 2027",
+      "displayName": "Sicily West Coast",
       "blurb": "Cefalù, Taormina, Etna, and four nights in Trapani for the sandy beaches and Egadi Islands",
       "recommended": true,
       "excluded": null,
@@ -22905,12 +23400,12 @@
       "bookingStatus": null,
       "budgetStatus": "within-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "low",
         "limitingAxes": [
           "budget"
         ],
-        "evidenceBasis": "December 1, 2026 flight check from the same Sicily-only route plus current local operator pages and historical coast climate; hotel and rental quotes still open.",
+        "evidenceBasis": "December 1, 2026 flight check from the Sicily East Coast & Cefalù route plus current local operator pages and historical coast climate; hotel and rental quotes still open.",
         "confidence": {
           "id": "low",
           "value": 1,
@@ -23088,19 +23583,33 @@
             "sourceRefs": [
               "sicily-fire-history-2023",
               "sicily-fire-emergency-2026",
-              "west-sicily-zingaro-fire"
+              "west-sicily-zingaro-fire",
+              "trapani-fires-july-2025",
+              "sicily-a19-fires-july-2026",
+              "cefalu-wildfire-evacuation-2023",
+              "palermo-airport-wildfire-2023",
+              "palermo-a29-wildfire-2023",
+              "sicily-live-fire-bulletins",
+              "west-sicily-zingaro-rules"
             ],
             "value": {
               "score": 3,
               "chanceBand": "Western Sicily has summer fire exposure",
-              "implication": "Zingaro can close. Keep a paved access option to Guidaloca or Playa and follow local road alerts."
+              "implication": "Recent fires closed Zingaro, nearby roads and Palermo Airport in separate incidents. Check daily bulletins and reserve access before hiking, and use the beach backup only when local access is open."
             },
-            "verifiedAt": "2026-07-22",
+            "verifiedAt": "2026-12-02",
             "expiresAt": "2027-05-15",
             "sourceLocators": {
               "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
-              "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania",
-              "west-sicily-zingaro-fire": "Regional announcement of March 2026 reopening following the July 2025 wildfire."
+              "sicily-fire-emergency-2026": "July 19–20 update, Province of Trapani section, lists active fires at Marsala (Contrada Ragalia) and Marinella di Selinunte (Contrada Cavallaro).",
+              "west-sicily-zingaro-fire": "March 11, 2026 regional notice confirms the March 14 partial reopening through the south entrance after the July 2025 fire.",
+              "trapani-fires-july-2025": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso.",
+              "sicily-a19-fires-july-2026": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli.",
+              "cefalu-wildfire-evacuation-2023": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall.",
+              "palermo-airport-wildfire-2023": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind.",
+              "palermo-a29-wildfire-2023": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi.",
+              "sicily-live-fire-bulletins": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip.",
+              "west-sicily-zingaro-rules": "Current published visitor tariffs, cashless payment and access instructions"
             },
             "claimType": "inference"
           },
@@ -23399,20 +23908,49 @@
             "proxyStatus": "current-proxy",
             "confidence": "low",
             "sourceRefs": [
-              "west-sicily-family-favignana"
+              "west-sicily-family-favignana",
+              "firsthand-favignana-burrone-2026",
+              "firsthand-favignana-rocky-entry"
             ],
             "value": {
-              "title": "Give most of the island day to Lido Burrone",
-              "travelerNote": "A parent found Lido Burrone the easiest beach for the children because of its shallow sandy entry, and noted that it can fill up.",
-              "planningTakeaway": "Start at Lido Burrone and treat Cala Rossa as a viewpoint. Keep bicycles optional."
+              "title": "Swim at Lido Burrone and look down on Cala Rossa",
+              "travelerNote": "June 2026 Tripadvisor visitors described sand, services and an easy family swim at Lido Burrone. A Reddit visitor loved Cala Rossa’s water but described sharp rocks on the way down. Claire in Sicily also found the sandy beach easier with children.",
+              "planningTakeaway": "Give Lido Burrone the long stop and check the beach flags. Take the Cala Rossa photos from above if the scramble or swell looks wrong for either kid. Plan town and the ferry on foot and decide on island transport once you know how far you want to go."
             },
-            "verifiedAt": "2026-12-01",
+            "verifiedAt": "2026-12-02",
             "expiresAt": null,
             "sourceLocators": {
-              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat."
+              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat.",
+              "firsthand-favignana-burrone-2026": "June 2026 reviews describe sand, family use, places for food and options for shade.",
+              "firsthand-favignana-rocky-entry": "A visitor describes sharp rocks on the way down to Cala Rossa and contrasts the approach with sand and beach clubs at Lido Burrone."
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-zingaro-short",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "firsthand-zingaro-family-short",
+              "local-zingaro-scopello",
+              "firsthand-zingaro-video"
+            ],
+            "value": {
+              "title": "Walk to one Zingaro cove and turn around",
+              "travelerNote": "A parent who walked it with children stopped at Cala Capreria. A Scopello-area host describes the pebbly beach, and the trail video shows the footing on the coastal path.",
+              "planningTakeaway": "Use the south entrance for Cala Capreria, about 1.4 km each way. Bring grippy shoes for the path and water shoes for the pebbles. If the gate is closed, check whether Guidaloca is open before changing plans."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "firsthand-zingaro-family-short": "The author and children chose Cala Capreria, the first cove from the Scopello entrance.",
+              "local-zingaro-scopello": "A local host’s guide maps the order of the coves and describes the pebbly shore at Cala Capreria.",
+              "firsthand-zingaro-video": "Video records a coastal hike through the reserve and identifies Cala Capreria, the other coves, and the route. Footage predates the 2025 wildfire."
+            }
           }
         ]
       },
@@ -26982,7 +27520,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "low",
         "limitingAxes": [
           "budget"
@@ -27736,19 +28274,21 @@
             "sourceRefs": [
               "firsthand-source-395673c29763",
               "firsthand-source-879eec713f44",
-              "firsthand-source-d51401d3f1b9"
+              "firsthand-source-d51401d3f1b9",
+              "firsthand-venice-guglie-bags"
             ],
             "value": {
               "title": "Use station-side Venice and protect the transfer day",
               "travelerNote": "A family hauled luggage and a stroller over bridge steps before its train. A separate family with 11- and 12-year-olds spent most of a day on its longest train transfer.",
               "planningTakeaway": "Stay near Venezia Santa Lucia, count bridges with bags, and reserve about five to six hours door to door. Leave Rome arrival for dinner and one nearby walk."
             },
-            "verifiedAt": "2026-12-01",
+            "verifiedAt": "2026-12-02",
             "expiresAt": null,
             "sourceLocators": {
               "firsthand-source-395673c29763": "Day 3 describes carrying a stroller, suitcase and backpacks over several stepped bridges en route to Venezia Santa Lucia.",
               "firsthand-source-879eec713f44": "Rome Days 1–5 and Venice Days 12–14 describe the Colosseum visit, family downtime and a two-train transfer on 11 June 2025.",
-              "firsthand-source-d51401d3f1b9": "Trip duration table advertises a fastest 3 hours 34 minutes and lists departure and arrival station options."
+              "firsthand-source-d51401d3f1b9": "Trip duration table advertises a fastest 3 hours 34 minutes and lists departure and arrival station options.",
+              "firsthand-venice-guglie-bags": "Repeat visitor used Guglie, while a different traveler describes taking the airport bus and walking from Piazzale Roma."
             },
             "claimType": "firsthand",
             "firsthand": true
@@ -27800,6 +28340,29 @@
             },
             "claimType": "firsthand",
             "firsthand": true
+          },
+          {
+            "id": "traveler-report-venice-cannaregio-morning",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-venice-ormesini",
+              "firsthand-venice-family-2026"
+            ],
+            "value": {
+              "title": "Give Cannaregio one easy morning close to home",
+              "travelerNote": "Venice resident Claudia starts at Torrefazione Cannaregio on Fondamenta degli Ormesini. A family with kids aged 9, 10 and 13 liked their gondola from Ponte dei Santi Apostoli more than the long Doge’s Palace tour they took while jet-lagged.",
+              "planningTakeaway": "Try pastries or coffee near Ormesini and wander the canal before heading toward Rialto. If the kids want a gondola, spend the one splurge on a quiet-canal ride and keep the rest of that morning flexible."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-venice-ormesini": "A longtime resident recommends Torrefazione Cannaregio on Fondamenta degli Ormesini for the first coffee of the day.",
+              "firsthand-venice-family-2026": "November 2026 family trip describes tired children on a palace tour and a favorite gondola ride from Ponte dei Santi Apostoli."
+            }
           }
         ]
       },
@@ -27935,7 +28498,7 @@
       "bookingStatus": null,
       "budgetStatus": "crosses-preference",
       "evidence": {
-        "reviewedAt": "2026-12-01",
+        "reviewedAt": "2026-12-02",
         "overallConfidence": "low",
         "limitingAxes": [
           "budget"
@@ -28350,19 +28913,21 @@
             "sourceRefs": [
               "firsthand-source-269f4f9274d3",
               "firsthand-source-395673c29763",
-              "firsthand-source-35f702735259"
+              "firsthand-source-35f702735259",
+              "firsthand-venice-guglie-bags"
             ],
             "value": {
-              "title": "Choose Venice lodging by the path with bags",
-              "travelerNote": "Two families described stepped Venice bridges as the hard part with luggage. One found the train arrival easy and enjoyed the canals and vaporetti once the bags were down.",
-              "planningTakeaway": "Check the walk from the room to Guglie or Piazzale Roma before booking. Price the transfer separately from the Grand Canal ride you want to enjoy with the kids."
+              "title": "Count bridges between Guglie and the front door",
+              "travelerNote": "Two family blogs found the stepped bridges tiring when carrying bags. A repeat Venice visitor used the Guglie airport boat. Another took the airport bus and found the walk from Piazzale Roma easier than expected.",
+              "planningTakeaway": "Ask the host for the exact walk from Guglie and from Piazzale Roma with the bridge count. For the late-morning airport transfer before the Palermo flight, compare the boat that fits your airport buffer with the bus and use the easier bag route."
             },
-            "verifiedAt": "2026-12-01",
+            "verifiedAt": "2026-12-02",
             "expiresAt": null,
             "sourceLocators": {
               "firsthand-source-269f4f9274d3": "Arriving by train and luggage advice describe traveling into Santa Lucia and hauling bags over stepped bridges.",
               "firsthand-source-395673c29763": "Day 3 describes carrying a stroller, suitcase and backpacks over several stepped bridges en route to Venezia Santa Lucia.",
-              "firsthand-source-35f702735259": "Orange Line operator overview lists Marco Polo Airport and Guglie among its ports; use the current direction-specific timetable."
+              "firsthand-source-35f702735259": "Orange Line operator overview lists Marco Polo Airport and Guglie among its ports; use the current direction-specific timetable.",
+              "firsthand-venice-guglie-bags": "Repeat visitor used Guglie, while a different traveler describes taking the airport bus and walking from Piazzale Roma."
             },
             "claimType": "firsthand",
             "firsthand": true
@@ -28410,19 +28975,33 @@
             "sourceRefs": [
               "sicily-fire-history-2023",
               "sicily-fire-emergency-2026",
-              "west-sicily-zingaro-fire"
+              "west-sicily-zingaro-fire",
+              "trapani-fires-july-2025",
+              "sicily-a19-fires-july-2026",
+              "cefalu-wildfire-evacuation-2023",
+              "palermo-airport-wildfire-2023",
+              "palermo-a29-wildfire-2023",
+              "sicily-live-fire-bulletins",
+              "west-sicily-zingaro-rules"
             ],
             "value": {
               "score": 3,
               "chanceBand": "Western Sicily has summer fire exposure",
-              "implication": "Zingaro can close. Keep a paved access option to Guidaloca or Playa and follow local road alerts."
+              "implication": "Recent fires closed Zingaro, nearby roads and Palermo Airport in separate incidents. Check daily bulletins and reserve access before hiking, and use the beach backup only when local access is open."
             },
-            "verifiedAt": "2026-07-22",
+            "verifiedAt": "2026-12-02",
             "expiresAt": "2027-05-15",
             "sourceLocators": {
               "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
-              "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania",
-              "west-sicily-zingaro-fire": "Regional announcement of March 2026 reopening following the July 2025 wildfire."
+              "sicily-fire-emergency-2026": "July 19–20 update, Province of Trapani section, lists active fires at Marsala (Contrada Ragalia) and Marinella di Selinunte (Contrada Cavallaro).",
+              "west-sicily-zingaro-fire": "March 11, 2026 regional notice confirms the March 14 partial reopening through the south entrance after the July 2025 fire.",
+              "trapani-fires-july-2025": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso.",
+              "sicily-a19-fires-july-2026": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli.",
+              "cefalu-wildfire-evacuation-2023": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall.",
+              "palermo-airport-wildfire-2023": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind.",
+              "palermo-a29-wildfire-2023": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi.",
+              "sicily-live-fire-bulletins": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip.",
+              "west-sicily-zingaro-rules": "Current published visitor tariffs, cashless payment and access instructions"
             },
             "claimType": "inference"
           },
@@ -28507,17 +29086,21 @@
             "proxyStatus": "current-proxy",
             "confidence": "low",
             "sourceRefs": [
-              "west-sicily-family-favignana"
+              "west-sicily-family-favignana",
+              "firsthand-favignana-burrone-2026",
+              "firsthand-favignana-rocky-entry"
             ],
             "value": {
-              "title": "Give most of the island day to Lido Burrone",
-              "travelerNote": "A parent found Lido Burrone the easiest beach for the children because of its shallow sandy entry, and noted that it can fill up.",
-              "planningTakeaway": "Start at Lido Burrone and treat Cala Rossa as a viewpoint. Keep bicycles optional."
+              "title": "Swim at Lido Burrone and look down on Cala Rossa",
+              "travelerNote": "June 2026 Tripadvisor visitors described sand, services and an easy family swim at Lido Burrone. A Reddit visitor loved Cala Rossa’s water but described sharp rocks on the way down. Claire in Sicily also found the sandy beach easier with children.",
+              "planningTakeaway": "Give Lido Burrone the long stop and check the beach flags. Take the Cala Rossa photos from above if the scramble or swell looks wrong for either kid. Plan town and the ferry on foot and decide on island transport once you know how far you want to go."
             },
-            "verifiedAt": "2026-12-01",
+            "verifiedAt": "2026-12-02",
             "expiresAt": null,
             "sourceLocators": {
-              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat."
+              "west-sicily-family-favignana": "Lido Burrone section describes shallow water, sand and crowding. Transport section describes friction with bikes and heat.",
+              "firsthand-favignana-burrone-2026": "June 2026 reviews describe sand, family use, places for food and options for shade.",
+              "firsthand-favignana-rocky-entry": "A visitor describes sharp rocks on the way down to Cala Rossa and contrasts the approach with sand and beach clubs at Lido Burrone."
             },
             "claimType": "firsthand",
             "firsthand": true
@@ -28584,6 +29167,54 @@
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": null
+          },
+          {
+            "id": "traveler-report-venice-cannaregio-morning",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "local-venice-ormesini",
+              "firsthand-venice-family-2026"
+            ],
+            "value": {
+              "title": "Give Cannaregio one easy morning close to home",
+              "travelerNote": "Venice resident Claudia starts at Torrefazione Cannaregio on Fondamenta degli Ormesini. A family with kids aged 9, 10 and 13 liked their gondola from Ponte dei Santi Apostoli more than the long Doge’s Palace tour they took while jet-lagged.",
+              "planningTakeaway": "Try pastries or coffee near Ormesini and wander the canal before heading toward Rialto. If the kids want a gondola, spend the one splurge on a quiet-canal ride and keep the rest of that morning flexible."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "local-venice-ormesini": "A longtime resident recommends Torrefazione Cannaregio on Fondamenta degli Ormesini for the first coffee of the day.",
+              "firsthand-venice-family-2026": "November 2026 family trip describes tired children on a palace tour and a favorite gondola ride from Ponte dei Santi Apostoli."
+            }
+          },
+          {
+            "id": "traveler-report-zingaro-short",
+            "category": "itinerary",
+            "proxyStatus": "current-proxy",
+            "claimType": "firsthand",
+            "confidence": "low",
+            "firsthand": true,
+            "sourceRefs": [
+              "firsthand-zingaro-family-short",
+              "local-zingaro-scopello",
+              "firsthand-zingaro-video"
+            ],
+            "value": {
+              "title": "Walk to one Zingaro cove and turn around",
+              "travelerNote": "A parent who walked it with children stopped at Cala Capreria. A Scopello-area host describes the pebbly beach, and the trail video shows the footing on the coastal path.",
+              "planningTakeaway": "Use the south entrance for Cala Capreria, about 1.4 km each way. Bring grippy shoes for the path and water shoes for the pebbles. If the gate is closed, check whether Guidaloca is open before changing plans."
+            },
+            "verifiedAt": "2026-12-02",
+            "expiresAt": null,
+            "sourceLocators": {
+              "firsthand-zingaro-family-short": "The author and children chose Cala Capreria, the first cove from the Scopello entrance.",
+              "local-zingaro-scopello": "A local host’s guide maps the order of the coves and describes the pebbly shore at Cala Capreria.",
+              "firsthand-zingaro-video": "Video records a coastal hike through the reserve and identifies Cala Capreria, the other coves, and the route. Footage predates the 2025 wildfire."
+            }
           }
         ]
       },
