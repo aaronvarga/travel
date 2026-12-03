@@ -1,0 +1,167 @@
+{% set comparison = alternateDates.trips[trip.slug] %}
+{% set baseline = comparison.options[0].fare %}
+<section id="alternate-dates" class="divider" aria-labelledby="alternate-dates-heading">
+  <style>
+    #alternate-dates { container-type: inline-size; }
+    #alternate-dates .alternate-date-options { display: grid; gap: 8px; }
+    .alternate-date-options { --date-columns: minmax(0, 1.3fr) 3.5rem 3.5rem minmax(8.75rem, 1.1fr) minmax(0, 1.5fr) 1rem; }
+    #alternate-dates .alternate-date-row {
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: var(--date-columns);
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+    #alternate-dates .alternate-date-head {
+      padding-block: 0;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #alternate-dates details.alternate-date-option {
+      min-width: 0;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    #alternate-dates details.alternate-date-recommended { outline: 2px solid #397b50; outline-offset: -2px; }
+    #alternate-dates summary.alternate-date-row {
+      margin: 0;
+      border: 0;
+      border-radius: inherit;
+      background: transparent;
+      list-style: none;
+      font-weight: inherit;
+      cursor: pointer;
+    }
+    #alternate-dates summary.alternate-date-row::-webkit-details-marker { display: none; }
+    #alternate-dates summary.alternate-date-row::before { content: none; }
+    #alternate-dates summary.alternate-date-row::after {
+      content: "";
+      position: static;
+      grid-column: 6;
+      justify-self: center;
+      width: 7px;
+      height: 7px;
+      margin: 0;
+      border: 0;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      border-radius: 0;
+      background: none;
+      transform: rotate(-45deg);
+    }
+    #alternate-dates details[open] summary.alternate-date-row::after { transform: rotate(45deg); }
+    #alternate-dates summary.alternate-date-row:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+    .alternate-date-name { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; }
+    .alternate-date-name strong, .alternate-date-stat strong, .alternate-date-fare strong {
+      font-family: Georgia, serif;
+      font-size: 1.08rem;
+    }
+    .alternate-date-label { display: block; font-size: .82rem; color: var(--muted); }
+    .alternate-date-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #625d54;
+      color: #fff;
+      font-size: .64rem;
+      font-weight: 800;
+    }
+    .alternate-date-recommended .alternate-date-badge { background: #2c6a43; }
+    .alternate-date-lowest .alternate-date-badge { background: #315e89; }
+    .alternate-date-mobile-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .alternate-date-quote { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; }
+    .alternate-date-difference { color: var(--muted); font-size: .75rem; font-weight: 700; }
+    .alternate-date-saving { color: #2c6a43; }
+    .alternate-date-fare meter { display: block; width: 100%; height: 7px; margin-top: 4px; appearance: none; }
+    .alternate-date-fare meter::-webkit-meter-bar { background: var(--paper, #eee7d9); border: 0; border-radius: 999px; }
+    .alternate-date-fare meter::-webkit-meter-optimum-value { background: var(--c1); border-radius: 999px; }
+    .alternate-date-fare meter::-moz-meter-bar { background: var(--c1); border-radius: 999px; }
+    .alternate-date-summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .83rem; }
+    #alternate-dates .alternate-date-expanded {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: 16px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+    }
+    .alternate-date-expanded p { margin: 0 0 8px; }
+    .alternate-date-expanded p:last-child { margin-bottom: 0; }
+    .alternate-date-callout { padding: 10px 12px; border-radius: 8px; background: #e4efe6; }
+    .alternate-date-facts { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: 4px 10px; margin: 0; }
+    .alternate-date-facts dt { font-weight: 700; }
+    .alternate-date-facts dd { margin: 0; }
+    .alternate-date-season { margin-top: 16px; }
+    @container (max-width: 740px) {
+      #alternate-dates .alternate-date-head { display: none; }
+      #alternate-dates summary.alternate-date-row {
+        grid-template-columns: minmax(0, .58fr) minmax(0, .58fr) minmax(0, 1.65fr) 1rem;
+        gap: 10px;
+      }
+      .alternate-date-dates { grid-column: 1 / 4; grid-row: 1; }
+      #alternate-dates summary.alternate-date-row::after { grid-column: 4; grid-row: 1; }
+      .alternate-date-fare { grid-column: 3 / 5; }
+      .alternate-date-mobile-label { display: block; position: static; width: auto; height: auto; clip-path: none; color: var(--muted); font-size: .7rem; font-weight: 700; }
+      .alternate-date-summary { grid-column: 1 / -1; white-space: normal; }
+      #alternate-dates .alternate-date-expanded { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    }
+  </style>
+  <div class="section-label">
+    <p class="eyebrow">Flights</p>
+    <h3 id="alternate-dates-heading">Alternate dates</h3>
+    <p>{{ comparison.verdict }}</p>
+    {% if "2027-07-05" in decisionProfile.paidHolidays %}<p>July 5 is a paid day off and is excluded from PTO.</p>{% endif %}
+  </div>
+  <div class="alternate-date-options">
+    <div class="alternate-date-row alternate-date-head" aria-hidden="true">
+      <span>Dates</span><span>Nights</span><span>PTO</span><span>Airfare for four</span><span>Trade-off</span>
+    </div>
+    {% for option in comparison.options %}
+      <details class="alternate-date-option{% if option.recommended %} alternate-date-recommended{% elif option.badge == 'Lowest fare' %} alternate-date-lowest{% endif %}">
+        <summary class="alternate-date-row">
+          <span class="alternate-date-dates">
+            <span class="alternate-date-name"><strong>{{ option.dates }}</strong><span class="alternate-date-badge">{{ option.badge }}</span></span>
+            {% if not loop.first %}<span class="alternate-date-label">{{ option.label }}</span>{% endif %}
+          </span>
+          <span class="alternate-date-stat"><strong>{{ option.nights }}</strong> <span class="alternate-date-mobile-label">Nights</span></span>
+          <span class="alternate-date-stat"><strong>{{ option.pto }}</strong> <span class="alternate-date-mobile-label">PTO</span></span>
+          <span class="alternate-date-fare">
+            <span class="alternate-date-mobile-label">Airfare for four</span>
+            <span class="alternate-date-quote">
+              <strong>{{ option.fare | money }}</strong>
+              {% if option.fare < baseline %}<span class="alternate-date-difference alternate-date-saving">−{{ (baseline - option.fare) | money }} vs June</span>
+              {% elif option.fare > baseline %}<span class="alternate-date-difference">+{{ (option.fare - baseline) | money }} vs June</span>
+              {% else %}<span class="alternate-date-difference">June baseline</span>{% endif %}
+            </span>
+            <meter min="0" max="{{ comparison.fareScale }}" value="{{ option.fare }}" aria-hidden="true"></meter>
+          </span>
+          <span class="alternate-date-summary" title="{{ option.summary }}">{{ option.summary }}</span>
+        </summary>
+        <div class="alternate-date-expanded">
+          <div>
+            <p class="alternate-date-callout"><strong>My recommendation.</strong> {{ option.recommendation }}</p>
+            <p><strong>Trade-off.</strong> {{ option.tradeoff }}</p>
+            <p>Flight searches{% for link in option.links %} · <a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>
+          </div>
+          <dl class="alternate-date-facts">
+            <dt>First day</dt><dd>{{ option.arrival }}</dd>
+            <dt>Outbound</dt><dd>{{ option.outbound }}</dd>
+            <dt>Home</dt><dd>{{ option.home }}</dd>
+            <dt>Itinerary</dt><dd>{{ option.change }}</dd>
+          </dl>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+  <aside class="alternate-date-season">
+    <h4>Heat, crowds and wildfire</h4>
+    <p>{{ comparison.season }}</p>
+    <p>{% for source in (comparison.sources or []) | concat(alternateDates.seasonSources) %}{% if not loop.first %} · {% endif %}<a href="{{ source.url }}">{{ source.label }}</a>{% endfor %}</p>
+  </aside>
+  <p class="tip"><strong>Fares checked {{ alternateDates.reviewed }}.</strong> {{ alternateDates.recheck }}</p>
+</section>

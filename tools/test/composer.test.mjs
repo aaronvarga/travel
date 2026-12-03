@@ -12,6 +12,7 @@ test('composer score rubrics preserve canonical thresholds', () => {
 
 test('PTO matches the Madeira-Crete convention and excludes observed Juneteenth', () => {
   assert.equal(ptoDays('2027-06-08', '2027-06-22'), 9);
+  assert.equal(ptoDays('2027-07-04', '2027-07-06'), 1);
 });
 
 test('committed combo timelines account for buffer nights exactly once', async () => {

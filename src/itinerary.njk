@@ -170,6 +170,7 @@ permalink: "/locations/{{ trip.slug }}/index.html"
 {% include "itinerary/round-2-decision.njk" %}
 {%- endif -%}
 {%- if stayExtensions[trip.slug] -%}{% include "itinerary/stay-extension.njk" %}{%- endif -%}
+{%- if alternateDates.trips[trip.slug] -%}{% include "itinerary/alternate-dates.njk" %}{%- endif -%}
 {%- if trip.evidence -%}{% include "itinerary/readiness.njk" %}{% include "itinerary/evidence.njk" %}{%- endif -%}
 {%- if trip.variants -%}{% include "itinerary/variants.njk" %}{%- endif -%}
 <link rel="stylesheet" href="../../assets/css/itinerary.css?v=20260710-travel-frame-all">

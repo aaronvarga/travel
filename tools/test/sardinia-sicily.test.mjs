@@ -48,7 +48,7 @@ test('the itinerary covers the sections and flight comparison used by its closes
   for (const peer of peers) {
     const page = load(readFileSync('locations/' + peer + '/index.html', 'utf8'));
     for (const { attribs: { id } } of page('section.divider[id]').not('#tradeoffs, #wildfire-evidence').toArray()) {
-      if (!['social','planning-variants'].includes(id)) assert.equal($('section#' + id).length, 1, peer + ' section #' + id);
+      if (!['social','planning-variants','alternate-dates'].includes(id)) assert.equal($('section#' + id).length, 1, peer + ' section #' + id);
     }
   }
   assert.deepEqual($('#flight-alternatives li > b').map((_, el) => $(el).text()).get(), [

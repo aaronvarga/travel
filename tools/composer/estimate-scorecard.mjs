@@ -1,4 +1,5 @@
 import manifest from '../scorecard.manifest.json' with { type: 'json' };
+import decisionProfile from '../../src/_data/decisionProfile.json' with { type: 'json' };
 
 const FIRE_SAFETY_BY_LEG = {
   iceland: 5,
@@ -38,7 +39,7 @@ export function ptoDays(departDate, returnDate) {
   for (const date = new Date(start.getTime() + 86400000); date <= end; date.setUTCDate(date.getUTCDate() + 1)) {
     const weekday = date.getUTCDay();
     const iso = date.toISOString().slice(0, 10);
-    if (weekday >= 1 && weekday <= 5 && iso !== '2027-06-18') days += 1;
+    if (weekday >= 1 && weekday <= 5 && !decisionProfile.paidHolidays.includes(iso)) days += 1;
   }
   return days;
 }

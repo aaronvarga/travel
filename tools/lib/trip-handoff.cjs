@@ -238,7 +238,7 @@ function groupSidebar($) {
   const buckets = [
     ['Overview', [['overview','Trip at a glance'], ['kids-favorites', /top 8/i.test($('#kids-favorites h2').first().text()) ? 'Kids’ Top 8' : 'Kids’ favorites']]],
     ['The trip', [[$('#calendar').length ? 'calendar' : 'itinerary','Calendar & days'], ['stays','Where we stay'], ['getting-around','Getting around']]],
-    ['Decide', [['decision-zone','Is this the right trip?'], ['regional-hazards','Regional hazards'], ['recommendation-evidence','How we rated it']]],
+    ['Decide', [['decision-zone','Is this the right trip?'], ['alternate-dates','Alternate dates'], ['regional-hazards','Regional hazards'], ['recommendation-evidence','How we rated it']]],
     ['Book', [['booking','Before you book'], ['air-travel','Flights'], [$('#budget').length ? 'budget' : 'totals','Budget'],
       ['entry','Passports'], ['packing','Packing'], ['tips','Travel tips']]],
     ['Field guide', guides],
@@ -272,6 +272,7 @@ function applyTripHandoff($, trip, familyCase) {
   addVerdict($,decision,trip,familyCase);
   appendFerryAndRisks($,decision,trip);
   addRegionalHazards($,decision,trip,route);
+  decision.append($('#alternate-dates').first());
   decision.append(decision.children('#extend-stay'));
 
   const booking=$('#booking').first().length?$('#booking').first():chapter($,'booking','Before you book');
