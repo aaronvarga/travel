@@ -43,13 +43,20 @@ test('short escapes stay compact, budget-first, and outside the long-trip rankin
 test('home page leads with trip rounds, including the full and short trips in All', () => {
   const $ = load(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
   const sections = $('main > section').map((_, el) => $(el).attr('id')).get();
-  assert.equal(sections[0], 'trip-rounds');
+  assert.deepEqual(sections.slice(0, 2), ['upcoming-trip', 'trip-rounds']);
+  assert.equal($('#upcoming-trip a').attr('href'), 'locations/short-joshua-tree/index.html');
+  assert.match($('#upcoming-trip').text(), /travel booked/i);
   assert.deepEqual($('#all-trips > section').map((_, el) => $(el).attr('id')).get(), ['trips', 'short-trips']);
   assert.equal(new Set(sections).size, sections.length);
+  const comparison = $('main > details#comparison-tools');
+  assert.equal(comparison.length, 1);
+  assert.equal(comparison.is('[open]'), false);
+  assert.equal(comparison.prevAll('section').first().attr('id'), 'trip-rounds');
+  assert.equal($('main > #compare-bar[hidden]').length, 1);
   for (const id of ['overview', 'trip-length', 'fire-risk', 'decision', 'scoreboard']) {
-    assert.ok(sections.indexOf(id) > 0, `${id} must follow the trip cards`);
+    assert.equal(comparison.find('#' + id).length, 1, `${id} must be inside the comparison disclosure`);
   }
-  assert.equal($('.site-nav-links a').first().attr('href'), '#trip-rounds');
+  assert.equal($('.site-nav-links a').first().attr('href'), '#upcoming-trip');
 });
 
 test('every short escape uses one continuous hourly calendar', () => {

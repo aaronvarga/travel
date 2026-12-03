@@ -34,6 +34,7 @@ test('Round 2 excludes Coast to Coast and Round 3 contains the three finalists',
   assert.deepEqual($('#round-3 .sl-card').toArray().map(slug), ['sicily-west', 'sicily-malta', 'venice-sicily']);
   assert.deepEqual($('.trip-switcher a').map((_, el) => $(el).attr('href')).get(),
     ['#all-trips', '#round-1', '#round-2', '#round-3']);
+  assert.equal($('.trip-switcher a[aria-current="true"]').attr('href'), '#round-3');
 });
 
 test('Rounds 2 and 3 show a full comparison for every pairing in that round', () => {
@@ -41,8 +42,10 @@ test('Rounds 2 and 3 show a full comparison for every pairing in that round', ()
     const round = $('#' + id);
     const selected = round.find('.sl-card').toArray().map(slug).sort();
     const expected = selected.flatMap((left, index) => selected.slice(index + 1).map(right => [left, right].join('/'))).sort();
-    assert.equal(round.find('.round-2-matchups h3').text(), 'The case for each choice');
-    assert.equal(round.find('.round-2-matchups').attr('aria-labelledby'), id + '-comparison-title');
+    const comparison = round.children('details.round-2-matchups');
+    assert.equal(comparison.children('summary').text(), 'The case for each choice');
+    assert.equal(comparison.is('[open]'), false);
+    assert.equal(comparison.prev().is('.sl-grid'), true);
     const actual = round.find('.round-2-matchup').map((_, pair) => {
       const links = $(pair).find('h4 a').toArray();
       assert.equal(links.length, 2);

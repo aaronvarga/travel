@@ -1,15 +1,21 @@
 {%- from "hub/trip-card.njk" import tripCard %}
 {%- from "itinerary/round-2-arguments.njk" import matchupArguments %}
 {% for round in familyRounds %}
-  <section id="{{ round.id }}" class="shortlist trip-view">
-    <div class="sl-head">
-      <h2>{{ round.label }}</h2>
-      {%- if not round.trips.length %}
-      <p>No trips selected for {{ round.label }} yet.</p>{%- endif %}
-    </div>
+  <section id="{{ round.id }}" class="shortlist trip-view" aria-label="{{ round.label }}">
+    {%- if not round.trips.length %}
+    <p>No trips selected for {{ round.label }} yet.</p>
+    {%- endif %}
+    {%- if round.trips.length %}
+      <div class="sl-grid">
+      {%- for trip in round.trips %}
+        {{- tripCard(trip) }}
+      {%- endfor %}
+      </div>
+    {%- endif %}
     {%- if round.id == "round-2" or round.id == "round-3" %}
-      <section class="round-2-matchups" aria-labelledby="{{ round.id }}-comparison-title">
-        <h3 id="{{ round.id }}-comparison-title">The case for each choice</h3>
+      <details class="round-2-matchups">
+        <summary>The case for each choice</summary>
+        <div class="round-2-matchup-content">
         <p><strong>Sicily West Coast</strong> starts with a 35–45 minute drive to Castellammare, gives Favignana room to move during five nights in Trapani, and finishes in Cefalù. It takes 8 PTO days and uses one rental.</p>
         <p><strong>Venice + Sicily</strong> uses 8 PTO days and starts with two full days in Venice before flying to Palermo for the Sicilian coast. <strong>Sicily &amp; Malta</strong> uses 7 PTO days, with five nights near Malta’s beaches, three in Trapani and two in Cefalù. It keeps Favignana and adds the Blue Lagoon.</p>
         {%- if round.id == "round-2" %}
@@ -23,14 +29,8 @@
           </details>
           {%- endif %}
         {%- endfor %}
-      </section>
-    {%- endif %}
-    {%- if round.trips.length %}
-      <div class="sl-grid">
-      {%- for trip in round.trips %}
-        {{- tripCard(trip) }}
-      {%- endfor %}
-      </div>
+        </div>
+      </details>
     {%- endif %}
   </section>
 {% endfor %}
