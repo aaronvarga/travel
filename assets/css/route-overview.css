@@ -1,0 +1,26 @@
+main .trip-at-a-glance {display:block;}
+.trip-at-a-glance .route-strip {margin-block:0 12px;}
+main .route-strip {display:flex; align-items:stretch; gap:5px; padding:0; margin-block:12px 16px;}
+.route-strip .trip-route-bases {display:flex; gap:3px; flex:1; min-width:0; padding:0; margin:0; list-style:none;}
+.route-strip .trip-route-bases li {
+  flex:var(--nights) 1 0; min-width:0; box-sizing:border-box; padding:10px clamp(5px, 1.4vw, 16px);
+  border:1px solid var(--line); border-top:3px solid var(--base,var(--c1)); border-radius:5px;
+  background:color-mix(in srgb,var(--base,var(--c1)) 14%,var(--card)); color:var(--ink);
+}
+.route-strip .trip-route-base-heading {display:grid; gap:2px; overflow-wrap:anywhere; line-height:1.2;}
+.route-strip .trip-route-base-heading span {font-size:.77rem; color:#3d5a52;}
+.route-endpoint {display:grid; align-content:center; gap:2px; max-width:15%; padding:8px; background:var(--card,#fffdf8); border:1px solid var(--line,#ded6c6); border-radius:6px; font-size:.84rem; line-height:1.19; overflow-wrap:anywhere;}
+.route-endpoint small {color:var(--muted,#5f5a4f); font-size:.72rem;}
+.route-map-note {margin:4px 0 8px; color:var(--muted,#5f5a4f); font-size:.8rem;}
+.route-map-pin {display:grid; place-items:center; height:26px; border-radius:999px; border:2px solid #fff; background:color-mix(in srgb,var(--base,var(--c1)) 79%,#000); color:#fff; font-size:13px; font-weight:800; box-shadow:0 1px 5px #152d3850;}
+.route-map-airport {width:28px; margin:auto; background:#4d5364;}
+.route-facts.evidence-summary-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+.route-facts meter {display:block; width:100%; max-width:320px; height:14px; margin-top:4px; accent-color:#176458;}
+@media(max-width:650px) {
+  main .route-strip {display:grid; grid-template-columns:1fr 1fr; row-gap:5px;}
+  .route-strip .trip-route-bases {grid-column:1/-1; grid-row:2;}
+  .route-endpoint {max-width:none;}
+  .route-endpoint:last-child {grid-column:2; grid-row:3;}
+  .route-strip .trip-route-base-heading {font-size:.79rem;}
+  .route-facts strong {overflow-wrap:anywhere;}
+}

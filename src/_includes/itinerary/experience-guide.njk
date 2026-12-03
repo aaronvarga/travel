@@ -7,42 +7,36 @@
   <details class="guide-panel">
     <summary><span class="guide-summary-title">Find a memorable outing</span><span class="guide-summary-subtitle">Best times, costs and how to get there</span></summary>
     <div class="guide-panel-body">
-      <div class="guide-grid guide-photos">
-        {%- for photo in trip.experienceGuide.photos %}
-        <figure>
-          <img src="../../{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
-          <figcaption>
-            {{ photo.caption }}
-            {%- if photo.credit %}
-            <small>
-              {%- if photo.source %}<a href="{{ photo.source }}" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}
-              {%- if photo.license %} · <a href="{{ photo.license }}" target="_blank" rel="noopener noreferrer">CC {{ photo.licenseLabel }}</a> · cropped for display{% endif %}
-            </small>
-            {%- endif %}
-          </figcaption>
-        </figure>
-        {%- endfor %}
-      </div>
-      <div class="guide-grid">
+      <div class="guide-region experience-list">
         {%- for experience in trip.experienceGuide.experiences %}
         {%- set details = experienceDetails[experience.visit] %}
+        {%- set photo = experiencePhotos[experience.visit] %}
+        {%- set mapQuery = details.map | urlencode %}
         <article class="guide-card">
           <p class="guide-kicker">{{ experience.place }}</p>
           <h3>{{ experience.title }}</h3>
           <p>{{ experience.description }}</p>
           <dl class="experience-facts">
-            <dt>Best time</dt><dd>{{ details.when }}</dd>
-            <dt>Cost</dt><dd>{{ details.cost }}</dd>
-            <dt>Location</dt><dd>{{ details.location }}</dd>
-            <dt>Get there</dt><dd>{{ details.directions }}</dd>
+            <div><dt>Best time</dt><dd>{{ details.when }}</dd></div>
+            <div><dt>Cost</dt><dd>{{ details.cost }}</dd></div>
+            <div><dt>Location</dt><dd>{{ details.location }}</dd></div>
+            <div><dt>Get there</dt><dd>{{ details.directions }}</dd></div>
           </dl>
           <p class="guide-pick"><strong>With the kids.</strong> {{ experience.family }}</p>
-          <div class="guide-links">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query={{ details.map | urlencode }}" target="_blank" rel="noopener noreferrer">Map</a>
-            <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ details.map | urlencode }}" target="_blank" rel="noopener noreferrer">Directions</a>
-            <a href="#{{ experience.dayId }}">{{ experience.fit }}</a>
+          <div class="guide-media experience-media">
+            <figure>
+              <a href="../../{{ photo.src }}" target="_blank" rel="noopener noreferrer" aria-label="Open photo of {{ photo.alt }}">
+                <img src="../../{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+              </a>
+            </figure>
+            <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {{ details.location }}" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s{{ mapQuery }}!6i14"></iframe>
           </div>
-          <p class="sources">
+          <div class="guide-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query={{ mapQuery }}" target="_blank" rel="noopener noreferrer">Map</a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ mapQuery }}" target="_blank" rel="noopener noreferrer">Directions</a>
+          </div>
+          <p class="experience-day"><a href="#{{ experience.dayId }}">{{ experience.fit }}</a></p>
+          <p class="sources guide-sources">
             <a href="{{ experience.traveler.url }}" target="_blank" rel="noopener noreferrer">{{ experience.traveler.label }}</a>
              · <a href="{{ details.source }}" target="_blank" rel="noopener noreferrer">Price and visitor info</a>
           </p>

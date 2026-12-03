@@ -74,29 +74,29 @@
 .instagram-discovery .instagram-links a {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 3px 8px;
-  min-height: 34px;
+  align-items: center;
+  gap: 2px 7px;
+  min-height: 30px;
   height: auto;
   box-sizing: border-box;
   border: 1px solid var(--instagram-border);
   border-radius: 24px;
-  padding: 5px 9px;
+  padding: 3px 8px;
   color: var(--ink, #29231e);
   text-decoration: none;
   font-weight: 650;
   font-size: .86rem;
-  line-height: 1.4;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
-.instagram-discovery .instagram-links a::after {content: "↗"; color: var(--instagram-accent);}
+.instagram-discovery .instagram-links a::after {content: "↗"; color: var(--instagram-accent); line-height: 1;}
 .instagram-tag {color: var(--instagram-accent); font-size: .85em; font-weight: 600;}
 .instagram-discovery .instagram-links a:hover {border-color: var(--instagram-accent); background: #fbeef2;}
 .instagram-discovery .instagram-links a:focus-visible {outline: 2px solid var(--instagram-accent); outline-offset: 2px;}
 @media (max-width: 700px) {
   .instagram-group {grid-template-columns: 1fr; align-items: start;}
   .instagram-group-heading {min-height: 27px;}
-  .instagram-discovery .instagram-links a {font-size: .84rem; min-height: 38px;}
+  .instagram-discovery .instagram-links a {font-size: .84rem; min-height: 34px;}
 }
 
 /* Keep the native disclosure, with one consistent visual control. */
@@ -252,7 +252,7 @@
 .trip-health-copy {color: var(--muted, #61594f);}
 .trip-health-copy > :first-child {margin-top: 0;}
 .trip-health-copy > :last-child {margin-bottom: 0;}
-.trip-risk-note, .trip-context-note, .trip-decision-link {
+.trip-risk-note, .trip-context-note {
   margin: 14px 0 0;
   padding: 13px clamp(13px, 2.5vw, 21px);
   border: 1px solid var(--line, #ded6c6);
@@ -260,19 +260,9 @@
   border-radius: 9px;
   background: #f9f1e2;
 }
-.trip-risk-note h3, .trip-decision-link h3 {margin: 0 0 4px; font-size: 1.17rem;}
-.trip-risk-note p, .trip-decision-link p, .trip-context-note p {margin: 0;}
+.trip-risk-note h3 {margin: 0 0 4px; font-size: 1.17rem;}
+.trip-risk-note p, .trip-context-note p {margin: 0;}
 .trip-risk-note a {display: inline-block; margin-top: 5px;}
-.trip-decision-link {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  background: #eaf2ed;
-  border-left-color: #37704e;
-}
-.trip-decision-link a {padding: 5px 10px; border: 1px solid #9fbaad; border-radius: 18px; font-weight: 700;}
 .trip-context-note {background: #eaf2ed; border-left-color: #37704e;}
 .trip-ranking-note {color: var(--muted, #61594f); font-size: .86rem;}
 .trip-practical-tips :is(.tipcard, .pcard) {border-top: 3px solid #3a7763;}
@@ -406,10 +396,6 @@ main.trip-shortlist .trip-route-highlights > .plan-grid {
   padding: clamp(12px, 1.65vw, 20px);
 }
 .trip-route-highlights > .plan-grid > .pcard > :is(h3, h4, p) {margin: 0;}
-.experience-guide .guide-card > .experience-facts {
-  grid-template-columns: minmax(75px, 1fr) minmax(0, 3fr);
-}
-.experience-guide .sources {overflow-wrap: anywhere;}
 @media (max-width: 700px) {
   .trip-route-highlights > .plan-grid > .pcard {grid-template-columns: minmax(0, 1fr);}
 }

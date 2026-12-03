@@ -147,4 +147,5 @@ module.exports = {
     source: "https://commons.wikimedia.org/wiki/File:Arriba_e_encosta_sobre_a_Praia_do_Porto_do_Seixal_em_2016_(31334786835).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", resized: true,
   },
+  ...require("./beachGuideShorePhotos.json"),
 };

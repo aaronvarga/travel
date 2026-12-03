@@ -1,0 +1,146 @@
+---
+permalink: "/locations/family-comparison/index.html"
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Family Trips · 2027</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;650;700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../../assets/css/family-comparison.css?v=text-flow">
+</head>
+<body>
+<header class="cmp-header">
+  <div class="cmp-wrap">
+    <a href="../../">← Trip planner</a>
+    <h1>Compare family trips</h1>
+    <p>See where the nights go, how much time goes to travel, and which plans fit your limits.</p>
+  </div>
+</header>
+<main class="cmp-wrap">
+  <form class="cmp-controls" id="comparison-controls">
+    <label class="cmp-round">Trips to compare
+      <select name="round">
+        <option value="3">Round 3 · finalists</option>
+        <option value="2">Round 2</option>
+        <option value="1">Round 1</option>
+        <option value="all">All planned itineraries</option>
+        <option value="drafts">Composed drafts</option>
+      </select>
+    </label>
+    <fieldset>
+      <legend>Dealbreakers</legend>
+      <label><input type="checkbox" name="pto" checked> At most 8 PTO days</label>
+      <label><input type="checkbox" name="arrival"> First drive at most 3 hours</label>
+      <label><input type="checkbox" name="moves"> At most 2 lodging moves</label>
+      <label><input type="checkbox" name="budget"> High estimate below $14,000</label>
+    </fieldset>
+    <p id="fit-count" aria-live="polite"></p>
+  </form>
+
+  <section aria-labelledby="routes-heading">
+    <h2 id="routes-heading">Where the nights go</h2>
+    <p class="cmp-intro">Each block starts on check-in day. Width represents nights. The first drive starts at the arrival airport, after baggage and car pickup.</p>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-label="Calendar of trip routes">
+      <div class="cmp-wide">
+        <div class="cmp-calendar-row cmp-calendar-head"><span>Itinerary</span><div id="calendar-dates" class="cmp-date-line"></div></div>
+        {% for trip in familyComparison.trips %}
+        <div class="cmp-calendar-row{% if 3 not in trip.rounds %} is-other-round{% endif %}" data-trip="{{ trip.slug }}">
+          <div class="cmp-row-label">
+            <a href="{{ trip.href }}">{{ trip.name }}</a>
+            <small>{% if trip.moves == null %}Moves unverified{% else %}{{ trip.moves }} {% if trip.moves == 1 %}move{% else %}moves{% endif %}{% endif %} · {{ trip.pto }} PTO{% if trip.arrival == 0 %} · no arrival drive{% elif trip.arrival %} · up to {{ trip.arrival }} min driving on arrival{% else %} · arrival drive unverified{% endif %}</small>
+            <small class="cmp-filter-note"></small>
+          </div>
+          <div class="cmp-calendar-track">
+            {% for base in trip.bases %}
+            <span class="cmp-calendar-stay" data-start="{{ base.start }}" data-nights="{{ base.nights }}" title="{{ base.label }} · check-in {{ base.date }}"><b>{{ base.name | replace("Castellammare del Golfo", "Castellammare") }}</b><small>{{ base.nights }}n</small></span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="days-heading">
+    <h2 id="days-heading">How the days are spent</h2>
+    <p class="cmp-intro">One main activity per date, estimated from the itinerary. Arrival, departure and lodging moves count as transfer days. Ground travel hours use their own scale.</p>
+    <ul class="cmp-key" aria-label="Day types">
+      {% for category in familyComparison.categories %}<li class="day-{{ category | lower }}">{{ category }}</li>{% endfor %}
+    </ul>
+    <div class="cmp-panel">
+    {% for trip in familyComparison.trips %}
+      <div class="cmp-day-row{% if 3 not in trip.rounds %} is-other-round{% endif %}" data-trip="{{ trip.slug }}">
+        <div class="cmp-row-label"><a href="{{ trip.href }}#itinerary">{{ trip.name }}</a><small>{{ trip.dayCount }} days in plan</small></div>
+        <div class="cmp-day-bar" style="--plan-days:{{ trip.dayCount }}">
+          {% for category, count in trip.counts %}{% if count %}
+          <span class="day-{{ category | lower }}" style="--days:{{ count }}" title="{{ count }} {{ category | lower }} days" aria-label="{{ count }} {{ category | lower }} days">{{ count }}</span>
+          {% endif %}{% endfor %}
+        </div>
+        <div class="cmp-ground">
+          {% if trip.ground != null %}
+          <span>~{{ trip.ground }}h {% if trip.listedTransfersOnly %}listed transfers{% else %}ground travel{% endif %}</span>
+          <meter min="0" max="30" value="{{ trip.ground }}" aria-label="{{ trip.ground }} hours of ground travel"></meter>
+          {% else %}<span>Ground time unverified</span>{% endif %}
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="scores-heading">
+    <h2 id="scores-heading">How the options score</h2>
+    <p class="cmp-intro">Higher is better. Kids’ fit comes from the notes for ages 13 and 8. PTO shows actual days alongside its 1–5 rating.</p>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-label="Score heatmap">
+      <table class="cmp-scores">
+        <thead><tr><th scope="col">Itinerary</th><th scope="col">Swim</th><th scope="col">Kids · 13 / 8</th><th scope="col">Ease</th><th scope="col">Cost</th><th scope="col">Fire safety</th><th scope="col">Novelty</th><th scope="col">PTO</th></tr></thead>
+        <tbody>
+        {% for trip in familyComparison.trips %}
+          <tr data-trip="{{ trip.slug }}"{% if 3 not in trip.rounds %} class="is-other-round"{% endif %}>
+            <th scope="row"><a href="{{ trip.href }}">{{ trip.name }}</a></th>
+            <td class="score-{{ trip.axes.swim }}">{{ trip.axes.swim }}</td>
+            <td>{{ trip.kids | join(' / ') }}</td>
+            <td class="score-{{ trip.axes.ease }}">{{ trip.axes.ease }}</td>
+            <td class="score-{{ trip.axes.budget }}">{{ trip.axes.budget }}</td>
+            <td class="score-{{ trip.axes.fireRisk }}">{{ trip.axes.fireRisk }}</td>
+            <td class="score-{{ trip.axes.novelty }}">{{ trip.axes.novelty }}</td>
+            <td class="score-{{ trip.axes.pto }}"><b>{{ trip.pto }} days</b> <small>· {{ trip.axes.pto }}/5</small></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="cost-heading">
+    <h2 id="cost-heading">Cost and family fit</h2>
+    <p class="cmp-intro">The dot marks the midpoint of the estimate. The line shows its low and high cases. The shaded area starts at the $15,000 preferred maximum. Plot position uses the same /55 score for every trip.</p>
+    <div class="cmp-scroll" tabindex="0" role="region" aria-label="Family fit and cost chart">
+      <svg id="cmp-scatter" class="cmp-scatter" role="img" aria-labelledby="cost-heading" viewBox="0 0 830 294"></svg>
+    </div>
+    <ol class="cmp-cost-key cmp-panel">
+      {% for trip in familyComparison.trips %}
+        <li data-trip="{{ trip.slug }}"{% if 3 not in trip.rounds %} class="is-other-round"{% endif %}>
+          <a href="{{ trip.href }}#budget">{{ trip.name }}</a><span>{{ trip.budgetLabel }} · {{ trip.score }}/55</span>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section aria-labelledby="verdicts-heading">
+    <h2 id="verdicts-heading">The case for each choice</h2>
+    <div class="cmp-panel">
+      {% for trip in familyComparison.trips %}
+      <article class="cmp-verdict{% if 3 not in trip.rounds %} is-other-round{% endif %}" data-trip="{{ trip.slug }}">
+        <h3><a href="{{ trip.href }}">{{ trip.name }}</a></h3>
+        <p><strong>Pick</strong> · {{ trip.pick }}{% if trip.skip %} <span class="cmp-verdict-divider">·</span> <strong>Skip</strong> · {{ trip.skip }}{% endif %}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<script id="comparison-data" type="application/json">{{ familyComparison.chartTrips | jsonForScript | safe }}</script>
+<script src="../../assets/js/family-comparison.js" defer></script>
+</body>
+</html>

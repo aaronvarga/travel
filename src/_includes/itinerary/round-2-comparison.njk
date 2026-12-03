@@ -1,0 +1,126 @@
+{% from "itinerary/round-2-arguments.njk" import matchupArguments %}
+{% macro nightStrip(option, cells) %}
+  <div class="round-2-strip-row">
+    <div>
+      <strong>{{ option.name }}</strong>
+      <small>{{ option.nights }} nights · {{ option.moves }} lodging {% if option.moves == 1 %}move{% else %}moves{% endif %}</small>
+    </div>
+    {% for cell in cells %}
+      <span class="round-2-cell is-{{ cell.type }}"{% if cell.color %} style="--base:{{ cell.color }}"{% endif %} title="{{ cell.label }}">
+        <span aria-hidden="true">{{ cell.short }}</span><span class="round-2-sr-only">{{ cell.label }}</span>
+      </span>
+    {% endfor %}
+  </div>
+{% endmacro %}
+{% macro valueCell(name, value, winner) %}
+  <td>
+    <span class="round-2-mobile-name" aria-hidden="true">{{ name }}</span>
+    {% if winner %}<strong>{{ value }}</strong> <span class="round-2-winner">Winner</span>{% else %}{{ value }}{% endif %}
+  </td>
+{% endmacro %}
+{% macro costRange(option) %}
+  <div class="round-2-cost-row">
+    <strong>{{ option.name }}</strong>
+    <div class="round-2-track" aria-hidden="true">
+      <span class="round-2-range" style="--low:{{ option.range.low }}%;--high:{{ option.range.high }}%"></span>
+    </div>
+    <span>{{ option.range.label }}</span>
+  </div>
+{% endmacro %}
+{% macro highlights(option, items, color) %}
+  <div style="--chip-color:{{ color }}">
+    <h4>Only in {{ option.name }}</h4>
+    {% if items.length %}
+      <ul class="round-2-chips" role="list">{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% else %}<p>No exclusive highlights listed.</p>{% endif %}
+  </div>
+{% endmacro %}
+<section class="round-2-trip-comparisons" aria-labelledby="round-2-comparisons-title">
+  <h3 id="round-2-comparisons-title">Compare with the other Round 2 trips</h3>
+  {% for pair in round2Comparison.pages[trip.slug] %}
+    {% set left = pair.left %}
+    {% set right = pair.right %}
+    <details class="round-2-accordion round-2-match">
+      <summary>
+        <a href="../{{ left.slug }}/#family-case">{{ left.name }}</a>
+        <span>vs</span>
+        <a href="../{{ right.slug }}/#family-case">{{ right.name }}</a>
+      </summary>
+      <div class="round-2-accordion-body round-2-match-body">
+        {% if left.pick and right.pick %}
+          <p class="round-2-verdict"><strong>Pick {{ left.name }}</strong> if {{ left.pick }}. <strong>Pick {{ right.name }}</strong> if {{ right.pick }}.</p>
+        {% endif %}
+        <div>
+          <h4>Where the nights go</h4>
+          <div class="round-2-strip-scroll" tabindex="0" role="region" aria-label="Travel dates for {{ left.name }} and {{ right.name }}">
+            <div class="round-2-strips" style="--days:{{ pair.dates.length }}">
+              <div class="round-2-strip-row round-2-strip-dates" aria-hidden="true">
+                <span>Date</span>{% for day in pair.dates %}<span>{{ day }}</span>{% endfor %}
+              </div>
+              {{ nightStrip(left, pair.leftCells) }}
+              {{ nightStrip(right, pair.rightCells) }}
+            </div>
+          </div>
+          <div class="round-2-legend">
+            {% for option in [left, right] %}
+              <div><strong>{{ option.name }}</strong>
+                <ul role="list">
+                  {% for stay in option.stays %}<li><i class="is-base" style="--base:{{ stay.color }}" aria-hidden="true"></i>{{ stay.name }}</li>{% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
+            <ul role="list">
+              <li><i class="is-travel" aria-hidden="true"></i>Flight day</li>
+              <li><i class="is-away" aria-hidden="true"></i>Outside trip dates</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h4>What differs</h4>
+          {% if pair.rows.length %}
+            <table class="round-2-differences" aria-label="What differs between {{ left.name }} and {{ right.name }}">
+              <thead><tr><th scope="col">Measure</th><th scope="col">{{ left.name }}</th><th scope="col">{{ right.name }}</th></tr></thead>
+              <tbody>
+              {% for row in pair.rows %}
+                <tr><th scope="row">{{ row.label }}</th>{{ valueCell(left.name, row.left, row.winner == "left") }}{{ valueCell(right.name, row.right, row.winner == "right") }}</tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          {% endif %}
+          {% if pair.hidden.length %}<p class="round-2-comparison-note">Same for both: {{ pair.hidden | join(", ") }}.</p>{% endif %}
+          {% if left.sandStays.length or right.sandStays.length %}
+            <p class="round-2-comparison-note">Walkable beach access counts nights at lodging bases with sand or mixed sand and pebbles within walking distance. The count measures access from lodging, independent of the days set aside for swimming.</p>
+            {% for option in [left, right] %}
+              {% if option.sandStays.length %}
+                <p class="round-2-comparison-note"><strong>{{ option.name }} · {{ option.sand }} nights.</strong>
+                  {%- for stay in option.sandStays %} {% if not loop.first %}· {% endif %}{{ stay.nights }} at <a href="{{ stay.source }}" target="_blank" rel="noopener noreferrer">{{ stay.name }}</a>{% if stay.note %} ({{ stay.note }}){% endif %}
+                  {%- endfor %}
+                </p>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+        <div>
+          {% set scale = round2Comparison.scale %}
+          <h4>Estimated family total</h4>
+          <div class="round-2-cost" style="--cap:{{ scale.capPosition }}%;--rival:{{ right.stays[0].color }}">
+            <p class="round-2-comparison-note">Shared scale {{ scale.min }}–{{ scale.max }} · dashed line marks the {{ scale.cap }} preferred budget ceiling</p>
+            {{ costRange(left) }}
+            {{ costRange(right) }}
+          </div>
+        </div>
+        {% if pair.leftOnly.length or pair.rightOnly.length %}
+          <div class="round-2-comparison-columns">
+            {{ highlights(left, pair.leftOnly, "var(--c3)") }}
+            {{ highlights(right, pair.rightOnly, right.stays[0].color) }}
+          </div>
+        {% endif %}
+        {% if left.slug == "sicily-west" and right.slug == "sicily" %}
+          <p>Both routes give Cefalù three nights. Pick the west for a shorter first drive, Favignana, and five nights near Trapani. The east-coast itinerary gives more time for the southeast and its coastal towns.</p>
+        {% endif %}
+        {% if pair.args %}{{ matchupArguments(pair.args, round2Decisions.trips, '../') }}{% endif %}
+      </div>
+    </details>
+  {% endfor %}
+  <p><a href="../../index.html#round-2">See all Round 2 matchups</a></p>
+</section>

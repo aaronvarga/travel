@@ -66,7 +66,7 @@ const sources = {
   spiez: ['Lake Thun tourism · Spiez lido and diving boards', 'https://www.thunersee.ch/en/experiences/poi/spiez-lido'],
 };
 
-// The order in each group is the family ranking. Ease describes reaching the water.
+// Each group is in editorial order. Use that order to break ranking ties.
 const groups = {
   cefalu: ['Cefalù and nearby coves', [
     ['Cefalù Lungomare', 'Cefalù, Sicily', 'cefalu', 'Fine sand', 'Easy', 'Walk the waterfront from the old town to the main public sand or a lido.', 'Gradual entry on calm days. North-coast wind can put surf across the bay.', 'Very popular', 'First choice for a long, low-effort swim. The local guide favors it for families. Arrive early for public sand near town.', ['cefalu', 'sicily']],
@@ -265,6 +265,14 @@ const beachEntrances = {
   petitsperone: 'Parking de Piantarella, Bonifacio, Corsica',
 };
 
+const accessOrder = { Easy: 0, Moderate: 1, 'High effort': 2 };
+
+function swimEntry({ surface, water }) {
+  if (/\b(deepens quickly|deep(?:er)? entry|ladder|jumps?)\b/i.test(water)) return 2;
+  if (/\b(shallow|gentle|gradual|shelving)\b/i.test(water) || /\bsand(?:y)?\b/i.test(surface)) return 0;
+  return 1;
+}
+
 module.exports = Object.fromEntries(Object.entries(routes).map(([slug, [areas, advice]]) => {
   const regionIds = areas.split(' ');
   const regions = regionIds.map(id => {
@@ -277,9 +285,13 @@ module.exports = Object.fromEntries(Object.entries(routes).map(([slug, [areas, a
     }));
     return { id, title, beaches };
   });
+  const ranked = regions.flatMap(region => region.beaches.map((beach, index) => ({
+    ...beach, areaOrder: index,
+  }))).sort((a, b) => accessOrder[a.ease] - accessOrder[b.ease]
+    || swimEntry(a) - swimEntry(b) || a.areaOrder - b.areaOrder);
   return [slug, {
-    advice, regions,
-    count: regions.reduce((total, region) => total + region.beaches.length, 0),
+    advice, regions, ranked,
+    count: ranked.length,
     alcantara: regionIds.includes('taormina'),
   }];
 }));

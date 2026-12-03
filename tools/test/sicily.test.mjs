@@ -155,7 +155,8 @@ test('Venice and Sicily keeps Venice, three coastal bases and Palermo flights',(
   const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
   assert.match($('#air-travel').text(),/2h14.*1h50.*\$6,155/s);
   assert.match($('#air-travel article').text(),/fare was hidden at booking options/);
-  assert.equal($('#map [data-region="palermo"]').length,1);
+  assert.equal($('#map [data-region="palermo"]').length,0);
+  assert.match($('#overview .route-endpoint').last().text(),/Palermo Airport/);
   assert.equal($('#map [data-region="cefalu"]').length,1);
   assert.equal($('#map [data-region="west"]').length,1);
   assert.match($('#food-guide').text(),/Cefalù.*Trapani/s);

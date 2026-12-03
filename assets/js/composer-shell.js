@@ -24,9 +24,35 @@
   if (mapElement && window.L && points.length) {
     const map = L.map(mapElement, { scrollWheelZoom: false });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
-    const bounds = [];
-    points.forEach((point) => { L.marker([point.lat, point.lng]).addTo(map).bindPopup(`<b>${String(point.n).replace(/[&<>]/g, '')}</b>`); bounds.push([point.lat, point.lng]); });
-    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 });
+    const route = window.__COMPOSER_ROUTE__;
+    if (route && window.createRouteMap) {
+      const routeMap = window.createRouteMap(L, map, route);
+      routeMap.fit();
+      const options = document.querySelector('#map .mapbtns');
+      const whole = options?.querySelector('[data-region="all"]');
+      if (whole) {
+        const sights = document.createElement('button');
+        sights.type = 'button';
+        sights.textContent = 'Show sights';
+        sights.setAttribute('aria-pressed', 'false');
+        const markers = L.layerGroup(points.map(point => {
+          const label = document.createElement('b');
+          label.textContent = point.n;
+          return L.circleMarker([point.lat, point.lng], {radius:5,color:'#176458'}).bindPopup(label);
+        }));
+        sights.addEventListener('click', () => {
+          const shown = map.hasLayer(markers);
+          if (shown) map.removeLayer(markers);
+          else markers.addTo(map);
+          sights.textContent = shown ? 'Show sights' : 'Hide sights';
+          sights.setAttribute('aria-pressed', String(!shown));
+        });
+        whole.addEventListener('click', routeMap.fit);
+        options.append(sights);
+      }
+    } else {
+      map.fitBounds(points.map(point => [point.lat, point.lng]), {padding:[30,30], maxZoom:8});
+    }
     setTimeout(() => map.invalidateSize(), 200);
   }
 })();

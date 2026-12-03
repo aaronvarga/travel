@@ -1,4 +1,3 @@
-{%- from "itinerary/round-2-arguments.njk" import matchupArguments -%}
 {%- set decision = round2Decisions.trips[trip.slug] -%}
 {%- set pitch = familyCases[trip.slug] -%}
 {%- set scorecard = trip.main.scorecard -%}
@@ -19,34 +18,21 @@
     <h3 id="family-pass-heading">{{ pitch.againstHeadline }}</h3>
     <p>{{ pitch.caseAgainst }}</p>
   </article>
-  <details class="round-2-trip-details">
-    <summary>Compare with the other Round 2 trips</summary>
-    {%- for match in round2Decisions.matchups %}
-      {%- if trip.slug == match.left or trip.slug == match.right %}
-        <article class="round-2-case-row">
-          {% if trip.slug == "sicily-west" and match.right == "sicily" %}
-            <h4><a href="../sicily/#family-case">Sicily East Coast &amp; Cefalù</a></h4>
-            <p>Both routes give Cefalù three nights. Pick the west for a shorter first drive, Favignana, and five nights near Trapani. The east-coast itinerary gives more time for the southeast and its coastal towns.</p>
-          {% else %}
-            {{ matchupArguments(match, round2Decisions.trips, '../') }}
-          {% endif %}
-        </article>
-      {%- endif %}
-    {%- endfor %}
-    <p><a href="../../index.html#round-2">See all Round 2 matchups</a></p>
-  </details>
-  <details class="round-2-trip-details">
+  {% include "itinerary/round-2-comparison.njk" %}
+  <details class="round-2-accordion round-2-trip-details">
     <summary>Other ways to take this trip</summary>
-    <p>These alternatives use earlier research and route ideas. Recheck the exact dates, flights and family cost before booking.</p>
-    {%- for option in decision.alternatives %}
-      <article class="round-2-case-row">
-        <h4>{{ option.title }}</h4>
-        <div class="round-2-arguments">
-          <div><p><strong>Choose it if</strong></p><p>{{ option.choose }}</p></div>
-          <div><p><strong>Skip it if</strong></p><p>{{ option.pass }}</p></div>
-        </div>
-      </article>
-    {%- endfor %}
-    <p><a href="#air-travel">Flight dates and sources</a>{% if trip.variants.variants.length > 1 %} · <a href="#planning-variants">Planning versions and estimates</a>{% endif %}{% if trip.slug == "sicily-malta" %} · <a href="../../docs/research/sicily-malta-flight-comparison.html">Eight-option Malta flight study</a>{% endif %}</p>
+    <div class="round-2-accordion-body">
+      <p>These alternatives use earlier research and route ideas. Recheck the exact dates, flights and family cost before booking.</p>
+      {%- for option in decision.alternatives %}
+        <article class="round-2-case-row">
+          <h4>{{ option.title }}</h4>
+          <div class="round-2-arguments">
+            <div><p><strong>Choose it if</strong></p><p>{{ option.choose }}</p></div>
+            <div><p><strong>Skip it if</strong></p><p>{{ option.pass }}</p></div>
+          </div>
+        </article>
+      {%- endfor %}
+      <p><a href="#air-travel">Flight dates and sources</a>{% if trip.variants.variants.length > 1 %} · <a href="#planning-variants">Planning versions and estimates</a>{% endif %}{% if trip.slug == "sicily-malta" %} · <a href="../../docs/research/sicily-malta-flight-comparison.html">Eight-option Malta flight study</a>{% endif %}</p>
+    </div>
   </details>
 </section>

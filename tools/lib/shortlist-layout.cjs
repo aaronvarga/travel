@@ -4,7 +4,6 @@ const { createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const photoHashes = new Map();
 const { axes } = require('../scorecard.manifest.json');
-const { formatDisplayDates } = require('./display-date.cjs');
 const { syncHeroCarousel, imageKey } = require('./hero-carousel.cjs');
 const { addLocalTips } = require('./local-tips.cjs');
 
@@ -15,7 +14,7 @@ function chapter($, id, title) {
     .append($('<div class="section-label"></div>').append($('<h2></h2>').text(title)));
 }
 
-function placeTripOverview($, trip, familyCase, stays) {
+function placeTripOverview($, trip, familyCase) {
   const overview = $('#overview');
   const swimReason = trip.slug === 'sicily-west' ? overview.find('.pcard p').first().text().split('. ')[0] : '';
   const headline = swimReason || familyCase?.headline || overview.find('.section-label h2').first().text();
@@ -24,33 +23,9 @@ function placeTripOverview($, trip, familyCase, stays) {
 
   overview.children('.section-label').replaceWith(chapter($, '', 'The trip in one screen').children());
   const route = $('<div class="trip-at-a-glance"></div>').insertAfter(overview.children('.section-label').first());
-  const bases = $('<ol class="trip-route-bases" aria-label="Places to stay in order"></ol>').appendTo(route);
-  $('#stays .stay-area').each((index, element) => {
-    const card = $(element).parent();
-    const heading = card.find('h3,h4').first().text().trim();
-    const dates = formatDisplayDates(heading).match(/(\d{1,2}\/\d{1,2}\/2027)\s*[–—-]\s*(\d{1,2}\/\d{1,2}\/2027)/);
-    const dayCount = dates && (Date.parse(dates[2]) - Date.parse(dates[1])) / 86_400_000;
-    const nights = (heading + ' ' + card.text()).match(/\b(\d+) nights?/)?.[0] || (dayCount > 0 ? dayCount + (dayCount === 1 ? ' night' : ' nights') : '');
-    const name = heading.replace(/\s*·\s*(?:\d|Jun).*$/,'');
-    const title = $('<div class="trip-route-base-heading"></div>').append($('<strong></strong>').text(name), $('<span></span>').text(nights));
-    const theme = $('<p class="trip-route-base-theme"></p>').text(stays[index].theme);
-    bases.append($('<li></li>').append(title, theme));
-  });
   route.append($('#map'));
   const readiness = $('#recommendation-readiness');
-  const tiles = readiness.children('.evidence-summary-grid');
-  const {floorUsd, ceilUsd} = trip.scorecard.budget;
-  const budgetHeading = ceilUsd <= 15000 ? 'Estimate stays under $15k' : floorUsd > 15000 ? 'Estimate starts above $15k' : 'Estimate crosses $15k';
-  tiles.children().eq(3).find('strong').text(budgetHeading).next().text(
-    `High case ${money(ceilUsd)}. See the budget for which costs still need quotes.`
-  );
-  tiles.children().eq(4).remove();
-  tiles.children().eq(2).find('strong').text(trip.slug === 'sicily-west' ? 'Non-air costs need quotes' : 'Some costs still need quotes');
-  tiles.children().eq(2).find('span').first().text('Estimate confidence');
-  const risk = tiles.children().eq(2).find('p');
-  if (risk.length) risk.text(risk.text().replace(/The least certain areas are (.*)\./, 'Least certain: $1.'));
   readiness.children('.section-label').remove();
-  readiness.prepend(tiles);
   overview.append(readiness.removeClass('divider'));
   overview.children().not('.section-label,.trip-at-a-glance,#recommendation-readiness').remove();
 }
@@ -150,9 +125,9 @@ function arrangeHealthCheck($, slug) {
   }
 }
 
-function arrangeShortlist($, trip, familyCase, stays) {
+function arrangeShortlist($, trip, familyCase) {
   const main = $('main').first().addClass('trip-shortlist');
-  placeTripOverview($, trip, familyCase, stays);
+  placeTripOverview($, trip, familyCase);
   $('#why-this-trip').addClass('trip-route-highlights');
   placeBudget($);
   placeRating($, trip);
@@ -168,9 +143,10 @@ function arrangeShortlist($, trip, familyCase, stays) {
 
   const decision = chapter($, 'decision-zone', 'Decide if this trip fits').appendTo(main);
   decision.append($('#family-case, #extend-stay, #tradeoffs, #venice-option'));
+  decision.append('<p><a href="../family-comparison/">Compare family trips side by side</a></p>');
   const extension = $('#extend-stay');
   if (extension.length) {
-    const lines = extension.children('p').slice(2);
+    const lines = extension.children('.stay-extension-dates').nextAll('p');
     const flightLink = $('<details id="extension-flights" class="verification-log"><summary>Flights and cost for the optional extension</summary></details>');
     flightLink.append(lines.slice(1));
     lines.first().text(lines.first().text().split(/(?<=[.!?])\s+/).filter(sentence => !/→|\$/.test(sentence)).join(' ') || 'See the dates and updated flights below.');
@@ -178,7 +154,7 @@ function arrangeShortlist($, trip, familyCase, stays) {
     $('#air-travel').append(flightLink);
   }
   if ($('#flight-alternatives').length) {
-    decision.append('<aside class="trip-decision-link"><div><h3>Other flight routes and dates</h3><p>Compare the schedules and connections with the flights in this plan.</p></div><a href="#flight-alternatives">See flight alternatives</a></aside>');
+    decision.append('<p class="trip-decision-link"><a href="#flight-alternatives">See flight alternatives</a></p>');
   }
   const variants = $('#planning-variants');
   if (variants.find('.variant-grid > article').length > 1) decision.append(variants);
@@ -231,14 +207,14 @@ function arrangeShortlist($, trip, familyCase, stays) {
   ]) {
     if ($(`#${id}`).length) links.append($('<a></a>').attr('href','#'+id).text(label));
   }
-  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href','../../assets/css/itinerary.css?v=shortlist-visible-timeline');
+  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href','../../assets/css/itinerary.css?v=text-flow');
   $('script[src*="/itinerary.js"]').attr('src','../../assets/js/itinerary.js?v=shortlist-reading-order');
 }
 
 function deduplicateTripPhotos($) {
   syncHeroCarousel($, {maxPhotos: 1});
   const seen = new Set();
-  const photos = $('.pvcar img[src], #itinerary .carousel img[src], #stays img[src], #unique-experience-guide img[src], #photo-guide img[src]');
+  const photos = $('.pvcar img[src], #itinerary .carousel img[src], #stays img[src], #photo-guide img[src]');
   // A guide can reserve an itinerary frame when no distinct photo shows its exact location.
   const guideFrames = photos.filter('[data-guide-transfer]');
   const orderedPhotos = [...guideFrames.toArray(), ...photos.not(guideFrames).toArray()];

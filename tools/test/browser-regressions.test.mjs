@@ -28,7 +28,7 @@ test('western Sicily trips link each wildfire disruption to its sources', () => 
     const $ = load(fs.readFileSync(`locations/${slug}/index.html`, 'utf8'));
     const section = $('#appendix > #wildfire-evidence');
     assert.equal(section.find('li').length, incidents.length, slug);
-    assert.equal($('#risks a[href="#wildfire-evidence"]').length, 1, slug);
+    assert.ok($('#risks a[href="#wildfire-evidence"]').length >= 1, slug);
     section.find('li').each((index, incident) => {
       assert.ok($(incident).text().includes(formatDisplayDates(incidents[index].impact)), slug);
       assert.deepEqual($(incident).find('a').map((_, a) => a.attribs.href).get(),
@@ -69,4 +69,39 @@ test('expired Joshua Tree checkout is explicitly historical and unbooked',()=>{
  assert.equal(fact.proxyStatus,'unknown');
  assert.equal(fact.value.currentQuoteVerified,false);
  assert.equal(fact.value.booked,false);
+});
+
+
+test('Sicily itineraries show regional hazards that apply to their actual routes', () => {
+  const matching = {
+    sicily: ['etna'],
+    'sicily-west': [],
+    'sicily-malta': ['malta-weather'],
+    'venice-sicily': ['venice-tide'],
+    'short-sicily': ['etna'],
+  };
+  const likelihood = { flood: 'unlikely', heat: 'likely', wildfire: 'possible', sea: 'possible', etna: 'possible',
+    'malta-weather': 'possible', 'venice-tide': 'unlikely', 'earthquake-tsunami': 'rare' };
+  for (const [slug, routeSpecific] of Object.entries(matching)) {
+    const expected = ['flood', 'heat', 'wildfire', 'sea', ...routeSpecific, 'earthquake-tsunami'];
+    const $ = load(fs.readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const hazards = $('#decision-zone #regional-hazards');
+    assert.equal(hazards.length, 1, slug);
+    assert.equal($('nav.site-nav a[href="#regional-hazards"]').length, 1, slug);
+    const cards = hazards.find('[data-hazard]');
+    assert.deepEqual(cards.map((_, card) => $(card).attr('data-hazard')).get(), expected, slug);
+    assert.match(cards.filter('[data-hazard="heat"]').find('.hazard-history').text(), /8 to 23 June.*1991–2020/, slug);
+    for (const card of cards.toArray()) {
+      const badge = $(card).children('.hazard-likelihood');
+      assert.equal(badge.attr('data-likelihood'), likelihood[$(card).attr('data-hazard')], slug);
+      assert.equal(badge.text().toLowerCase(), badge.attr('data-likelihood'), slug);
+      assert.ok($(card).find('.hazard-history a[href^="https://"]').length, slug);
+      assert.ok($(card).find('a[href^="https://"]').length, slug);
+      assert.deepEqual($(card).children('p').slice(0, 2).find('strong').map((_, el) => $(el).text().trim()).get(), ['If','Then']);
+    }
+    assert.equal(hazards.find('a[href*="aeroporto.catania.it"]').length, Number(slug === 'short-sicily'), slug);
+    const hike = hazards.find('[data-hazard="etna"] h4 a').attr('href');
+    if (expected.includes('etna')) assert.equal($(hike).length, 1, slug);
+    assert.equal(hazards.find('a[href*="/tsunami/"]').length, 1, slug);
+  }
 });

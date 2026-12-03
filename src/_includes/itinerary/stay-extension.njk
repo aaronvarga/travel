@@ -2,12 +2,12 @@
 {%- set pto = trip.main.scorecard.pto -%}
 {%- set flightDate = extension.depart if extension.searchFrom == "PIT" else extension.return -%}
 {%- set search = "Flights from " ~ extension.searchFrom ~ " to " ~ extension.searchTo ~ " on " ~ flightDate ~ " one way 3 adults 1 child" -%}
-<section id="extend-stay" class="family-case-card stay-extension" aria-labelledby="extend-stay-title">
-  <p class="eyebrow">Optional extension</p>
-  <h2 id="extend-stay-title">{{ pto.nights + extension.extraNights }} nights for {{ extension.extraPto }} more PTO day{{ "s" if extension.extraPto != 1 }}</h2>
+<details id="extend-stay" class="stay-extension">
+  <summary>Optional extension · {{ pto.days + extension.extraPto }} PTO days{% if pto.days + extension.extraPto > 8 %}, over the cap{% endif %}</summary>
+  <h3 id="extend-stay-title">{{ pto.nights + extension.extraNights }} nights for {{ extension.extraPto }} more PTO day{{ "s" if extension.extraPto != 1 }}</h3>
   <p class="stay-extension-dates"><time datetime="{{ extension.depart }}">{{ extension.depart | displayDate }}</time>–<time datetime="{{ extension.return }}">{{ extension.return | displayDate }}</time> · <strong>{{ pto.days + extension.extraPto }} PTO days total</strong></p>
   <p>{{ extension.use }}</p>
   <p>{{ extension.flight }}</p>
   <p>{{ extension.cost }}</p>
   <p><a href="https://www.google.com/travel/flights?hl=en&amp;curr=USD&amp;q={{ search | urlencode }}" target="_blank" rel="noopener noreferrer">Recheck the dated flight and fare</a></p>
-</section>
+</details>

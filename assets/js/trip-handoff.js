@@ -1,0 +1,107 @@
+'use strict';
+
+(() => {
+  const main = document.querySelector('.trip-handoff');
+  if (!main) return;
+  const days = [...main.querySelectorAll('#itinerary details.day')];
+  const dayById = new Map(days.map(day => [day.id,day]));
+  const stripLinks = [...main.querySelectorAll('#day-strip a')];
+  const toggleDays = main.querySelector('[data-toggle-days]');
+  let selectedDay = null;
+  let bulk = false;
+
+  function markDay(day) {
+    selectedDay = day;
+    for (const link of stripLinks) {
+      if (day && link.hash === '#'+day.id) link.setAttribute('aria-current','date');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function refreshDays() {
+    if (selectedDay && !selectedDay.open) markDay(days.find(day=>day.open));
+    if (toggleDays) toggleDays.textContent = days.length && days.every(day=>day.open) ? 'Collapse all' : 'Expand all';
+  }
+
+  for (const day of days) day.addEventListener('toggle', () => {
+    if (!bulk && day.open && (!selectedDay || document.activeElement === day.querySelector('summary'))) markDay(day);
+    refreshDays();
+  });
+  toggleDays?.addEventListener('click', () => {
+    const opening = days.some(day=>!day.open);
+    bulk = true;
+    for (const day of days) day.open = opening;
+    markDay(opening ? selectedDay || days[0] : null);
+    refreshDays();
+    requestAnimationFrame(() => { bulk=false; });
+  });
+
+  const calendarControls = main.querySelector('.calendar-view-controls');
+  if (calendarControls) {
+    const views = [...calendarControls.querySelectorAll('button')];
+    for (const view of views) view.addEventListener('click', () => {
+      for (const button of views) {
+        const active = button === view;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      }
+    });
+    calendarControls.hidden = false;
+  }
+
+  const tabs = [...main.querySelectorAll('.field-guide-tabs [role="tab"]')];
+  const panels = new Map(tabs.map(tab => [tab, document.getElementById(tab.getAttribute('aria-controls'))]));
+  function activate(tab, updateHash) {
+    if (!tab) return;
+    for (const [item,panel] of panels) {
+      item.setAttribute('aria-selected',String(item===tab));
+      item.tabIndex = item===tab?0:-1;
+      panel.hidden = item!==tab;
+    }
+    const hash = '#'+panels.get(tab).id;
+    if (updateHash && location.hash !== hash) history.replaceState(null,'',hash);
+  }
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click',()=>activate(tab,true));
+    tab.addEventListener('keydown',event=>{
+      const offsets = {ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:tabs.length-1};
+      if (!(event.key in offsets)) return;
+      event.preventDefault();
+      const next = tabs[(offsets[event.key]+tabs.length)%tabs.length];
+      activate(next,true);
+      next.focus();
+    });
+  });
+  activate(tabs[0],false);
+
+  function reveal(hash) {
+    const id = hash.slice(1);
+    const alias = /^day-(\d+)$/.exec(id);
+    const namedDay = dayById.get(id) || (alias && dayById.get('day'+alias[1]));
+    const target = namedDay || document.getElementById(id);
+    if (!target) return null;
+    const panel = target.closest('[role="tabpanel"]');
+    if (panel) activate(tabs.find(tab=>panels.get(tab)===panel),false);
+    for (let details=target.closest('details'); details; details=details.parentElement.closest('details')) details.open=true;
+    if (namedDay) markDay(namedDay);
+    return target;
+  }
+
+  document.addEventListener('click',event=>{
+    if (event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link=event.target.closest('a[href^="#"]');
+    if (!link?.hash) return;
+    const target=reveal(link.hash);
+    if (!target || (link.hash==='#'+target.id && !link.closest('#day-strip'))) return;
+    event.preventDefault();
+    if (location.hash!==link.hash) history.pushState(null,'',link.hash);
+    target.querySelector('summary')?.focus({preventScroll:true});
+    target.scrollIntoView({behavior:'instant',block:'start'});
+  },true);
+
+  window.addEventListener('hashchange',()=>reveal(location.hash));
+  if (location.hash) {
+    const target=reveal(location.hash);
+    if (target) requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant',block:'start'}));
+  }
+})();

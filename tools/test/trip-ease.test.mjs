@@ -25,9 +25,8 @@ test('shortlist pages lead with the trip and group decisions, risks and booking'
     const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
     const ids = selector => $(selector).map((_, el) => el.attribs.id).get();
     assert.deepEqual(ids('main > section[id], main > details[id]'), [
-      'overview','kids-favorites','why-this-trip','instagram','calendar','itinerary',
-      'stays','getting-around','tips','decision-zone','risks','booking','beach-guide','unique-experience-guide',
-      ...['photo-guide','food-guide'].filter(id => $('#' + id).length), 'appendix',
+      'overview','kids-favorites','calendar','itinerary','stays','getting-around',
+      'decision-zone','booking','field-guide','appendix',
     ], slug);
     assert.equal($('#overview #map').length, 1, slug);
     assert.equal($('#overview .trip-route-bases li').length, logisticsBySlug[slug].stays.length, slug);
@@ -35,20 +34,53 @@ test('shortlist pages lead with the trip and group decisions, risks and booking'
     const themes = $('#overview .trip-route-base-theme').map((_, el) => $(el).text().trim()).get();
     assert.ok(themes.every(Boolean), slug);
     assert.deepEqual(themes, logisticsBySlug[slug].stays.map(stay => stay.theme), slug);
-    assert.deepEqual(ids('#booking > section'), ['air-travel','budget','entry','todo','packing'], slug);
+    assert.deepEqual(ids('#booking > section'), ['air-travel','budget','entry','todo','tips','packing'], slug);
     assert.equal($('#budget table').length, 1, slug);
     assert.match($('#budget tr').last().text(), /Grand total/i, slug);
     assert.equal($('#appendix[open]').length, 0, slug);
     assert.equal($('#why-this-trip details, #overview > .tldr').length, 0, slug);
-    assert.equal($('#instagram + #calendar').length, 1, slug);
-    assert.equal($('#risks .trip-score-bars meter').length, 11, slug);
-    const photos = $('.pvcar img[src], #itinerary .carousel img[src], #stays img[src], #unique-experience-guide img[src], #photo-guide img[src]')
+    assert.equal($('#field-guide > #instagram').length, 1, slug);
+    assert.equal($('#appendix .trip-score-bars meter').length, 11, slug);
+    const photos = $('.pvcar img[src], #itinerary .carousel img[src], #stays img[src], #photo-guide img[src]')
       .map((_, el) => $(el).attr('src')).get().filter(Boolean);
     assert.equal(new Set(photos).size, photos.length, slug + ' photos');
     for (const link of $('nav.site-nav a[href^="#"]').toArray()) {
       assert.equal($(link.attribs.href).length, 1, slug + ' ' + link.attribs.href);
     }
   }
+});
+
+test('each researched stay area has its own neighborhood map bounds', () => {
+  for (const [slug, { stays }] of Object.entries(logisticsBySlug)) {
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const maps = $('#stays .stay-neighborhood-map').toArray();
+    assert.equal(maps.length, stays.length, slug);
+    for (const [index, map] of maps.entries()) {
+      assert.equal($(map).attr('aria-label'), 'Map of '+stays[index].area, slug);
+      const [[south,west],[north,east]] = JSON.parse($(map).attr('data-stay-bounds'));
+      assert.ok(north > south && north-south < .02 && east > west && east-west < .03, slug);
+    }
+  }
+});
+
+test('day itineraries show practical guidance apart from optional activities', () => {
+  const west = load(readFileSync('locations/sicily-west/index.html', 'utf8'));
+  assert.match(west('#day4 .spot-practical-notes').text(), /Practical notes.*strong onshore wind/s);
+  assert.equal(west('#day4 .altbox').length, 0);
+  const joshuaTree = load(readFileSync('locations/short-joshua-tree/index.html', 'utf8'));
+  assert.match(joshuaTree('#day-burbank .spot-practical-notes').text(), /traffic or parking is slow/);
+  assert.match(joshuaTree('#day-burbank .altbox').text(), /Alternatives and add-ons.*Warner Bros\./s);
+  assert.doesNotMatch(joshuaTree('#day-burbank .altbox').text(), /traffic or parking is slow/);
+});
+
+test('every Malta & Sicily day displays at least five photos', () => {
+  const $ = load(readFileSync('locations/sicily-malta/index.html', 'utf8'));
+  const days = $('#itinerary details.day');
+  assert.equal(days.length, 12);
+  days.each((_, day) => {
+    const photos = $(day).find('.carousel .track img[srcset]').map((_, image) => $(image).attr('src')).get();
+    assert.ok(new Set(photos).size >= 5, `${day.attribs.id} has ${photos.length} photos`);
+  });
 });
 
 test('optional stay extensions match the added nights and PTO on the shortlist calendar', () => {
@@ -62,7 +94,13 @@ test('optional stay extensions match the added nights and PTO on the shortlist c
     assert.equal(addedPto, option.extraPto, slug);
     assert.ok(option.return <= '2027-06-23', slug);
     const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
-    assert.equal($('#decision-zone #extend-stay time').first().attr('datetime'), option.depart, slug);
+    const extension = $('#decision-zone details#extend-stay');
+    assert.equal(extension.length, 1, slug);
+    assert.equal(extension.attr('open'), undefined, slug);
+    assert.equal($('#decision-zone .decision-verdict article').length, 2, slug);
+    assert.equal(extension.find('a[href="#extension-flights"]').length, 1, slug);
+    assert.equal($('#air-travel #extension-flights > p').length, 3, slug);
+    assert.equal(extension.find('time').first().attr('datetime'), option.depart, slug);
     assert.equal($('#decision-zone #extend-stay time').last().attr('datetime'), option.return, slug);
     assert.match($('#extend-stay-title').text(), new RegExp(`^${nights} nights for ${addedPto} more PTO`), slug);
   }
@@ -116,7 +154,7 @@ test('each shortlist itinerary renders one transport panel with matching route d
 test('shortlist travel tips show local advice and research links for each route', () => {
   for (const slug of slugs) {
     const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
-    const groups = $('main > #tips .local-tip-group');
+    const groups = $('#booking > #tips .local-tip-group');
     assert.ok(groups.length >= 2, slug);
     const cards = groups.find('.local-tip-card');
     assert.ok(cards.length >= 8, slug);
@@ -153,7 +191,7 @@ test('each shortlist day and base has a specific logistics note', () => {
     assert.deepEqual(dayCards.map((_, day) => day.attribs.id).get(), Object.keys(transport), slug);
     dayCards.each((_, element) => {
       const day = $(element);
-      const note = day.children('.day-head + .day-transport');
+      const note = day.find('> .day-body > .day-transport');
       assert.equal(note.length, 1, slug);
       assert.equal(note.children('strong').text(), 'Transport', slug);
       assert.equal(note.children('span').text(), transport[day.attr('id')], slug);

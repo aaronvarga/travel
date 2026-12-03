@@ -60,6 +60,14 @@ test('every short escape uses one continuous hourly calendar', () => {
     assert.equal((calendar.match(/class="dh trip"/g) || []).length, main.itinerary.days.length, `${slug} must show every travel day`);
     assert.equal((calendar.match(/class="tl"/g) || []).length, 9, `${slug} must show the 6a–10p hour gutter`);
     assert.doesNotMatch(calendar, /short-cal-|cc-/, `${slug} still contains a legacy short calendar`);
+    const page = load(fs.readFileSync(path.join(root, 'locations', slug, 'index.html'), 'utf8'));
+    const blocks = page('#calendar .calendar-agenda .ev');
+    assert.equal(blocks.length, load(calendar)('.cal-bd .ev').length, slug);
+    assert.equal(blocks.find('.calendar-event-time').length, blocks.length, slug);
+    assert.equal(page('#calendar-time-grid:not([hidden]) .cal-bd .ev').length, blocks.length, slug);
+    assert.equal(page('#calendar-day-cards[hidden]').length, 1, slug);
+    assert.equal(page('button[aria-controls="calendar-time-grid"][aria-pressed="true"]').length, 1, slug);
+    assert.equal(page('#calendar .calendar-times').length, 0, slug);
   }
 });
 

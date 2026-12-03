@@ -6,7 +6,7 @@
  * every <slug>/index.html from src/_data/<slug>/*.json (+ shared src/_data/chrome.json),
  * produced by tools/extract.mjs.
  */
-const { readFileSync } = require('node:fs');
+const { existsSync, readFileSync } = require('node:fs');
 const { load } = require('cheerio');
 const { formatDisplayDates, formatCompactTravelWindow } = require('./tools/lib/display-date.cjs');
 const { syncHeroCarousel } = require('./tools/lib/hero-carousel.cjs');
@@ -18,6 +18,8 @@ const { roundSlugs } = require('./src/_data/familyRounds.js');
 const shortlistTrips = new Set(roundSlugs.slice(0, 2).flat());
 const { arrangeShortlist, deduplicateTripPhotos } = require('./tools/lib/shortlist-layout.cjs');
 
+const { addRouteOverview } = require('./tools/lib/route-overview.cjs');
+const { applyTripHandoff } = require('./tools/lib/trip-handoff.cjs');
 const { addTripDiscovery } = require('./tools/lib/trip-discovery.cjs');
 const composedTrips = new Map(require('./src/_data/composer/combos.json').map(trip => [trip.slug, trip]));
 
@@ -101,6 +103,8 @@ module.exports = function (eleventyConfig) {
     if (this.page.outputPath.includes('/locations/completed/')) return content;
     const $ = load(content, { decodeEntities: false });
     const slug = this.page.outputPath.match(/\/locations\/([^/]+)\/index\.html$/)?.[1];
+    const tripPath = `src/_data/${slug}/main.json`;
+    const trip = existsSync(tripPath) ? JSON.parse(readFileSync(tripPath, 'utf8')) : null;
     const familyCase = familyCases[slug];
     const round2Section = $('.round-2-trip-case').first();
     if (round2Section.length) {
@@ -145,13 +149,15 @@ module.exports = function (eleventyConfig) {
       }
       addTripLogistics($, slug, tripLogistics[slug]);
       addTransportPanel($, slug, transportLegs[slug]);
-      const trip = JSON.parse(readFileSync(`src/_data/${slug}/main.json`, 'utf8'));
-      arrangeShortlist($, trip, familyCase, tripLogistics[slug].stays);
+      arrangeShortlist($, trip, familyCase);
       deduplicateTripPhotos($);
     } else {
       syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     }
-    addTripDiscovery($, slug, composedTrips.get(slug));
+    const combo = composedTrips.get(slug);
+    if (trip || combo) addRouteOverview($, trip || { ...combo, estimated: true });
+    addTripDiscovery($, slug, combo);
+    if (trip || combo) applyTripHandoff($, trip || { ...combo, estimated:true, mapColors:combo.mapColors }, familyCase);
     if ($('.site-nav').length) $('head').append('<script src="../../assets/js/section-nav.js" defer></script>');
     return $.html();
   });

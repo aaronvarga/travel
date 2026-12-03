@@ -1,0 +1,95 @@
+{
+  "sicily-west": {
+    "ferry": {
+      "title": "If the Favignana ferry doesn’t run",
+      "steps": [
+        [
+          "day5",
+          "Planned",
+          "Take the ferry to Favignana."
+        ],
+        [
+          "day6",
+          "Backup 1",
+          "Move San Vito Lo Capo to the buffer day if conditions are good."
+        ],
+        [
+          "day7",
+          "Backup 2",
+          "Use the buffer for Erice or the salt pans."
+        ],
+        [
+          "day8",
+          "Backup 3",
+          "Use the spare day for the island."
+        ],
+        [
+          "day9",
+          "Move day",
+          "Leave for Cefalù. Keep the ferry out of the transfer day."
+        ]
+      ]
+    },
+    "risks": [
+      [
+        "day2",
+        "Zingaro access",
+        "Plan change",
+        "The reserve or access road closes.",
+        "Use Guidaloca or Playa when officials confirm access.",
+        "#wildfire-evidence",
+        "Incident log and live notices"
+      ],
+      [
+        "day7",
+        "Erice cable car",
+        "Small detour",
+        "Winds stop the cable car.",
+        "Stay in Trapani for the sea walls and salt pans."
+      ],
+      [
+        "day5",
+        "Rough sea or beach flags",
+        "Plan change",
+        "Boats cancel or flags rule out a swim.",
+        "Use the backup timeline for the ferry. On a red flag or during lightning, stay out of the water and choose an indoor stop. Keep back from wave-washed rocks.",
+        "https://rischi.protezionecivile.gov.it/en/approfondimento/meteo-hydro-risk-are-you-prepared/",
+        "Civil Protection wind and sea guidance"
+      ],
+      [
+        "day12",
+        "Airport morning",
+        "Time-critical",
+        "Motorway traffic or rental return takes longer than planned.",
+        "Leave Cefalù around 7:00 AM and allow for fuel, rental return and motorway traffic.",
+        "#air-travel",
+        "Flight details"
+      ]
+    ],
+    "photoDays": {
+      "Castellammare del Golfo harbor": "day1",
+      "Cala Capreria, Zingaro Reserve": "day2",
+      "Tonnara di Scopello and the sea stacks": "day3",
+      "Guidaloca Bay": "day3",
+      "Torre di Ligny, Trapani": "day4",
+      "Lido Burrone, Favignana": "day5",
+      "Cala Rossa, Favignana": "day5",
+      "San Vito Lo Capo beach": "day6",
+      "Erice’s old lanes and hilltop": "day7",
+      "Nubia’s salt pans and windmills": "day7",
+      "Cefalù’s old harbor and beach": "day10"
+    },
+    "beachDayOptions": ["Lido San Giuliano", "Caldura"],
+    "beachDays": {
+      "Guidaloca Beach": "day3",
+      "Cala Capreria": "day2",
+      "Playa di Castellammare": null,
+      "Lido Burrone": "day5",
+      "Cala Rossa": "day5",
+      "San Vito Lo Capo": "day6",
+      "Lido San Giuliano": "day6",
+      "Cefalù Lungomare": "day10",
+      "Caldura": "day11"
+    }
+  }
+}

@@ -13,10 +13,9 @@ test('Rounds 1–3 give each photography location a photo, map and inspiration l
     assert.equal(guide.length, 1, slug);
     assert.equal($('nav.site-nav a[href="#photo-guide"]').length, 1, slug);
     for (const id of ['beach-guide', 'unique-experience-guide', 'photo-guide', 'food-guide']) {
-      const panel = $(`#${id} > details.guide-panel:not([open])`);
-      assert.equal(panel.length, 1, `${slug} ${id}`);
-      assert.equal(panel.children('summary').children().length, 2, `${slug} ${id}`);
+      const panel = $(`#field-guide > #${id}[role=tabpanel]`);
       assert.equal(panel.children('.guide-panel-body').length, 1, `${slug} ${id}`);
+      assert.equal(panel.children('details.guide-panel').length, 0, `${slug} ${id}`);
     }
     const locations = guide.find('.pg-spot');
     assert.ok(locations.length >= 7, slug);

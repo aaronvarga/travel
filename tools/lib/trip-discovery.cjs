@@ -100,7 +100,7 @@ function addTripDiscovery($, slug, combo) {
   if (groups) integrateFoodOptions($);
   styleGuides($);
   if (groups || $('.itinerary-guide').length) {
-    $('head').append('<link rel="stylesheet" href="../../assets/css/trip-discovery.css?v=7">');
+    $('head').append('<link rel="stylesheet" href="../../assets/css/trip-discovery.css?v=8">');
   }
   if (!groups) return;
 

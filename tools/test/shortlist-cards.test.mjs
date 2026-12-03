@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { load } from 'cheerio';
+import displayDates from '../lib/display-date.cjs';
+import round2Comparison from '../../src/_data/round2Comparison.js';
 import instagramDestinations from '../../tools/lib/instagram-destinations.cjs';
 
 const $ = load(fs.readFileSync('index.html', 'utf8'));
@@ -60,17 +62,37 @@ test('Rounds 2 and 3 show a full comparison for every pairing in that round', ()
 
 test('Round 2 trips have their own decision summary and alternatives', () => {
   const selected = roundTwo.toArray().map(slug);
+  const { pages, scale } = round2Comparison();
+  const { matchups } = JSON.parse(fs.readFileSync('src/_data/round2Decisions.json', 'utf8'));
   for (const id of selected) {
     const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
     const section = page('#decision-zone > #family-case').first();
     assert.equal(page('#family-case').length, 1, id);
     assert.equal(page('main > section').first().attr('id'), 'overview', id);
     assert.equal(section.find('.round-2-trip-intro > p').not('.eyebrow, .round-2-trip-facts').length, 2, id);
-    assert.deepEqual(section.find('.family-case-card .eyebrow').map((_, el) => page(el).text()).get(),
-      ['Why you should choose this trip', 'Why you should not choose this trip'], id);
-    const [comparisons, variants] = section.find('details').toArray();
-    assert.equal(page(comparisons).find('.round-2-case-row').length, selected.length - 1, id);
-    const choices = page(variants).find('article');
+    assert.deepEqual(section.find('.family-case-card h3').map((_, el) => page(el).text()).get(),
+      ['Pick this if…', 'Skip this if…'], id);
+    const comparisons = section.find('.round-2-trip-comparisons > details');
+    assert.equal(comparisons.length, selected.length - 1, id);
+    const accordions = section.find('.round-2-accordion');
+    assert.equal(accordions.length, selected.length, id);
+    assert.equal(accordions.filter('[open]').length, 0, id);
+    assert.equal(accordions.children('.round-2-accordion-body').length, accordions.length, id);
+    comparisons.each((index, el) => {
+      const row = page(el);
+      const { left, right, dates } = pages[id][index];
+      const pair = matchups.find(match => [match.left, match.right].includes(left.slug)
+        && [match.left, match.right].includes(right.slug));
+      assert.equal(left.slug, id);
+      assert.deepEqual(row.find('summary a').map((_, link) => page(link).attr('href')).get(),
+        [`../${id}/#family-case`, `../${right.slug}/#family-case`]);
+      assert.equal(row.find('.round-2-cell[title]').length, 2 * dates.length);
+      assert.ok(row.find('.round-2-cost').attr('style').includes(`--cap:${scale.capPosition}%`));
+      const notes = row.find('.round-2-arguments p').map((_, paragraph) => page(paragraph).text()).get();
+      const original = pair.left === id ? [...pair.leftCase, ...pair.rightCase] : [...pair.rightCase, ...pair.leftCase];
+      assert.deepEqual(notes, original.map(paragraph => displayDates.formatDisplayDates(paragraph)));
+    });
+    const choices = section.children('details.round-2-trip-details').find('article');
     assert.ok(choices.length >= 4, id);
     choices.each((_, option) => {
       assert.equal(page(option).find('.round-2-arguments div p + p').length, 2, id);
@@ -78,7 +100,29 @@ test('Round 2 trips have their own decision summary and alternatives', () => {
   }
 });
 
-test('Every itinerary groups location tags before its calendar or day plan', () => {
+test('Round 2 comparison aligns different start dates and handles ties and outbound tradeoffs', () => {
+  const { pages } = round2Comparison();
+  const [malta, venice, east] = pages['sicily-west'];
+  assert.equal(malta.right.slug, 'sicily-malta');
+  assert.deepEqual(malta.leftCells.slice(0, 2).map(cell => cell.type), ['travel', 'base']);
+  assert.deepEqual(malta.rightCells.slice(0, 2).map(cell => cell.type), ['away', 'travel']);
+  assert.equal(malta.leftCells[4].label, '6/12 · Trapani');
+  assert.deepEqual(malta.rows.find(row => row.label === 'Nights within walking distance of sand'),
+    { label: 'Nights within walking distance of sand', left: '11', right: '10', winner: 'left' });
+  assert.equal(malta.rows.find(row => row.label === 'Day 1 outbound').winner, 'left');
+  assert.equal(venice.rows.find(row => row.label === 'Day 1 outbound').winner, null);
+  assert.ok(east.hidden.includes('Day 1 outbound'));
+  assert.ok(east.hidden.includes('Nights within walking distance of sand'));
+  assert.equal(east.right.sand, 11);
+  assert.deepEqual(venice.right.sandStays.map(stay => [stay.name, stay.nights]),
+    [['Lungomare Giardina', 2], ['Cala Petrolo', 2], ['Mura di Tramontana', 4]]);
+  assert.deepEqual(east.rows.map(row => row.label), ['Family-fit score', 'Boat days']);
+  assert.equal(malta.left.range.label, '$11,322–$14,662');
+  assert.equal(malta.right.range.label, '$12,200–$14,860');
+  assert.equal(malta.left.range, venice.left.range);
+});
+
+test('Every itinerary places its location tags in the Field guide', () => {
   const {trips} = instagramDestinations;
   const combos = JSON.parse(fs.readFileSync('src/_data/composer/combos.json', 'utf8'));
   for (const id of [...Object.keys(trips), ...combos.map(combo => combo.slug)]) {
@@ -86,7 +130,7 @@ test('Every itinerary groups location tags before its calendar or day plan', () 
     const section = page('#instagram');
     assert.equal(section.length, 1, id);
     assert.equal(section.closest('main').length, 1, id);
-    assert.equal(section.next().attr('id'), page('#calendar').length ? 'calendar' : 'itinerary', id);
+    assert.equal(section.parent().attr('id'), 'field-guide', id);
     assert.equal(page('nav.site-nav .site-nav-links a[href="#instagram"]').length, 1, id);
     assert.ok(section.find('ul.instagram-links').length > 0, id);
     const listed = section.find('a').map((_, link) => page(link).attr('href')).get();
@@ -110,7 +154,7 @@ test('round cards show the same flight booking decision as their itinerary', () 
   for (const card of [...roundOne.toArray(), ...roundTwo.toArray()]) {
     const status = $(card).find('.sl-booking').text().trim();
     const page = load(fs.readFileSync($(card).attr('href'), 'utf8'));
-    const booking = page('#recommendation-readiness .evidence-summary-grid article').eq(1);
+    const booking = page('#booking .flight-booking-task');
     assert.ok(status, slug(card));
     assert.equal(status, booking.find('strong').text().trim(), slug(card));
   }
@@ -123,7 +167,7 @@ test('each shortlisted trip uses the same ranked top eight with dated links', ()
     const section = page('#kids-favorites');
     assert.equal(section.length, 1, href);
     assert.equal(section.find('h2').text(), 'Top 8 for ages 13 & 8', href);
-    assert.equal(section.nextAll('section[id]').first().attr('id'), 'why-this-trip', href);
+    assert.equal(section.nextAll('section[id]').first().attr('id'), 'calendar', href);
     assert.equal(page('.site-nav a[href="#kids-favorites"]').length, 1, href);
     const links = section.find('ol > li > a.kids-favorite-link[href^="#day"]').toArray();
     assert.equal(links.length, 8, href);
@@ -132,9 +176,10 @@ test('each shortlisted trip uses the same ranked top eight with dated links', ()
       const day = page(link.attr('href'));
       assert.equal(day.length, 1, href);
       assert.equal(link.find('span[aria-hidden]').text(), String(index + 1), href);
-      const dayDate = day.find('.eyebrow').first().text().replace(/^([A-Za-z]{3}),\s*/, '$1 · ')
-        .split(' · ').slice(0, 2).join(' · ');
-      assert.equal(link.find('small').text(), dayDate + ' →', href);
+      const date = day.find('summary time').attr('datetime');
+      const formatted = new Intl.DateTimeFormat('en-US', {weekday:'short', month:'numeric', day:'numeric', year:'numeric', timeZone:'UTC'})
+        .format(new Date(date)).replace(', ', ' · ');
+      assert.equal(link.find('small').text(), formatted + ' →', href);
     }
   }
 });

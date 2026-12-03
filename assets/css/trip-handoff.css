@@ -1,0 +1,273 @@
+html:has(.trip-handoff){font-size:87.5%}
+body:has(> .trip-handoff){font-size:1rem}
+body:has(> .trip-handoff) .pv-pane h1{font-size:clamp(1.7rem,2.8vw,2.65rem)}
+.trip-handoff #kids-favorites{
+  padding:clamp(14px,2.2vw,26px);
+  background:color-mix(in srgb,var(--paper) 93%,var(--c1));
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.trip-handoff #kids-favorites .section-label{margin-bottom:14px}
+.trip-handoff #kids-favorites .kids-favorites > ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trip-handoff #kids-favorites .kids-favorites li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: .94rem;
+}
+.trip-handoff .section-label h2{font-size:clamp(1.4rem,2.2vw,1.8rem);line-height:1.12;text-wrap:wrap}
+.trip-handoff .round-2-trip-intro > p{text-wrap:pretty}
+.trip-handoff .section-label > p,
+.trip-handoff .verification-empty > p,
+.trip-handoff :is(.flight-audit-card, #totals .rate-note, #totals .note){max-width:none}
+.trip-handoff :is(#booking,#decision-zone) section section .section-label h2,
+.trip-handoff :is(#decision-zone,#booking) > section .section-label h2{font-size:clamp(1.25rem,1.85vw,1.55rem)}
+.trip-handoff #entry #schengen-entry h3{font-size:1.25rem;line-height:1.2}
+.trip-handoff .trip-decision-link{margin:8px 0;font-size:.88rem}
+.trip-handoff .spot-practical-notes{margin:10px 0 4px;padding:9px 12px;border-inline-start:3px solid var(--line);background:var(--paper);border-radius:7px}
+.trip-handoff .spot-practical-notes .mini-h{margin:0 0 4px;color:var(--muted)}
+.trip-handoff .spot-practical-notes .alt-list{margin:0}
+.trip-handoff [hidden]{display:none!important}
+.trip-handoff :is(details.day,[role="tabpanel"],#field-guide){scroll-margin-top:85px}
+.trip-handoff .day-strip-card,.trip-handoff .swim-base{border-radius:12px}
+.trip-handoff .day-strip-card{padding:14px;border:1px solid var(--line);background:var(--card)}
+.day-strip-legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin:0 0 10px;padding:0;list-style:none;color:var(--muted);font-size:.85rem}
+.day-strip-legend li{display:flex;align-items:center;gap:5px}
+.day-strip-legend li::before{content:"";display:block;width:9px;height:9px;border-radius:3px;background:var(--base)}
+.day-strip-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:8px}
+.day-strip-heading h3{margin:0;font-size:1.17rem}
+.day-strip-heading .day-strip-legend{margin:0}
+.day-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(82px,100%),1fr));gap:8px;padding:4px}
+@media(min-width:960px){
+  .day-strip{grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr))}
+}
+.day-strip a{display:grid;grid-template-rows:auto 1fr;gap:4px;color:var(--ink);text-decoration:none;font-size:.74rem;line-height:1.15}
+.day-strip a span{color:var(--muted);font-size:.74rem;font-weight:700;white-space:nowrap}
+.day-strip a strong{display:flex;align-items:end;padding:6px 3px;min-height:46px;border-radius:7px;background:color-mix(in srgb,var(--base) 78%,#000);color:white;font-size:.72rem;overflow-wrap:anywhere}
+.day-strip a:is([aria-current],:focus-visible) strong{outline:2px solid var(--ink);outline-offset:2px}
+.calendar-schedule{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.calendar-schedule-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-bottom:8px}
+.calendar-schedule-heading h3{margin:0;font-size:1.1rem}
+.calendar-view-controls{display:inline-flex;gap:4px}
+.calendar-view-controls button{padding:4px 10px;min-height:36px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
+.calendar-view-controls button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.calendar-schedule .cal-scroll .cal-week:last-child{margin-bottom:0}
+.trip-handoff #calendar .calendar-schedule .cal-legend{gap:5px 10px;margin:0 0 10px}
+.calendar-agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(184px,100%),1fr));gap:8px}
+.calendar-agenda-day{min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px}
+.calendar-agenda-day h4{margin:0 0 6px;font-size:1rem}
+.calendar-agenda-day ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.trip-handoff #calendar .calendar-agenda .ev{display:block;position:static;margin:0;padding:5px 7px;font-size:.82rem;line-height:1.35;box-shadow:none;overflow-wrap:anywhere}
+.calendar-event-time{display:block;font-size:.74rem}
+.trip-handoff #calendar .budget-scroll{overflow:visible}
+.trip-handoff #calendar .budget-scroll table{width:100%;table-layout:fixed;min-width:0}
+.trip-handoff #calendar .budget-scroll :is(th,td){padding:6px;overflow-wrap:anywhere;white-space:normal}
+.day-list-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+.day-list-actions button,.field-guide-tabs button,.field-day-link{border:1px solid var(--line);color:var(--ink);background:var(--card);border-radius:999px;padding:6px 12px;min-height:44px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.trip-handoff #itinerary .trip-day-list{row-gap:0}
+.trip-handoff #itinerary details.day{margin:0;box-shadow:none;border:1px solid var(--line);border-inline-start:5px solid var(--base);border-radius:0;background:var(--card)}
+.trip-handoff #itinerary .trip-day-list > .day + .day{border-top:0}
+.trip-handoff #itinerary .trip-day-list > .day:first-child{border-radius:9px 9px 0 0}
+.trip-handoff #itinerary .trip-day-list > .day:last-child{border-radius:0 0 9px 9px}
+.trip-handoff #itinerary .trip-day-list > .day:only-child{border-radius:9px}
+.trip-handoff #itinerary details.day > summary.day-row{
+  display:grid;grid-template-columns:4rem 5.4rem minmax(0,1fr) minmax(4rem,auto);align-items:center;gap:8px;
+  padding:8px 42px 8px 12px;min-height:44px;margin:0;border:0;border-radius:0;background:var(--card);text-align:left
+}
+.trip-handoff #itinerary details.day[open]{outline:1px solid var(--base);outline-offset:-1px}
+.trip-handoff #itinerary details.day[data-day-status="buffer"] > summary{background:color-mix(in srgb,var(--base) 5%,var(--card))}
+.day-row-number{font-family:Fraunces,Georgia,serif;font-size:.95rem;font-weight:700}
+.day-row-date,.day-row-transfer{color:var(--muted);font-size:.82rem;font-weight:700}
+.trip-handoff .day-row .day-title h3{font-size:1rem;margin:0;color:var(--ink);line-height:1.25}
+.trip-handoff .day-row .feel{margin:2px 0 0;color:var(--muted);font-size:.84rem;font-weight:500}
+.day-status{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 6px;border-radius:10px;background:color-mix(in srgb,var(--base) 19%,var(--card));color:var(--ink);font-family:Inter,sans-serif;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase}
+.day[data-day-status="watch"] .day-status{background:color-mix(in srgb,var(--gold) 30%,var(--card))}
+.trip-handoff #calendar+#itinerary{margin-top:clamp(22px,3vw,36px)}
+.trip-handoff :is(#calendar,#itinerary,#decision-zone,#field-guide) > .section-label{max-width:none;text-align:left;margin:0 0 clamp(12px,2vw,22px)}
+.trip-handoff :is(#calendar,#itinerary,#decision-zone,#field-guide) > .section-label p{margin-inline:0}
+.trip-handoff :is(#calendar,#itinerary,#decision-zone,#field-guide) > .section-label h2{line-height:1.1}
+.day-row-date small{display:block;color:var(--muted)}
+.trip-handoff .day-body{border-top:1px solid var(--line)}
+.trip-handoff .day-body > .daycost{margin:8px 14px;font-size:.85rem}
+@media(max-width:767px){
+  .trip-handoff #itinerary details.day > summary.day-row{grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:3px 7px;padding-right:38px}
+  .day-row .day-title{grid-column:1/-1;grid-row:2}
+  .day-row-transfer{grid-column:3;grid-row:1}
+}
+.field-guide-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.field-guide-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.trip-handoff #field-guide [role="tabpanel"]{margin:0;padding:0;border:0;font-size:.9rem;line-height:1.5;min-width:0}
+.trip-handoff #field-guide [role="tabpanel"] > .section-label{margin:8px 0 14px;text-align:left}
+.trip-handoff #field-guide [role="tabpanel"] > .section-label p{margin-inline:0}
+.trip-handoff #field-guide .field-guide-panel-title :is(.eyebrow,h2){display:none}
+.trip-handoff #field-guide #instagram .field-guide-panel-title{text-align:center}
+.trip-handoff #field-guide #instagram .field-guide-panel-title :is(.eyebrow,h2){display:revert}
+.trip-handoff #field-guide #instagram .field-guide-panel-title p{margin-inline:auto}
+.trip-handoff #field-guide :is(.guide-region,.field-eat-base){margin:16px 0 0;padding-top:8px}
+.trip-handoff #field-guide :is(.guide-region,.field-eat-base)>h3{margin:0 0 8px;font-size:1.17rem;line-height:1.25}
+.trip-handoff #field-guide :is(.swim-base,.field-eat-base,.guide-from-plan){border-top:0;border-left:3px solid var(--base);padding-inline:10px 0;background:transparent}
+.trip-handoff #field-guide .field-eat-base > .guide-region{border-top:0;padding:0;margin:8px 0 0}
+.trip-handoff #field-guide .field-food-area{font-size:1rem;margin:0 0 6px}
+.trip-handoff #food-guide :is(.guide-card,.fg-spot){padding:12px}
+.trip-handoff #food-guide :is(.guide-card h4,.fg-spot h3){font-size:1.1rem;line-height:1.25;margin:0 0 2px}
+
+.trip-handoff #field-guide :is(#beach-guide :is(.swim-base,.guide-from-plan), #unique-experience-guide :is(.experience-list,.guide-from-plan)){
+  padding:clamp(12px,2vw,22px);background:var(--card);border:1px solid var(--line);
+  border-inline-start:5px solid var(--base,var(--c1));border-radius:12px
+}
+.trip-handoff :is(#beach-guide :is(.swim-rows,.guide-from-plan > .guide-grid), #unique-experience-guide .guide-from-plan > .guide-grid){display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.trip-handoff :is(#beach-guide :is(.swim-rows,.guide-from-plan), #unique-experience-guide :is(.experience-list,.guide-from-plan)) .guide-card{padding:16px 0;min-width:0;border:0;border-radius:0;background:none}
+.swim-rows > li + li,.trip-handoff :is(#beach-guide .guide-from-plan, #unique-experience-guide :is(.experience-list,.guide-from-plan)) .guide-card + .guide-card{border-top:1px solid var(--line)}
+.trip-handoff #beach-guide .guide-card h4,.trip-handoff #unique-experience-guide .guide-card :is(h3,h4){font-size:1.17rem}
+#unique-experience-guide .guide-card .experience-day{font-size:.86rem}
+#unique-experience-guide .experience-day a{font-weight:650}
+#beach-guide .swim-meta{margin:0 0 4px;color:#87531e;font-size:.8rem;font-weight:750}
+#beach-guide .swim-meta .guide-kicker{color:inherit;font:inherit;text-transform:none;letter-spacing:normal}
+#beach-guide .guide-pick{margin:9px 0 12px;padding:0;background:none}
+#beach-guide .guide-card .swim-facts,#unique-experience-guide .guide-card .experience-facts,.trip-handoff #photo-guide .pg-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px
+}
+#beach-guide .swim-facts{margin:0 0 12px}
+#beach-guide .swim-facts > div,#unique-experience-guide .experience-facts > div,#photo-guide .pg-grid > section{
+  padding:12px;min-width:0;background:var(--paper);border-radius:10px
+}
+#beach-guide .swim-facts dt,#unique-experience-guide .experience-facts dt{
+  margin-bottom:4px;font:700 1rem/1.25 Fraunces,Georgia,serif
+}
+#beach-guide .swim-facts dd,#unique-experience-guide .experience-facts dd{font-size:.9rem}
+.guide-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.guide-media :is(figure,.sourced-guide-photo){min-width:0;margin:0}
+.guide-media :is(img,iframe){
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:0;border-radius:10px
+}
+.guide-media iframe{background:color-mix(in srgb,var(--c1) 8%,var(--paper))}
+.swim-resources{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.swim-resources .guide-sources span{margin-right:.4em;color:var(--muted)}
+.swim-notes{margin-top:12px}
+.swim-notes .guide-method{margin:12px 0}
+.field-day-link{display:inline-flex;align-items:center;justify-self:start;text-decoration:none;color:var(--c1);min-height:44px}
+.trip-handoff :is(#photo-guide .photo-spot-timing,#beach-guide .swim-meta) > .field-day-link{font-size:inherit;min-height:28px}
+.trip-handoff #photo-guide .photo-guide-body:has(.photo-reference-gallery){
+  padding:clamp(12px,2vw,22px);background:var(--card);border:1px solid var(--line);border-radius:12px
+}
+.trip-handoff #photo-guide .photo-reference-gallery{width:100%;margin:12px 0 16px}
+.trip-handoff #photo-guide .photo-reference-gallery > .photo-reference-figure{width:100%;max-width:none}
+.trip-handoff #photo-guide .photo-reference-figure > a,.trip-handoff #photo-guide .photo-reference-figure picture{display:block;width:100%}
+.trip-handoff #photo-guide .photo-reference-figure img{aspect-ratio:16/9}
+.trip-handoff #photo-guide .pg-spot-head h3{font-size:1.17rem;margin:0}
+.trip-handoff #photo-guide .photo-guide-body > .pg-spot{margin-bottom:20px;padding-bottom:16px}
+.trip-handoff #photo-guide .pg-reference-notes > p{margin:0 0 12px;font-size:.9rem}
+.trip-handoff #photo-guide .pg-grid{font-size:.9rem}
+.trip-handoff #photo-guide :is(.pg-grid h4,.pg-inspiration-links h4){font-size:1rem;line-height:1.25}
+.trip-handoff #photo-guide .pg-inspiration-links{padding:12px}
+.trip-handoff #instagram .instagram-group{border-color:color-mix(in srgb,var(--base,var(--line)) 38%,var(--line))}
+.trip-handoff #instagram .instagram-group::before{background:var(--base,var(--instagram-accent))}
+
+.trip-handoff .decision-verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-bottom:clamp(14px,2vw,24px)}
+.trip-handoff .decision-verdict article{box-shadow:none;padding:clamp(12px,1.7vw,20px);border-radius:11px}
+.trip-handoff .decision-verdict article:first-child{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.trip-handoff .decision-verdict article:first-child span{color:#d7cfc1}
+.trip-handoff .decision-verdict article:first-child a{color:#a6d9de}
+.trip-handoff .decision-verdict article strong{font-family:Fraunces,Georgia,serif;font-size:clamp(1.15rem,2.1vw,1.65rem);line-height:1.2}
+.trip-handoff .decision-verdict article p{font-size:.87rem;line-height:1.4;margin:6px 0 0}
+.decision-verdict a{display:inline-flex;align-items:center;min-height:32px;font-size:.87rem}
+.trip-handoff #decision-zone #family-case{display:block;margin:0 0 12px;min-width:0}
+.decision-choices,.decision-risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;margin:12px 0}
+.trip-handoff #decision-zone :is(.decision-choices > article,.decision-ferry,.decision-risk-grid > article){padding:clamp(12px,1.7vw,20px);border-radius:11px;box-shadow:none;min-width:0}
+.trip-handoff #decision-zone :is(.decision-choices h3,.decision-ferry h3,.decision-risk-grid h4){font-size:1.17rem;line-height:1.25;margin:0 0 8px}
+.trip-handoff #decision-zone :is(.decision-choices,.decision-ferry,.decision-risk-grid){font-size:.9rem;line-height:1.45}
+.trip-handoff .decision-choices [data-choice]{border-inline-start:0;border-top:3px solid var(--c3)}
+.trip-handoff .decision-choices [data-choice=skip]{border-top-color:var(--c2)}
+.decision-choices ul{margin:6px 0 0;padding-inline-start:18px}
+.decision-choices li+li{margin-top:3px}
+.decision-ferry{margin:10px 0 12px}
+.decision-ferry-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.decision-ferry-list li{--rail:color-mix(in srgb,var(--c4) 28%,var(--card));min-width:0}
+.decision-ferry-list li:first-child{--rail:var(--c4)}
+.decision-ferry-list li:last-child{--rail:var(--line)}
+.decision-ferry-list li::before{content:"";display:block;height:7px;border-radius:999px;background:var(--rail)}
+.decision-ferry-list li a{display:flex;flex-wrap:wrap;align-content:center;gap:0 4px;min-height:35px;font-size:.88rem;font-weight:700}
+.decision-ferry-list p{margin:0;font-size:.85rem;color:var(--muted)}
+.decision-risk-grid{grid-template-columns:repeat(var(--risk-columns,4),minmax(0,1fr))}
+#regional-hazards{--risk-columns:3}
+@media(max-width:1100px){
+  .decision-risk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .decision-risk-grid{grid-template-columns:minmax(0,1fr)}
+}
+.decision-risk-heading{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.decision-risk-grid h4{color:var(--ink)}
+.decision-risk-grid p{margin:7px 0}
+.trip-handoff #decision-zone .decision-risk-grid > article{border-top:3px solid var(--risk-ink)}
+.decision-risk-grid [data-impact="Small detour"]{--risk-ink:#365f53;--risk-bg:#e4eee8}
+.decision-risk-grid [data-impact="Plan change"]{--risk-ink:#734908;--risk-bg:#f8ecd4}
+.decision-risk-grid [data-impact="Time-critical"]{--risk-ink:#8a3a2a;--risk-bg:#f8e6e0}
+.decision-risk-impact{display:inline-block;margin-bottom:7px;padding:2px 7px;border-radius:5px;background:var(--risk-bg);color:var(--risk-ink);font-size:.73rem;font-weight:700}
+.decision-risk-date{display:inline-block;color:var(--muted);font-size:.8rem;font-weight:650;white-space:nowrap}
+.decision-risk-source{font-size:.8rem}
+.hazard-likelihood{display:inline-block;margin-bottom:4px;padding:2px 8px;border-radius:5px;background:#ece8df;color:#514a40;font-size:.75rem;font-weight:750}
+.hazard-likelihood[data-likelihood="likely"]{background:#f5ded8;color:#842c20}
+.hazard-likelihood[data-likelihood="possible"]{background:#f7e9cb;color:#684505}
+.hazard-likelihood[data-likelihood="unlikely"]{background:#deeee9;color:#25584a}
+.hazard-likelihood[data-likelihood="rare"]{background:#e6eaf2;color:#374663}
+.decision-risk-grid .hazard-history{padding-top:8px;margin-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+.site-nav .trip-nav-links-grouped{gap:0;grid-template-columns:minmax(0,1fr)}
+.site-nav .trip-nav-group{display:grid;min-width:0;margin-top:12px}
+.site-nav .trip-nav-group > p{
+  margin:0 0 3px;padding:5px 7px;border-inline-start:3px solid var(--nav-active);
+  border-radius:4px;background:var(--nav-panel-2);color:var(--nav-text);
+  font-size:.72rem;font-weight:800;line-height:1.2;letter-spacing:.14em;text-transform:uppercase
+}
+.site-nav .trip-nav-group a{min-height:30px;padding:4px 11px;border-color:transparent;background:transparent;color:var(--nav-text);font-size:.85rem;font-weight:450}
+.site-nav .trip-nav-group a.active{background:var(--nav-active);color:var(--nav-active-ink);font-weight:700;box-shadow:none}
+.site-nav .trip-nav-group a:not(.active):hover{background:rgba(246,241,231,.09);color:white}
+@media(max-width:959px){
+  .site-nav .trip-nav-links-grouped{grid-template-columns:repeat(auto-fit,minmax(132px,1fr));column-gap:8px;row-gap:0;align-items:start}
+  .site-nav .trip-nav-links-grouped > a{grid-column:1/-1}
+  .site-nav .trip-nav-group a{min-height:44px}
+}
+@media(max-width:767px){
+  .decision-choices,.decision-ferry-list{grid-template-columns:minmax(0,1fr)}
+  .field-guide-tabs button{flex:0 0 auto}
+  .decision-ferry-list li{display:grid;grid-template-columns:minmax(100px,.65fr) minmax(0,1fr);gap:8px;align-items:center;border-left:3px solid var(--rail);padding-left:8px}
+  .decision-ferry-list li::before{display:none}
+}
+.sourced-guide-photo{display:block;width:100%;margin-top:6px}
+.sourced-guide-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+.swim-base .field-day-link,.guide-from-plan .field-day-link{background:color-mix(in srgb,var(--base) 13%,var(--card));color:var(--ink)}
+
+
+.trip-handoff #stays :is(.plan-grid,.bases){
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+}
+.trip-handoff #stays :is(.pcard,.base){min-width:0}
+.trip-handoff #stays .stay-area-layout{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);
+  align-items:start;gap:12px;margin:10px 0 14px;
+}
+.trip-handoff #stays .stay-area-layout .stay-area{margin:0}
+.stay-neighborhood{min-width:0;margin:0}
+.stay-neighborhood-map{
+  position:relative;isolation:isolate;height:clamp(225px,26vw,325px);
+  overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--paper);
+}
+.stay-map-fallback{
+  position:absolute;z-index:800;right:8px;top:8px;padding:4px 7px;
+  border:1px solid var(--line);border-radius:5px;background:var(--card);font-size:.78rem;
+}
+.stay-neighborhood figcaption{margin:5px 0 0;color:var(--muted);font-size:.79rem}
+.trip-handoff #stays :is(.stay-photo,.bimg){max-height:235px;object-fit:cover}
+@media(max-width:760px){
+  .trip-handoff #stays .stay-area-layout{grid-template-columns:minmax(0,1fr)}
+}

@@ -165,7 +165,10 @@ permalink: "/locations/{{ trip.slug }}/index.html"
 {%- elif part.t == "lib" -%}<script>{{ chrome.leafletLibs[part.key] | safe }}</script>
 {%- endif -%}
 {%- endfor -%}
-{%- if round2Decisions.trips[trip.slug] -%}{% include "itinerary/round-2-decision.njk" %}{%- endif -%}
+{%- if round2Decisions.trips[trip.slug] -%}
+<link rel="stylesheet" href="../../assets/css/round-2-comparison.css">
+{% include "itinerary/round-2-decision.njk" %}
+{%- endif -%}
 {%- if stayExtensions[trip.slug] -%}{% include "itinerary/stay-extension.njk" %}{%- endif -%}
 {%- if trip.evidence -%}{% include "itinerary/readiness.njk" %}{% include "itinerary/evidence.njk" %}{%- endif -%}
 {%- if trip.variants -%}{% include "itinerary/variants.njk" %}{%- endif -%}

@@ -89,7 +89,7 @@ if (siteMode) {
     }
     const page = path.join(root, '_site', 'locations', slug, 'index.html');
     const readPage = load(fs.readFileSync(page, 'utf8'));
-    const cards = readPage('#family-case > .family-case-card');
+    const cards = readPage('#family-case .decision-choices > .family-case-card');
     const decision = readPage('#decision-zone');
     const caseOrder = decision.length ? decision.children('#family-case').length === 1 :
       readPage('main').first().children().not('#extend-stay').first().attr('id') === 'family-case';
@@ -99,10 +99,10 @@ if (siteMode) {
         readPage(`nav.site-nav a[href="${caseLink}"]`).length !== 1 ||
         cards.length !== 2 ||
         cards.first().find('#family-case-heading').text() !== formatDisplayDates(expected.headline) ||
-        cards.first().find('#family-case-heading + p').text() !== formatDisplayDates(expected.caseFor) ||
+        cards.first().find('li').map((_, li) => readPage(li).text()).get().join(' ') !== formatDisplayDates(expected.caseFor) ||
         cards.last().find('#family-pass-heading').text() !== formatDisplayDates(expected.againstHeadline) ||
-        cards.last().find('#family-pass-heading + p').text() !== formatDisplayDates(expected.caseAgainst)) {
-      bad.push(`${slug}: both family arguments must follow any stay extension and share a navigation link`);
+        cards.last().find('li').map((_, li) => readPage(li).text()).get().join(' ') !== formatDisplayDates(expected.caseAgainst)) {
+      bad.push(`${slug}: both family arguments must be reachable from Decide`);
     }
   }
 }
@@ -121,8 +121,14 @@ for (const page of renderedPages) {
     const pageTrip = summary.trips.find((trip) => trip.slug === pageSlug);
     if(pageTrip && !pageTrip.excluded){
       const rank=expectedSlugs.indexOf(pageSlug)+1;
-      if(pageDocument('.tldr').length!==1||Number(pageDocument('.tldr').attr('data-audit-rank'))!==rank)bad.push(`${pageSlug}: TLDR rank/duplicate mismatch`);
+      if (!pageDocument('main.trip-shortlist').length &&
+        (pageDocument('.tldr').length !== 1 || Number(pageDocument('.tldr').attr('data-audit-rank')) !== rank)) {
+        bad.push(`${pageSlug}: TLDR rank/duplicate mismatch`);
+      }
       if(pageDocument('#capital-one-points').length)bad.push(`${pageSlug}: obsolete miles section`);
+    }
+    if (pageTrip && Number(pageDocument('#overview .route-facts meter').attr('value')) !== pageTrip.totalBaked) {
+      bad.push(`${pageSlug}: route overview score differs from the scorecard`);
     }
     const expectedTravelFrame = formatCompactTravelWindow(pageTrip?.travelWindow);
     const travelFrames = pageDocument('[data-travel-frame]');
