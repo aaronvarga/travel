@@ -26,10 +26,9 @@ test('western Sicily trips link each wildfire disruption to its sources', () => 
   const sources = require('../../src/_data/shared/evidenceSources.json');
   for (const slug of ['sicily-west', 'venice-sicily', 'sicily-malta']) {
     const $ = load(fs.readFileSync(`locations/${slug}/index.html`, 'utf8'));
-    const section = $('main > #wildfire-evidence');
+    const section = $('#appendix > #wildfire-evidence');
     assert.equal(section.find('li').length, incidents.length, slug);
-    assert.equal($('.site-nav a[href="#wildfire-evidence"]').length, 1, slug);
-    assert.equal($('.evidence-summary-grid a[href="#wildfire-evidence"]').length, 1, slug);
+    assert.equal($('#risks a[href="#wildfire-evidence"]').length, 1, slug);
     section.find('li').each((index, incident) => {
       assert.ok($(incident).text().includes(formatDisplayDates(incidents[index].impact)), slug);
       assert.deepEqual($(incident).find('a').map((_, a) => a.attribs.href).get(),

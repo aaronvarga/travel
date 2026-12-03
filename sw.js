@@ -31,6 +31,7 @@ const CORE = [
   'assets/js/meter.js?v=20261108-shared-cards',
   'assets/js/urlstate.js',
   'assets/js/itinerary.js?v=20260710-gallery-full',
+  'assets/js/itinerary.js?v=shortlist-reading-order',
   'assets/js/builder.js?v=20260712-composer',
   'assets/js/composer-shell.js?v=20260712-parity-2',
   'assets/js/pwa.js?v=20260829-offline-trips-2',

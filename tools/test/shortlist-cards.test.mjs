@@ -48,9 +48,9 @@ test('Round 2 covers every pairing and gives each trip its own decision summary 
 
   for (const id of selected) {
     const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
-    const section = page('main > #family-case').first();
+    const section = page('#decision-zone > #family-case').first();
     assert.equal(page('#family-case').length, 1, id);
-    assert.equal(page('main > section').not('#extend-stay').first().attr('id'), 'family-case', id);
+    assert.equal(page('main > section').first().attr('id'), 'overview', id);
     assert.equal(section.find('.round-2-trip-intro > p').not('.eyebrow, .round-2-trip-facts').length, 2, id);
     assert.deepEqual(section.find('.family-case-card .eyebrow').map((_, el) => page(el).text()).get(),
       ['Why you should choose this trip', 'Why you should not choose this trip'], id);
@@ -71,7 +71,7 @@ test('Round 1 and 2 pages list each itinerary Instagram destination once', () =>
     const section = page('#instagram');
     assert.equal(section.length, 1, id);
     assert.equal(section.closest('main').length, 1, id);
-    assert.equal(page('nav.site-nav .site-nav-links a[href="#instagram"]').length, 1, id);
+    assert.equal(page('nav.site-nav .site-nav-links a[href="#appendix"]').length, 1, id);
     assert.equal(section.find('ul.instagram-links').length, 1, id);
     const listed = section.find('a').map((_, link) => page(link).attr('href')).get();
     assert.ok(listed.length > 0, id);
@@ -114,7 +114,7 @@ test('each shortlisted trip uses the same ranked top eight with dated links', ()
     const section = page('#kids-favorites');
     assert.equal(section.length, 1, href);
     assert.equal(section.find('h2').text(), 'Top 8 for ages 13 & 8', href);
-    assert.equal(section.nextAll('section[id]').first().attr('id'), 'calendar', href);
+    assert.equal(section.nextAll('section[id]').first().attr('id'), 'why-this-trip', href);
     assert.equal(page('.site-nav a[href="#kids-favorites"]').length, 1, href);
     const links = section.find('ol > li > a.kids-favorite-link[href^="#day"]').toArray();
     assert.equal(links.length, 8, href);

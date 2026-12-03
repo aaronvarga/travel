@@ -16,11 +16,7 @@ const countries = require('./src/_data/shared/countries.json');
 const schengenAirports = require('./src/_data/schengenAirports.json');
 const { roundSlugs } = require('./src/_data/familyRounds.js');
 const shortlistTrips = new Set(roundSlugs.slice(0, 2).flat());
-const prioritySections = [
-  'extend-stay', 'family-case', 'overview', 'tradeoffs', 'air-travel', 'budget', 'totals',
-  'stays', 'getting-around', 'wildfire-evidence', 'what-would-make-this-trip-easier', 'social', 'instagram',
-  'why-this-trip', 'kids-favorites', 'calendar', 'itinerary', 'map', 'unique-experience-guide',
-];
+const { arrangeShortlist, deduplicateTripPhotos } = require('./tools/lib/shortlist-layout.cjs');
 
 function addInstagramSection($) {
   const links = new Map();
@@ -89,18 +85,6 @@ function addTripLogistics($, slug, { stays, transport }) {
     blurb.append($('<p class="stay-area-name"></p>').append(map), $('<p></p>').text(why));
     heading.after(blurb);
   });
-}
-
-function prioritizeTripSections($) {
-  const main = $('main').first();
-  const sections = prioritySections.flatMap(id => main.children(`#${id}`).get());
-  main.prepend(sections);
-  const links = $('nav.site-nav .site-nav-links').first();
-  const orderedLinks = prioritySections.flatMap(id => links.children(`a[href="#${id}"]`).get());
-  links.children('.nav-home').after(orderedLinks);
-  const cssVersion = main.children('#extend-stay').length ? 'stay-extension-2' :
-    main.children('.round-2-trip-case').length ? 'round-2-decisions' : 'trip-logistics';
-  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href', `../../assets/css/itinerary.css?v=20261202-${cssVersion}-transport`);
 }
 
 module.exports = function (eleventyConfig) {
@@ -186,11 +170,6 @@ module.exports = function (eleventyConfig) {
         note.append($('<a href="#schengen-entry">Family EES and ETIAS details</a>'));
         $('#air-travel > .section-label').first().after(note);
       }
-      const extension = $('#extend-stay');
-      if (extension.length) {
-        $('main').first().prepend(extension);
-        $('nav.site-nav .site-nav-links').first().append('<a href="#extend-stay">Stay Longer</a>');
-      }
       const reports = $('#firsthand-travel-reports');
       const social = $('#social');
       if (reports.length && social.length) {
@@ -201,19 +180,12 @@ module.exports = function (eleventyConfig) {
       addInstagramSection($);
       addTripLogistics($, slug, tripLogistics[slug]);
       addTransportPanel($, slug, transportLegs[slug]);
-      const wildfire = $('#wildfire-evidence');
-      if (wildfire.length) {
-        $('main').first().prepend(wildfire);
-        $('nav.site-nav .site-nav-links').first().append('<a href="#wildfire-evidence">Wildfire Evidence</a>');
-      }
-      if ($('#unique-experience-guide').length) {
-        $('nav.site-nav .site-nav-links').first().append('<a href="#unique-experience-guide">Unique Experience Guide</a>');
-      }
-      prioritizeTripSections($);
-      $('main > #photo-guide').before($('main > #unique-experience-guide'));
-      $('nav.site-nav a[href="#photo-guide"]').before($('nav.site-nav a[href="#unique-experience-guide"]'));
+      const trip = JSON.parse(readFileSync(`src/_data/${slug}/main.json`, 'utf8'));
+      arrangeShortlist($, trip, familyCase);
+      deduplicateTripPhotos($);
+    } else {
+      syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     }
-    syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     return $.html();
   });
 
@@ -289,7 +261,8 @@ module.exports = function (eleventyConfig) {
       if ($(node.parent).closest('[data-preserve-date]').length) return;
       node.data = formatDisplayDates(node.data);
     });
-    return $.html();
+    const html = $.html();
+    return shortlistTrips.has(slug) ? html.replace(/^[ \t]+$/gm, '') : html;
   });
 
   return {

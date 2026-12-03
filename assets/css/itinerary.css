@@ -578,3 +578,38 @@ body > header.legacy-trip-hero .legacy-pvcar .dots { z-index: 3; }
 }
 #getting-around .transport-panel .pcard + .pcard { margin-top: 16px; }
 #getting-around .transport-panel .pcard h4 { margin: 0 0 8px; }
+
+.trip-hero-reason {margin: 10px 0; font-weight: 700;}
+.trip-at-a-glance {display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr); gap: 20px; align-items: stretch; margin-bottom: 22px;}
+.trip-route-bases {display: grid; align-content: center; gap: 10px; list-style: none; padding: 0; margin: 0;}
+.trip-route-bases li {display: grid; gap: 3px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card);}
+.trip-route-bases span {color: var(--muted);}
+.trip-at-a-glance #map {min-width: 0; padding: 0; margin: 0; border: 0;}
+.trip-at-a-glance #map .section-label {display: none;}
+.trip-chapter > .section-label {margin-bottom: 20px;}
+.trip-chapter > section {margin-top: 24px; padding-top: 20px;}
+.trip-booking-checklist {padding: 14px 20px 14px 38px; background: var(--card); border-radius: 12px; border: 1px solid var(--line);}
+.trip-grand-total {font-weight: 800;}
+.trip-score-bars {list-style: none; padding: 0; margin: 14px 0;}
+.trip-score-bars li {display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(4rem, 2fr) auto; align-items: center; gap: 5px 12px; padding: 7px 0; border-bottom: 1px solid var(--line);}
+.trip-score-bars meter {width: 100%; accent-color: var(--c1);}
+.trip-score-bars p {grid-column: 1 / -1; margin: 0; color: var(--muted);}
+.trip-appendix > summary, .beach-local-tip > summary {cursor: pointer; font-weight: 700;}
+.beach-local-tip {margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px;}
+.single-trip-photo > :is(.nav, .counter, .dots) {display: none;}
+@media(max-width: 700px) {
+  .trip-at-a-glance {grid-template-columns: minmax(0, 1fr);}
+  .trip-route-bases {grid-template-columns: repeat(2, minmax(0,1fr));}
+}
+.trip-at-a-glance #map .mapstage {height: clamp(250px, 42vh, 390px);}
+.trip-at-a-glance #map #tripmap {height: 100%;}
+.trip-chapter :is(section, details)[id], .trip-appendix [id] {scroll-margin-top: 70px;}
+.trip-score-bars p {font-size: .88rem;}
+#overview #recommendation-readiness {margin: 0; padding: 0;}
+#overview .evidence-summary-grid {grid-template-columns: repeat(4, minmax(0, 1fr));}
+@media(max-width: 1000px) {
+  #overview .evidence-summary-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+@media(max-width: 420px) {
+  #overview .evidence-summary-grid article {padding: 12px;}
+}

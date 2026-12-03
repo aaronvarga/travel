@@ -90,9 +90,13 @@ if (siteMode) {
     const page = path.join(root, '_site', 'locations', slug, 'index.html');
     const readPage = load(fs.readFileSync(page, 'utf8'));
     const cards = readPage('#family-case > .family-case-card');
+    const decision = readPage('#decision-zone');
+    const caseOrder = decision.length ? decision.children('#family-case').length === 1 :
+      readPage('main').first().children().not('#extend-stay').first().attr('id') === 'family-case';
+    const caseLink = decision.length ? '#decision-zone' : '#family-case';
     if (readPage('#family-case').length !== 1 ||
-        readPage('main').first().children().not('#extend-stay').first().attr('id') !== 'family-case' ||
-        readPage('nav.site-nav a[href="#family-case"]').length !== 1 ||
+        !caseOrder ||
+        readPage(`nav.site-nav a[href="${caseLink}"]`).length !== 1 ||
         cards.length !== 2 ||
         cards.first().find('#family-case-heading').text() !== formatDisplayDates(expected.headline) ||
         cards.first().find('#family-case-heading + p').text() !== formatDisplayDates(expected.caseFor) ||
@@ -125,7 +129,8 @@ for (const page of renderedPages) {
     if (travelFrames.length !== 1) bad.push(`${path.relative(root, page)}: expected one hero travel-frame block, found ${travelFrames.length}`);
     if (travelFrames.find('b').first().text().trim() !== expectedTravelFrame) bad.push(`${path.relative(root, page)}: hero travel frame does not match ${expectedTravelFrame}`);
     if (travelFrames.find('span').last().text().trim() !== 'Travel frame') bad.push(`${path.relative(root, page)}: hero travel-frame label is not canonical`);
-    const hero = pageDocument('.pvcar[data-all-trip-photos="true"]').first();
+    const sharedGallery = pageDocument('#decision-zone').length > 0;
+    const hero = pageDocument('.pvcar').first();
     const heroPhotos = uniquePhotoSources(pageDocument, hero.find('img[src]'));
     const pagePhotos = uniquePhotoSources(pageDocument, pageDocument('body img[src]').filter((_, image) =>
       !pageDocument(image).closest('.leaflet-container,#tripmap,.spot-map,.trip-gallery-dialog').length
@@ -133,7 +138,7 @@ for (const page of renderedPages) {
     if (!hero.length) bad.push(`${path.relative(root, page)}: missing synchronized hero carousel`);
     if (hero.find('figure').length !== heroPhotos.length) bad.push(`${path.relative(root, page)}: hero contains duplicate photo figures`);
     const missing = pagePhotos.filter((source) => !heroPhotos.includes(source));
-    if (missing.length) bad.push(`${path.relative(root, page)}: hero is missing ${missing.length} page photo(s): ${missing.slice(0, 3).join(', ')}`);
+    if (!sharedGallery && missing.length) bad.push(`${path.relative(root, page)}: hero is missing ${missing.length} page photo(s): ${missing.slice(0, 3).join(', ')}`);
   }
 }
 

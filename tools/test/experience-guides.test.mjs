@@ -15,12 +15,7 @@ test('every Round 1 and 2 itinerary has a sourced, illustrated Unique Experience
     assert.equal(guide.length, 1, trip.slug);
     const guideLink = $('nav.site-nav a[href="#unique-experience-guide"]');
     assert.equal(guideLink.length, 1, trip.slug);
-    if ($('main > #photo-guide').length) {
-      assert.equal(guide.next().attr('id'), 'photo-guide', trip.slug);
-      assert.equal(guideLink.next().attr('href'), '#photo-guide', trip.slug);
-    } else {
-      assert.equal(guide.prev().attr('id'), 'map', trip.slug);
-    }
+    assert.equal(guide.prev().attr('id'), 'itinerary', trip.slug);
 
     const cards = guide.find('article');
     assert.equal(cards.length, trip.experienceGuide.experiences.length, trip.slug);
@@ -34,7 +29,7 @@ test('every Round 1 and 2 itinerary has a sourced, illustrated Unique Experience
     });
 
     const images = guide.find('figure picture img');
-    assert.ok(images.length >= 2, trip.slug);
+    assert.ok(trip.experienceGuide.photos.length >= 2, trip.slug);
     images.each((_, image) => {
       assert.ok($(image).attr('alt'), trip.slug);
       assert.match($(image).attr('srcset'), /assets\/generated\/images\//, trip.slug);

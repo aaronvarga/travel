@@ -99,16 +99,19 @@
       var seen = Object.create(null);
       var list = [];
       var days = photoDays();
-      document.querySelectorAll('#itinerary .carousel figure, .pvcar figure').forEach(function (figure) {
-        var image = figure.querySelector('img[src]');
-        if (!image) return;
-        var link = figure.querySelector('a[href]');
+      var selector = document.getElementById('decision-zone')
+        ? '#itinerary .carousel img[src], .pvcar img[src], #stays img[src], #unique-experience-guide img[src], #photo-guide img[src]'
+        : '#itinerary .carousel figure img[src], .pvcar figure img[src]';
+      document.querySelectorAll(selector).forEach(function (image) {
+        if (!image.getAttribute('src')) return;
+        var figure = image.closest('figure');
+        var link = image.closest('a[href]');
         var src = absoluteUrl(image.getAttribute('src'));
         var full = absoluteUrl(link ? link.getAttribute('href') : image.getAttribute('src'));
         var key = full.split('#')[0];
         if (!key || seen[key]) return;
         seen[key] = true;
-        var caption = figureCaption(figure, image);
+        var caption = figure ? figureCaption(figure, image) : cleanText(image.getAttribute('alt'));
         var day = days[key] || '0';
         list.push({
           src: src,
@@ -437,3 +440,25 @@
     if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', requestUpdate);
     else if (desktopQuery.addListener) desktopQuery.addListener(requestUpdate);
   })();
+
+// An appendix link can point inside a collapsed disclosure.
+(function () {
+  if (!document.getElementById('decision-zone')) return;
+  function openLinkedSection() {
+    if (!location.hash) return;
+    var target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    var detail = target.closest('details');
+    var opened = false;
+    while (detail) {
+      if (!detail.open) {
+        detail.open = true;
+        opened = true;
+      }
+      detail = detail.parentElement.closest('details');
+    }
+    if (opened) target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openLinkedSection);
+  openLinkedSection();
+})();

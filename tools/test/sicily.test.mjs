@@ -132,7 +132,7 @@ test('Malta swims lead into Trapani and Cefalù with no Catania flight',()=>{
   assert.equal(new Set(dayPhotos.flat()).size,dayPhotos.flat().length);
   assert.ok(new Set(dayPhotos.slice(0,6).flat()).size>=36);
   const heroPhotos=$('.pvcar .track img').map((_,image)=>image.attribs.src).get();
-  assert.ok(heroPhotos.length>=50 && heroPhotos.length<=75);
+  assert.equal(heroPhotos.length,1);
   assert.equal(heroPhotos.length,new Set(heroPhotos).size);
   assert.match(heroPhotos[0],/malta_water_comino_cave_swim/);
 });
@@ -159,7 +159,7 @@ test('Venice and Sicily keeps Venice, three coastal bases and Palermo flights',(
   assert.equal($('#map [data-region="west"]').length,1);
   assert.match($('#food-guide').text(),/Cefalù.*Trapani/s);
   assert.match($('#photo-guide').text(),/Venice.*Favignana/s);
-  const photos = $('.pvcar .track img').map((_,el)=>el.attribs.src).get();
+  const photos = $('.pvcar .track img, #itinerary .track img, #stays img, #photo-guide .pg-gitem img').map((_,el)=>el.attribs.src).get();
   assert.equal(new Set(photos).size, photos.length);
   assert.ok(photos.length >= 50 && photos.length <= 75);
   assert.match(photos[0],/venice-sicily\/google_venice_accademia_glow_01/);

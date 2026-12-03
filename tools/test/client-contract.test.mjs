@@ -96,7 +96,7 @@ test('trip galleries are viewport-sized and prefix captions with itinerary days'
   assert.match(styles, /\.trip-gallery-dialog\s*\{[^}]*width:\s*100vw;[^}]*height:\s*100dvh;/s);
   assert.match(script, /caption: 'Day ' \+ day \+ ': ' \+ caption/);
   assert.match(template, /itinerary\.js\?v=20260710-gallery-full/);
-  assert.match(serviceWorker, /itinerary\.js\?v=20260710-gallery-full/);
+  assert.match(serviceWorker, /itinerary\.js\?v=shortlist-reading-order/);
 });
 
 test('hero travel frames use compact month-name ranges', () => {

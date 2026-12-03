@@ -20,7 +20,7 @@ test('Sicily Coast to Coast delivers 13 nights and distinct photos on every day'
   });
   assert.ok(photoHashes.length >= 50 && photoHashes.length <= 75);
   assert.equal(new Set(photoHashes).size, photoHashes.length);
-  assert.equal(page('#itinerary .carousel img[srcset]').length, photoHashes.length);
+  assert.equal(page('#itinerary .carousel img[srcset], .pvcar img[srcset]').length, photoHashes.length);
   assert.match(page('#itinerary #day1').text(), /35–45 min/);
   assert.match(page('#itinerary #day7').text(), /4h45/);
   assert.match(page('#air-travel').text(), /\$6,299.*\$7,083/s);
