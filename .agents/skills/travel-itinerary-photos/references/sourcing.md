@@ -1,7 +1,7 @@
 # Sourcing, contact sheets, and the plan format
 
-Detail for §2–§6 of SKILL.md. The goal is portfolio-grade photos, discovered via Google
-Images, self-hosted, applied deterministically — and judged like an editor selecting a travel
+Detail for §2–§6 of SKILL.md. The goal is portfolio-grade photos, discovered preferably via
+Google Images, self-hosted, applied deterministically — and judged like an editor selecting a travel
 magazine cover, not a scraper collecting proof-of-place images.
 
 ## The flagship-photo standard
@@ -28,7 +28,7 @@ Fail a candidate immediately if it contains a watermark, agency bug, logo, UI/br
 caption burned into the pixels, date stamp, or visible low-resolution artifacts. A source page
 may be legitimate while its preview image is not; judge the actual downloaded file.
 
-## 1. Google Images discovery (the required channel)
+## 1. Google Images discovery
 
 For every subject (a spot, the hero, a base card), search image results with one or more of:
 
@@ -54,8 +54,8 @@ traffic" wall. Don't loop on it. Practical path:
    main `<img>`, or a "download/original" link.
 3. Download that URL directly (see §4).
 
-You are still "discovering via Google Images" — record it as such. The anti-bot workaround
-only changes *how you fetch*, not the discovery channel.
+Record how you actually found the photo. A search on another service is recorded under that
+service's name. The original source URL remains the same whichever service found it.
 
 ## 3. Two-pass contact sheets before choosing — always
 
@@ -110,7 +110,7 @@ file assets/img/<slug>/google_<subject>_01.jpg   # confirm it's really a JPEG/PN
 ## 5. Plan / manifest format
 
 One plan per slug, saved to `assets/img/<slug>/_photo-plan.json`. It is both the input to
-`apply-photos.mjs` and the provenance record ("Google Images discovered").
+`apply-photos.mjs` and the record of where the images came from.
 
 ```json
 {
@@ -119,13 +119,11 @@ One plan per slug, saved to `assets/img/<slug>/_photo-plan.json`. It is both the
       { "file": "google_kaleici_harbor_01.jpg",
         "alt": "Antalya's Kaleici old harbor at golden hour, yachts below Roman walls",
         "captionTitle": "Kaleici Harbor",
-        "credit": "Ali Yücel · Google Images source",
         "sourcePage": "https://www.flickr.com/photos/…/12345/",
         "discoveredVia": "Google Images" },
       { "file": "google_mermerli_beach_01.jpg",
         "alt": "Mermerli Beach terrace over turquoise water below Antalya's old walls",
         "captionTitle": "Mermerli Beach",
-        "credit": "Deniz Kaya · Google Images source",
         "sourcePage": "https://…", "discoveredVia": "Google Images" }
     ],
     "c5": [ /* Kaputas Beach + Patara — one object per image, in carousel order */ ]
@@ -139,14 +137,13 @@ One plan per slug, saved to `assets/img/<slug>/_photo-plan.json`. It is both the
 
 Field rules (enforced or expected by `apply-photos.mjs` and `verify.mjs`):
 
-- `file` — basename only; the file must already exist in `assets/img/<slug>/`.
+- `file` — basename only; the file must already exist in `assets/img/<slug>/`. Alternatively use
+  an explicit local `src` under `../../assets/img/` to share an existing image.
 - `href` and `src` are set by the script to the **same** local path — you don't write them.
 - `captionTitle` — short (2–4 words), it overlays the photo.
 - `alt` — one descriptive sentence (accessibility + the subject/light you chose).
-- `credit` — `"<Photographer or Source> · Google Images source"`. The `· Google Images source`
-  suffix is the manifest's discovery enforcement; keep it.
-- `sourcePage` / `discoveredVia` — provenance; the script ignores them but they stay in the
-  saved plan as the record.
+- `credit` — retain creator and license attribution as required for the chosen photo.
+- `sourcePage`, `sourceImage`, and `discoveredVia` — keep provenance in the saved plan.
 
 ### Finding the old URLs for `htmlReplacements`
 

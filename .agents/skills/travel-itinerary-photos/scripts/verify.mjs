@@ -5,11 +5,11 @@
 //   - 0 wikimedia photo URLs (upload/commons) — map tiles are exempt
 //   - 0 unsplash / 0 pexels remote URLs
 //   - 0 other remote photo hosts (Flickr, blogs, tourism boards) left un-localized
-//   - every structured carousel image src starts with ../../assets/img/<slug>/
+//   - every structured carousel image src points to a file under ../../assets/img/
 //   - every embedded parts[].html photo ref is local AND the file exists on disk
 //   - JSON still parses
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { createRequire } from 'node:module';
 
 const slug = process.argv[2];
@@ -23,8 +23,9 @@ try { doc = JSON.parse(raw); } catch (e) { console.error(`✗ JSON parse failed:
 const TILE = /(maps\.wikimedia\.org|tile\.openstreetmap|\.tile\.|basemaps\.|openfreemap|demotiles|tiles\.)/i;
 const fails = [];
 
-// 1. remote photo hosts anywhere in the file
-const remote = [...raw.matchAll(/https?:\/\/[^"'\\{}\s]+/g)].map(m => m[0]).filter(u => !TILE.test(u));
+// 1. Remote photo URLs. Commons file-description links are provenance, not hotlinks.
+const remote = [...raw.matchAll(/https?:\/\/[^"'\\{}\s]+/g)].map(m => m[0])
+  .filter(u => !TILE.test(u) && !u.startsWith('https://commons.wikimedia.org/wiki/File:'));
 const wiki = remote.filter(u => /(upload|commons)\.wikimedia\.org/i.test(u));
 const unspl = remote.filter(u => /unsplash/i.test(u));
 const pex = remote.filter(u => /images\.pexels\.com/i.test(u));
@@ -43,9 +44,9 @@ for (const day of doc.itinerary?.days || []) {
     for (const im of spot.images || []) {
       imgN++;
       const src = im.src || '';
-      if (!src.startsWith(`../../assets/img/${slug}/`)) { fails.push(`carousel ${spot.carouselId} img src not local: ${src.slice(0, 70)}`); continue; }
+      const f = src.slice('../../'.length);
+      if (!src.startsWith('../../assets/img/') || posix.normalize(f) !== f) { fails.push(`carousel ${spot.carouselId} img src not local: ${src.slice(0, 70)}`); continue; }
       localN++;
-      const f = join('assets', 'img', slug, src.split('/').pop());
       if (!existsSync(f)) fails.push(`missing file for carousel ${spot.carouselId}: ${f}`);
     }
   }

@@ -163,7 +163,6 @@ test('Venice and Sicily keeps Venice, three coastal bases and Palermo flights',(
   assert.match($('#photo-guide').text(),/Venice.*Favignana/s);
   const photos = $('.pvcar .track img, #itinerary .track img, #stays img, #photo-guide .pg-gitem img').map((_,el)=>el.attribs.src).get();
   assert.equal(new Set(photos).size, photos.length);
-  assert.ok(photos.length >= 50 && photos.length <= 75);
   assert.match(photos[0],/venice-sicily\/google_venice_accademia_glow_01/);
   assert.ok(photos.some(src=>src.includes('/sicily-west/')));
   const spots = $('#itinerary .spot').has('.spot-map');

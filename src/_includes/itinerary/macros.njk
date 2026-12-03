@@ -10,7 +10,7 @@
         <div class="explore">{{ s.exploreHtml | safe }}{% if s.alltrailsArea %}<a class="xg at-xg" href="{{ s.alltrailsArea | safe }}" target="_blank" rel="noreferrer">AllTrails</a>{% endif %}</div>
       </div>
       {{ carousel(s) }}
-      {%- if s.rawAfterCarousel -%}{{ s.rawAfterCarousel | safe }}{%- else -%}
+      {%- if s.rawAfterCarousel -%}{{ s.rawAfterCarousel | safe }}{%- elif not s.photoOnly -%}
       <div class="spot-grid">
         <div class="spot-info">
           <div class="kv"><span>Cost</span><p>{{ s.cost | safe }}</p></div><div class="kv climate"><span>{{ s.climateLabel | safe }}</span><p>{{ s.climate | safe }}</p></div>

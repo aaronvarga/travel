@@ -8,6 +8,7 @@ import { ptoDays } from '../composer/estimate-scorecard.mjs';
 const require = createRequire(import.meta.url);
 const rounds = require('../../src/_data/familyRounds.js')();
 const slugs = new Set(rounds.slice(0, 2).flatMap(round => round.trips.map(trip => trip.slug)));
+const roundThreeSlugs = new Set(rounds[2].slugs);
 const id = 'what-would-make-this-trip-easier';
 const optionsBySlug = require('../../src/_data/tripEase.json');
 const logisticsBySlug = require('../../src/_data/tripLogistics.json');
@@ -29,6 +30,9 @@ test('shortlist pages lead with the trip and group decisions, risks and booking'
       'decision-zone','booking','field-guide','appendix',
     ], slug);
     assert.equal($('#overview #map').length, 1, slug);
+    const alternateDatesCount = roundThreeSlugs.has(slug) ? 1 : 0;
+    assert.equal($('#decision-zone > #alternate-dates').length, alternateDatesCount, slug);
+    assert.equal($('nav.site-nav a[href="#alternate-dates"]').length, alternateDatesCount, slug);
     assert.equal($('#overview .trip-route-bases li').length, logisticsBySlug[slug].stays.length, slug);
     assert.equal($('#overview .trip-route-bases span').filter((_, el) => !/\d+ nights?/.test($(el).text())).length, 0, slug);
     const themes = $('#overview .trip-route-base-theme').map((_, el) => $(el).text().trim()).get();
@@ -73,14 +77,24 @@ test('day itineraries show practical guidance apart from optional activities', (
   assert.doesNotMatch(joshuaTree('#day-burbank .altbox').text(), /traffic or parking is slow/);
 });
 
-test('every Malta & Sicily day displays at least five photos', () => {
-  const $ = load(readFileSync('locations/sicily-malta/index.html', 'utf8'));
-  const days = $('#itinerary details.day');
-  assert.equal(days.length, 12);
-  days.each((_, day) => {
-    const photos = $(day).find('.carousel .track img[srcset]').map((_, image) => $(image).attr('src')).get();
-    assert.ok(new Set(photos).size >= 5, `${day.attribs.id} has ${photos.length} photos`);
-  });
+test('every Round 3 day displays 8–12 distinct local photos', () => {
+  for (const slug of require('../../src/_data/familyRounds.js').roundSlugs[2]) {
+    const trip = require(`../../src/_data/${slug}/main.json`);
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const days = $('#itinerary details.day');
+    assert.equal(days.length, trip.itinerary.days.length, slug);
+    days.each((_, day) => {
+      const photos = $(day).find('.carousel .track img');
+      const label = `${slug} ${day.attribs.id} has ${photos.length} photos`;
+      assert.ok(photos.length >= 8 && photos.length <= 12, label);
+      const paths = photos.map((_, image) => $(image).attr('src')).get();
+      assert.equal(new Set(paths).size, photos.length, label);
+      photos.each((_, image) => {
+        assert.match($(image).attr('src'), /^\.\.\/\.\.\/assets\/generated\/images\//, label);
+        assert.ok($(image).attr('srcset') && $(image).attr('alt'), label);
+      });
+    });
+  }
 });
 
 test('optional stay extensions match the added nights and PTO on the shortlist calendar', () => {

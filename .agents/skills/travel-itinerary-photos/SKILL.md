@@ -29,6 +29,25 @@ The page you're editing is `src/_data/<slug>/main.json` (150–400KB, indent-2 p
 
 Work one slug at a time. Never let a technically valid local image pass without a visual review.
 
+## Day-by-day and field guide requirements
+
+- Every Round 3 itinerary must render **8–12 distinct photos per day** across that day's
+  carousels. Read current membership from `src/_data/familyRounds.js`. Count travel, transfer,
+  departure, and flexible days too. Use clearly labeled previews or farewell galleries on
+  travel days and show the actual options on a buffer day.
+- Count the rendered photos after deduplication and check that each loads. Multiple copies,
+  near-duplicates, and photos outside the day do not meet the quota. Keep each day collapsible
+  with the large photo treatment and existing content layout inside.
+- Prefer professional work discovered through Google Images. Choose the original photographer,
+  an editorial publication, or a destination specialist before resorting to stock. Reuse a
+  previously reviewed local frame when it fits. Record the actual discovery method and source.
+- For each beach, prefer a sharp photo from shore or the water that shows the entry or swim
+  setting. Use aerial views sparingly and identify the perspective in alt text. Verify the
+  named beach or cove. Keep one ranked beach guide and link scheduled entries to their days.
+- Experiences use the beach guide's equal-width photo and map, stacked on mobile. The photo
+  guide gets a large lead image. Retain source and license data without adding photo credit
+  sections or beach photo captions.
+
 > **This is a live repo with unrelated uncommitted edits.** `git status` before you start
 > and only ever touch the slug you're upgrading (`src/_data/<slug>/main.json`, its
 > `assets/img/<slug>/` files, and its one entry in `src/_data/card-images.js`). **Never** `git checkout` /
@@ -48,8 +67,8 @@ node <skill>/scripts/inventory.mjs <slug>
 It prints every carousel (id, spot, image count, which are remote), the hero's pvcar image
 count and any `--hero-url`, the base-card srcs, and a host tally (wikimedia / unsplash /
 pexels / other-remote vs. local). `maps.wikimedia.org` tiles are map infrastructure and are
-excluded — only `upload`/`commons.wikimedia.org` count as photos to kill. A trip already at
-`0` remote is done; don't churn it.
+excluded — only `upload`/`commons.wikimedia.org` count as photos to replace. Self-hosted images
+still need coverage and visual checks. Keep frames that already meet the standard.
 
 ### 1a. Write the visual brief before searching
 
@@ -63,11 +82,10 @@ If the exact stop has no remarkable photography, broaden to the most photogenic 
 that truthfully represents the day's experience. A stunning regional image beats a flat,
 literal record shot.
 
-### 2. Source only through Google Images discovery
+### 2. Prefer Google Images for discovery
 
-For each subject, discover via web/Google Images image search using **these query forms**
-(this is a hard requirement — the provenance is what makes the shots pro-grade, and the
-credit + plan record must say so):
+For each subject, start with Google Images or the available web image search. Use query forms
+like these and record the tool or source you actually used:
 
 - `<location> professional photography`
 - `<location> professional landscape photos`
@@ -81,9 +99,8 @@ and take the full-resolution source image URL from *that* page.
 
 Google's own UI automation will hit CAPTCHA/anti-bot walls. Don't fight them. Use image
 search to *discover the source pages*, then fetch the actual image directly from the source
-page (WebFetch the page, read the `<img>`/og:image, download that URL). You still record
-"discovered via Google Images" in the plan/manifest and credit — the discovery channel is the
-requirement, the fetch path is just pragmatism.
+page (WebFetch the page, read the `<img>`/og:image, download that URL). Keep the source-page URL
+and original image URL in the plan. Use the original creator or publication name when known.
 
 ### 4. Build contact sheets before choosing — always
 
@@ -96,7 +113,8 @@ Reject by eye: portrait or square crops (carousels are landscape), flat or blown
 interiors, watermarks/date-stamps/agency bugs, website screenshots, logos, tourist snapshots,
 and near-duplicates. Also reject a technically beautiful image if it lacks a clear focal point
 or could belong to any destination. Keep only frames that would sit in a professional travel
-photographer's portfolio. Fewer great photos beat more mediocre ones.
+photographer's portfolio. For a required quota, look for more planned subjects and angles
+until enough frames clear the bar.
 
 ### 5. Self-host every selected image by hand
 
@@ -125,7 +143,6 @@ Plan shape (full example in `references/sourcing.md`):
       { "file": "google_kaleici_harbor_01.jpg",
         "alt": "Antalya's Kaleici old harbor at golden hour, yachts below Roman walls",
         "captionTitle": "Kaleici Harbor",
-        "credit": "Ali Yücel · Google Images source",
         "sourcePage": "https://www.flickr.com/photos/…", "discoveredVia": "Google Images" }
     ]
   },
@@ -137,10 +154,12 @@ Plan shape (full example in `references/sourcing.md`):
 ```
 
 The script replaces each carousel's images wholesale (in order), sets `href` and `src` to the
-**same** local path, string-swaps the raw hero/base-card URLs in `parts[0].html`
+**same** local path, and string-swaps the raw hero/base-card URLs in `parts[0].html`
 (longest-first, so no partial clobber). It keeps indent-2 format and refuses to write anything
-if a referenced file is missing or the JSON won't parse. `captionTitle` stays short; `alt` is
-descriptive; `credit` ends in `· Google Images source`.
+if a referenced file is missing or the JSON won't parse. Use `file` for a new asset or a full
+local `src` for a reviewed image already held under another trip. Keep `captionTitle` short,
+`alt` descriptive, and any existing license attribution intact. Keep source metadata in the
+plan. A day with only a gallery can use a spot with `photoOnly: true`.
 
 For the home card, update that slug's explicit entry in `src/_data/card-images.js` after the
 winner is self-hosted. Set its `path` and a descriptive `alt`; do not edit generated
@@ -154,7 +173,7 @@ node <skill>/scripts/verify.mjs <slug>
 ```
 
 Technical gate: **0** wikimedia photos, **0** unsplash, **0** pexels, 0 other remote image
-URLs; every structured carousel `src` starts with `../../assets/img/<slug>/`; every embedded
+URLs; every structured carousel `src` starts with `../../assets/img/`; every embedded
 HTML photo ref is local **and the file exists**; JSON parses.
 
 Visual gate: the final sheet contains only landscape, watermark-free frames with clear subjects,
@@ -175,6 +194,8 @@ button), and browser-eval `document.images` to confirm **zero** `naturalWidth===
 images. Make a final generated hub-card contact sheet as well. Check for the classic
 regressions: a duplicated image across two cards, a portrait shot letterboxed in a landscape
 slot, a watermark or logo missed in source review, and a caption/credit on the wrong photo.
+For Round 3, verify the count of responsive photos on every built day and run `npm test`.
+Check the Pages staging size when several days gained photos.
 
 ## Things that bite
 

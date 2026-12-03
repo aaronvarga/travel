@@ -28,7 +28,7 @@
 //  - htmlReplacements rewrite raw URLs in parts[0].html (hero pvcar imgs, --hero-url, .bimg).
 //    Applied longest-key-first so no old URL is a substring-clobbered by another.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 
 const slug = process.argv[2];
 const planPath = process.argv[3];
@@ -63,8 +63,12 @@ for (const [cid, imgs] of Object.entries(plan.carousels || {})) {
   if (!spots) { console.error(`✗ carouselId ${cid} not found in ${slug}`); process.exit(1); }
   for (const spot of spots) {
     spot.images = imgs.map((im) => {
-      check(im.file);
-      const p = rel(im.file);
+      const p = im.src ?? rel(im.file);
+      const file = p.slice('../../'.length);
+      if (!p.startsWith('../../assets/img/') || posix.normalize(file) !== file) {
+        throw new Error(`Invalid photo path in ${cid}: ${p}`);
+      }
+      if (!existsSync(file)) missing.push(file);
       imagesSet++;
       return { href: p, src: p, alt: im.alt, captionTitle: im.captionTitle, credit: im.credit };
     });
