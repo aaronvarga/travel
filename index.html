@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<title>Family Trip Decision Dashboard - 38-Trip Comparison</title>
+<title>Family Trips · TravelPlanner</title>
 <style>
 :root{color-scheme:light;--ink:#1a1712;--muted:#6b645a;--paper:#f6f1e7;--card:#fffdf8;
  --line:rgba(26,23,18,.12);--c1:#1f6f78;--c2:#c25a3a;--c3:#3f7d4e;--gold:#d9a441;
@@ -334,18 +334,33 @@ footer a{color:var(--muted)}
 
 /* ===== TRIP SHORTLIST (redesigned cards) ===== */
 .shortlist{font-family:'Source Sans 3',system-ui,sans-serif;background:#efe8da;border-radius:22px;padding:40px clamp(20px,3vw,44px) 46px;border-top:0;margin-top:56px}
-.trip-switcher{display:flex;flex-wrap:wrap;gap:6px;width:fit-content;max-width:100%;padding:5px;margin:0 0 12px;border:1px solid #d5ccbb;border-radius:14px;background:#f7f2e8}
+.trip-switcher{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:fit-content;max-width:100%;padding:5px;margin:0 auto 12px;border:1px solid #d5ccbb;border-radius:14px;background:#f7f2e8}
 .trip-switcher a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 clamp(10px,2vw,20px);border-radius:9px;color:#20453c;font-weight:800;text-decoration:none;white-space:nowrap}
 .trip-switcher a:hover{background:#e7dfd0}
 .trip-switcher a[aria-current="true"]{background:#1a4a3c;color:#fff}
 .trip-switcher a:focus-visible{outline:2px solid #1a4a3c;outline-offset:2px}
 #trip-rounds > .trip-view,#all-trips > #trips{margin-top:0}
 #trip-rounds > .trip-view{display:none}
-#trip-rounds > #round-1{display:block}
-#trip-rounds:has(> .trip-view:target,#trips:target,#short-trips:target) > #round-1:not(:target){display:none}
+#trip-rounds > #round-3{display:block}
+#trip-rounds:has(> .trip-view:target,#trips:target,#short-trips:target) > #round-3:not(:target){display:none}
 #trip-rounds > .trip-view:target,#trip-rounds > #all-trips:has(#trips:target,#short-trips:target){display:block}
 #trip-rounds > .trip-view{scroll-margin-top:90px}
 @media(max-width:959px){ #trip-rounds > .trip-view{scroll-margin-top:150px}}
+.upcoming-trip{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff}
+.upcoming-trip picture{position:relative;min-height:190px}
+.upcoming-trip img{display:block;width:100%;height:190px;object-fit:cover}
+.upcoming-trip picture img{position:absolute;inset:0;height:100%}
+.upcoming-trip-body{align-self:center;padding:clamp(16px,3vw,34px)}
+.upcoming-trip-body h2{margin:0 0 6px}
+.upcoming-trip-body p{margin:0 0 8px}
+.upcoming-trip-body a{display:inline-block;margin-top:8px;color:#20453c;font-weight:800}
+.home-comparison{margin:24px 0;border:1px solid var(--line);border-radius:14px;background:#f7f2e8}
+.home-comparison>summary,.round-2-matchups>summary{cursor:pointer;padding:14px 18px;color:#20453c;font-weight:800}
+.home-comparison>section{margin:0 18px;padding:24px 0;border-top:1px solid var(--line)}
+details.round-2-matchups{margin:20px 0 0;padding:0}
+.round-2-matchup-content{padding:0 clamp(14px,3vw,24px) 16px}
+main > #trip-rounds{padding-top:20px;margin-top:20px}
+@media(max-width:540px){.upcoming-trip{grid-template-columns:1fr}.upcoming-trip picture{min-height:145px}.upcoming-trip img{height:145px}.upcoming-trip picture img{height:100%}}
 
 .sl-head{margin:0 0 26px;max-width:820px}
 .sl-head .sl-eyebrow{margin:0 0 8px;color:#c04a2f;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -614,7 +629,7 @@ footer a{color:var(--muted)}
 <header class="decision-hero">
   <div class="hero-inner">
     <p class="eyebrow">Family Travel Decision Dashboard</p>
-    <h1>Family trips · June 2027</h1>
+    <h1>Family trips</h1>
   </div>
 </header>
 
@@ -622,38 +637,40 @@ footer a{color:var(--muted)}
   <details class="site-nav-menu">
     <summary><span>Sections</span></summary>
     <div class="site-nav-links">
+      <a href="#upcoming-trip">Upcoming trip</a>
       <a href="#trip-rounds">Trip Rounds</a>
       <a href="locations/completed/">Completed Trips →</a>
-      <a href="#trip-length">Short vs Full</a>
       <a href="locations/trip-builder/">Trip Builder →</a>
       <a href="locations/family-comparison/">Compare Family Trips →</a>
       <a href="locations/compare/">Compare by Country →</a>
-      <a href="#decision">Quick Decision</a>
-      <a href="#mid-trip-flights">Flight Desk</a>
-      <a href="#scoreboard">Scoreboard</a>
-      <a href="#length">Length Verdicts</a>
-      <a href="#winners">Category Winners</a>
-      <a href="#matrix">Full Matrix</a>
-      <a href="#risks">Risks</a>
+      <a href="#comparison-tools">Comparison tools</a>
     </div>
   </details>
 </nav>
 
 <main>
+    <section id="upcoming-trip" aria-labelledby="upcoming-trip-heading">
+      <div class="upcoming-trip">
+        <picture><source type="image/avif" srcset="assets/generated/images/short-joshua-tree/gwyn-and-ami-pink-sky-210920ec25949e99-640.avif 640w, assets/generated/images/short-joshua-tree/gwyn-and-ami-pink-sky-210920ec25949e99-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/short-joshua-tree/gwyn-and-ami-pink-sky-210920ec25949e99-640.webp 640w, assets/generated/images/short-joshua-tree/gwyn-and-ami-pink-sky-210920ec25949e99-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/short-joshua-tree/gwyn-and-ami-pink-sky-210920ec25949e99-1280.jpg" alt="Joshua tree and granite boulders beneath a pink sky" loading="eager" fetchpriority="high" srcset="assets/generated/images/short-joshua-tree/gwyn-and-ami-pink-sky-210920ec25949e99-640.webp 640w, assets/generated/images/short-joshua-tree/gwyn-and-ami-pink-sky-210920ec25949e99-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1500" height="1000" decoding="async"></picture>
+        <div class="upcoming-trip-body">
+          <p class="eyebrow">Upcoming · Travel booked</p>
+          <h2 id="upcoming-trip-heading">Joshua Tree</h2>
+          <p><strong>2/18/2027–2/23/2027</strong> · 5 nights · 4 PTO</p>
+          <a href="locations/short-joshua-tree/index.html">Open the Joshua Tree itinerary →</a>
+        </div>
+      </div>
+    </section>
   <section id="trip-rounds" aria-label="Itinerary rounds">
     <nav class="trip-switcher" id="family-shortlist" aria-label="Itinerary views">
       <a href="#all-trips">All</a>
       <a href="#round-1">Round 1</a>
       <a href="#round-2">Round 2</a>
-      <a href="#round-3">Round 3</a>
+      <a href="#round-3" aria-current="true">Round 3</a>
       </nav>
 
-  <section id="round-1" class="shortlist trip-view">
-    <div class="sl-head">
-      <h2>Round 1</h2>
-    </div>
+  <section id="round-1" class="shortlist trip-view" aria-label="Round 1">
       <div class="sl-grid"><a class="sl-card top" href="locations/sicily-west/index.html">
-      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.avif 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.jpg" alt="Boats float in the turquoise water between Cala Rossa’s limestone shelves on Favignana." loading="eager" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1300" height="800" decoding="async" fetchpriority="high"></picture><div class="sl-rank">#1</div><span class="sl-booking info">Reprice flights</span></div>
+      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.avif 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.jpg" alt="Boats float in the turquoise water between Cala Rossa’s limestone shelves on Favignana." loading="lazy" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1300" height="800" decoding="async"></picture><div class="sl-rank">#1</div><span class="sl-booking info">Reprice flights</span></div>
       <div class="sl-body">
         <div class="sl-meta"><span class="sl-dates">6/8/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 41 out of 55"><b>41</b><span>/55<small>rating</small></span></span><span class="sl-pto">8 PTO</span></div>
         <div class="sl-titlerow"><h3>Sicily West Coast</h3><span class="sl-nights"><b>11</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
@@ -810,12 +827,56 @@ footer a{color:var(--muted)}
       </div>
   </section>
 
-  <section id="round-2" class="shortlist trip-view">
-    <div class="sl-head">
-      <h2>Round 2</h2>
-    </div>
-      <section class="round-2-matchups" aria-labelledby="round-2-comparison-title">
-        <h3 id="round-2-comparison-title">The case for each choice</h3>
+  <section id="round-2" class="shortlist trip-view" aria-label="Round 2">
+      <div class="sl-grid"><a class="sl-card top" href="locations/sicily-west/index.html">
+      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.avif 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.jpg" alt="Boats float in the turquoise water between Cala Rossa’s limestone shelves on Favignana." loading="lazy" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1300" height="800" decoding="async"></picture><div class="sl-rank">#1</div><span class="sl-booking info">Reprice flights</span></div>
+      <div class="sl-body">
+        <div class="sl-meta"><span class="sl-dates">6/8/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 41 out of 55"><b>41</b><span>/55<small>rating</small></span></span><span class="sl-pto">8 PTO</span></div>
+        <div class="sl-titlerow"><h3>Sicily West Coast</h3><span class="sl-nights"><b>11</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
+        <p class="sl-desc">Start with a 35–45 minute drive to Castellammare for Scopello and Zingaro, spend five nights near the Favignana ferry in Trapani, then finish with three beach-town nights in Cefalù.</p>
+        <div class="sl-div"></div>
+        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill within-preference" title="Within the $15k preference">$11.3k–$14.7k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
+        <div class="sl-tags"><span>41/55</span><span>Fire Western Sicily has summer fire exposure</span><span>17/17 evidence</span><span>Within $15k preference</span></div>
+        <p class="sl-readiness">A dated route was found. Check the airline total, bags, seats and ticket protection.</p>
+      </div>
+    </a><a class="sl-card" href="locations/sicily-malta/index.html">
+      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-640.avif 640w, assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-640.webp 640w, assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.jpg" alt="Swimmers float in vivid turquoise water beneath a broad limestone sea cave on Comino." loading="lazy" srcset="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-640.webp 640w, assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="2048" height="1152" decoding="async"></picture><div class="sl-rank">#2</div><span class="sl-booking warn">Wait for route check</span></div>
+      <div class="sl-body">
+        <div class="sl-meta"><span class="sl-dates">6/9/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 40 out of 55"><b>40</b><span>/55<small>rating</small></span></span><span class="sl-pto">7 PTO</span></div>
+        <div class="sl-titlerow"><h3>Sicily &amp; Malta</h3><span class="sl-nights"><b>10</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
+        <p class="sl-desc">Five nights for Malta’s beaches, three in Trapani and two in Cefalù. Sunday return fits the eight-day PTO cap.</p>
+        <div class="sl-div"></div>
+        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill within-preference" title="Within the $15k preference">$12.2k–$14.9k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
+        <div class="sl-tags"><span>40/55</span><span>Fire Western Sicily has summer fire exposure</span><span>17/17 evidence</span><span>Within $15k preference</span></div>
+        <p class="sl-readiness">Confirm the exact flights and any connection that needs one ticket.</p>
+      </div>
+    </a><a class="sl-card" href="locations/venice-sicily/index.html">
+      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-640.avif 640w, assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-640.webp 640w, assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.jpg" alt="Warm sunrise light over the Grand Canal and Santa Maria della Salute, seen from the Accademia bridge." loading="lazy" srcset="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-640.webp 640w, assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1800" height="1201" decoding="async"></picture><div class="sl-rank">#7</div><span class="sl-booking info">Reprice flights</span></div>
+      <div class="sl-body">
+        <div class="sl-meta"><span class="sl-dates">6/8/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 38 out of 55"><b>38</b><span>/55<small>rating</small></span></span><span class="sl-pto">8 PTO</span></div>
+        <div class="sl-titlerow"><h3>Venice + Sicily</h3><span class="sl-nights"><b>11</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
+        <p class="sl-desc">Three nights in Venice, then Cefalù and western Sicily for Scopello coves, Favignana and four nights in Trapani.</p>
+        <div class="sl-div"></div>
+        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill over-preference" title="Range crosses or exceeds the $15k preference">$12.1k–$15.9k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
+        <div class="sl-tags"><span>38/55</span><span>Fire Western Sicily has summer fire exposure</span><span>17/17 evidence</span></div>
+        <p class="sl-readiness">A dated route was found. Check the airline total, bags, seats and ticket protection.</p>
+      </div>
+    </a><a class="sl-card" href="locations/sicily/index.html">
+      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-640.avif 640w, assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-640.webp 640w, assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.jpg" alt="Golden-hour view over Cefalù cathedral and terracotta rooftops above the turquoise Tyrrhenian Sea" loading="lazy" srcset="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-640.webp 640w, assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="2200" height="1238" decoding="async"></picture><div class="sl-rank">#8</div><span class="sl-booking info">Reprice flights</span></div>
+      <div class="sl-body">
+        <div class="sl-meta"><span class="sl-dates">6/8/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 38 out of 55"><b>38</b><span>/55<small>rating</small></span></span><span class="sl-pto">8 PTO</span></div>
+        <div class="sl-titlerow"><h3>Sicily East Coast &amp; Cefalù</h3><span class="sl-nights"><b>11</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
+        <p class="sl-desc">Lands in Palermo in the morning, starts in Ortigia, and flies home 6/20/2027 after three nights in Cefalù.</p>
+        <div class="sl-div"></div>
+        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill over-preference" title="Range crosses or exceeds the $15k preference">$13.1k–$16.4k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
+        <div class="sl-tags"><span>38/55</span><span>Fire 5–10%</span><span>17/17 evidence</span></div>
+        <p class="sl-readiness">A dated route was found. Check the airline total, bags, seats and ticket protection.</p>
+      </div>
+    </a>
+      </div>
+      <details class="round-2-matchups">
+        <summary>The case for each choice</summary>
+        <div class="round-2-matchup-content">
         <p><strong>Sicily West Coast</strong> starts with a 35–45 minute drive to Castellammare, gives Favignana room to move during five nights in Trapani, and finishes in Cefalù. It takes 8 PTO days and uses one rental.</p>
         <p><strong>Venice + Sicily</strong> uses 8 PTO days and starts with two full days in Venice before flying to Palermo for the Sicilian coast. <strong>Sicily &amp; Malta</strong> uses 7 PTO days, with five nights near Malta’s beaches, three in Trapani and two in Cefalù. It keeps Favignana and adds the Blue Lagoon.</p>
         <p><strong>Sicily East Coast &amp; Cefalù</strong> spends four nights in Ortigia and has fewer lodging moves. Choose it for longer stays on the east coast and a Cefalù finish.</p>
@@ -897,7 +958,11 @@ footer a{color:var(--muted)}
   </div>
 </div>
           </details>
-      </section>
+        </div>
+      </details>
+  </section>
+
+  <section id="round-3" class="shortlist trip-view" aria-label="Round 3">
       <div class="sl-grid"><a class="sl-card top" href="locations/sicily-west/index.html">
       <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.avif 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.jpg" alt="Boats float in the turquoise water between Cala Rossa’s limestone shelves on Favignana." loading="lazy" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1300" height="800" decoding="async"></picture><div class="sl-rank">#1</div><span class="sl-booking info">Reprice flights</span></div>
       <div class="sl-body">
@@ -931,27 +996,11 @@ footer a{color:var(--muted)}
         <div class="sl-tags"><span>38/55</span><span>Fire Western Sicily has summer fire exposure</span><span>17/17 evidence</span></div>
         <p class="sl-readiness">A dated route was found. Check the airline total, bags, seats and ticket protection.</p>
       </div>
-    </a><a class="sl-card" href="locations/sicily/index.html">
-      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-640.avif 640w, assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-640.webp 640w, assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.jpg" alt="Golden-hour view over Cefalù cathedral and terracotta rooftops above the turquoise Tyrrhenian Sea" loading="lazy" srcset="assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-640.webp 640w, assets/generated/images/sicily/google_cefalu_sunset_panorama_01-bea8ba2951ca7627-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="2200" height="1238" decoding="async"></picture><div class="sl-rank">#8</div><span class="sl-booking info">Reprice flights</span></div>
-      <div class="sl-body">
-        <div class="sl-meta"><span class="sl-dates">6/8/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 38 out of 55"><b>38</b><span>/55<small>rating</small></span></span><span class="sl-pto">8 PTO</span></div>
-        <div class="sl-titlerow"><h3>Sicily East Coast &amp; Cefalù</h3><span class="sl-nights"><b>11</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
-        <p class="sl-desc">Lands in Palermo in the morning, starts in Ortigia, and flies home 6/20/2027 after three nights in Cefalù.</p>
-        <div class="sl-div"></div>
-        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill over-preference" title="Range crosses or exceeds the $15k preference">$13.1k–$16.4k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
-        <div class="sl-tags"><span>38/55</span><span>Fire 5–10%</span><span>17/17 evidence</span></div>
-        <p class="sl-readiness">A dated route was found. Check the airline total, bags, seats and ticket protection.</p>
-      </div>
     </a>
       </div>
-  </section>
-
-  <section id="round-3" class="shortlist trip-view">
-    <div class="sl-head">
-      <h2>Round 3</h2>
-    </div>
-      <section class="round-2-matchups" aria-labelledby="round-3-comparison-title">
-        <h3 id="round-3-comparison-title">The case for each choice</h3>
+      <details class="round-2-matchups">
+        <summary>The case for each choice</summary>
+        <div class="round-2-matchup-content">
         <p><strong>Sicily West Coast</strong> starts with a 35–45 minute drive to Castellammare, gives Favignana room to move during five nights in Trapani, and finishes in Cefalù. It takes 8 PTO days and uses one rental.</p>
         <p><strong>Venice + Sicily</strong> uses 8 PTO days and starts with two full days in Venice before flying to Palermo for the Sicilian coast. <strong>Sicily &amp; Malta</strong> uses 7 PTO days, with five nights near Malta’s beaches, three in Trapani and two in Cefalù. It keeps Favignana and adds the Blue Lagoon.</p>
           <details class="round-2-matchup">
@@ -993,42 +1042,8 @@ footer a{color:var(--muted)}
   </div>
 </div>
           </details>
-      </section>
-      <div class="sl-grid"><a class="sl-card top" href="locations/sicily-west/index.html">
-      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.avif 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.jpg" alt="Boats float in the turquoise water between Cala Rossa’s limestone shelves on Favignana." loading="lazy" srcset="assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-640.webp 640w, assets/generated/images/sicily-west/google_egadi4_cala-rossa-from-above-62604d9a93029fc0-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1300" height="800" decoding="async"></picture><div class="sl-rank">#1</div><span class="sl-booking info">Reprice flights</span></div>
-      <div class="sl-body">
-        <div class="sl-meta"><span class="sl-dates">6/8/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 41 out of 55"><b>41</b><span>/55<small>rating</small></span></span><span class="sl-pto">8 PTO</span></div>
-        <div class="sl-titlerow"><h3>Sicily West Coast</h3><span class="sl-nights"><b>11</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
-        <p class="sl-desc">Start with a 35–45 minute drive to Castellammare for Scopello and Zingaro, spend five nights near the Favignana ferry in Trapani, then finish with three beach-town nights in Cefalù.</p>
-        <div class="sl-div"></div>
-        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill within-preference" title="Within the $15k preference">$11.3k–$14.7k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
-        <div class="sl-tags"><span>41/55</span><span>Fire Western Sicily has summer fire exposure</span><span>17/17 evidence</span><span>Within $15k preference</span></div>
-        <p class="sl-readiness">A dated route was found. Check the airline total, bags, seats and ticket protection.</p>
-      </div>
-    </a><a class="sl-card" href="locations/sicily-malta/index.html">
-      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-640.avif 640w, assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-640.webp 640w, assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.jpg" alt="Swimmers float in vivid turquoise water beneath a broad limestone sea cave on Comino." loading="lazy" srcset="assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-640.webp 640w, assets/generated/images/sicily-malta/malta_water_comino_cave_swim-9fe087888cdc53ea-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="2048" height="1152" decoding="async"></picture><div class="sl-rank">#2</div><span class="sl-booking warn">Wait for route check</span></div>
-      <div class="sl-body">
-        <div class="sl-meta"><span class="sl-dates">6/9/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 40 out of 55"><b>40</b><span>/55<small>rating</small></span></span><span class="sl-pto">7 PTO</span></div>
-        <div class="sl-titlerow"><h3>Sicily &amp; Malta</h3><span class="sl-nights"><b>10</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
-        <p class="sl-desc">Five nights for Malta’s beaches, three in Trapani and two in Cefalù. Sunday return fits the eight-day PTO cap.</p>
-        <div class="sl-div"></div>
-        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill within-preference" title="Within the $15k preference">$12.2k–$14.9k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
-        <div class="sl-tags"><span>40/55</span><span>Fire Western Sicily has summer fire exposure</span><span>17/17 evidence</span><span>Within $15k preference</span></div>
-        <p class="sl-readiness">Confirm the exact flights and any connection that needs one ticket.</p>
-      </div>
-    </a><a class="sl-card" href="locations/venice-sicily/index.html">
-      <div class="sl-photo"><picture><source type="image/avif" srcset="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-640.avif 640w, assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.avif 1280w" sizes="(max-width: 700px) 100vw, 900px"><source type="image/webp" srcset="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-640.webp 640w, assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px"><img src="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.jpg" alt="Warm sunrise light over the Grand Canal and Santa Maria della Salute, seen from the Accademia bridge." loading="lazy" srcset="assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-640.webp 640w, assets/generated/images/venice-sicily/google_venice_accademia_glow_01-392126a41d316e1c-1280.webp 1280w" sizes="(max-width: 700px) 100vw, 900px" width="1800" height="1201" decoding="async"></picture><div class="sl-rank">#7</div><span class="sl-booking info">Reprice flights</span></div>
-      <div class="sl-body">
-        <div class="sl-meta"><span class="sl-dates">6/8/2027–6/20/2027</span><span class="sl-score" aria-label="Rated 38 out of 55"><b>38</b><span>/55<small>rating</small></span></span><span class="sl-pto">8 PTO</span></div>
-        <div class="sl-titlerow"><h3>Venice + Sicily</h3><span class="sl-nights"><b>11</b><i>nights</i><span class="sl-away" title="+1 night in transit (red-eye/travel)">+1</span></span></div>
-        <p class="sl-desc">Three nights in Venice, then Cefalù and western Sicily for Scopello coves, Favignana and four nights in Trapani.</p>
-        <div class="sl-div"></div>
-        <div class="sl-logi"><div><span class="lbl">Budget</span><br><span class="sl-budget-pill over-preference" title="Range crosses or exceeds the $15k preference">$12.1k–$15.9k</span></div><div><span class="lbl">Evidence</span><br>17/17 complete</div></div>
-        <div class="sl-tags"><span>38/55</span><span>Fire Western Sicily has summer fire exposure</span><span>17/17 evidence</span></div>
-        <p class="sl-readiness">A dated route was found. Check the airline total, bags, seats and ticket protection.</p>
-      </div>
-    </a>
-      </div>
+        </div>
+      </details>
   </section>
 
 
@@ -1659,6 +1674,9 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
+  <div id="compare-bar" class="compare-bar" hidden=""></div>
+  <details id="comparison-tools" class="home-comparison">
+    <summary>Comparison tools and research</summary>
   <section id="overview">
     <p class="eyebrow">The Plan at a Glance</p>
     <p>A data-first ranking of 38 finished comparison itineraries (29 ranked, 9 excluded by family decision) — every score re-derived from the built-out trip pages (budget rollups, flight chains, verified June sea temps, PTO math) across ten axes. The eleven short escapes below use the same evidence standard but stay outside this two-week ranking. The numbers, at a glance:</p>
@@ -1750,7 +1768,6 @@ footer a{color:var(--muted)}
     <div id="scenario-panel" class="scenario-panel" hidden=""></div>
     <div id="filter-bar" class="filter-bar" hidden=""></div>
     <div id="weight-panel" class="weight-panel" hidden=""></div>
-    <div id="compare-bar" class="compare-bar" hidden=""></div>
     <div class="matrix-wrap"><table class="compare-table scoreboard"><thead><tr><th data-sort="trip">Trip</th><th data-sort="budget">Budget (×2)</th><th data-sort="weather">Weather</th><th data-sort="fireRisk">Fire safety</th><th data-sort="swim">Swim</th><th data-sort="variety">Variety</th><th data-sort="ease">Ease</th><th data-sort="food">Food</th><th data-sort="risk">Risk</th><th data-sort="nights">Nights</th><th data-sort="novelty">Novelty</th><th data-sort="pto">PTO</th><th data-sort="total">Total /55</th></tr></thead><tbody>
 
       <tr data-trip="sicily-west" data-plane="21.9" data-car="9">
@@ -2572,6 +2589,7 @@ footer a{color:var(--muted)}
 </div>
 
   </section>
+  </details>
 </main>
 
 <style>
@@ -2644,17 +2662,23 @@ setPriority('balanced');
 <script>
 {
   const links = [...document.querySelectorAll('.trip-switcher a')];
+  const comparison = document.getElementById('comparison-tools');
   function markCurrentRound() {
     const hash = location.hash;
     const active = links.find(link => link.hash === hash) ||
-      links.find(link => link.hash === (hash === '#trips' || hash === '#short-trips' ? '#all-trips' : '#round-1'));
+      links.find(link => link.hash === (hash === '#trips' || hash === '#short-trips' ? '#all-trips' : '#round-3'));
     links.forEach(link => {
       if (link === active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    const target = document.getElementById(hash.slice(1));
+    if (target && comparison.contains(target)) comparison.open = true;
   }
   markCurrentRound();
   window.addEventListener('hashchange', markCurrentRound);
+  document.querySelector('.site-nav a[href="#comparison-tools"]').addEventListener('click', () => {
+    comparison.open = true;
+  });
 }
 </script>
 <script>/*site nav*/(function(){var nav=document.querySelector(".site-nav");if(!nav)return;var menu=nav.querySelector(".site-nav-menu"),summary=nav.querySelector("summary"),box=nav.querySelector(".site-nav-links"),mq=window.matchMedia("(min-width:960px)");function sync(){if(menu)menu.open=mq.matches;}sync();if(mq.addEventListener)mq.addEventListener("change",sync);else mq.addListener(sync);if(summary)summary.addEventListener("click",function(e){if(mq.matches)e.preventDefault();});var links=[].slice.call(nav.querySelectorAll('.site-nav-links a[href^="#"]'));links.forEach(function(a){a.addEventListener("click",function(){if(menu&&!mq.matches)menu.open=false;});});var map={},secs=[];links.forEach(function(a){var id=a.getAttribute("href").slice(1);var el=document.getElementById(id);if(el){map[id]=a;secs.push(el);}});if(!secs.length)return;var cur=null;function keepVisible(a){if(!box)return;var top=a.offsetTop-box.offsetTop;if(top<box.scrollTop+12)box.scrollTo({top:Math.max(0,top-12),behavior:"smooth"});else if(top+a.offsetHeight>box.scrollTop+box.clientHeight-12)box.scrollTo({top:top+a.offsetHeight-box.clientHeight+12,behavior:"smooth"});}function setActive(a){if(a===cur)return;cur=a;links.forEach(function(l){l.classList.toggle("active",l===a);});keepVisible(a);}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&map[en.target.id])setActive(map[en.target.id]);});},{rootMargin:"-50% 0px -50% 0px",threshold:0});secs.forEach(function(s){io.observe(s);});})();</script>
