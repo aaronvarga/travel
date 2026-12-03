@@ -11,7 +11,8 @@ IMAGE_PATH = re.compile(
     r"""(assets/(?:generated/images|img)/[^\s"'<>),\\?#]+)"""
 )
 AVIF_SOURCE = re.compile(r'<source\b[^>]*\btype="image/avif"[^>]*>', re.IGNORECASE)
-MAX_PACKAGE_BYTES = 980_000_000
+# Keep 10 MB below the published site's 1 GB limit.
+MAX_PACKAGE_BYTES = 990_000_000
 
 
 def stage(destination):
