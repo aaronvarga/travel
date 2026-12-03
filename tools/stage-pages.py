@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PUBLIC_DIRS = ("locations/", "assets/css/", "assets/js/", "assets/icons/", "assets/data/")
+PUBLIC_DIRS = ("locations/", "assets/css/", "assets/js/", "assets/icons/", "assets/data/", "docs/research/")
 IMAGE_PATH = re.compile(
     r"""(?<=[\s"'(=:])(?:\.{1,2}/|/)*(?:https://aaronvarga\.github\.io/travel/)?"""
     r"""(assets/(?:generated/images|img)/[^\s"'<>),\\?#]+)"""
