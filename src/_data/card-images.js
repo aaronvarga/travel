@@ -161,8 +161,8 @@ module.exports = {
     alt: 'Taormina’s Isola Bella framed by the vivid Ionian Sea',
   },
   'sardinia-sicily': {
-    path: "assets/img/sardinia-sicily/google_sardinia_gulf_orosei_panorama.jpg",
-    alt: "Boats dot brilliant blue water below steep limestone on the Gulf of Orosei.",
+    path: "assets/img/dolomites-sardinia/google_maddalena_flickr_01.jpg",
+    alt: "Clear turquoise water and rocky shores in the La Maddalena archipelago.",
   },
   'sardinia-corsica': {
     path: 'assets/img/sardinia-corsica/google_bonifacio_citadel_twilight.jpg',

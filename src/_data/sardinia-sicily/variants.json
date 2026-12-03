@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "sardinia-sicily",
-  "canonicalId": "canonical",
+  "canonicalId": "palau-trapani-palermo-jun9-22",
   "variants": [
     {
       "id": "canonical",
@@ -27,8 +27,38 @@
       "sourceLocators": {
         "internal-itinerary": "Dates in #overview and daily sleep facts. Cash estimate in #totals."
       }
+    },
+    {
+      "id": "palau-trapani-palermo-jun9-22",
+      "label": "Palau, Trapani and Palermo · June 9–22",
+      "canonical": true,
+      "status": "documented",
+      "nights": 12,
+      "ptoDays": 9,
+      "budget": {
+        "lowUsd": 11610,
+        "expectedUsd": null,
+        "highUsd": 16350,
+        "distribution": "planning-band",
+        "chanceUnderPreferredMax": null
+      },
+      "removedExperiences": [],
+      "notes": "Five nights in Palau, five in Trapani and two in Palermo. The older Orosei and Ortigia plan stays in the planning record.",
+      "confidence": "medium",
+      "claimType": "derived",
+      "sourceRefs": [
+        "internal-itinerary",
+        "sardinia-sicily-family-fares-dec2"
+      ],
+      "sourceLocators": {
+        "internal-itinerary": "Base dates in #stays; family planning range in #totals.",
+        "sardinia-sicily-family-fares-dec2": "The June 9, June 15 and June 22 listings in #air-travel total $5,841 for four."
+      }
     }
   ],
   "alternateStatus": "not-yet-evidence-backed",
-  "alternateNotes": "A June 22 Delta return appeared at the same listed fare. One extra night would need fresh lodging quotes and a reconciled total."
+  "alternateNotes": "See Air Travel for nearby flight choices. Lodging still needs exact supplier quotes.",
+  "historicalVariantIds": [
+    "canonical"
+  ]
 }

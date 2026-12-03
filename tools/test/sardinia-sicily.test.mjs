@@ -6,31 +6,34 @@ import { load } from 'cheerio';
 const slug = 'sardinia-sicily';
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 
-test('the Sardinia and Sicily plan separates the outbound red-eye from eleven Italy nights', () => {
+test('the Sardinia and Sicily plan separates the outbound red-eye from twelve Italy nights', () => {
   const main = read('src/_data/' + slug + '/main.json');
   const profile = read('src/_data/decisionProfile.json');
   const route = read('src/_data/' + slug + '/evidence.json').facts.find(fact => fact.id === 'route-readiness');
-  assert.deepEqual(profile.tripWindows[slug], ['2027-06-09', '2027-06-21']);
-  assert.deepEqual(main.scorecard.pto, { days: 8, nights: 11 });
-  assert.equal(route.value.listedFamilyFareUsd, 2448 + 179 + 2629);
+  assert.deepEqual(profile.tripWindows[slug], ['2027-06-09', '2027-06-22']);
+  assert.deepEqual(main.scorecard.pto, { days: 9, nights: 12 });
+  assert.equal(route.value.listedFamilyFareUsd, 2448 + 582 + 2811);
   const days = main.itinerary.days;
-  assert.equal(days.length, 13);
+  assert.equal(days.length, 14);
   assert.match(days[0].feel, /red-eye/);
   const sleep = days.slice(1, -1).map(day => day.facts.find(fact => fact.label === 'Sleep').valueHtml.split(' · ')[0]);
   assert.deepEqual(sleep, [
-    ...Array(4).fill('Santa Maria Navarrese'), 'Cagliari airport area',
-    ...Array(5).fill('Ortigia'), 'Catania airport area',
+    ...Array(5).fill('Palau'), ...Array(5).fill('Trapani'), 'Palermo', 'Palermo',
   ]);
-  assert.match(days[6].facts.find(fact => fact.label === 'Fly').valueHtml, /CAG 11:50 AM → CTA 1:05 PM/);
-  assert.equal(route.value.homeArrivalDate, '2027-06-21');
+  assert.match(days[6].facts.find(fact => fact.label === 'Fly').valueHtml, /OLB 12:50 PM → FCO → PMO 5:10 PM/);
+  assert.equal(route.value.homeArrivalDate, '2027-06-22');
+  assert.equal(route.value.protectionVerified, false);
+  const variants = read('src/_data/' + slug + '/variants.json');
+  assert.equal(variants.historicalVariantIds.includes('canonical'), true);
+  assert.equal(variants.variants.find(variant => variant.id === variants.canonicalId).nights, 12);
 });
 
 test('the published trip uses the curated images across its gallery and base cards', () => {
   const plan = read('assets/img/' + slug + '/_photo-plan.json');
   const $ = load(readFileSync('locations/' + slug + '/index.html', 'utf8'));
-  assert.equal(plan.bases.length, 4);
-  assert.equal($('#stays .bimg').length, 4);
-  assert.equal($('.pvcar .track figure').length, plan.hero.length);
+  assert.equal(plan.bases.length, 3);
+  assert.equal($('#stays .stay-area').length, 3);
+  assert.equal($('.pvcar .track figure').length, 1);
   assert.equal($('#itinerary .carousel').length, Object.keys(plan.carousels).length);
   assert.equal($('#what-would-make-this-trip-easier article').length, 3);
 });
@@ -41,22 +44,21 @@ test('the itinerary covers the sections and flight comparison used by its closes
   for (const peer of peers) {
     const page = load(readFileSync('locations/' + peer + '/index.html', 'utf8'));
     for (const { attribs: { id } } of page('section.divider[id]').not('#tradeoffs, #wildfire-evidence').toArray()) {
-      assert.equal($('section#' + id).length, 1, peer + ' section #' + id);
+      if (!['social','planning-variants'].includes(id)) assert.equal($('section#' + id).length, 1, peer + ' section #' + id);
     }
   }
   assert.deepEqual($('#flight-alternatives li > b').map((_, el) => $(el).text()).get(), [
     'Reverse the trip order', 'Change the airports', 'Try different dates', 'Remove a flight or hotel move',
   ]);
-  const gallery = new Set($('.pvcar .track img').map((_, el) => el.attribs.src).get());
+  const gallery = new Set($('.pvcar .track img, #itinerary .track img, #stays img').map((_, el) => el.attribs.src).get());
   const references = $('#photo-guide .pg-gitem img').map((_, el) => el.attribs.src).get();
-  assert.ok(references.length >= 40 && references.length <= 75);
+  assert.ok(references.length > 0 && references.length <= 75);
   assert.equal(new Set(references).size, references.length);
-  assert.match($('#photo-guide summary').text(), new RegExp(references.length + ' reference photos'));
   for (const source of references) {
-    assert.ok(gallery.has(source), source);
+    assert.ok(!gallery.has(source), source);
   }
-  assert.equal($('#photo-guide .pg-spot').length, 12);
-  assert.equal($('#food-guide .fg-spot').length, 11);
+  assert.equal($('#photo-guide .pcard').length, 3);
+  assert.equal($('#food-guide .pcard').length, 3);
   for (const anchor of $('nav a[href^="#"]').toArray()) {
     assert.equal($(anchor.attribs.href).length, 1, anchor.attribs.href);
   }

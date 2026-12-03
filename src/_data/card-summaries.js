@@ -37,7 +37,7 @@ module.exports = {
   'portugal-crete': 'Blends Portugal’s cities and Atlantic coast with Crete’s warmer water, beaches, historic towns, and a balanced hiking-and-swimming finish.',
   crete: 'Crosses Crete from Chania’s lagoons and Imbros Gorge through Venetian Rethymno to Knossos, Spinalonga, and the clear water of Mirabello Bay.',
   'portugal-sicily': 'Pairs Cascais and Lisbon with Cefalù and the Ionian coast. Fly nonstop to Palermo and spend June 23 at home in reserve.',
-  'sardinia-sicily': 'Sardinia’s Gulf of Orosei and walkable Ortigia anchor eleven nights in Italy, with a midday island flight and home two days early.',
+  'sardinia-sicily': 'Five nights by the La Maddalena boat harbor, then Erice, Segesta and a car-free finish in Palermo.',
   'sardinia-corsica': 'Sardinia’s coves and two nights in cliffside Bonifacio. One stop each way through Olbia, with June 22 and 23 free for travel recovery.',
   'sicily-malta': 'Five nights for Malta’s beaches, four in Trapani for Favignana and three in Cefalù, with a June 22 return via Heathrow.',
   'southern-france': 'Moves from Nice to Cassis and Aix for Riviera beaches, Calanques hiking, Provençal markets, polished towns, and a comfortable three-base pace.',
