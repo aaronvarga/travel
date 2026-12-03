@@ -4051,6 +4051,35 @@
       "publisher": "Tripadvisor traveler reports",
       "url": "https://www.tripadvisor.com/Attraction_Review-g494955-d3452140-Reviews-Riserva_Naturale_Saline_Di_Trapani_E_Paceco-Trapani_Province_of_Trapani_Sicily.html",
       "scope": "Firsthand visitor reports used for planning decisions. Prices and conditions may differ."
+    },
+    "family-palermo-pit-jun20-2026-12-02": {
+      "label": "June 20 Palermo to Pittsburgh via Heathrow",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTA2LTIwKAFqBwgBEgNQTU9yBwgBEgNQSVRAAUABQAFAAkgBcAGCAQsI____________AZgBAg&hl=en-GB&gl=US&curr=USD",
+      "publisher": "Google Flights",
+      "tier": "observed-quote",
+      "scope": "June 20 four-passenger BA listing at $2,821. PMO 12:05 PM to PIT 7:25 PM with 1h50 at Heathrow.",
+      "title": "Google Flights · Palermo to Pittsburgh · June 20, 2027"
+    },
+    "west-sicily-drive-castellammare": {
+      "label": "Palermo Airport to Castellammare del Golfo",
+      "url": "https://www.tdstransfer.it/en/news/western-sicily-a-journey-that-stays-in-your-heart-108",
+      "scope": "Airport transfer operator estimates about 35 minutes.",
+      "publisher": "TDS Transfer",
+      "tier": "operator"
+    },
+    "west-sicily-drive-to-cefalu": {
+      "label": "Trapani to Cefalù road estimate",
+      "url": "https://www.rome2rio.com/s/Trapani/Cefal%C3%B9",
+      "scope": "161 km. The route planner estimates 2h12 before stops.",
+      "publisher": "Rome2Rio",
+      "tier": "operator"
+    },
+    "west-sicily-drive-cefalu-airport": {
+      "label": "Cefalù to Palermo Airport",
+      "url": "https://www.visitcefalu.com/en/how-to-get-here/",
+      "scope": "Municipal tourism guide estimates about 1h15 by car. Add traffic and rental return time.",
+      "publisher": "Visit Cefalù",
+      "tier": "operator"
     }
   },
   "trips": [
@@ -19894,7 +19923,7 @@
       "token": "sardinia-sicily",
       "title": "Sardinia + Sicily — June 2027",
       "displayName": "Sardinia + Sicily",
-      "blurb": "La Maddalena by boat, western Sicily by road",
+      "blurb": "Five nights in Palau, four in Trapani and one in Palermo. Home Sunday, within eight PTO days.",
       "recommended": true,
       "excluded": null,
       "axes": {
@@ -19906,9 +19935,9 @@
         "ease": 2,
         "food": 4,
         "risk": 3,
-        "nights": 5,
+        "nights": 3,
         "novelty": 5,
-        "pto": 2
+        "pto": 4
       },
       "weightDefaults": {
         "budget": 2,
@@ -19924,14 +19953,14 @@
         "pto": 0
       },
       "budget": {
-        "floorUsd": 11610,
-        "ceilUsd": 16350,
+        "floorUsd": 11050,
+        "ceilUsd": 15410,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000
       },
       "pto": {
-        "days": 9,
-        "nights": 12
+        "days": 7,
+        "nights": 10
       },
       "facets": {
         "continent": "europe",
@@ -19944,10 +19973,10 @@
         "singleTicket": false,
         "hasSwim": true
       },
-      "totalBaked": 37,
+      "totalBaked": 35,
       "travelWindow": [
         "2027-06-09",
-        "2027-06-22"
+        "2027-06-20"
       ],
       "routeReadiness": "current-proxy",
       "bookingStatus": null,
@@ -19972,7 +20001,7 @@
         "axes": {
           "budget": {
             "score": 1,
-            "rationale": "The credible family range extends above the $15,000 preferred maximum.",
+            "rationale": "$11,050–$15,410 in family cash allowances, including $5,851 before flight extras. Non-air estimates still need quotes.",
             "confidence": "medium",
             "evidence": [
               "budget-band"
@@ -20028,15 +20057,15 @@
           },
           "risk": {
             "score": 3,
-            "rationale": "Dated fares are visible. Ticket protection remains open, and the June 22 return gives a full recovery day.",
+            "rationale": "Ticket protection still needs airline confirmation. The Sunday return leaves June 21–23 free at home.",
             "confidence": "medium",
             "evidence": [
               "route-readiness"
             ]
           },
           "nights": {
-            "score": 5,
-            "rationale": "Twelve hotel nights in Italy after the outbound overnight flight.",
+            "score": 3,
+            "rationale": "Ten hotel nights after the June 9 overnight flight.",
             "confidence": "high",
             "evidence": [
               "trip-window"
@@ -20051,8 +20080,8 @@
             ]
           },
           "pto": {
-            "score": 2,
-            "rationale": "Nine PTO days if Friday June 18 is observed.",
+            "score": 4,
+            "rationale": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9.",
             "confidence": "high",
             "evidence": [
               "trip-window"
@@ -20067,19 +20096,21 @@
             "confidence": "medium",
             "sourceRefs": [
               "internal-itinerary",
-              "sardinia-sicily-family-fares-dec2"
+              "sardinia-sicily-family-fares-dec2",
+              "family-palermo-pit-jun20-2026-12-02"
             ],
             "sourceLocators": {
               "internal-itinerary": "Itemized cash allowances in #totals. All lodging and car totals still need quotes.",
-              "sardinia-sicily-family-fares-dec2": "Three separate four-passenger listings total $5,841 before optional bag and seat charges."
+              "sardinia-sicily-family-fares-dec2": "June 9 Delta outbound was listed at $2,448 for four. June 15 Aeroitalia via Rome was listed at $582. The June 20 BA return is documented in its own dated source.",
+              "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
             },
             "value": {
-              "lowUsd": 11610,
-              "highUsd": 16350,
+              "lowUsd": 11050,
+              "highUsd": 15410,
               "targetUsd": 12000,
               "preferredMaxUsd": 15000,
               "distribution": "planning-band",
-              "observedFlightQuoteUsd": 5841,
+              "observedFlightQuoteUsd": 5851,
               "paymentBasis": "cash",
               "lineItems": [
                 {
@@ -20093,14 +20124,14 @@
                   "highUsd": 1750
                 },
                 {
-                  "label": "Trapani · five nights",
-                  "lowUsd": 850,
-                  "highUsd": 1450
+                  "label": "Trapani · four nights",
+                  "lowUsd": 680,
+                  "highUsd": 1160
                 },
                 {
-                  "label": "Palermo · two nights",
-                  "lowUsd": 380,
-                  "highUsd": 720
+                  "label": "Palermo · one night",
+                  "lowUsd": 190,
+                  "highUsd": 360
                 },
                 {
                   "label": "Two automatic rentals with protection",
@@ -20114,8 +20145,8 @@
                 },
                 {
                   "label": "Groceries and casual meals",
-                  "lowUsd": 1200,
-                  "highUsd": 1750
+                  "lowUsd": 1000,
+                  "highUsd": 1460
                 },
                 {
                   "label": "Shared boat and Sicily activities",
@@ -20142,16 +20173,19 @@
               "decision-profile"
             ],
             "sourceLocators": {
-              "decision-profile": "June 9–22, home June 23 and all of June 24–26. PTO assumes observed Juneteenth on June 18."
+              "decision-profile": "The family confirmed June 18 is a paid holiday. PTO dates are June 9–11 and June 14–17."
             },
             "value": {
               "depart": "2027-06-09",
-              "return": "2027-06-22",
-              "hotelNights": 12,
-              "ptoDays": 9,
+              "return": "2027-06-20",
+              "hotelNights": 10,
+              "ptoDays": 7,
               "overnightFlights": 1,
               "sardiniaNights": 5,
-              "sicilyNights": 7
+              "sicilyNights": 5,
+              "ptoDaysWithoutHoliday": 8,
+              "recoveryDaysAtHome": 3,
+              "juneteenthObserved": "2027-06-18"
             },
             "verifiedAt": "2026-12-02",
             "expiresAt": null,
@@ -20267,7 +20301,7 @@
             },
             "value": {
               "score": 5,
-              "hotelNights": 12,
+              "hotelNights": 10,
               "bases": 3,
               "baseMoves": 2,
               "modes": [
@@ -20334,12 +20368,14 @@
             "sourceRefs": [
               "sardinia-sicily-family-fares-dec2",
               "sardinia-sicily-olbia-transfer",
-              "sardinia-sicily-heathrow"
+              "sardinia-sicily-heathrow",
+              "family-palermo-pit-jun20-2026-12-02"
             ],
             "sourceLocators": {
-              "sardinia-sicily-family-fares-dec2": "June 9 · Delta to Olbia PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10 $2,448 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 15 · Aeroitalia to Palermo Olbia 12:50 PM → Rome Fiumicino (2h10) → Palermo 5:10 PM $582 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDT0xCcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 22 · British Airways to Pittsburgh Palermo 12:15 PM → London Heathrow (1h40) → Pittsburgh 7:25 PM $2,811 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+              "sardinia-sicily-family-fares-dec2": "June 9 Delta outbound was listed at $2,448 for four. June 15 Aeroitalia via Rome was listed at $582. The June 20 BA return is documented in its own dated source.",
               "sardinia-sicily-olbia-transfer": "Section 6.4 describes onward boarding and baggage on carrier-sold connecting flights.",
-              "sardinia-sicily-heathrow": "Terminal 5 list includes PMO and PIT. Verify actual departure gates and terminal at checkout."
+              "sardinia-sicily-heathrow": "Terminal 5 list includes PMO and PIT. Verify actual departure gates and terminal at checkout.",
+              "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
             },
             "value": {
               "status": "current-proxy",
@@ -20349,14 +20385,14 @@
               "exactTripQuoteObserved": true,
               "singleAirlineCheckoutVerified": false,
               "protectionVerified": false,
-              "homeArrivalDate": "2027-06-22",
-              "homeArrival": "2027-06-22T19:25:00-04:00",
-              "listedFamilyFareUsd": 5841,
-              "quoteStage": "Exact-date fare listings for four. Airline checkout, fare terms and optional extras still open.",
+              "homeArrivalDate": "2027-06-20",
+              "homeArrival": "2027-06-20T19:25:00-04:00",
+              "listedFamilyFareUsd": 5851,
+              "quoteStage": "December 2 exact-date listings for four total $5,851 before optional charges. Verify inventory, baggage and ticket protection in airline checkout. Planning allowance with extras and repricing is $6,150–$7,200.",
               "selectedFlightPlan": [
                 "June 9 · Delta to Olbia · PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10 · $2,448 for four",
                 "June 15 · Aeroitalia to Palermo · Olbia 12:50 PM → Rome Fiumicino (2h10) → Palermo 5:10 PM · $582 for four",
-                "June 22 · British Airways to Pittsburgh · Palermo 12:15 PM → London Heathrow (1h40) → Pittsburgh 7:25 PM · $2,811 for four"
+                "June 20 · British Airways PMO 12:05 PM → LHR 2:20 PM / 4:10 PM → PIT 7:25 PM. Connection 1h50 at Heathrow. $2,821 for four."
               ],
               "bookingGate": "Confirm an airline-issued through ticket for each connecting direction, baggage and four seats."
             },
@@ -20473,8 +20509,8 @@
       },
       "metrics": {
         "airHours": 23.78,
-        "airElapsedHours": 32.68,
-        "connectionHours": 8.9,
+        "airElapsedHours": 32.8467,
+        "connectionHours": 9.0667,
         "groundHours": 9,
         "timeZones": 6,
         "baseMoves": 2,
@@ -20500,6 +20536,40 @@
         "medicalAccess": "Trapani and Palermo have city services. Check insurance coverage for the boat day."
       },
       "variants": [
+        {
+          "id": "palau-trapani-palermo-jun9-20",
+          "label": "Palau · 5 nights + Trapani · 4 nights + Palermo · 1 night · June 9–20",
+          "canonical": true,
+          "status": "documented",
+          "nights": 10,
+          "ptoDays": 7,
+          "budget": {
+            "lowUsd": 11050,
+            "expectedUsd": null,
+            "highUsd": 15410,
+            "distribution": "planning-band",
+            "chanceUnderPreferredMax": null
+          },
+          "removedExperiences": [
+            "Fifth Trapani night",
+            "Second Palermo night"
+          ],
+          "notes": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9. June 21–23 are full days at home.",
+          "confidence": "medium",
+          "claimType": "derived",
+          "sourceRefs": [
+            "sardinia-sicily-family-fares-dec2",
+            "sardinia-sicily-olbia-transfer",
+            "sardinia-sicily-heathrow",
+            "family-palermo-pit-jun20-2026-12-02"
+          ],
+          "sourceLocators": {
+            "sardinia-sicily-family-fares-dec2": "June 9 · Delta to Olbia PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10 $2,448 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 15 · Aeroitalia to Palermo Olbia 12:50 PM → Rome Fiumicino (2h10) → Palermo 5:10 PM $582 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDT0xCcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 20 · British Airways to Pittsburgh Palermo 12:05 PM → London Heathrow (1h50) → Pittsburgh 7:25 PM $2,821 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+            "sardinia-sicily-olbia-transfer": "Section 6.4 describes onward boarding and baggage on carrier-sold connecting flights.",
+            "sardinia-sicily-heathrow": "Terminal 5 list includes PMO and PIT. Verify actual departure gates and terminal at checkout.",
+            "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
+          }
+        },
         {
           "id": "canonical",
           "label": "11 nights in Italy · June 9–21",
@@ -20528,7 +20598,7 @@
         {
           "id": "palau-trapani-palermo-jun9-22",
           "label": "Palau, Trapani and Palermo · June 9–22",
-          "canonical": true,
+          "canonical": false,
           "status": "documented",
           "nights": 12,
           "ptoDays": 9,
@@ -20553,7 +20623,7 @@
           }
         }
       ],
-      "canonicalVariantId": "palau-trapani-palermo-jun9-22",
+      "canonicalVariantId": "palau-trapani-palermo-jun9-20",
       "alternateStatus": "not-yet-evidence-backed",
       "completeness": {
         "complete": 17,
@@ -22176,13 +22246,13 @@
     {
       "slug": "sicily-malta",
       "token": "sicily",
-      "title": "Malta + Western Sicily — June 9–22, 2027",
+      "title": "Malta + Western Sicily — June 9–20, 2027",
       "displayName": "Sicily & Malta",
-      "blurb": "Five swim-focused Malta nights, four in Trapani for Favignana, and three in Cefalù, with Palermo flights home.",
+      "blurb": "Five Malta nights, three in Trapani and two in Cefalù. Home Sunday, within eight PTO days.",
       "recommended": true,
       "excluded": null,
       "axes": {
-        "budget": 1,
+        "budget": 2,
         "weather": 4,
         "fireRisk": 3,
         "swim": 4,
@@ -22190,9 +22260,9 @@
         "ease": 3,
         "food": 5,
         "risk": 4,
-        "nights": 5,
+        "nights": 3,
         "novelty": 5,
-        "pto": 2
+        "pto": 4
       },
       "weightDefaults": {
         "budget": 2,
@@ -22208,14 +22278,14 @@
         "pto": 0
       },
       "budget": {
-        "floorUsd": 12910,
-        "ceilUsd": 15850,
+        "floorUsd": 12200,
+        "ceilUsd": 14860,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000
       },
       "pto": {
-        "days": 9,
-        "nights": 12
+        "days": 7,
+        "nights": 10
       },
       "facets": {
         "continent": "europe",
@@ -22231,11 +22301,11 @@
       "totalBaked": 40,
       "travelWindow": [
         "2027-06-09",
-        "2027-06-22"
+        "2027-06-20"
       ],
       "routeReadiness": "current-proxy",
       "bookingStatus": null,
-      "budgetStatus": "crosses-preference",
+      "budgetStatus": "within-preference",
       "evidence": {
         "reviewedAt": "2026-12-02",
         "overallConfidence": "low",
@@ -22256,8 +22326,8 @@
         },
         "axes": {
           "budget": {
-            "score": 1,
-            "rationale": "The three dated family base fares total about $6,230. The $12,910–$15,850 trip band adds estimated airline extras, lodging, local travel, food, activities and contingency. The upper estimate exceeds $15,000.",
+            "score": 2,
+            "rationale": "$12,200–$14,860 in family cash allowances, including $6,230 before flight extras. Non-air estimates still need quotes.",
             "confidence": "low",
             "evidence": [
               "budget-band"
@@ -22297,7 +22367,7 @@
           },
           "ease": {
             "score": 3,
-            "rationale": "Three bases, two changes, a midday nonstop to Trapani and a single 1h40 return connection. The 3h39 outbound JFK wait is the largest predictable friction.",
+            "rationale": "Three bases, a midday nonstop to Trapani and a 1h50 return connection. The 3h39 outbound JFK wait is the main friction.",
             "confidence": "medium",
             "evidence": [
               "operational-load"
@@ -22313,7 +22383,7 @@
           },
           "risk": {
             "score": 4,
-            "rationale": "Neither long-haul nor the island hop uses Catania. Three separate purchases are spaced by stays, with flex days for the two boat outings and June 23 at home.",
+            "rationale": "The route uses Trapani and Palermo and leaves three full days at home. June 17 is the main Favignana backup.",
             "confidence": "medium",
             "evidence": [
               "route-readiness",
@@ -22321,8 +22391,8 @@
             ]
           },
           "nights": {
-            "score": 5,
-            "rationale": "12 hotel nights derives a 5/5 score from the canonical nights rubric.",
+            "score": 3,
+            "rationale": "Ten hotel nights after the June 9 overnight flight.",
             "confidence": "high",
             "evidence": [
               "trip-window"
@@ -22337,8 +22407,8 @@
             ]
           },
           "pto": {
-            "score": 2,
-            "rationale": "Nine weekdays including both travel days and assuming the observed Juneteenth holiday.",
+            "score": 4,
+            "rationale": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9.",
             "confidence": "high",
             "evidence": [
               "trip-window"
@@ -22353,8 +22423,8 @@
             "confidence": "low",
             "claimType": "proxy",
             "value": {
-              "lowUsd": 12910,
-              "highUsd": 15850,
+              "lowUsd": 12200,
+              "highUsd": 14860,
               "paymentBasis": "cash"
             },
             "verifiedAt": "2026-12-02",
@@ -22363,13 +22433,13 @@
               "internal-itinerary",
               "sm-pit-malta-jun09-2026-12-02",
               "sm-malta-trapani-jun15-2026-12-02",
-              "sm-palermo-pit-jun22-2026-12-02"
+              "family-palermo-pit-jun20-2026-12-02"
             ],
             "sourceLocators": {
               "internal-itinerary": "Malta-first day plan, three lodging windows, airport and ground sections, and itemized cash table.",
               "sm-pit-malta-jun09-2026-12-02": "$3,256 for four on the matching Delta outbound listing, PIT 11:49 AM Wednesday June 9, 3h39 JFK, arriving in Malta at 8:20 AM June 10.",
               "sm-malta-trapani-jun15-2026-12-02": "FR 7005 on the June 15 booking-details screen, 12:35 PM to 1:30 PM nonstop. Four passengers listed at $152 to $153 before bags and seats across captures.",
-              "sm-palermo-pit-jun22-2026-12-02": "June 22 four-passenger BA listing at $2,821. PMO 12:15 PM to PIT 7:25 PM with 1h40 at Heathrow."
+              "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
             }
           },
           {
@@ -22380,11 +22450,12 @@
             "claimType": "derived",
             "value": {
               "depart": "2027-06-09",
-              "return": "2027-06-22",
-              "hotelNights": 12,
-              "ptoDays": 9,
+              "return": "2027-06-20",
+              "hotelNights": 10,
+              "ptoDays": 7,
               "juneteenthObserved": "2027-06-18",
-              "recoveryDaysAtHome": 1
+              "recoveryDaysAtHome": 3,
+              "ptoDaysWithoutHoliday": 8
             },
             "verifiedAt": "2026-12-02",
             "expiresAt": null,
@@ -22392,7 +22463,7 @@
               "decision-profile"
             ],
             "sourceLocators": {
-              "decision-profile": "June 24–26 Pittsburgh commitment and weekday count with the observed June 18 holiday."
+              "decision-profile": "The family confirmed June 18 is a paid holiday. PTO dates are June 9–11 and June 14–17."
             }
           },
           {
@@ -22467,13 +22538,13 @@
             "confidence": "high",
             "claimType": "derived",
             "value": {
-              "nights": 12,
+              "nights": 10,
               "bases": 3,
               "baseMoves": 2,
               "components": [
                 "Mellieħa · 5 nights",
-                "Trapani · 4 nights",
-                "Cefalù · 3 nights"
+                "Trapani · 3 nights",
+                "Cefalù · 2 nights"
               ],
               "modes": [
                 "sandy beaches",
@@ -22504,8 +22575,8 @@
               "maxConnections": 1,
               "easeScore": 3,
               "airHours": 23.283333333333335,
-              "airElapsedHours": 28.6,
-              "connectionHours": 5.316666666666666,
+              "airElapsedHours": 28.7667,
+              "connectionHours": 5.4833,
               "longestTransferHours": 3.65,
               "singleTicket": false,
               "oneNightStops": 0,
@@ -22576,16 +22647,16 @@
               "singleTicket": false,
               "maxConnections": 1,
               "exact2027FlightsVerified": true,
-              "homeArrivalDate": "2027-06-22",
-              "homeArrival": "2027-06-22T19:25:00-04:00",
+              "homeArrivalDate": "2027-06-20",
+              "homeArrival": "2027-06-20T19:25:00-04:00",
               "listedFamilyFareUsd": 6230,
-              "quoteStage": "Dated four-passenger listings on December 2 totaled about $6,230 before extras. Estimated flights with bags and the BA seat-choice range are $7,120–$7,340 for four. Confirm each airline’s final price.",
+              "quoteStage": "December 2 exact-date listings for four total $6,230 before optional charges. Verify inventory, baggage and ticket protection in airline checkout. Planning allowance with bags and seats is $7,120–$7,340.",
               "protectionVerified": false,
               "singleAirlineCheckoutVerified": false,
               "selectedFlightPlan": [
                 "June 9 · Delta PIT 11:49 AM → JFK 1:26 PM / 5:05 PM → MLA 8:20 AM June 10. Connection 3h39.",
                 "June 15 · Ryanair MLA 12:35 PM → TPS 1:30 PM, nonstop.",
-                "June 22 · British Airways PMO 12:15 PM → LHR 2:30 PM / 4:10 PM → PIT 7:25 PM. Connection 1h40."
+                "June 20 · British Airways PMO 12:05 PM → LHR 2:20 PM / 4:10 PM → PIT 7:25 PM. Connection 1h50 at Heathrow. $2,821 for four."
               ],
               "bookingGate": "Confirm four seats, fare conditions and bags in all three carts. Keep each long-haul connection on the same ticket. Book the one-way Sicily rental after flights, then reserve flexible lodging."
             },
@@ -22594,12 +22665,12 @@
             "sourceRefs": [
               "sm-pit-malta-jun09-2026-12-02",
               "sm-malta-trapani-jun15-2026-12-02",
-              "sm-palermo-pit-jun22-2026-12-02"
+              "family-palermo-pit-jun20-2026-12-02"
             ],
             "sourceLocators": {
               "sm-pit-malta-jun09-2026-12-02": "$3,256 for four on the matching Delta outbound listing, PIT 11:49 AM Wednesday June 9, 3h39 JFK, arriving in Malta at 8:20 AM June 10.",
               "sm-malta-trapani-jun15-2026-12-02": "FR 7005 on the June 15 booking-details screen, 12:35 PM to 1:30 PM nonstop. Four passengers listed at $152 to $153 before bags and seats across captures.",
-              "sm-palermo-pit-jun22-2026-12-02": "June 22 four-passenger BA listing at $2,821. PMO 12:15 PM to PIT 7:25 PM with 1h40 at Heathrow."
+              "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
             }
           },
           {
@@ -22705,7 +22776,7 @@
             "claimType": "proxy",
             "value": {
               "headline": "Why we start in Malta",
-              "verdict": "The selected route keeps two long-haul connections on their own protected itineraries, uses three stays and avoids Catania. The outbound JFK wait stays.",
+              "verdict": "June 9–20 keeps the midday Trapani hop and Sunday BA return within 8 PTO days.",
               "options": [
                 {
                   "date": "2027-06-07",
@@ -22945,14 +23016,14 @@
       },
       "metrics": {
         "airHours": 23.283333333333335,
-        "connectionHours": 5.316666666666666,
-        "airElapsedHours": 28.6,
+        "connectionHours": 5.4833,
+        "airElapsedHours": 28.7667,
         "groundHours": 10.5,
         "timeZones": 6,
         "baseMoves": 2,
         "longestTransferHours": 3.65,
         "highOutputDayStreak": 1,
-        "fallbackDays": 3,
+        "fallbackDays": 2,
         "childActivityFit": {
           "age13": "fits",
           "age8": "fits"
@@ -22973,9 +23044,39 @@
       },
       "variants": [
         {
+          "id": "malta-trapani-cefalu-jun9-20",
+          "label": "Mellieħa · 5 nights + Trapani · 3 nights + Cefalù · 2 nights · June 9–20",
+          "canonical": true,
+          "status": "documented-needs-live-quotes",
+          "nights": 10,
+          "ptoDays": 7,
+          "budget": {
+            "lowUsd": 12200,
+            "highUsd": 14860,
+            "distribution": "planning-band"
+          },
+          "removedExperiences": [
+            "Fourth Trapani night",
+            "Third Cefalù night"
+          ],
+          "notes": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9. June 21–23 are full days at home.",
+          "confidence": "low",
+          "claimType": "derived",
+          "sourceRefs": [
+            "sm-pit-malta-jun09-2026-12-02",
+            "sm-malta-trapani-jun15-2026-12-02",
+            "family-palermo-pit-jun20-2026-12-02"
+          ],
+          "sourceLocators": {
+            "sm-pit-malta-jun09-2026-12-02": "$3,256 for four on the matching Delta outbound listing, PIT 11:49 AM Wednesday June 9, 3h39 JFK, arriving in Malta at 8:20 AM June 10.",
+            "sm-malta-trapani-jun15-2026-12-02": "FR 7005 on the June 15 booking-details screen, 12:35 PM to 1:30 PM nonstop. Four passengers listed at $152 to $153 before bags and seats across captures.",
+            "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
+          }
+        },
+        {
           "id": "malta-trapani-cefalu-jun9-22",
           "label": "Mellieħa · 5 nights + Trapani · 4 nights + Cefalù · 3 nights · June 9–22",
-          "canonical": true,
+          "canonical": false,
           "status": "documented-needs-live-quotes",
           "nights": 12,
           "ptoDays": 9,
@@ -23083,7 +23184,7 @@
           }
         }
       ],
-      "canonicalVariantId": "malta-trapani-cefalu-jun9-22",
+      "canonicalVariantId": "malta-trapani-cefalu-jun9-20",
       "alternateStatus": "historical",
       "completeness": {
         "complete": 17,
@@ -24044,9 +24145,9 @@
     {
       "slug": "sicily-west",
       "token": "sicily-west",
-      "title": "Sicily West Coast · Beaches & Etna — June 2027",
+      "title": "Sicily West Coast · Beaches & Old Towns — June 2027",
       "displayName": "Sicily West Coast",
-      "blurb": "Cefalù, Taormina, Etna, and four nights in Trapani for the sandy beaches and Egadi Islands",
+      "blurb": "A short arrival drive, five nights near the Favignana ferry and a sandy finish in Cefalù.",
       "recommended": true,
       "excluded": null,
       "axes": {
@@ -24055,7 +24156,7 @@
         "fireRisk": 3,
         "swim": 4,
         "variety": 5,
-        "ease": 3,
+        "ease": 4,
         "food": 5,
         "risk": 3,
         "nights": 4,
@@ -24076,8 +24177,8 @@
         "pto": 0
       },
       "budget": {
-        "floorUsd": 11422,
-        "ceilUsd": 14777,
+        "floorUsd": 11322,
+        "ceilUsd": 14662,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000
       },
@@ -24096,7 +24197,7 @@
         "singleTicket": false,
         "hasSwim": true
       },
-      "totalBaked": 40,
+      "totalBaked": 41,
       "travelWindow": [
         "2027-06-08",
         "2027-06-20"
@@ -24127,7 +24228,7 @@
           },
           "weather": {
             "score": 4,
-            "rationale": "Historical coastal warmth supports outdoor days. Mountain conditions are more variable.",
+            "rationale": "Historical coastal warmth supports outdoor days. Wind and sea conditions affect coves and the ferry.",
             "evidence": [
               "climate-proxy"
             ],
@@ -24151,15 +24252,15 @@
           },
           "variety": {
             "score": 5,
-            "rationale": "Walkable coastal towns, coves, a ferry day and the Etna outing.",
+            "rationale": "Walkable harbor towns, a hilltop village, salt pans, a coastal reserve and a ferry to Favignana.",
             "evidence": [
               "itinerary-structure"
             ],
             "confidence": "high"
           },
           "ease": {
-            "score": 3,
-            "rationale": "One rental and four final nights in one place, with a long arrival drive and three lodging moves.",
+            "score": 4,
+            "rationale": "Three bases and two moves, one rental and a 35–45 minute arrival drive. The longest stay-to-stay leg is about 2¼ hours.",
             "evidence": [
               "operational-load"
             ],
@@ -24199,7 +24300,7 @@
           },
           "pto": {
             "score": 3,
-            "rationale": "Eight workdays assuming the June 18 observed holiday applies.",
+            "rationale": "Eight PTO days with June 18 a confirmed paid holiday.",
             "evidence": [
               "trip-window"
             ],
@@ -24219,8 +24320,8 @@
               "west-sicily-ferry-fares"
             ],
             "value": {
-              "lowUsd": 11422,
-              "highUsd": 14777,
+              "lowUsd": 11322,
+              "highUsd": 14662,
               "paymentBasis": "cash",
               "nonAirCostBasis": "planning allowances",
               "lodgingAndCarQuotes": "unverified"
@@ -24328,7 +24429,6 @@
               "west-sicily-lido-cefalu",
               "west-sicily-favignana-beaches",
               "west-sicily-san-vito",
-              "west-sicily-taormina-beach",
               "west-sicily-guidaloca"
             ],
             "value": {
@@ -24348,7 +24448,6 @@
               "west-sicily-lido-cefalu": "Lido di Cefalù overview, sandy beach and a gently sloping seabed.",
               "west-sicily-favignana-beaches": "Lido Burrone shallow water and easy access. Cala Rossa terrain is rocky and entry is difficult.",
               "west-sicily-san-vito": "San Vito section, sandy bay and water recreation.",
-              "west-sicily-taormina-beach": "Beach guidance contrasts Isola Bella’s rocky entry with sand at Giardini Naxos.",
               "west-sicily-guidaloca": "Beach description distinguishes west gravel and east rocky entry."
             },
             "claimType": "proxy"
@@ -24366,30 +24465,23 @@
               "hotelNights": 11,
               "bases": [
                 {
-                  "name": "Giardini Naxos",
+                  "name": "Castellammare del Golfo",
                   "nights": 3
                 },
                 {
-                  "name": "Cefalù",
-                  "nights": 2
-                },
-                {
-                  "name": "Castellammare del Golfo",
-                  "nights": 2
-                },
-                {
                   "name": "Trapani",
-                  "nights": 4
+                  "nights": 5
+                },
+                {
+                  "name": "Cefalù",
+                  "nights": 3
                 }
               ],
-              "etnaDates": [
-                10,
-                11
-              ],
               "favignanaDates": [
-                17,
-                18,
-                19
+                13,
+                14,
+                15,
+                16
               ]
             },
             "verifiedAt": "2026-12-01",
@@ -24405,25 +24497,27 @@
             "proxyStatus": "current-proxy",
             "confidence": "medium",
             "sourceRefs": [
-              "west-sicily-drive-east",
               "west-sicily-drive-west",
-              "west-sicily-drive-airport",
-              "west-sicily-ferry-times"
+              "west-sicily-ferry-times",
+              "west-sicily-drive-castellammare",
+              "west-sicily-drive-to-cefalu",
+              "west-sicily-drive-cefalu-airport"
             ],
             "value": {
-              "easeScore": 3,
+              "easeScore": 4,
               "maxConnections": 1,
               "singleTicket": false,
-              "baseMoves": 3,
-              "longestTransferHours": 3.8
+              "baseMoves": 2,
+              "longestTransferHours": 2.25
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2027-02-01",
             "sourceLocators": {
-              "west-sicily-drive-east": "Drive summary gives about 3h46 airport to Giardini Naxos.",
               "west-sicily-drive-west": "Drive summary gives about 44 minutes between Castellammare and Trapani.",
-              "west-sicily-drive-airport": "Drive summary gives about 1h04 from Trapani to PMO.",
-              "west-sicily-ferry-times": "June seasonal departures and 45-minute crossing; exact June 2027 sailing is unverified."
+              "west-sicily-ferry-times": "June seasonal departures and 45-minute crossing; exact June 2027 sailing is unverified.",
+              "west-sicily-drive-castellammare": "Airport transfer operator estimates about 35 minutes.",
+              "west-sicily-drive-to-cefalu": "161 km. The route planner estimates 2h12 before stops.",
+              "west-sicily-drive-cefalu-airport": "Municipal tourism guide estimates about 1h15 by car. Add traffic and rental return time."
             },
             "claimType": "proxy"
           },
@@ -24433,7 +24527,6 @@
             "proxyStatus": "current-proxy",
             "confidence": "medium",
             "sourceRefs": [
-              "west-sicily-naxos-menu",
               "west-sicily-gulf-menu",
               "west-sicily-trapani-menu",
               "west-sicily-island-menu"
@@ -24441,12 +24534,11 @@
             "value": {
               "score": 5,
               "plainFoodRequired": true,
-              "coverage": "Menu anchors on the east coast, western bases and Favignana."
+              "coverage": "Plain pizza, takeaway or grocery options at the three bases and on Favignana."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2027-04-01",
             "sourceLocators": {
-              "west-sicily-naxos-menu": "Classic pizzas, Margherita €9 and ingredients listed.",
               "west-sicily-gulf-menu": "Classic pizza and panini menu includes Margherita.",
               "west-sicily-trapani-menu": "Old town Margherita in the current operator menu.",
               "west-sicily-island-menu": "Favignana pizzeria menu lists Margherita."
@@ -24474,7 +24566,7 @@
                 "June 8 | United PIT 1:15 PM → EWR (1h36) → PMO 7:15 AM June 9.",
                 "June 20 | British Airways PMO 12:05 PM → LHR (1h50) → PIT 7:25 PM."
               ],
-              "bookingGate": "Reprice the two separate bookings and confirm connection protection. Verify first-day luggage drop in Giardini Naxos. Confirm Favignana departures separately."
+              "bookingGate": "Reprice the two separate bookings and confirm connection protection. Verify first-day luggage drop in Castellammare del Golfo. Confirm Favignana departures separately."
             },
             "verifiedAt": "2026-12-01",
             "expiresAt": "2026-12-31",
@@ -24516,14 +24608,10 @@
             "sourceRefs": [
               "west-sicily-ferry-fares",
               "west-sicily-zingaro-rules",
-              "west-sicily-cable-taormina",
-              "west-sicily-cable-etna",
               "west-sicily-cable-erice"
             ],
             "value": {
               "favignanaFamilyProxyEur": 88,
-              "etnaAdultProxyEur": 54,
-              "taorminaCableRoundTripProxyEur": 15,
               "zingaroStandardProxyEur": 5,
               "ericeAdultProxyEur": 15
             },
@@ -24532,8 +24620,6 @@
             "sourceLocators": {
               "west-sicily-ferry-fares": "Torre Lines June headline return tariff, €88 for three standard and one youth ticket.",
               "west-sicily-zingaro-rules": "Reserve ticket €5 standard, €3 eligible students, free for under eights.",
-              "west-sicily-cable-taormina": "Standard tourist round-trip tariff of €15 on the Mazzarò cable car.",
-              "west-sicily-cable-etna": "2,500-meter round-trip adult fare €54; child rate and operating status need a check.",
               "west-sicily-cable-erice": "Adult round trip €15 and published reduced eligibility ages 3–16."
             },
             "claimType": "proxy"
@@ -24663,12 +24749,12 @@
         "airHours": 21.9,
         "connectionHours": 3.4333333333333336,
         "airElapsedHours": 25.333333333333332,
-        "groundHours": 14,
+        "groundHours": 9,
         "timeZones": 6,
-        "baseMoves": 3,
-        "longestTransferHours": 3.8,
+        "baseMoves": 2,
+        "longestTransferHours": 2.25,
         "highOutputDayStreak": 2,
-        "fallbackDays": 2,
+        "fallbackDays": 3,
         "childActivityFit": {
           "age13": "fits",
           "age8": "fits"
@@ -24683,27 +24769,27 @@
         "crowdingPressure": "Get to the popular beaches early and choose a late-day harbor walk.",
         "medicalAccess": "Urban bases on the mainland; the island day depends on ferry access.",
         "childActivityNotes": {
-          "age13": "Island bike ride if practical and an optional Etna cable car.",
+          "age13": "Favignana coves, an optional island bike ride and La Rocca if the family wants a climb.",
           "age8": "Sandy beaches, short harbor walks and a short walk into Zingaro."
         }
       },
       "variants": [
         {
-          "id": "west-coast-etna-jun8-20",
-          "label": "Giardini Naxos 3, Cefalù 2, Castellammare del Golfo 2, Trapani 4 · June 8–20",
+          "id": "west-only-castellammare-trapani-cefalu-jun8-20",
+          "label": "Castellammare 3, Trapani 5, Cefalù 3 · June 8–20",
           "canonical": true,
           "status": "documented-needs-live-quotes",
           "nights": 11,
           "ptoDays": 8,
           "budget": {
-            "lowUsd": 11422,
+            "lowUsd": 11322,
             "expectedUsd": null,
-            "highUsd": 14777,
+            "highUsd": 14662,
             "distribution": "planning-band",
             "chanceUnderPreferredMax": null
           },
           "removedExperiences": [],
-          "notes": "Palermo both ways, separate days for Etna and Taormina that can swap, and four nights in Trapani. Hold June 18 or 19 for a weather-delayed Favignana day.",
+          "notes": "Same Palermo flights. About 35–45 minutes to Castellammare after landing. Use June 14–16 as backup for the Favignana ferry.",
           "confidence": "low",
           "claimType": "derived",
           "sourceRefs": [
@@ -24716,7 +24802,7 @@
           }
         }
       ],
-      "canonicalVariantId": "west-coast-etna-jun8-20",
+      "canonicalVariantId": "west-only-castellammare-trapani-cefalu-jun8-20",
       "alternateStatus": "not-needed",
       "completeness": {
         "complete": 17,
