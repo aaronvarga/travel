@@ -1,0 +1,42 @@
+<section id="food-guide-additions" class="divider itinerary-guide food-guide" aria-labelledby="food-guide-options-title">
+  <div class="section-label">
+    <p class="eyebrow">Food guide</p>
+    <h2 id="food-guide-options-title">Family meals by stop</h2>
+    <p>Look for a simple order for the kids, with local dishes worth trying alongside it.</p>
+  </div>
+  <details class="guide-panel">
+    <summary><span class="guide-summary-title">Find a place to eat</span><span class="guide-summary-subtitle">Gelato, menus, market stops and easy orders by base</span></summary>
+    <div class="guide-panel-body">
+      <p class="guide-method">Check the linked menu and hours before going. Opening times and seasonal menus can change before June 2027.</p>
+      {% for area in foodAreas %}
+      <div class="guide-region">
+        <h3>{{ area.area }}</h3>
+        <div class="guide-grid">
+          {% for option in area.options %}
+          {% set sourceIsReview = "review" in option.sourceLabel.toLowerCase() %}
+          <article class="guide-card food-option">
+            <h4>{{ option.name }} <span class="food-option-type">· {{ option.type }}</span></h4>
+            <p class="guide-place">{{ option.address }}</p>
+            <p>{{ option.why }}</p>
+            <p class="food-option-order"><strong>What to order</strong> {{ option.order }}</p>
+            <div class="guide-links food-option-actions">
+              <a class="food-map" href="https://www.google.com/maps/search/?api=1&amp;query={{ (option.name ~ ', ' ~ option.address) | urlencode }}" target="_blank" rel="noopener noreferrer">Map<span class="sr-only"> for {{ option.name }}</span></a>
+              {% if option.reviewUrl != option.url and not sourceIsReview %}
+              <a href="{{ option.url }}" target="_blank" rel="noopener noreferrer">{{ option.sourceLabel }}</a>
+              {% endif %}
+              {% if option.reviewUrl %}
+              <a class="food-reviews" href="{{ option.reviewUrl }}" target="_blank" rel="noopener noreferrer">Reviews<span class="sr-only"> for {{ option.name }} from {{ option.reviewLabel }}</span></a>
+              {% elif sourceIsReview %}
+              <a class="food-reviews" href="{{ option.url }}" target="_blank" rel="noopener noreferrer">Reviews<span class="sr-only"> for {{ option.name }}</span></a>
+              {% else %}
+              <a class="food-reviews" href="https://www.google.com/search?q={{ (option.name ~ ' ' ~ option.address ~ ' reviews') | urlencode }}" target="_blank" rel="noopener noreferrer">Find reviews<span class="sr-only"> for {{ option.name }}</span></a>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+</section>

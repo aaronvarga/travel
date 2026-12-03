@@ -1,12 +1,42 @@
 {
   "schemaVersion": 1,
   "slug": "sicily-malta",
-  "canonicalId": "malta-trapani-cefalu-jun9-22",
+  "canonicalId": "malta-trapani-cefalu-jun9-20",
   "variants": [
+    {
+      "id": "malta-trapani-cefalu-jun9-20",
+      "label": "Mellieħa · 5 nights + Trapani · 3 nights + Cefalù · 2 nights · June 9–20",
+      "canonical": true,
+      "status": "documented-needs-live-quotes",
+      "nights": 10,
+      "ptoDays": 7,
+      "budget": {
+        "lowUsd": 12200,
+        "highUsd": 14860,
+        "distribution": "planning-band"
+      },
+      "removedExperiences": [
+        "Fourth Trapani night",
+        "Third Cefalù night"
+      ],
+      "notes": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9. June 21–23 are full days at home.",
+      "confidence": "low",
+      "claimType": "derived",
+      "sourceRefs": [
+        "sm-pit-malta-jun09-2026-12-02",
+        "sm-malta-trapani-jun15-2026-12-02",
+        "family-palermo-pit-jun20-2026-12-02"
+      ],
+      "sourceLocators": {
+        "sm-pit-malta-jun09-2026-12-02": "$3,256 for four on the matching Delta outbound listing, PIT 11:49 AM Wednesday June 9, 3h39 JFK, arriving in Malta at 8:20 AM June 10.",
+        "sm-malta-trapani-jun15-2026-12-02": "FR 7005 on the June 15 booking-details screen, 12:35 PM to 1:30 PM nonstop. Four passengers listed at $152 to $153 before bags and seats across captures.",
+        "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
+      }
+    },
     {
       "id": "malta-trapani-cefalu-jun9-22",
       "label": "Mellieħa · 5 nights + Trapani · 4 nights + Cefalù · 3 nights · June 9–22",
-      "canonical": true,
+      "canonical": false,
       "status": "documented-needs-live-quotes",
       "nights": 12,
       "ptoDays": 9,
@@ -119,6 +149,7 @@
   "historicalVariantIds": [
     "western-sicily-valletta-jun8-21",
     "catania-malta-jun8-21",
-    "canonical"
+    "canonical",
+    "malta-trapani-cefalu-jun9-22"
   ]
 }

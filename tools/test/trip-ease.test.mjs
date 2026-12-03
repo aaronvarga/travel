@@ -25,17 +25,22 @@ test('shortlist pages lead with the trip and group decisions, risks and booking'
     const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
     const ids = selector => $(selector).map((_, el) => el.attribs.id).get();
     assert.deepEqual(ids('main > section[id], main > details[id]'), [
-      'overview','kids-favorites','why-this-trip','calendar','itinerary','unique-experience-guide',
-      'stays','getting-around','decision-zone','risks','booking','appendix',
+      'overview','kids-favorites','why-this-trip','instagram','calendar','itinerary',
+      'stays','getting-around','tips','decision-zone','risks','booking','beach-guide','unique-experience-guide',
+      ...['photo-guide','food-guide'].filter(id => $('#' + id).length), 'appendix',
     ], slug);
     assert.equal($('#overview #map').length, 1, slug);
     assert.equal($('#overview .trip-route-bases li').length, logisticsBySlug[slug].stays.length, slug);
     assert.equal($('#overview .trip-route-bases span').filter((_, el) => !/\d+ nights?/.test($(el).text())).length, 0, slug);
+    const themes = $('#overview .trip-route-base-theme').map((_, el) => $(el).text().trim()).get();
+    assert.ok(themes.every(Boolean), slug);
+    assert.deepEqual(themes, logisticsBySlug[slug].stays.map(stay => stay.theme), slug);
     assert.deepEqual(ids('#booking > section'), ['air-travel','budget','entry','todo','packing'], slug);
     assert.equal($('#budget table').length, 1, slug);
     assert.match($('#budget tr').last().text(), /Grand total/i, slug);
     assert.equal($('#appendix[open]').length, 0, slug);
-    assert.equal($('#appendix #instagram').length, 1, slug);
+    assert.equal($('#why-this-trip details, #overview > .tldr').length, 0, slug);
+    assert.equal($('#instagram + #calendar').length, 1, slug);
     assert.equal($('#risks .trip-score-bars meter').length, 11, slug);
     const photos = $('.pvcar img[src], #itinerary .carousel img[src], #stays img[src], #unique-experience-guide img[src], #photo-guide img[src]')
       .map((_, el) => $(el).attr('src')).get().filter(Boolean);
@@ -87,6 +92,7 @@ test('each shortlist itinerary renders one transport panel with matching route d
     const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
     const panel = $('#getting-around > .transport-panel');
     assert.equal(panel.length, 1, slug);
+    assert.equal(panel.find('> .tt-meter > .tt-bar').length, 1, slug);
     assert.equal($('#getting-around > .plan-grid, #getting-around > style').length, 0, slug);
     assert.deepEqual(panel.find('.tt-route li > strong').map((_, element) => $(element).text()).get(),
       transportLegs[slug].map(([, label]) => label), slug);
@@ -94,6 +100,35 @@ test('each shortlist itinerary renders one transport panel with matching route d
       Number($(element).attr('data-minutes')) || 0).get(),
     transportLegs[slug].map(([, , minutes]) => minutes ?? 0), slug);
     assert.equal(panel.find('.plan-grid > .pcard').first().find('a').attr('href'), '#air-travel', slug);
+    const legs = transportLegs[slug];
+    const local = ([mode]) => mode !== 'air' && mode !== 'wait';
+    assert.deepEqual(panel.find('.transport-step-route > strong').map((_, element) => $(element).text()).get(),
+      legs.slice(legs.findIndex(local), legs.findLastIndex(local) + 1).map(([, label]) => label), slug);
+    assert.equal(panel.find('.transport-disclosure[open]').length, 0, slug);
+    if (slug === 'sicily-west') {
+      assert.deepEqual(panel.find('.transport-step-time').map((_, element) => $(element).text()).get(),
+        ['35–45 min', '~45 min', '30–45 min each way', '~2h 15m', '1h 15m–1h 45m']);
+      assert.match(panel.find('.transport-step-note').last().text(), /7:00 AM/);
+    }
+  }
+});
+
+test('shortlist travel tips show local advice and research links for each route', () => {
+  for (const slug of slugs) {
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const groups = $('main > #tips .local-tip-group');
+    assert.ok(groups.length >= 2, slug);
+    const cards = groups.find('.local-tip-card');
+    assert.ok(cards.length >= 8, slug);
+    cards.each((_, card) => {
+      assert.ok($(card).find('h4').text().trim(), slug);
+      assert.ok($(card).find('.local-tip-sources a[href^="https://"]').length >= 2, slug);
+    });
+    assert.equal($('nav.site-nav a[href="#tips"]').length, 1, slug);
+    if (slug === 'sicily-west') {
+      assert.match(cards.text(), /Cala Capreria.*Lido Burrone/s);
+      assert.doesNotMatch(cards.text(), /La Spelonca|Taormina|Etna/i);
+    }
   }
 });
 
@@ -167,8 +202,8 @@ test('each researched itinerary explains its ranking review and links the firsth
     const review = $(`#${id} #firsthand-review`);
     assert.equal(review.length, 1, slug);
     assert.match(review.find('p').first().text(), /^What travelers reported\. .+/, slug);
-    assert.match(review.find('p').last().text(), /^Ranking review on 12\/1\/2026\. .*(?:#\d+|S\d+)/, slug);
-    const cards = $('#why-this-trip .beach-local-tip, #why-this-trip #social .pcard').filter((_, el) => /For this trip\./.test($(el).text()));
+    assert.match($('#recommendation-evidence .trip-ranking-note').text(), /^Ranking review on 12\/1\/2026\. .*(?:#\d+|S\d+)/, slug);
+    const cards = $('#appendix #social .pcard').filter((_, el) => /For this trip\./.test($(el).text()));
     assert.ok(cards.length >= 3, slug);
     for (const card of cards.toArray()) {
       assert.match($(card).find('p').eq(1).text(), /^For this trip\. .+/);

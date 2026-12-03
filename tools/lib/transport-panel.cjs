@@ -12,6 +12,11 @@ function duration(minutes) {
   return `${Math.floor(minutes / 60)}h${remainder ? String(remainder).padStart(2, '0') : ''}`;
 }
 
+function plannedTime(mode, label, minutes) {
+  if (minutes === null) return 'Time varies';
+  return `${mode === 'road' || mode === 'rail' || label.includes('↔') ? '~' : ''}${duration(minutes)}`;
+}
+
 function addTransportPanel($, slug, legs) {
   const section = $('#getting-around');
   const grid = section.find('.plan-grid').first();
@@ -23,14 +28,29 @@ function addTransportPanel($, slug, legs) {
   const cards = grid.children('.pcard');
   cards.filter((_, card) => $(card).children('h4').text().trim() === 'Main flights').remove();
   const panel = $('<div class="tt-panel transport-panel"></div>');
-  const meter = $('<div class="tt-meter"></div>').appendTo(panel);
+  const inFlight = ([mode]) => mode === 'air' || mode === 'wait';
+  const firstTransfer = legs.findIndex(leg => !inFlight(leg));
+  const afterTransfers = legs.findLastIndex(leg => !inFlight(leg)) + 1;
+  const transfers = $('<div class="transport-overview"><h3>Transfers at a glance</h3><ol class="transport-steps"></ol></div>').appendTo(panel);
+  const steps = transfers.find('ol');
+  for (const [mode, label, minutes, detail, display] of legs.slice(firstTransfer, afterTransfers)) {
+    const item = $('<li class="transport-step"></li>').attr('data-mode', mode).appendTo(steps);
+    const routeHeading = $('<div class="transport-step-route"></div>').appendTo(item);
+    routeHeading.append($('<span class="transport-step-label"></span>').text(
+      [display?.date, mode === 'road' ? 'By road' : modes[mode].label].filter(Boolean).join(' · ')));
+    routeHeading.append($('<strong></strong>').text(label));
+    item.append($('<span class="transport-step-time"></span>').text(display?.time || plannedTime(mode, label, minutes)));
+    item.append($('<p class="transport-step-note"></p>').text(display?.note || detail || ''));
+  }
+  const meter = $('<div class="tt-meter"></div>').prependTo(panel);
   const minutesShown = legs.reduce((total, [, , minutes]) => total + (minutes ?? 0), 0);
   const timing = legs.some(([, , minutes]) => minutes === null) ? 'timed legs' : 'shown';
   const heading = $('<div class="tt-h"><p>Main travel legs, in order</p></div>').appendTo(meter);
   heading.append($('<span class="tt-tot"></span>').text(`${legs.length} stages · ~${duration(minutesShown)} ${timing}`));
 
   const bar = $('<div class="tt-bar" tabindex="0" role="region" aria-label="Travel time chart"></div>').appendTo(meter);
-  const route = $('<details class="tt-route"><summary>Route and duration for each leg</summary></details>').appendTo(meter);
+  const timeline = $('<details class="transport-disclosure"><summary>Route and duration for each leg</summary></details>').appendTo(meter);
+  const route = $('<div class="tt-route"></div>').appendTo(timeline);
   const list = $('<ol></ol>').appendTo(route);
   for (const [mode, label, minutes, detail] of legs) {
     const { icon, label: modeLabel } = modes[mode];
@@ -49,12 +69,11 @@ function addTransportPanel($, slug, legs) {
     if (detail) item.append($('<p></p>').text(detail));
     list.append(item);
   }
-  bar.after('<p class="tt-note">Hover over a bar or open the list for details. Bar widths roughly follow durations. Allow extra time for check-in, border checks, rental desks, port queues and breaks.</p>');
+  bar.after('<p class="tt-note">Bar widths roughly follow durations. Allow extra time for check-in, border checks, rental desks, port queues and breaks.</p>');
 
   const mainFlights = $('<div class="pcard"><h4><span class="dot"></span>Main flights</h4></div>');
-  const inFlight = ([mode]) => mode === 'air' || mode === 'wait';
-  const outbound = legs.slice(0, legs.findIndex(leg => !inFlight(leg)));
-  const home = legs.slice(legs.findLastIndex(leg => !inFlight(leg)) + 1);
+  const outbound = legs.slice(0, firstTransfer);
+  const home = legs.slice(afterTransfers);
   for (const [label, stages] of [['Outbound', outbound], ['Return', home]]) {
     const row = $('<div class="prow"></div>').appendTo(mainFlights);
     const airports = stages.filter(([mode]) => mode === 'air').map(([, leg]) => leg.split(' → '));
@@ -66,7 +85,8 @@ function addTransportPanel($, slug, legs) {
 
   section.children('style, .tt-panel').remove();
   section.contents().filter((_, node) => node.type === 'text' && !node.data.trim()).remove();
-  section.append(panel.append(grid));
+  panel.append($('<details class="transport-disclosure"><summary>Transport notes and sources</summary></details>').append(grid));
+  section.append(panel);
 }
 
 module.exports = { addTransportPanel };

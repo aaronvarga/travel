@@ -7,7 +7,7 @@
 module.exports = {
   'sicily': 'Lands in Palermo in the morning, starts in Ortigia, and flies home June 20 after three nights in Cefalù.',
   'sicily-coast-to-coast': 'Start with a short drive to Castellammare, stay four nights near Favignana, and spend a full east-coast stretch around Taormina before finishing in Cefalù.',
-  'sicily-west': 'Spend separate days on Etna and in Taormina, swim in Cefalù, and stay four nights in Trapani for Favignana and San Vito Lo Capo.',
+  'sicily-west': 'Start with a 35–45 minute drive to Castellammare for Scopello and Zingaro, spend five nights near the Favignana ferry in Trapani, then finish with three beach-town nights in Cefalù.',
   'venice-sicily': 'Three nights in Venice, then Cefalù and western Sicily for Scopello coves, Favignana and four nights in Trapani.',
   'venice-rome-sicily': 'Spends two nights each in Venice and Rome and seven in Sicily, with a direct Rome flight and a June 22 return through Newark.',
   'sicily-rome': 'Pairs eight Sicily nights with four nights in Rome, a midday nonstop between them and a return from Rome with nearly three hours at JFK.',
@@ -39,7 +39,7 @@ module.exports = {
   'portugal-sicily': 'Pairs Cascais and Lisbon with Cefalù and the Ionian coast. Fly nonstop to Palermo and spend June 23 at home in reserve.',
   'sardinia-sicily': 'Five nights by the La Maddalena boat harbor, then Erice, Segesta and a car-free finish in Palermo.',
   'sardinia-corsica': 'Sardinia’s coves and two nights in cliffside Bonifacio. One stop each way through Olbia, with June 22 and 23 free for travel recovery.',
-  'sicily-malta': 'Five nights for Malta’s beaches, four in Trapani for Favignana and three in Cefalù, with a June 22 return via Heathrow.',
+  'sicily-malta': 'Five nights for Malta’s beaches, three in Trapani and two in Cefalù. Sunday return fits the eight-day PTO cap.',
   'southern-france': 'Moves from Nice to Cassis and Aix for Riviera beaches, Calanques hiking, Provençal markets, polished towns, and a comfortable three-base pace.',
   spain: 'Links Seville, Granada, and the Costa del Sol for landmark architecture, tapas, white villages, mountain scenery, and a relaxed beach finish.',
   'turkish-riviera': 'Follows Antalya, Kaş, and Fethiye for warm turquoise water, boat days, ancient ruins, dramatic coastal hikes, and strong overall value.',

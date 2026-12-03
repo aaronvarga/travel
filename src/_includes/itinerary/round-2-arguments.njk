@@ -2,11 +2,11 @@
 <div class="round-2-arguments">
   <div>
     <h4><a href="{{ tripRoot }}{{ match.left }}/index.html#family-case">{{ trips[match.left].name }}</a></h4>
-    <p>{{ match.leftCase }}</p>
+    {% for paragraph in match.leftCase %}<p>{{ paragraph }}</p>{% endfor %}
   </div>
   <div>
     <h4><a href="{{ tripRoot }}{{ match.right }}/index.html#family-case">{{ trips[match.right].name }}</a></h4>
-    <p>{{ match.rightCase }}</p>
+    {% for paragraph in match.rightCase %}<p>{{ paragraph }}</p>{% endfor %}
   </div>
 </div>
 {%- endmacro -%}

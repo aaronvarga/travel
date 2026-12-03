@@ -6,7 +6,7 @@
   "axes": {
     "budget": {
       "score": 1,
-      "rationale": "The credible family range extends above the $15,000 preferred maximum.",
+      "rationale": "$11,050–$15,410 in family cash allowances, including $5,851 before flight extras. Non-air estimates still need quotes.",
       "confidence": "medium",
       "evidence": [
         "budget-band"
@@ -62,15 +62,15 @@
     },
     "risk": {
       "score": 3,
-      "rationale": "Dated fares are visible. Ticket protection remains open, and the June 22 return gives a full recovery day.",
+      "rationale": "Ticket protection still needs airline confirmation. The Sunday return leaves June 21–23 free at home.",
       "confidence": "medium",
       "evidence": [
         "route-readiness"
       ]
     },
     "nights": {
-      "score": 5,
-      "rationale": "Twelve hotel nights in Italy after the outbound overnight flight.",
+      "score": 3,
+      "rationale": "Ten hotel nights after the June 9 overnight flight.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -85,8 +85,8 @@
       ]
     },
     "pto": {
-      "score": 2,
-      "rationale": "Nine PTO days if Friday June 18 is observed.",
+      "score": 4,
+      "rationale": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -101,19 +101,21 @@
       "confidence": "medium",
       "sourceRefs": [
         "internal-itinerary",
-        "sardinia-sicily-family-fares-dec2"
+        "sardinia-sicily-family-fares-dec2",
+        "family-palermo-pit-jun20-2026-12-02"
       ],
       "sourceLocators": {
         "internal-itinerary": "Itemized cash allowances in #totals. All lodging and car totals still need quotes.",
-        "sardinia-sicily-family-fares-dec2": "Three separate four-passenger listings total $5,841 before optional bag and seat charges."
+        "sardinia-sicily-family-fares-dec2": "June 9 Delta outbound was listed at $2,448 for four. June 15 Aeroitalia via Rome was listed at $582. The June 20 BA return is documented in its own dated source.",
+        "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
       },
       "value": {
-        "lowUsd": 11610,
-        "highUsd": 16350,
+        "lowUsd": 11050,
+        "highUsd": 15410,
         "targetUsd": 12000,
         "preferredMaxUsd": 15000,
         "distribution": "planning-band",
-        "observedFlightQuoteUsd": 5841,
+        "observedFlightQuoteUsd": 5851,
         "paymentBasis": "cash",
         "lineItems": [
           {
@@ -127,14 +129,14 @@
             "highUsd": 1750
           },
           {
-            "label": "Trapani · five nights",
-            "lowUsd": 850,
-            "highUsd": 1450
+            "label": "Trapani · four nights",
+            "lowUsd": 680,
+            "highUsd": 1160
           },
           {
-            "label": "Palermo · two nights",
-            "lowUsd": 380,
-            "highUsd": 720
+            "label": "Palermo · one night",
+            "lowUsd": 190,
+            "highUsd": 360
           },
           {
             "label": "Two automatic rentals with protection",
@@ -148,8 +150,8 @@
           },
           {
             "label": "Groceries and casual meals",
-            "lowUsd": 1200,
-            "highUsd": 1750
+            "lowUsd": 1000,
+            "highUsd": 1460
           },
           {
             "label": "Shared boat and Sicily activities",
@@ -176,16 +178,19 @@
         "decision-profile"
       ],
       "sourceLocators": {
-        "decision-profile": "June 9–22, home June 23 and all of June 24–26. PTO assumes observed Juneteenth on June 18."
+        "decision-profile": "The family confirmed June 18 is a paid holiday. PTO dates are June 9–11 and June 14–17."
       },
       "value": {
         "depart": "2027-06-09",
-        "return": "2027-06-22",
-        "hotelNights": 12,
-        "ptoDays": 9,
+        "return": "2027-06-20",
+        "hotelNights": 10,
+        "ptoDays": 7,
         "overnightFlights": 1,
         "sardiniaNights": 5,
-        "sicilyNights": 7
+        "sicilyNights": 5,
+        "ptoDaysWithoutHoliday": 8,
+        "recoveryDaysAtHome": 3,
+        "juneteenthObserved": "2027-06-18"
       },
       "verifiedAt": "2026-12-02",
       "expiresAt": null,
@@ -301,7 +306,7 @@
       },
       "value": {
         "score": 5,
-        "hotelNights": 12,
+        "hotelNights": 10,
         "bases": 3,
         "baseMoves": 2,
         "modes": [
@@ -368,12 +373,14 @@
       "sourceRefs": [
         "sardinia-sicily-family-fares-dec2",
         "sardinia-sicily-olbia-transfer",
-        "sardinia-sicily-heathrow"
+        "sardinia-sicily-heathrow",
+        "family-palermo-pit-jun20-2026-12-02"
       ],
       "sourceLocators": {
-        "sardinia-sicily-family-fares-dec2": "June 9 · Delta to Olbia PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10 $2,448 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 15 · Aeroitalia to Palermo Olbia 12:50 PM → Rome Fiumicino (2h10) → Palermo 5:10 PM $582 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDT0xCcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 22 · British Airways to Pittsburgh Palermo 12:15 PM → London Heathrow (1h40) → Pittsburgh 7:25 PM $2,811 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+        "sardinia-sicily-family-fares-dec2": "June 9 Delta outbound was listed at $2,448 for four. June 15 Aeroitalia via Rome was listed at $582. The June 20 BA return is documented in its own dated source.",
         "sardinia-sicily-olbia-transfer": "Section 6.4 describes onward boarding and baggage on carrier-sold connecting flights.",
-        "sardinia-sicily-heathrow": "Terminal 5 list includes PMO and PIT. Verify actual departure gates and terminal at checkout."
+        "sardinia-sicily-heathrow": "Terminal 5 list includes PMO and PIT. Verify actual departure gates and terminal at checkout.",
+        "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
       },
       "value": {
         "status": "current-proxy",
@@ -383,14 +390,14 @@
         "exactTripQuoteObserved": true,
         "singleAirlineCheckoutVerified": false,
         "protectionVerified": false,
-        "homeArrivalDate": "2027-06-22",
-        "homeArrival": "2027-06-22T19:25:00-04:00",
-        "listedFamilyFareUsd": 5841,
-        "quoteStage": "Exact-date fare listings for four. Airline checkout, fare terms and optional extras still open.",
+        "homeArrivalDate": "2027-06-20",
+        "homeArrival": "2027-06-20T19:25:00-04:00",
+        "listedFamilyFareUsd": 5851,
+        "quoteStage": "December 2 exact-date listings for four total $5,851 before optional charges. Verify inventory, baggage and ticket protection in airline checkout. Planning allowance with extras and repricing is $6,150–$7,200.",
         "selectedFlightPlan": [
           "June 9 · Delta to Olbia · PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10 · $2,448 for four",
           "June 15 · Aeroitalia to Palermo · Olbia 12:50 PM → Rome Fiumicino (2h10) → Palermo 5:10 PM · $582 for four",
-          "June 22 · British Airways to Pittsburgh · Palermo 12:15 PM → London Heathrow (1h40) → Pittsburgh 7:25 PM · $2,811 for four"
+          "June 20 · British Airways PMO 12:05 PM → LHR 2:20 PM / 4:10 PM → PIT 7:25 PM. Connection 1h50 at Heathrow. $2,821 for four."
         ],
         "bookingGate": "Confirm an airline-issued through ticket for each connecting direction, baggage and four seats."
       },
@@ -506,8 +513,8 @@
   ],
   "metrics": {
     "airHours": 23.78,
-    "airElapsedHours": 32.68,
-    "connectionHours": 8.9,
+    "airElapsedHours": 32.8467,
+    "connectionHours": 9.0667,
     "groundHours": 9,
     "timeZones": 6,
     "baseMoves": 2,

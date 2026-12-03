@@ -1,159 +1,766 @@
 {
   "sicily": [
-    ["air", "PIT → Newark", 94],
-    ["wait", "Newark layover", 96],
-    ["air", "Newark → Palermo Airport", 530],
-    ["road", "Sicily rental car", 1020, "Whole-trip driving estimate, including outings. First drive: Palermo Airport to Ortigia, about 3h15. See the drives below."],
-    ["air", "Palermo Airport → Heathrow", 195],
-    ["wait", "Heathrow layover", 110],
-    ["air", "Heathrow → PIT", 495]
+    [
+      "air",
+      "PIT → Newark",
+      94
+    ],
+    [
+      "wait",
+      "Newark layover",
+      96
+    ],
+    [
+      "air",
+      "Newark → Palermo Airport",
+      530
+    ],
+    [
+      "road",
+      "Sicily rental car",
+      1020,
+      "Whole-trip driving estimate, including outings. First drive: Palermo Airport to Ortigia, about 3h15. See the drives below."
+    ],
+    [
+      "air",
+      "Palermo Airport → Heathrow",
+      195
+    ],
+    [
+      "wait",
+      "Heathrow layover",
+      110
+    ],
+    [
+      "air",
+      "Heathrow → PIT",
+      495
+    ]
   ],
   "sicily-west": [
-    ["air", "PIT → Newark", 94],
-    ["wait", "Newark layover", 96],
-    ["air", "Newark → Palermo Airport", 530],
-    ["road", "Palermo Airport → Giardini Naxos", 225, "First drive after landing. Allow additional time for passport control, bags, rental pickup and rest stops."],
-    ["road", "Giardini Naxos → Cefalù", 210],
-    ["road", "Cefalù → Castellammare del Golfo", 120],
-    ["road", "Castellammare del Golfo → Trapani", 45],
-    ["sea", "Trapani ↔ Favignana", 90, "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."],
-    ["road", "Trapani → Palermo Airport", 65],
-    ["air", "Palermo Airport → Heathrow", 195],
-    ["wait", "Heathrow layover", 110],
-    ["air", "Heathrow → PIT", 495]
+    [
+      "air",
+      "PIT → Newark",
+      94
+    ],
+    [
+      "wait",
+      "Newark layover",
+      96
+    ],
+    [
+      "air",
+      "Newark → Palermo Airport",
+      530
+    ],
+    [
+      "road",
+      "Palermo Airport → Castellammare del Golfo",
+      40,
+      "35–45 minutes after rental pickup.",
+      {
+        "date": "Jun 9 · Arrival",
+        "time": "35–45 min",
+        "note": "Driving time after car pickup. Allow time for passport control and bags. Confirm morning bag drop."
+      }
+    ],
+    [
+      "road",
+      "Castellammare del Golfo → Trapani",
+      45,
+      "",
+      {
+        "date": "Jun 12",
+        "time": "~45 min",
+        "note": "Get the legal parking route from your host. Walk to the ferry pier."
+      }
+    ],
+    [
+      "sea",
+      "Trapani ↔ Favignana",
+      90,
+      "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani.",
+      {
+        "date": "Jun 13 · Planned outing",
+        "time": "30–45 min each way",
+        "note": "Walk aboard and leave the car in Trapani. Hold Jun 14–16 as backups."
+      }
+    ],
+    [
+      "road",
+      "Trapani → Cefalù",
+      135,
+      "About 2¼ hours before traffic, parking or stops.",
+      {
+        "date": "Jun 17",
+        "time": "~2h 15m",
+        "note": "Take the motorway around Palermo. Allow extra time for traffic and parking."
+      }
+    ],
+    [
+      "road",
+      "Cefalù → Palermo Airport",
+      90,
+      "Plan 1h15–1h45 and allow fuel and rental-return time.",
+      {
+        "date": "Jun 20 · Flight home",
+        "time": "1h 15m–1h 45m",
+        "note": "Leave around 7:00 AM for the 12:05 PM flight. Allow time for fuel and car return."
+      }
+    ],
+    [
+      "air",
+      "Palermo Airport → Heathrow",
+      195
+    ],
+    [
+      "wait",
+      "Heathrow layover",
+      110
+    ],
+    [
+      "air",
+      "Heathrow → PIT",
+      495
+    ]
   ],
   "venice-rome-sicily": [
-    ["air", "PIT → Montréal → Venice Airport", 705, "Includes 2h14 in Montréal."],
-    ["road", "Venice Airport → Venice lodging", null, "Take the airport bus or boat, then walk. The time depends on where you stay."],
-    ["rail", "Venezia Santa Lucia → Roma Termini", 214, "The direct train takes about 3h34. Allow 5–6 hours from lodging to lodging."],
-    ["road", "Rome lodging → Fiumicino Airport", null, "Taxi or airport train."],
-    ["air", "Fiumicino Airport → Catania Airport", 80],
-    ["road", "Catania Airport → Ortigia", 60],
-    ["road", "Ortigia → Giardini Naxos", 105],
-    ["road", "Giardini Naxos → Catania Airport", 60],
-    ["air", "Catania Airport → Newark → PIT", 944, "Includes 3h35 for the Newark connection, U.S. entry and bag recheck."]
+    [
+      "air",
+      "PIT → Montréal → Venice Airport",
+      705,
+      "Includes 2h14 in Montréal."
+    ],
+    [
+      "road",
+      "Venice Airport → Venice lodging",
+      null,
+      "Take the airport bus or boat, then walk. The time depends on where you stay."
+    ],
+    [
+      "rail",
+      "Venezia Santa Lucia → Roma Termini",
+      214,
+      "The direct train takes about 3h34. Allow 5–6 hours from lodging to lodging."
+    ],
+    [
+      "road",
+      "Rome lodging → Fiumicino Airport",
+      null,
+      "Taxi or airport train."
+    ],
+    [
+      "air",
+      "Fiumicino Airport → Catania Airport",
+      80
+    ],
+    [
+      "road",
+      "Catania Airport → Ortigia",
+      60
+    ],
+    [
+      "road",
+      "Ortigia → Giardini Naxos",
+      105
+    ],
+    [
+      "road",
+      "Giardini Naxos → Catania Airport",
+      60
+    ],
+    [
+      "air",
+      "Catania Airport → Newark → PIT",
+      944,
+      "Includes 3h35 for the Newark connection, U.S. entry and bag recheck."
+    ]
   ],
   "venice-sicily": [
-    ["air", "PIT → Montréal → Venice Airport", 705, "Includes 2h14 in Montréal."],
-    ["road", "Venice Airport → Venice lodging", null, "Take the airport bus or boat, then walk. The time depends on where you stay."],
-    ["road", "Venice lodging → Venice Airport", null, "Allow time to walk with bags and catch the airport bus or boat."],
-    ["air", "Venice Airport → Palermo Airport", 95],
-    ["road", "Palermo Airport → Cefalù", 105, "Allow 1h30–1h45 on the road after rental pickup."],
-    ["road", "Cefalù → Castellammare del Golfo", 120],
-    ["road", "Castellammare del Golfo → Trapani", 45],
-    ["sea", "Trapani ↔ Favignana", 90, "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."],
-    ["road", "Trapani → Palermo Airport", 65],
-    ["air", "Palermo Airport → Heathrow", 195],
-    ["wait", "Heathrow layover", 110],
-    ["air", "Heathrow → PIT", 495]
+    [
+      "air",
+      "PIT → Montréal → Venice Airport",
+      705,
+      "Includes 2h14 in Montréal."
+    ],
+    [
+      "road",
+      "Venice Airport → Venice lodging",
+      null,
+      "Take the airport bus or boat, then walk. The time depends on where you stay."
+    ],
+    [
+      "road",
+      "Venice lodging → Venice Airport",
+      null,
+      "Allow time to walk with bags and catch the airport bus or boat."
+    ],
+    [
+      "air",
+      "Venice Airport → Palermo Airport",
+      95
+    ],
+    [
+      "road",
+      "Palermo Airport → Cefalù",
+      105,
+      "Allow 1h30–1h45 on the road after rental pickup."
+    ],
+    [
+      "road",
+      "Cefalù → Castellammare del Golfo",
+      120
+    ],
+    [
+      "road",
+      "Castellammare del Golfo → Trapani",
+      45
+    ],
+    [
+      "sea",
+      "Trapani ↔ Favignana",
+      90,
+      "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."
+    ],
+    [
+      "road",
+      "Trapani → Palermo Airport",
+      65
+    ],
+    [
+      "air",
+      "Palermo Airport → Heathrow",
+      195
+    ],
+    [
+      "wait",
+      "Heathrow layover",
+      110
+    ],
+    [
+      "air",
+      "Heathrow → PIT",
+      495
+    ]
   ],
   "sicily-rome": [
-    ["air", "PIT → JFK → Catania Airport", 846, "Includes 3h19 at JFK."],
-    ["road", "Catania Airport → Ortigia", 60],
-    ["road", "Ortigia → Giardini Naxos", 105],
-    ["road", "Giardini Naxos → Catania Airport", 60],
-    ["air", "Catania Airport → Fiumicino Airport", 85],
-    ["road", "Fiumicino Airport → Rome lodging", null, "Taxi or airport train."],
-    ["road", "Rome lodging → Fiumicino Airport", null, "Taxi or airport train."],
-    ["air", "Fiumicino Airport → JFK → PIT", 911, "Includes 2h59 for the JFK connection, U.S. entry and bag recheck."]
+    [
+      "air",
+      "PIT → JFK → Catania Airport",
+      846,
+      "Includes 3h19 at JFK."
+    ],
+    [
+      "road",
+      "Catania Airport → Ortigia",
+      60
+    ],
+    [
+      "road",
+      "Ortigia → Giardini Naxos",
+      105
+    ],
+    [
+      "road",
+      "Giardini Naxos → Catania Airport",
+      60
+    ],
+    [
+      "air",
+      "Catania Airport → Fiumicino Airport",
+      85
+    ],
+    [
+      "road",
+      "Fiumicino Airport → Rome lodging",
+      null,
+      "Taxi or airport train."
+    ],
+    [
+      "road",
+      "Rome lodging → Fiumicino Airport",
+      null,
+      "Taxi or airport train."
+    ],
+    [
+      "air",
+      "Fiumicino Airport → JFK → PIT",
+      911,
+      "Includes 2h59 for the JFK connection, U.S. entry and bag recheck."
+    ]
   ],
   "portugal-sicily": [
-    ["air", "PIT → Philadelphia → Lisbon Airport", 654, "Includes 2h31 in Philadelphia."],
-    ["road", "Lisbon Airport → Cascais", null, "Use a prebooked taxi or transfer."],
-    ["road", "Cascais → Lisbon Airport", null, "Use a taxi or transfer."],
-    ["air", "Lisbon Airport → Palermo Airport", 180],
-    ["road", "Palermo Airport → Cefalù", 90, "Confirm late rental pickup and lodging entry, or arrange a car transfer."],
-    ["road", "Cefalù → Taormina coast", 180, "Allow 2½–3 hours."],
-    ["road", "Taormina coast → Catania Airport", 60],
-    ["air", "Catania Airport → JFK → PIT", 1051, "Includes 5h10 for the JFK connection, U.S. entry and bag recheck."]
+    [
+      "air",
+      "PIT → Philadelphia → Lisbon Airport",
+      654,
+      "Includes 2h31 in Philadelphia."
+    ],
+    [
+      "road",
+      "Lisbon Airport → Cascais",
+      null,
+      "Use a prebooked taxi or transfer."
+    ],
+    [
+      "road",
+      "Cascais → Lisbon Airport",
+      null,
+      "Use a taxi or transfer."
+    ],
+    [
+      "air",
+      "Lisbon Airport → Palermo Airport",
+      180
+    ],
+    [
+      "road",
+      "Palermo Airport → Cefalù",
+      90,
+      "Confirm late rental pickup and lodging entry, or arrange a car transfer."
+    ],
+    [
+      "road",
+      "Cefalù → Taormina coast",
+      180,
+      "Allow 2½–3 hours."
+    ],
+    [
+      "road",
+      "Taormina coast → Catania Airport",
+      60
+    ],
+    [
+      "air",
+      "Catania Airport → JFK → PIT",
+      1051,
+      "Includes 5h10 for the JFK connection, U.S. entry and bag recheck."
+    ]
   ],
   "madeira-sicily": [
-    ["air", "PIT → Newark → Funchal Airport", 700, "Includes 3h16 in Newark."],
-    ["road", "Madeira rental car", 360, "Combined planning estimate for airport runs and outings."],
-    ["air", "Funchal Airport → Lisbon Airport", 105, "Keep the Lisbon overnight to absorb a Madeira flight delay."],
-    ["air", "Lisbon Airport → Palermo Airport", 180],
-    ["road", "Palermo Airport → Cefalù", 90, "Allow 1h15–1h30 on the road. Confirm late rental pickup and lodging entry."],
-    ["road", "Cefalù → Taormina coast", 180, "Allow 2½–3 hours."],
-    ["road", "Taormina coast → Catania Airport", 60],
-    ["air", "Catania Airport → JFK → PIT", 1051, "Includes 5h10 for the JFK connection, U.S. entry and bag recheck."]
+    [
+      "air",
+      "PIT → Newark → Funchal Airport",
+      700,
+      "Includes 3h16 in Newark."
+    ],
+    [
+      "road",
+      "Madeira rental car",
+      360,
+      "Combined planning estimate for airport runs and outings."
+    ],
+    [
+      "air",
+      "Funchal Airport → Lisbon Airport",
+      105,
+      "Keep the Lisbon overnight to absorb a Madeira flight delay."
+    ],
+    [
+      "air",
+      "Lisbon Airport → Palermo Airport",
+      180
+    ],
+    [
+      "road",
+      "Palermo Airport → Cefalù",
+      90,
+      "Allow 1h15–1h30 on the road. Confirm late rental pickup and lodging entry."
+    ],
+    [
+      "road",
+      "Cefalù → Taormina coast",
+      180,
+      "Allow 2½–3 hours."
+    ],
+    [
+      "road",
+      "Taormina coast → Catania Airport",
+      60
+    ],
+    [
+      "air",
+      "Catania Airport → JFK → PIT",
+      1051,
+      "Includes 5h10 for the JFK connection, U.S. entry and bag recheck."
+    ]
   ],
   "portugal-algarve-sicily": [
-    ["air", "PIT → Dublin → Faro Airport", 820, "Includes 3h35 in Dublin."],
-    ["road", "Faro Airport → Carvoeiro", null],
-    ["road", "Carvoeiro → Faro Airport", null],
-    ["air", "Faro Airport → Düsseldorf → Catania Airport", 465, "Includes 2h10 in Düsseldorf."],
-    ["road", "Catania Airport → Cefalù", 135, "Allow about 2h15 after rental pickup. Confirm late lodging entry."],
-    ["road", "Cefalù → Taormina coast", 180, "Allow 2½–3 hours."],
-    ["road", "Taormina coast → Catania Airport", 60],
-    ["air", "Catania Airport → JFK → PIT", 1051, "Includes 5h10 for the JFK connection, U.S. entry and bag recheck."]
+    [
+      "air",
+      "PIT → Dublin → Faro Airport",
+      820,
+      "Includes 3h35 in Dublin."
+    ],
+    [
+      "road",
+      "Faro Airport → Carvoeiro",
+      null
+    ],
+    [
+      "road",
+      "Carvoeiro → Faro Airport",
+      null
+    ],
+    [
+      "air",
+      "Faro Airport → Düsseldorf → Catania Airport",
+      465,
+      "Includes 2h10 in Düsseldorf."
+    ],
+    [
+      "road",
+      "Catania Airport → Cefalù",
+      135,
+      "Allow about 2h15 after rental pickup. Confirm late lodging entry."
+    ],
+    [
+      "road",
+      "Cefalù → Taormina coast",
+      180,
+      "Allow 2½–3 hours."
+    ],
+    [
+      "road",
+      "Taormina coast → Catania Airport",
+      60
+    ],
+    [
+      "air",
+      "Catania Airport → JFK → PIT",
+      1051,
+      "Includes 5h10 for the JFK connection, U.S. entry and bag recheck."
+    ]
   ],
   "sicily-malta": [
-    ["air", "PIT → JFK", 97],
-    ["wait", "JFK layover", 219],
-    ["air", "JFK → Malta Airport", 555],
-    ["road", "Malta Airport → Mellieħa", null, "Prebook an airport taxi."],
-    ["sea", "Marfa or Ċirkewwa ↔ Comino", 40, "About 20 minutes each way. Keep the day flexible for sea conditions."],
-    ["road", "Mellieħa → Malta Airport", null, "Taxi for the midday flight."],
-    ["air", "Malta Airport → Trapani Airport", 55],
-    ["road", "Trapani Airport → Trapani", null, "Collect the Sicily rental before driving to the lodging."],
-    ["sea", "Trapani ↔ Favignana", 90, "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."],
-    ["road", "Trapani → Cefalù", null, "Stop in Castellammare for lunch. Allow extra time for parking and the stop."],
-    ["road", "Cefalù → Palermo Airport", 75],
-    ["air", "Palermo Airport → Heathrow", 195],
-    ["wait", "Heathrow layover", 100],
-    ["air", "Heathrow → PIT", 495]
+    [
+      "air",
+      "PIT → JFK",
+      97
+    ],
+    [
+      "wait",
+      "JFK layover",
+      219
+    ],
+    [
+      "air",
+      "JFK → Malta Airport",
+      555
+    ],
+    [
+      "road",
+      "Malta Airport → Mellieħa",
+      null,
+      "Prebook an airport taxi."
+    ],
+    [
+      "sea",
+      "Marfa or Ċirkewwa ↔ Comino",
+      40,
+      "About 20 minutes each way. Keep the day flexible for sea conditions."
+    ],
+    [
+      "road",
+      "Mellieħa → Malta Airport",
+      null,
+      "Taxi for the midday flight."
+    ],
+    [
+      "air",
+      "Malta Airport → Trapani Airport",
+      55
+    ],
+    [
+      "road",
+      "Trapani Airport → Trapani",
+      null,
+      "Collect the Sicily rental before driving to the lodging."
+    ],
+    [
+      "sea",
+      "Trapani ↔ Favignana",
+      90,
+      "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."
+    ],
+    [
+      "road",
+      "Trapani → Cefalù",
+      null,
+      "Stop in Castellammare for lunch. Allow extra time for parking and the stop."
+    ],
+    [
+      "road",
+      "Cefalù → Palermo Airport",
+      75
+    ],
+    [
+      "air",
+      "Palermo Airport → Heathrow",
+      195
+    ],
+    [
+      "wait",
+      "Heathrow layover",
+      110
+    ],
+    [
+      "air",
+      "Heathrow → PIT",
+      495
+    ]
   ],
   "short-sicily": [
-    ["air", "PIT → Montréal → Catania Airport", null, "Confirm the departure and connection time at checkout."],
-    ["road", "Catania Airport → Ortigia", 60],
-    ["road", "Ortigia → Giardini Naxos", 105],
-    ["road", "Giardini Naxos → Catania Airport", 50],
-    ["air", "Catania Airport → PIT", 1119, "The listed Air Canada and United trip leaves at 10:40 AM and lands at 11:19 PM. Confirm the return connection at checkout."]
+    [
+      "air",
+      "PIT → Montréal → Catania Airport",
+      null,
+      "Confirm the departure and connection time at checkout."
+    ],
+    [
+      "road",
+      "Catania Airport → Ortigia",
+      60
+    ],
+    [
+      "road",
+      "Ortigia → Giardini Naxos",
+      105
+    ],
+    [
+      "road",
+      "Giardini Naxos → Catania Airport",
+      50
+    ],
+    [
+      "air",
+      "Catania Airport → PIT",
+      1119,
+      "The listed Air Canada and United trip leaves at 10:40 AM and lands at 11:19 PM. Confirm the return connection at checkout."
+    ]
   ],
   "madeira-mallorca": [
-    ["air", "PIT → Newark → Funchal Airport", 700, "Includes 3h16 in Newark."],
-    ["road", "Madeira rental car", 330, "Combined planning estimate for airport runs and outings."],
-    ["air", "Funchal Airport → Lisbon Airport", 105, "Keep the Lisbon overnight to absorb a Madeira flight delay."],
-    ["air", "Lisbon Airport → Palma Airport", 115],
-    ["road", "Palma Airport → Palma lodging", null, "Use a taxi if waiting until the beach-base move to collect the rental."],
-    ["road", "Palma → Playa de Muro / Alcúdia", 60, "Allow 45–60 minutes."],
-    ["road", "North beach base → Palma Airport", null, "Allow time for fuel and rental return before the 10:00 AM flight."],
-    ["air", "Palma Airport → Newark → PIT", 904, "Includes 4h19 for the Newark connection, U.S. entry and bag recheck."]
+    [
+      "air",
+      "PIT → Newark → Funchal Airport",
+      700,
+      "Includes 3h16 in Newark."
+    ],
+    [
+      "road",
+      "Madeira rental car",
+      330,
+      "Combined planning estimate for airport runs and outings."
+    ],
+    [
+      "air",
+      "Funchal Airport → Lisbon Airport",
+      105,
+      "Keep the Lisbon overnight to absorb a Madeira flight delay."
+    ],
+    [
+      "air",
+      "Lisbon Airport → Palma Airport",
+      115
+    ],
+    [
+      "road",
+      "Palma Airport → Palma lodging",
+      null,
+      "Use a taxi if waiting until the beach-base move to collect the rental."
+    ],
+    [
+      "road",
+      "Palma → Playa de Muro / Alcúdia",
+      60,
+      "Allow 45–60 minutes."
+    ],
+    [
+      "road",
+      "North beach base → Palma Airport",
+      null,
+      "Allow time for fuel and rental return before the 10:00 AM flight."
+    ],
+    [
+      "air",
+      "Palma Airport → Newark → PIT",
+      904,
+      "Includes 4h19 for the Newark connection, U.S. entry and bag recheck."
+    ]
   ],
   "sardinia-corsica": [
-    ["air", "PIT → Newark → Olbia Airport", 935, "Includes 5h26 in Newark."],
-    ["road", "Olbia Airport → Alghero", 120],
-    ["road", "Alghero → Santa Teresa Gallura", null, "Park near the port and check in at least 30 minutes before the ferry."],
-    ["sea", "Santa Teresa Gallura → Bonifacio", 60, "Listed 12:10 PM ferry on June 12."],
-    ["sea", "Bonifacio → Santa Teresa Gallura", 50, "Listed 10:20 AM ferry on June 14."],
-    ["road", "Santa Teresa Gallura → Ogliastra", 180],
-    ["road", "Ogliastra → Olbia area", 150],
-    ["road", "Olbia lodging → Olbia Airport", null, "Return the car June 20 and arrange a ride for the flight on June 21."],
-    ["air", "Olbia Airport → JFK → PIT", 966, "Includes 4h30 for the JFK connection, U.S. entry and bag recheck."]
+    [
+      "air",
+      "PIT → Newark → Olbia Airport",
+      935,
+      "Includes 5h26 in Newark."
+    ],
+    [
+      "road",
+      "Olbia Airport → Alghero",
+      120
+    ],
+    [
+      "road",
+      "Alghero → Santa Teresa Gallura",
+      null,
+      "Park near the port and check in at least 30 minutes before the ferry."
+    ],
+    [
+      "sea",
+      "Santa Teresa Gallura → Bonifacio",
+      60,
+      "Listed 12:10 PM ferry on June 12."
+    ],
+    [
+      "sea",
+      "Bonifacio → Santa Teresa Gallura",
+      50,
+      "Listed 10:20 AM ferry on June 14."
+    ],
+    [
+      "road",
+      "Santa Teresa Gallura → Ogliastra",
+      180
+    ],
+    [
+      "road",
+      "Ogliastra → Olbia area",
+      150
+    ],
+    [
+      "road",
+      "Olbia lodging → Olbia Airport",
+      null,
+      "Return the car June 20 and arrange a ride for the flight on June 21."
+    ],
+    [
+      "air",
+      "Olbia Airport → JFK → PIT",
+      966,
+      "Includes 4h30 for the JFK connection, U.S. entry and bag recheck."
+    ]
   ],
   "sardinia-sicily": [
-    ["air","PIT → JFK → Olbia",911,"Includes 5h04 at JFK."],
-    ["road","Olbia Airport ↔ Palau",55,"Allow 45–60 minutes each way; airport counter time is extra."],
-    ["sea","Palau ↔ La Maddalena town",40,"Optional short walk-on ferry; about 20 minutes each way."],
-    ["air","Olbia → Rome Fiumicino → Palermo",260,"Includes 2h10 at Fiumicino. Verify both segments are sold together."],
-    ["road","Palermo Airport → Trapani",65,"Allow 60–75 minutes after rental pickup."],
-    ["road","Trapani → Palermo Airport → Palermo",120,"Return the car then take an airport coach or taxi to the city."],
-    ["road","Palermo → Palermo Airport",50,"Allow time for the coach, train or taxi and international check-in."],
-    ["air","Palermo → Heathrow → PIT",790,"Includes 1h40 at Heathrow. Confirm Terminal 5 on both legs."]
+    [
+      "air",
+      "PIT → JFK → Olbia",
+      911,
+      "Includes 5h04 at JFK."
+    ],
+    [
+      "road",
+      "Olbia Airport ↔ Palau",
+      55,
+      "Allow 45–60 minutes each way; airport counter time is extra."
+    ],
+    [
+      "sea",
+      "Palau ↔ La Maddalena town",
+      40,
+      "Optional short walk-on ferry; about 20 minutes each way."
+    ],
+    [
+      "air",
+      "Olbia → Rome Fiumicino → Palermo",
+      260,
+      "Includes 2h10 at Fiumicino. Verify both segments are sold together."
+    ],
+    [
+      "road",
+      "Palermo Airport → Trapani",
+      65,
+      "Allow 60–75 minutes after rental pickup."
+    ],
+    [
+      "road",
+      "Trapani → Palermo Airport → Palermo",
+      120,
+      "Return the car then take an airport coach or taxi to the city."
+    ],
+    [
+      "road",
+      "Palermo → Palermo Airport",
+      50,
+      "Allow time for the coach, train or taxi and international check-in."
+    ],
+    [
+      "air",
+      "Palermo → Heathrow → PIT",
+      800,
+      "Includes 1h50 at Heathrow. Confirm Terminal 5 on both legs."
+    ]
   ],
   "sicily-coast-to-coast": [
-    ["air", "PIT → Newark", 94],
-    ["wait", "Newark layover", 96],
-    ["air", "Newark → Palermo Airport", 530],
-    ["road", "Palermo Airport → Castellammare del Golfo", 45, "Allow 35–45 minutes after rental pickup."],
-    ["road", "Castellammare del Golfo → Trapani", 45],
-    ["sea", "Trapani ↔ Favignana", 90, "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."],
-    ["road", "Trapani → Giardini Naxos", 285, "Allow time for a proper lunch break."],
-    ["road", "Giardini Naxos ↔ Ortigia", 210, "Optional day trip, about 1h45 each way."],
-    ["road", "Giardini Naxos → Cefalù", 210],
-    ["road", "Cefalù → Palermo Airport", 105, "Allow 1h20–1h45 plus fuel and car return."],
-    ["air", "Palermo Airport → Heathrow", 195],
-    ["wait", "Heathrow layover", 100],
-    ["air", "Heathrow → PIT", 495]
+    [
+      "air",
+      "PIT → Newark",
+      94
+    ],
+    [
+      "wait",
+      "Newark layover",
+      96
+    ],
+    [
+      "air",
+      "Newark → Palermo Airport",
+      530
+    ],
+    [
+      "road",
+      "Palermo Airport → Castellammare del Golfo",
+      45,
+      "Allow 35–45 minutes after rental pickup."
+    ],
+    [
+      "road",
+      "Castellammare del Golfo → Trapani",
+      45
+    ],
+    [
+      "sea",
+      "Trapani ↔ Favignana",
+      90,
+      "Allow 30–45 minutes each way, plus port time. Leave the car in Trapani."
+    ],
+    [
+      "road",
+      "Trapani → Giardini Naxos",
+      285,
+      "Allow time for a proper lunch break."
+    ],
+    [
+      "road",
+      "Giardini Naxos ↔ Ortigia",
+      210,
+      "Optional day trip, about 1h45 each way."
+    ],
+    [
+      "road",
+      "Giardini Naxos → Cefalù",
+      210
+    ],
+    [
+      "road",
+      "Cefalù → Palermo Airport",
+      105,
+      "Allow 1h20–1h45 plus fuel and car return."
+    ],
+    [
+      "air",
+      "Palermo Airport → Heathrow",
+      195
+    ],
+    [
+      "wait",
+      "Heathrow layover",
+      100
+    ],
+    [
+      "air",
+      "Heathrow → PIT",
+      495
+    ]
   ]
 }

@@ -4,17 +4,20 @@
       {
         "base": "Ortigia",
         "area": "Ortigia market near Via Emmanuele de Benedictis, Siracusa",
-        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route."
+        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route.",
+        "theme": "Old-town lanes & markets"
       },
       {
         "base": "Giardini",
         "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
+        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò.",
+        "theme": "Beach time, Taormina & Etna"
       },
       {
         "base": "Cefalù",
         "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       }
     ],
     "transport": {
@@ -36,40 +39,38 @@
   "sicily-west": {
     "stays": [
       {
-        "base": "Giardini",
-        "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
-      },
-      {
-        "base": "Cefalù",
-        "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
-      },
-      {
         "base": "Castellammare",
         "area": "Largo Petrolo, Castellammare del Golfo",
-        "why": "Look around Largo Petrolo on the edge of the old town. You can walk down to the marina for dinner, and it’s easier to keep a car for Scopello and Zingaro. Check the slope to the harbor and confirm a legal parking route."
+        "why": "Look around Largo Petrolo on the edge of the old town. You can walk down to the marina for dinner, and it’s easier to keep a car for Scopello and Zingaro. Check the slope to the harbor and confirm a legal parking route.",
+        "theme": "Harbor dining & nearby coves"
       },
       {
         "base": "Trapani",
         "area": "Piazza Garibaldi and Via Ammiraglio Staiti, Trapani",
-        "why": "Look along the port side of the historic center near Piazza Garibaldi, within walking distance of the Egadi departures on Via Ammiraglio Staiti. Dinner and the ferry are on foot. Confirm legal parking you can get out of early on flight day."
+        "why": "Look along the port side of the historic center near Piazza Garibaldi, within walking distance of the Egadi departures on Via Ammiraglio Staiti. Dinner and the ferry are on foot. Confirm legal parking you can get out of early on flight day.",
+        "theme": "Old-town harbor & island ferries"
+      },
+      {
+        "base": "Cefalù",
+        "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       }
     ],
     "transport": {
       "day0": "Fly PIT → Newark → Palermo overnight. Change planes in Newark.",
-      "day1": "Collect the rental at Palermo Airport and drive to Giardini Naxos. Park at the lodging and walk the promenade.",
-      "day2": "Drive to Rifugio Sapienza and walk the crater paths if access is open. The cable car and upper-mountain 4×4 are optional.",
-      "day3": "Use a local bus or taxi up to Taormina, or drive to Mazzarò and take the cable car if it’s running. Walk the old town and use the cable car or a taxi for the coast.",
-      "day4": "Drive west from Giardini Naxos to Cefalù. Park at the lodging or outside the restricted old town and walk to the beach.",
-      "day5": "Walk to the sandy beach, old lanes and harbor. Leave the rental parked.",
-      "day6": "Drive from Cefalù to Castellammare. Park legally near the lodging and walk to the harbor.",
-      "day7": "Drive to the Zingaro south entrance and walk out and back to Cala Capreria. Drive on to Scopello for lunch.",
-      "day8": "Drive from Castellammare to Trapani. Park near the lodging and walk the old town and sea walls.",
-      "day9": "Walk to Trapani harbor and take a round-trip passenger ferry. Leave the car ashore. Take a local taxi or minibus to the beaches, or rent bikes if everyone is comfortable riding.",
-      "day10": "Drive to San Vito Lo Capo, park and walk to the sand. The shorter San Giuliano beach alternative is also by road.",
-      "day11": "Drive to the Erice cable car’s lower station and ride up if it’s running. Drive to the salt pans if you add them. A postponed Favignana day uses the ferry instead.",
-      "day12": "Drive to Palermo Airport, fuel and return the rental. Fly Palermo → Heathrow → PIT on the listed through ticket."
+      "day1": "Pick up the rental at Palermo Airport and drive 35–45 minutes to Castellammare. After bag drop, go to the harbor on foot.",
+      "day2": "Drive to the Zingaro south gate and walk out and back to Cala Capreria. Drive to Guidaloca or the town beach if trail access changes.",
+      "day3": "Drive to Guidaloca for a cove swim and on to Scopello for lunch. Walk from lodging to dinner in Castellammare.",
+      "day4": "Drive to Trapani, unload legally and park outside restricted streets. Walk the sea walls and harbor.",
+      "day5": "Walk to the port and take a return passenger ferry to Favignana. Use an island taxi or minibus if needed for the beach.",
+      "day6": "Drive to San Vito Lo Capo and park near the beach. Use San Giuliano if you want a shorter drive.",
+      "day7": "Drive to the lower Erice station and take the cable car if running. Drive up if the lift is closed. Drive to Nubia for the optional salt pans stop.",
+      "day8": "Leave the rental parked for an optional ferry or the old town. Drive only if you choose San Giuliano or the salt pans.",
+      "day9": "Drive from Trapani around Palermo to Cefalù. Allow about 2¼ hours before stops, then park outside the ZTL.",
+      "day10": "Walk to the beach, harbor and old town. Leave the rental parked.",
+      "day11": "Walk to the beach or La Rocca. For optional Caldura, walk if the family is up for it or take a short taxi.",
+      "day12": "Leave Cefalù around 7:00 a.m. for Palermo Airport, then fuel and return the car. Fly via Heathrow to PIT."
     }
   },
   "venice-rome-sicily": {
@@ -77,22 +78,26 @@
       {
         "base": "Venice",
         "area": "Ponte delle Guglie, Cannaregio, Venice",
-        "why": "Look in western Cannaregio between Guglie and Santa Lucia, on a quiet side canal. You’re near the Grand Canal boats and the train station or airport bus. Check the exact walk with luggage for bridges and steps."
+        "why": "Look in western Cannaregio between Guglie and Santa Lucia, on a quiet side canal. You’re near the Grand Canal boats and the train station or airport bus. Check the exact walk with luggage for bridges and steps.",
+        "theme": "Canals, boats & old lanes"
       },
       {
         "base": "Rome",
         "area": "Largo di Torre Argentina, Rome",
-        "why": "Look on a quiet side street near Largo di Torre Argentina. The Pantheon and Piazza Navona are easy walks, with a straightforward taxi pickup for the station and airport. Confirm a lift if the apartment is upstairs."
+        "why": "Look on a quiet side street near Largo di Torre Argentina. The Pantheon and Piazza Navona are easy walks, with a straightforward taxi pickup for the station and airport. Confirm a lift if the apartment is upstairs.",
+        "theme": "Ancient sites & city squares"
       },
       {
         "base": "Ortigia",
         "area": "Ortigia market near Via Emmanuele de Benedictis, Siracusa",
-        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route."
+        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route.",
+        "theme": "Old-town lanes & markets"
       },
       {
         "base": "Giardini",
         "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
+        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò.",
+        "theme": "Beach time, Taormina & Etna"
       }
     ],
     "transport": {
@@ -116,22 +121,26 @@
       {
         "base": "Venice",
         "area": "Ponte delle Guglie, Cannaregio, Venice",
-        "why": "Look in western Cannaregio between Guglie and Santa Lucia, on a quiet side canal. You’re near the Grand Canal boats and the train station or airport bus. Check the exact walk with luggage for bridges and steps."
+        "why": "Look in western Cannaregio between Guglie and Santa Lucia, on a quiet side canal. You’re near the Grand Canal boats and the train station or airport bus. Check the exact walk with luggage for bridges and steps.",
+        "theme": "Canals, boats & old lanes"
       },
       {
         "base": "Cefalù",
         "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       },
       {
         "base": "Castellammare",
         "area": "Largo Petrolo, Castellammare del Golfo",
-        "why": "Look around Largo Petrolo on the edge of the old town. You can walk down to the marina for dinner, and it’s easier to keep a car for Scopello and Zingaro. Check the slope to the harbor and confirm a legal parking route."
+        "why": "Look around Largo Petrolo on the edge of the old town. You can walk down to the marina for dinner, and it’s easier to keep a car for Scopello and Zingaro. Check the slope to the harbor and confirm a legal parking route.",
+        "theme": "Harbor dining & nearby coves"
       },
       {
         "base": "Trapani",
         "area": "Piazza Garibaldi and Via Ammiraglio Staiti, Trapani",
-        "why": "Look along the port side of the historic center near Piazza Garibaldi, within walking distance of the Egadi departures on Via Ammiraglio Staiti. Dinner and the ferry are on foot. Confirm legal parking you can get out of early on flight day."
+        "why": "Look along the port side of the historic center near Piazza Garibaldi, within walking distance of the Egadi departures on Via Ammiraglio Staiti. Dinner and the ferry are on foot. Confirm legal parking you can get out of early on flight day.",
+        "theme": "Old-town harbor & island ferries"
       }
     ],
     "transport": {
@@ -155,17 +164,20 @@
       {
         "base": "Ortigia",
         "area": "Ortigia market near Via Emmanuele de Benedictis, Siracusa",
-        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route."
+        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route.",
+        "theme": "Old-town lanes & markets"
       },
       {
         "base": "Giardini",
         "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
+        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò.",
+        "theme": "Beach time, Taormina & Etna"
       },
       {
         "base": "Rome",
         "area": "Piazza di San Pantaleo, Rome",
-        "why": "Look just off Piazza Navona near Piazza di San Pantaleo. You can walk to the Pantheon and Campo de’ Fiori and come back easily for a midday break. Stay on a side street and arrange taxi pickup on a main road."
+        "why": "Look just off Piazza Navona near Piazza di San Pantaleo. You can walk to the Pantheon and Campo de’ Fiori and come back easily for a midday break. Stay on a side street and arrange taxi pickup on a main road.",
+        "theme": "Ancient sites & city squares"
       }
     ],
     "transport": {
@@ -190,17 +202,20 @@
       {
         "base": "Cascais",
         "area": "Cascais train station and Praia da Rainha, Cascais",
-        "why": "Look between Cascais station and Praia da Rainha. The Lisbon train, the waterfront and family dinners are all within walking distance. Choose a side street so central convenience doesn’t mean a noisy bedroom."
+        "why": "Look between Cascais station and Praia da Rainha. The Lisbon train, the waterfront and family dinners are all within walking distance. Choose a side street so central convenience doesn’t mean a noisy bedroom.",
+        "theme": "Beach walks & coastal town"
       },
       {
         "base": "Cefalù",
         "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       },
       {
         "base": "Giardini",
         "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
+        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò.",
+        "theme": "Beach time, Taormina & Etna"
       }
     ],
     "transport": {
@@ -225,22 +240,26 @@
       {
         "base": "Funchal",
         "area": "Lido promenade near Estrada Monumental, São Martinho, Funchal",
-        "why": "Look on the seaward side of Estrada Monumental near the Lido promenade. You get casual dinners and the waterfront on foot, plus easier car access for island drives. Reserve a parking space and check the walk for hills."
+        "why": "Look on the seaward side of Estrada Monumental near the Lido promenade. You get casual dinners and the waterfront on foot, plus easier car access for island drives. Reserve a parking space and check the walk for hills.",
+        "theme": "Mountain trails, cliffs & lava pools"
       },
       {
         "base": "Lisbon",
         "area": "Lisbon Airport Terminal 1, Lisbon",
-        "why": "Look at terminal-side airport hotels for this buffer night. It’s the shortest luggage move between separate flights. Use a taxi for the optional Parque das Nações outing and confirm the terminal route with the hotel."
+        "why": "Look at terminal-side airport hotels for this buffer night. It’s the shortest luggage move between separate flights. Use a taxi for the optional Parque das Nações outing and confirm the terminal route with the hotel.",
+        "theme": "Overnight airport stop"
       },
       {
         "base": "Cefalù",
         "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       },
       {
         "base": "Giardini",
         "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
+        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò.",
+        "theme": "Beach time, Taormina & Etna"
       }
     ],
     "transport": {
@@ -265,17 +284,20 @@
       {
         "base": "Carvoeiro",
         "area": "Largo da Praia, Carvoeiro",
-        "why": "Look one or two streets back from Largo da Praia, close to the beach square. Dinner, the town beach and the boardwalk are accessible on foot. Confirm parking for the cliff and beach trips and check how steep the walk back is."
+        "why": "Look one or two streets back from Largo da Praia, close to the beach square. Dinner, the town beach and the boardwalk are accessible on foot. Confirm parking for the cliff and beach trips and check how steep the walk back is.",
+        "theme": "Sea caves, cliffs & beaches"
       },
       {
         "base": "Cefalù",
         "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       },
       {
         "base": "Taormina coast",
         "area": "Recanati, Giardini Naxos",
-        "why": "Search the Recanati side of Giardini Naxos for a beach or pool stay with assigned parking. It keeps the last airport drive straightforward and lets you visit hilltop Taormina without taking the car into the old town."
+        "why": "Search the Recanati side of Giardini Naxos for a beach or pool stay with assigned parking. It keeps the last airport drive straightforward and lets you visit hilltop Taormina without taking the car into the old town.",
+        "theme": "Beach time, Taormina & Etna"
       }
     ],
     "transport": {
@@ -300,17 +322,20 @@
       {
         "base": "Mellieħa",
         "area": "Għadira Bay beach, Triq il-Marfa, Mellieħa",
-        "why": "Look on the lower, bay-side stretch of Triq il-Marfa near the sand at Għadira. You can walk to the beach without climbing to the village, and the Comino departure piers are a short road trip away. Check the practical beach crossing from your door."
+        "why": "Look on the lower, bay-side stretch of Triq il-Marfa near the sand at Għadira. You can walk to the beach without climbing to the village, and the Comino departure piers are a short road trip away. Check the practical beach crossing from your door.",
+        "theme": "Sandy bays & Blue Lagoon swims"
       },
       {
         "base": "Trapani",
         "area": "Piazza Garibaldi and Via Ammiraglio Staiti, Trapani",
-        "why": "Look along the port side of the historic center near Piazza Garibaldi, within walking distance of the Egadi departures on Via Ammiraglio Staiti. Dinner and the ferry are on foot. Confirm legal parking you can get out of early on flight day."
+        "why": "Look along the port side of the historic center near Piazza Garibaldi, within walking distance of the Egadi departures on Via Ammiraglio Staiti. Dinner and the ferry are on foot. Confirm legal parking you can get out of early on flight day.",
+        "theme": "Old-town harbor & island ferries"
       },
       {
         "base": "Cefalù",
         "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       }
     ],
     "transport": {
@@ -322,12 +347,10 @@
       "day5": "Take a taxi or bus to Valletta and walk the city. If you choose Mdina or move the Comino outing here, use the rides for that outing instead.",
       "day6": "Taxi to Malta Airport. Fly nonstop to Trapani. Collect the Sicily rental, park near the lodging and finish on foot.",
       "day7": "Walk to Trapani harbor and take a round-trip passenger ferry. Leave the car ashore. Take a local taxi or minibus to the beaches, or rent bikes if everyone is comfortable riding.",
-      "day8": "Drive to the Zingaro south entrance and walk out and back to Cala Capreria. Drive on to Scopello for lunch.",
-      "day9": "Drive to the Erice cable car’s lower station and ride up if it runs. Drive on to the salt pans or substitute San Vito. If Favignana moved to today, park and take the ferry instead.",
-      "day10": "Drive Trapani → Castellammare for lunch → Cefalù. Park legally and walk to the beach.",
-      "day11": "Walk to the sandy beach, old lanes and harbor. Leave the rental parked.",
-      "day12": "Walk to the beach or the La Rocca trail entrance. Leave the rental parked. Take the train only if you choose the optional Palermo half-day.",
-      "day13": "Drive to Palermo Airport, fuel and return the rental. Fly Palermo → Heathrow → PIT on the listed through ticket."
+      "day8": "Use the rental for Scopello and Zingaro, Erice and the salt pans, or San Vito. If Favignana moved, leave the car parked and take the ferry.",
+      "day9": "Drive Trapani → Castellammare for lunch → Cefalù. Park legally and walk to the beach.",
+      "day10": "Walk to the sandy beach, old lanes and harbor. Leave the rental parked.",
+      "day11": "Drive to Palermo Airport, fuel and return the rental. Fly Palermo → Heathrow → PIT on the listed through ticket."
     }
   },
   "short-sicily": {
@@ -335,12 +358,14 @@
       {
         "base": "Ortigia",
         "area": "Ortigia market near Via Emmanuele de Benedictis, Siracusa",
-        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route."
+        "why": "Look near the market on the north end of the island. Groceries, dinner and the old lanes are on foot, and the bridge and Talete parking are close enough for luggage and day trips. Ask for a legal unloading route.",
+        "theme": "Old-town lanes & markets"
       },
       {
         "base": "Giardini",
         "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
+        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò.",
+        "theme": "Beach time, Taormina & Etna"
       }
     ],
     "transport": {
@@ -360,22 +385,26 @@
       {
         "base": "Funchal",
         "area": "Lido promenade near Estrada Monumental, São Martinho, Funchal",
-        "why": "Look on the seaward side of Estrada Monumental near the Lido promenade. You get casual dinners and the waterfront on foot, plus easier car access for island drives. Reserve a parking space and check the walk for hills."
+        "why": "Look on the seaward side of Estrada Monumental near the Lido promenade. You get casual dinners and the waterfront on foot, plus easier car access for island drives. Reserve a parking space and check the walk for hills.",
+        "theme": "Mountain trails, cliffs & lava pools"
       },
       {
         "base": "Lisbon",
         "area": "Lisbon Airport Terminal 1, Lisbon",
-        "why": "Look at terminal-side airport hotels for this buffer night. It’s the shortest luggage move between separate flights. Use a taxi for the optional Parque das Nações outing and confirm the terminal route with the hotel."
+        "why": "Look at terminal-side airport hotels for this buffer night. It’s the shortest luggage move between separate flights. Use a taxi for the optional Parque das Nações outing and confirm the terminal route with the hotel.",
+        "theme": "Overnight airport stop"
       },
       {
         "base": "Palma",
         "area": "Passeig de Mallorca and Jaume III, Palma",
-        "why": "Look near the Passeig de Mallorca end of Jaume III. The old town and Santa Catalina are on foot, while a taxi or rental car can use the wider streets at the edge. Confirm a garage if collecting the rental on arrival."
+        "why": "Look near the Passeig de Mallorca end of Jaume III. The old town and Santa Catalina are on foot, while a taxi or rental car can use the wider streets at the edge. Confirm a garage if collecting the rental on arrival.",
+        "theme": "Old town, markets & cathedral"
       },
       {
         "base": "Playa de Muro",
         "area": "Playa de Muro Sector 1, Mallorca",
-        "why": "Look in Sector 1, toward Port d’Alcúdia, near a marked path to the sand. A short beach walk and nearby groceries make swim days easier. Confirm on-site parking and check the actual route across the main road if the rental is inland."
+        "why": "Look in Sector 1, toward Port d’Alcúdia, near a marked path to the sand. A short beach walk and nearby groceries make swim days easier. Confirm on-site parking and check the actual route across the main road if the rental is inland.",
+        "theme": "Shallow sand & coastal outings"
       }
     ],
     "transport": {
@@ -400,22 +429,26 @@
       {
         "base": "Alghero",
         "area": "Lido San Giovanni near Via Garibaldi, Alghero",
-        "why": "Look at the south end of Lido San Giovanni around Via Garibaldi. You can walk to the harbor and old town while having simpler parking for the Capo Caccia and Stintino drives. Look for a dedicated space."
+        "why": "Look at the south end of Lido San Giovanni around Via Garibaldi. You can walk to the harbor and old town while having simpler parking for the Capo Caccia and Stintino drives. Look for a dedicated space.",
+        "theme": "Old town, beaches & sea caves"
       },
       {
         "base": "Bonifacio",
         "area": "Quai Banda del Ferro, Bonifacio marina",
-        "why": "Look in the lower town on a side lane near the marina. Arriving on foot with bags is easier, and dinner and tour boats are close. Walk uphill to the citadel for sightseeing and check stairs at the lodging."
+        "why": "Look in the lower town on a side lane near the marina. Arriving on foot with bags is easier, and dinner and tour boats are close. Walk uphill to the citadel for sightseeing and check stairs at the lodging.",
+        "theme": "Clifftop citadel & coastal walks"
       },
       {
         "base": "Santa Maria Navarrese",
         "area": "Spiaggia di San Giovanni and marina, Santa Maria Navarrese",
-        "why": "Look between the marina and San Giovanni beach in the coastal village of Santa Maria Navarrese. Walk to dinner, the local swim and your Gulf boat departure. Get a parking space for Pedra Longa and the trailhead drives."
+        "why": "Look between the marina and San Giovanni beach in the coastal village of Santa Maria Navarrese. Walk to dinner, the local swim and your Gulf boat departure. Get a parking space for Pedra Longa and the trailhead drives.",
+        "theme": "Boat coves & coastal hikes"
       },
       {
         "base": "Olbia",
         "area": "Piazza Regina Margherita, Olbia",
-        "why": "Look at the edge of central Olbia near Piazza Regina Margherita. You can walk to dinner after returning the rental, then take a prearranged taxi to the terminal. Confirm pickup at the door or an easy luggage walk to it."
+        "why": "Look at the edge of central Olbia near Piazza Regina Margherita. You can walk to dinner after returning the rental, then take a prearranged taxi to the terminal. Confirm pickup at the door or an easy luggage walk to it.",
+        "theme": "Last beach day & airport access"
       }
     ],
     "transport": {
@@ -440,17 +473,20 @@
       {
         "base": "Palau",
         "area": "Marina and Via Fonte Vecchia",
-        "why": "La Vecchia Fonte is a location lead. Compare two rooms or a two-bedroom apartment, and confirm parking and air conditioning where both kids sleep."
+        "why": "La Vecchia Fonte is a location lead. Compare two rooms or a two-bedroom apartment, and confirm parking and air conditioning where both kids sleep.",
+        "theme": "La Maddalena boat trips & swims"
       },
       {
         "base": "Trapani",
         "area": "Old town near the harbor",
-        "why": "Residence La Gancia is a kitchen lead. Ask for the exact bed setup, late arrival and legal parking outside the restricted zone."
+        "why": "Residence La Gancia is a kitchen lead. Ask for the exact bed setup, late arrival and legal parking outside the restricted zone.",
+        "theme": "Hill towns, salt pans & sandy beaches"
       },
       {
         "base": "Palermo",
         "area": "Historic center near Quattro Canti",
-        "why": "Palazzo Santamarina is a walkable location lead. Compare a family apartment with separate beds and confirm sleeping-area air conditioning."
+        "why": "Palazzo Santamarina is a walkable location lead. Compare a family apartment with separate beds and confirm sleeping-area air conditioning.",
+        "theme": "Street markets & old town"
       }
     ],
     "transport": {
@@ -464,10 +500,8 @@
       "day7": "Ride the cable car if it is operating.",
       "day8": "Drive to Segesta early and see the temple.",
       "day9": "Drive early for parking and easy beach access.",
-      "day10": "Walk in Trapani and drive to the salt pans late.",
-      "day11": "Return the car at Palermo Airport and take the airport coach or a taxi to town. Stay in the walkable center. Get a first market snack or see the cathedral before a simple pizza dinner.",
-      "day12": "Take a taxi or the local bus to Monreale.",
-      "day13": "Fly PMO 12:15 PM → LHR → Pittsburgh 7:25 PM. Use a single British Airways ticket, verify the terminals, and follow the Flight Connections signs at Heathrow. The next day is fully at home."
+      "day10": "Drive toward Palermo. Choose the salt pans or Monreale en route, then return the rental at the airport and take the coach or a taxi to town.",
+      "day11": "Fly PMO 12:15 PM → LHR → Pittsburgh 7:25 PM. Use a single British Airways ticket, verify the terminals, and follow the Flight Connections signs at Heathrow. The next day is fully at home."
     }
   },
   "sicily-coast-to-coast": {
@@ -475,22 +509,26 @@
       {
         "base": "Castellammare",
         "area": "Largo Petrolo, Castellammare del Golfo",
-        "why": "Look around Largo Petrolo on the edge of the old town. You can walk down to the marina for dinner, and it’s easier to keep a car for Scopello and Zingaro. Check the slope to the harbor and confirm a legal parking route."
+        "why": "Look around Largo Petrolo on the edge of the old town. You can walk down to the marina for dinner, and it’s easier to keep a car for Scopello and Zingaro. Check the slope to the harbor and confirm a legal parking route.",
+        "theme": "Harbor dining & nearby coves"
       },
       {
         "base": "Trapani",
         "area": "Piazza Garibaldi and Via Ammiraglio Staiti, Trapani",
-        "why": "Stay near the ferry pier and old-town dinner spots. Keep the rental legally parked for Favignana."
+        "why": "Stay near the ferry pier and old-town dinner spots. Keep the rental legally parked for Favignana.",
+        "theme": "Old-town harbor & island ferries"
       },
       {
         "base": "Giardini",
         "area": "Recanati, Giardini Naxos",
-        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò."
+        "why": "Look on the flatter coastal streets by Recanati beach for a pool or a short walk to the shore and a reserved parking space. Keep the car handy for Etna and go up to Taormina by bus, taxi or cable car from Mazzarò.",
+        "theme": "Taormina, Ionian coves & Ortigia"
       },
       {
         "base": "Cefalù",
         "area": "Lungomare Giuseppe Giardina near Piazza Cristoforo Colombo, Cefalù",
-        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets."
+        "why": "Look toward the old-town end of the Lungomare, near Piazza Cristoforo Colombo. The sand, dinner and the old harbor are walkable. Pick a place with parking you can reach without driving into restricted streets.",
+        "theme": "Sandy beach & old town"
       }
     ],
     "transport": {

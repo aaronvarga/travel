@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative } from 'node:path';
 import sharp from 'sharp';
+import beachGuidePhotos from '../src/_data/beachGuidePhotos.js';
 
 const ROOT = process.cwd();
 const DATA = join(ROOT, 'src', '_data');
@@ -33,6 +34,7 @@ for (const entry of readdirSync(join(ROOT, 'src'), { withFileTypes: true })) {
   }
 }
 walk(readFileSync(join(DATA, 'card-images.js'), 'utf8'), sources);
+walk(beachGuidePhotos, sources);
 
 const previous = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : { images: {} };
 const images = {};

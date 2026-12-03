@@ -161,8 +161,8 @@ module.exports = {
     alt: 'Taormina’s Isola Bella framed by the vivid Ionian Sea',
   },
   'sardinia-sicily': {
-    path: "assets/img/dolomites-sardinia/google_maddalena_flickr_01.jpg",
-    alt: "Clear turquoise water and rocky shores in the La Maddalena archipelago.",
+    path: 'assets/img/sardinia-sicily/google_cala_coticcio.jpg',
+    alt: 'Small boats float in clear blue water between Caprera’s rocky headlands.',
   },
   'sardinia-corsica': {
     path: 'assets/img/sardinia-corsica/google_bonifacio_citadel_twilight.jpg',

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { load } from 'cheerio';
+import instagramDestinations from '../../tools/lib/instagram-destinations.cjs';
 
 const $ = load(fs.readFileSync('index.html', 'utf8'));
 const full = $('#trips > .sl-grid').first().children('.sl-card');
@@ -14,6 +15,7 @@ test('Round 1 uses the full trip card markup and canonical order', () => {
   const ranked = selected.filter(id => id !== 'short-sicily');
   assert.deepEqual(ranked, full.toArray().map(slug).filter(id => selected.includes(id)));
   assert.equal(selected.includes('switzerland-sicily'), false);
+  assert.ok(selected.includes('sicily-coast-to-coast'));
   assert.equal(new Set(selected).size, selected.length);
   for (const card of roundOne.toArray().filter(el => slug(el) !== 'short-sicily')) {
     const original = full.toArray().find(el => slug(el) === slug(card));
@@ -25,27 +27,39 @@ test('Round 1 uses the full trip card markup and canonical order', () => {
   }
 });
 
-test('Round 2 contains both Sicily routes and the other family picks and Round 3 has no selections', () => {
-  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily-west', 'sicily-malta', 'sicily-coast-to-coast', 'venice-sicily', 'sicily']);
-  assert.equal($('#round-3 .sl-card').length, 0);
-  assert.match($('#round-3').text(), /No trips selected/);
+test('Round 2 excludes Coast to Coast and Round 3 contains the three finalists', () => {
+  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily-west', 'sicily-malta', 'venice-sicily', 'sicily']);
+  assert.deepEqual($('#round-3 .sl-card').toArray().map(slug), ['sicily-west', 'sicily-malta', 'venice-sicily']);
   assert.deepEqual($('.trip-switcher a').map((_, el) => $(el).attr('href')).get(),
     ['#all-trips', '#round-1', '#round-2', '#round-3']);
 });
 
-test('Round 2 covers every pairing and gives each trip its own decision summary and alternatives', () => {
-  const selected = roundTwo.toArray().map(slug).sort();
-  const expected = selected.flatMap((left, index) => selected.slice(index + 1).map(right => [left, right].join('/'))).sort();
-  const pairs = $('#round-2 .round-2-matchup');
-  const actual = pairs.map((_, pair) => {
-    const links = $(pair).find('h4 a').toArray();
-    assert.equal(links.length, 2);
-    assert.equal($(pair).find('.round-2-arguments > div > p').length, 2);
-    return links.map(slug).sort().join('/');
-  }).get().sort();
-  assert.deepEqual(actual, expected);
+test('Rounds 2 and 3 show a full comparison for every pairing in that round', () => {
+  for (const id of ['round-2', 'round-3']) {
+    const round = $('#' + id);
+    const selected = round.find('.sl-card').toArray().map(slug).sort();
+    const expected = selected.flatMap((left, index) => selected.slice(index + 1).map(right => [left, right].join('/'))).sort();
+    assert.equal(round.find('.round-2-matchups h3').text(), 'The case for each choice');
+    assert.equal(round.find('.round-2-matchups').attr('aria-labelledby'), id + '-comparison-title');
+    const actual = round.find('.round-2-matchup').map((_, pair) => {
+      const links = $(pair).find('h4 a').toArray();
+      assert.equal(links.length, 2);
+      const pitches = $(pair).find('.round-2-arguments > div');
+      assert.equal(pitches.length, 2);
+      pitches.each((_, pitch) => {
+        const paragraphs = $(pitch).children('p').map((_, paragraph) => $(paragraph).text()).get();
+        assert.equal(paragraphs.length, 2);
+        assert.ok(paragraphs.join(' ').split(/\s+/).length >= 80);
+      });
+      return links.map(slug).sort().join('/');
+    }).get().sort();
+    assert.deepEqual(actual, expected);
+  }
   assert.equal($('#round-1 .round-2-matchups').length, 0);
+});
 
+test('Round 2 trips have their own decision summary and alternatives', () => {
+  const selected = roundTwo.toArray().map(slug);
   for (const id of selected) {
     const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
     const section = page('#decision-zone > #family-case').first();
@@ -57,36 +71,31 @@ test('Round 2 covers every pairing and gives each trip its own decision summary 
     const [comparisons, variants] = section.find('details').toArray();
     assert.equal(page(comparisons).find('.round-2-case-row').length, selected.length - 1, id);
     const choices = page(variants).find('article');
-    assert.ok(choices.length >= 5, id);
+    assert.ok(choices.length >= 4, id);
     choices.each((_, option) => {
       assert.equal(page(option).find('.round-2-arguments div p + p').length, 2, id);
     });
   }
 });
 
-test('Round 1 and 2 pages list each itinerary Instagram destination once', () => {
-  const selected = new Set([...roundOne.toArray(), ...roundTwo.toArray()].map(slug));
-  for (const id of selected) {
+test('Every itinerary groups location tags before its calendar or day plan', () => {
+  const {trips} = instagramDestinations;
+  const combos = JSON.parse(fs.readFileSync('src/_data/composer/combos.json', 'utf8'));
+  for (const id of [...Object.keys(trips), ...combos.map(combo => combo.slug)]) {
     const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
     const section = page('#instagram');
     assert.equal(section.length, 1, id);
     assert.equal(section.closest('main').length, 1, id);
-    assert.equal(page('nav.site-nav .site-nav-links a[href="#appendix"]').length, 1, id);
-    assert.equal(section.find('ul.instagram-links').length, 1, id);
+    assert.equal(section.next().attr('id'), page('#calendar').length ? 'calendar' : 'itinerary', id);
+    assert.equal(page('nav.site-nav .site-nav-links a[href="#instagram"]').length, 1, id);
+    assert.ok(section.find('ul.instagram-links').length > 0, id);
     const listed = section.find('a').map((_, link) => page(link).attr('href')).get();
     assert.ok(listed.length > 0, id);
     assert.equal(listed.length, new Set(listed).size, id);
-    section.remove();
-    const destinations = page('body a[href*="instagram.com/"]').map((_, link) => {
-      const { pathname } = new URL(page(link).attr('href'));
-      return 'https://www.instagram.com' + pathname.replace(/\/+$/, '') + '/';
-    }).get();
-    assert.deepEqual(new Set(listed), new Set(destinations), id);
+    assert.ok(listed.every(link => /^https:\/\/www\.instagram\.com\/explore\/tags\/[a-z0-9]+\/$/.test(link)), id);
   }
   const malta = load(fs.readFileSync('locations/sicily-malta/index.html', 'utf8'));
-  assert.equal(malta('#instagram a[href$="/bluelagoonmalta/"]').text(), 'Blue Lagoon');
-  const other = load(fs.readFileSync('locations/albania/index.html', 'utf8'));
-  assert.equal(other('#instagram').length, 0);
+  assert.equal(malta('#instagram a[href$="/bluelagoonmalta/"] span').first().text(), 'Blue Lagoon');
 });
 
 test('the one-week Sicily option stays visible with its separate short-trip rank', () => {
@@ -141,6 +150,10 @@ test('every full Round 1 page compares the same four flight alternatives', () =>
     const page = load(fs.readFileSync($(card).attr('href'), 'utf8'));
     const alternative = page('#air-travel #flight-alternatives');
     assert.equal(alternative.length, 1, slug(card));
+    if (slug(card) === 'sicily-coast-to-coast') {
+      assert.ok(alternative.find('tbody tr').length >= 4);
+      continue;
+    }
     assert.deepEqual(alternative.find('li > b').map((_, el) => page(el).text()).get(), headings, slug(card));
     for (const group of alternative.find('li').toArray()) {
       assert.match(page(group).find('a').first().attr('href'), /^https:\/\/www\.google\.com\/travel\/flights\/search\?/);

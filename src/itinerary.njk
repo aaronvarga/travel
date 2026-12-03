@@ -153,6 +153,10 @@ permalink: "/locations/{{ trip.slug }}/index.html"
   {%- if easeOptions -%}{% include "itinerary/trip-ease.njk" %}{%- endif -%}
   {%- if trip.experienceGuide -%}{% include "itinerary/experience-guide.njk" %}{%- endif -%}
   {{ itinerary(trip.main.itinerary) }}
+  {%- set beachGuide = beachGuides[trip.slug] -%}
+  {%- if beachGuide -%}{% include "itinerary/beach-guide.njk" %}{%- endif -%}
+  {%- set foodAreas = (extraFoodOther[trip.slug] or []) | concat(extraFoodSicily[trip.slug] or []) | concat(dessertStops[trip.slug] or []) -%}
+  {%- if foodAreas.length -%}{% include "itinerary/food-guide-options.njk" %}{%- endif -%}
 {%- elif part.t == "todo" -%}{%- if trip.main.preDepartureTodos -%}{{ todo(trip.main.preDepartureTodos) }}{%- endif -%}
 {%- elif part.t == "entry" -%}{{ entry(trip.main, shared.countries) }}
 {%- elif part.t == "packing" -%}{{ packing(trip.main, shared.packing) }}

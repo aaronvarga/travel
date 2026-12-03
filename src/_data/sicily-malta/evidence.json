@@ -5,8 +5,8 @@
   "overallConfidence": "low",
   "axes": {
     "budget": {
-      "score": 1,
-      "rationale": "The three dated family base fares total about $6,230. The $12,910–$15,850 trip band adds estimated airline extras, lodging, local travel, food, activities and contingency. The upper estimate exceeds $15,000.",
+      "score": 2,
+      "rationale": "$12,200–$14,860 in family cash allowances, including $6,230 before flight extras. Non-air estimates still need quotes.",
       "confidence": "low",
       "evidence": [
         "budget-band"
@@ -46,7 +46,7 @@
     },
     "ease": {
       "score": 3,
-      "rationale": "Three bases, two changes, a midday nonstop to Trapani and a single 1h40 return connection. The 3h39 outbound JFK wait is the largest predictable friction.",
+      "rationale": "Three bases, a midday nonstop to Trapani and a 1h50 return connection. The 3h39 outbound JFK wait is the main friction.",
       "confidence": "medium",
       "evidence": [
         "operational-load"
@@ -62,7 +62,7 @@
     },
     "risk": {
       "score": 4,
-      "rationale": "Neither long-haul nor the island hop uses Catania. Three separate purchases are spaced by stays, with flex days for the two boat outings and June 23 at home.",
+      "rationale": "The route uses Trapani and Palermo and leaves three full days at home. June 17 is the main Favignana backup.",
       "confidence": "medium",
       "evidence": [
         "route-readiness",
@@ -70,8 +70,8 @@
       ]
     },
     "nights": {
-      "score": 5,
-      "rationale": "12 hotel nights derives a 5/5 score from the canonical nights rubric.",
+      "score": 3,
+      "rationale": "Ten hotel nights after the June 9 overnight flight.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -86,8 +86,8 @@
       ]
     },
     "pto": {
-      "score": 2,
-      "rationale": "Nine weekdays including both travel days and assuming the observed Juneteenth holiday.",
+      "score": 4,
+      "rationale": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9.",
       "confidence": "high",
       "evidence": [
         "trip-window"
@@ -102,8 +102,8 @@
       "confidence": "low",
       "claimType": "proxy",
       "value": {
-        "lowUsd": 12910,
-        "highUsd": 15850,
+        "lowUsd": 12200,
+        "highUsd": 14860,
         "paymentBasis": "cash"
       },
       "verifiedAt": "2026-12-02",
@@ -112,13 +112,13 @@
         "internal-itinerary",
         "sm-pit-malta-jun09-2026-12-02",
         "sm-malta-trapani-jun15-2026-12-02",
-        "sm-palermo-pit-jun22-2026-12-02"
+        "family-palermo-pit-jun20-2026-12-02"
       ],
       "sourceLocators": {
         "internal-itinerary": "Malta-first day plan, three lodging windows, airport and ground sections, and itemized cash table.",
         "sm-pit-malta-jun09-2026-12-02": "$3,256 for four on the matching Delta outbound listing, PIT 11:49 AM Wednesday June 9, 3h39 JFK, arriving in Malta at 8:20 AM June 10.",
         "sm-malta-trapani-jun15-2026-12-02": "FR 7005 on the June 15 booking-details screen, 12:35 PM to 1:30 PM nonstop. Four passengers listed at $152 to $153 before bags and seats across captures.",
-        "sm-palermo-pit-jun22-2026-12-02": "June 22 four-passenger BA listing at $2,821. PMO 12:15 PM to PIT 7:25 PM with 1h40 at Heathrow."
+        "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
       }
     },
     {
@@ -129,11 +129,12 @@
       "claimType": "derived",
       "value": {
         "depart": "2027-06-09",
-        "return": "2027-06-22",
-        "hotelNights": 12,
-        "ptoDays": 9,
+        "return": "2027-06-20",
+        "hotelNights": 10,
+        "ptoDays": 7,
         "juneteenthObserved": "2027-06-18",
-        "recoveryDaysAtHome": 1
+        "recoveryDaysAtHome": 3,
+        "ptoDaysWithoutHoliday": 8
       },
       "verifiedAt": "2026-12-02",
       "expiresAt": null,
@@ -141,7 +142,7 @@
         "decision-profile"
       ],
       "sourceLocators": {
-        "decision-profile": "June 24–26 Pittsburgh commitment and weekday count with the observed June 18 holiday."
+        "decision-profile": "The family confirmed June 18 is a paid holiday. PTO dates are June 9–11 and June 14–17."
       }
     },
     {
@@ -216,13 +217,13 @@
       "confidence": "high",
       "claimType": "derived",
       "value": {
-        "nights": 12,
+        "nights": 10,
         "bases": 3,
         "baseMoves": 2,
         "components": [
           "Mellieħa · 5 nights",
-          "Trapani · 4 nights",
-          "Cefalù · 3 nights"
+          "Trapani · 3 nights",
+          "Cefalù · 2 nights"
         ],
         "modes": [
           "sandy beaches",
@@ -253,8 +254,8 @@
         "maxConnections": 1,
         "easeScore": 3,
         "airHours": 23.283333333333335,
-        "airElapsedHours": 28.6,
-        "connectionHours": 5.316666666666666,
+        "airElapsedHours": 28.7667,
+        "connectionHours": 5.4833,
         "longestTransferHours": 3.65,
         "singleTicket": false,
         "oneNightStops": 0,
@@ -325,16 +326,16 @@
         "singleTicket": false,
         "maxConnections": 1,
         "exact2027FlightsVerified": true,
-        "homeArrivalDate": "2027-06-22",
-        "homeArrival": "2027-06-22T19:25:00-04:00",
+        "homeArrivalDate": "2027-06-20",
+        "homeArrival": "2027-06-20T19:25:00-04:00",
         "listedFamilyFareUsd": 6230,
-        "quoteStage": "Dated four-passenger listings on December 2 totaled about $6,230 before extras. Estimated flights with bags and the BA seat-choice range are $7,120–$7,340 for four. Confirm each airline’s final price.",
+        "quoteStage": "December 2 exact-date listings for four total $6,230 before optional charges. Verify inventory, baggage and ticket protection in airline checkout. Planning allowance with bags and seats is $7,120–$7,340.",
         "protectionVerified": false,
         "singleAirlineCheckoutVerified": false,
         "selectedFlightPlan": [
           "June 9 · Delta PIT 11:49 AM → JFK 1:26 PM / 5:05 PM → MLA 8:20 AM June 10. Connection 3h39.",
           "June 15 · Ryanair MLA 12:35 PM → TPS 1:30 PM, nonstop.",
-          "June 22 · British Airways PMO 12:15 PM → LHR 2:30 PM / 4:10 PM → PIT 7:25 PM. Connection 1h40."
+          "June 20 · British Airways PMO 12:05 PM → LHR 2:20 PM / 4:10 PM → PIT 7:25 PM. Connection 1h50 at Heathrow. $2,821 for four."
         ],
         "bookingGate": "Confirm four seats, fare conditions and bags in all three carts. Keep each long-haul connection on the same ticket. Book the one-way Sicily rental after flights, then reserve flexible lodging."
       },
@@ -343,12 +344,12 @@
       "sourceRefs": [
         "sm-pit-malta-jun09-2026-12-02",
         "sm-malta-trapani-jun15-2026-12-02",
-        "sm-palermo-pit-jun22-2026-12-02"
+        "family-palermo-pit-jun20-2026-12-02"
       ],
       "sourceLocators": {
         "sm-pit-malta-jun09-2026-12-02": "$3,256 for four on the matching Delta outbound listing, PIT 11:49 AM Wednesday June 9, 3h39 JFK, arriving in Malta at 8:20 AM June 10.",
         "sm-malta-trapani-jun15-2026-12-02": "FR 7005 on the June 15 booking-details screen, 12:35 PM to 1:30 PM nonstop. Four passengers listed at $152 to $153 before bags and seats across captures.",
-        "sm-palermo-pit-jun22-2026-12-02": "June 22 four-passenger BA listing at $2,821. PMO 12:15 PM to PIT 7:25 PM with 1h40 at Heathrow."
+        "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
       }
     },
     {
@@ -454,7 +455,7 @@
       "claimType": "proxy",
       "value": {
         "headline": "Why we start in Malta",
-        "verdict": "The selected route keeps two long-haul connections on their own protected itineraries, uses three stays and avoids Catania. The outbound JFK wait stays.",
+        "verdict": "June 9–20 keeps the midday Trapani hop and Sunday BA return within 8 PTO days.",
         "options": [
           {
             "date": "2027-06-07",
@@ -693,14 +694,14 @@
   ],
   "metrics": {
     "airHours": 23.283333333333335,
-    "connectionHours": 5.316666666666666,
-    "airElapsedHours": 28.6,
+    "connectionHours": 5.4833,
+    "airElapsedHours": 28.7667,
     "groundHours": 10.5,
     "timeZones": 6,
     "baseMoves": 2,
     "longestTransferHours": 3.65,
     "highOutputDayStreak": 1,
-    "fallbackDays": 3,
+    "fallbackDays": 2,
     "childActivityFit": {
       "age13": "fits",
       "age8": "fits"
@@ -730,8 +731,8 @@
     "reviewedAt": "2026-12-02",
     "expiresAt": "2026-12-31",
     "status": "current-proxy",
-    "headline": "Western Sicily first, four nights in Valletta",
-    "record": "west-malta-airfare-2026-12-01",
+    "headline": "Malta first, home Sunday June 20",
+    "record": "family-palermo-pit-jun20-2026-12-02",
     "ticketed": false
   }
 }

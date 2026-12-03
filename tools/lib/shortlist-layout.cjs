@@ -6,6 +6,7 @@ const photoHashes = new Map();
 const { axes } = require('../scorecard.manifest.json');
 const { formatDisplayDates } = require('./display-date.cjs');
 const { syncHeroCarousel, imageKey } = require('./hero-carousel.cjs');
+const { addLocalTips } = require('./local-tips.cjs');
 
 const money = value => '$' + Number(value).toLocaleString('en-US');
 
@@ -14,7 +15,7 @@ function chapter($, id, title) {
     .append($('<div class="section-label"></div>').append($('<h2></h2>').text(title)));
 }
 
-function placeTripOverview($, trip, familyCase) {
+function placeTripOverview($, trip, familyCase, stays) {
   const overview = $('#overview');
   const swimReason = trip.slug === 'sicily-west' ? overview.find('.pcard p').first().text().split('. ')[0] : '';
   const headline = swimReason || familyCase?.headline || overview.find('.section-label h2').first().text();
@@ -24,14 +25,16 @@ function placeTripOverview($, trip, familyCase) {
   overview.children('.section-label').replaceWith(chapter($, '', 'The trip in one screen').children());
   const route = $('<div class="trip-at-a-glance"></div>').insertAfter(overview.children('.section-label').first());
   const bases = $('<ol class="trip-route-bases" aria-label="Places to stay in order"></ol>').appendTo(route);
-  $('#stays .stay-area').each((_, element) => {
+  $('#stays .stay-area').each((index, element) => {
     const card = $(element).parent();
     const heading = card.find('h3,h4').first().text().trim();
     const dates = formatDisplayDates(heading).match(/(\d{1,2}\/\d{1,2}\/2027)\s*[–—-]\s*(\d{1,2}\/\d{1,2}\/2027)/);
     const dayCount = dates && (Date.parse(dates[2]) - Date.parse(dates[1])) / 86_400_000;
     const nights = (heading + ' ' + card.text()).match(/\b(\d+) nights?/)?.[0] || (dayCount > 0 ? dayCount + (dayCount === 1 ? ' night' : ' nights') : '');
     const name = heading.replace(/\s*·\s*(?:\d|Jun).*$/,'');
-    bases.append($('<li></li>').append($('<strong></strong>').text(name), $('<span></span>').text(nights)));
+    const title = $('<div class="trip-route-base-heading"></div>').append($('<strong></strong>').text(name), $('<span></span>').text(nights));
+    const theme = $('<p class="trip-route-base-theme"></p>').text(stays[index].theme);
+    bases.append($('<li></li>').append(title, theme));
   });
   route.append($('#map'));
   const readiness = $('#recommendation-readiness');
@@ -49,35 +52,7 @@ function placeTripOverview($, trip, familyCase) {
   readiness.children('.section-label').remove();
   readiness.prepend(tiles);
   overview.append(readiness.removeClass('divider'));
-  const note = $('<details class="verification-log"><summary>More about this route</summary></details>');
-  const rank = overview.children('.tldr');
-  rank.contents().filter((_, node) => node.type === 'text').each((_, node) => {
-    node.data = node.data.split(/(?<=[.!?])\s+/).filter(sentence => !sentence.includes('$')).join(' ');
-  });
-  note.append(overview.children().not('.section-label,.trip-at-a-glance,#recommendation-readiness'));
-  if (note.children().length > 1) $('#why-this-trip').append(note);
-}
-
-function placeBeachTips($) {
-  const highlights = $('#why-this-trip');
-  const reports = $('#social');
-  if (!reports.length || !highlights.length) return;
-  const cards = highlights.find('.plan-grid > .pcard, .list-card');
-  const topics = /favignana|zingaro|scopello|guidaloca|san vito|cefalu|taormina|isola bella|comino|għadira|mallorca|bonifacio|algarve|cascais|cal(o|a) |ortigia|etna|madeira|trapani|venice|rome|erice|lido burrone/gi;
-  reports.find('> .plan-grid > .pcard').each((_, element) => {
-    const report = $(element);
-    const terms = (report.children('h3').text() + ' ' + report.children('p').first().text()).toLowerCase().match(topics) || [];
-    const target = cards.toArray().find(card => terms.some(term => $(card).text().toLowerCase().includes(term)));
-    if (!target) return;
-    const tip = $('<details class="beach-local-tip"><summary></summary></details>');
-    tip.find('summary').text(report.children('h3').text());
-    tip.append(report.children().not('h3'));
-    $(target).append(tip);
-    report.remove();
-  });
-  reports.find('h2').text('More traveler and local tips');
-  if (reports.find('.pcard, a').length) highlights.append(reports);
-  else reports.remove();
+  overview.children().not('.section-label,.trip-at-a-glance,#recommendation-readiness').remove();
 }
 
 function placeBudget($) {
@@ -123,13 +98,73 @@ function placeRating($, trip) {
   evidence.find('.section-label p').text('Budget counts twice. Vacation days are scored separately from the total.');
 }
 
-function arrangeShortlist($, trip, familyCase) {
-  const main = $('main').first();
-  placeTripOverview($, trip, familyCase);
-  placeBeachTips($);
+const healthLabels = {
+  solid: 'Solid',
+  watch: 'Watch',
+  check: 'Before booking',
+  backup: 'Backup',
+};
+const healthPriorities = {
+  sicily: ['check', 'watch', 'watch', 'check'],
+  'sicily-west': ['backup', 'watch', 'watch'],
+  'venice-rome-sicily': ['solid', 'check', 'watch'],
+  'venice-sicily': ['check', 'watch', 'backup'],
+  'sicily-rome': ['watch', 'watch', 'check'],
+  'sardinia-sicily': ['check', 'watch'],
+  'sicily-coast-to-coast': ['backup', 'watch', 'watch'],
+};
+
+function arrangeHealthCheck($, slug) {
+  const health = $('#health-check').first();
+  if (!health.length) return;
+  const heading = health.children('.section-label');
+  heading.find('.eyebrow').text('Plan health-check');
+  const original = health.children('.hc-grid, .plan-grid').first();
+  const rows = $('<div class="trip-health-rows"></div>');
+  function addRow(priority, title, content) {
+    const row = $('<article class="trip-health-row"></article>').attr('data-health', priority);
+    row.append($('<span class="trip-health-label"></span>').text(healthLabels[priority]));
+    row.append($('<h4></h4>').text(title), $('<div class="trip-health-copy"></div>').append(content));
+    rows.append(row);
+  }
+  original.children().each((index, element) => {
+    const card = $(element);
+    const title = card.children('h3, h4').first();
+    if (!title.length) return;
+    const badge = card.children('.hc-tag, .tag').first().text().toLowerCase();
+    const priority = healthPriorities[slug]?.[index]
+      ?? (card.is('.solid, .good') || /strong|best fit|stable|blackout|scenery/.test(badge) ? 'solid'
+        : card.is('.actnow, .act') || /booking|flight gate|before paying|price/.test(badge) ? 'check'
+        : card.is('.fixed') || /built into the plan|route win/.test(badge) ? 'solid'
+        : 'watch');
+    addRow(priority, title.text(), card.children().not('h3, h4, .hc-tag, .tag'));
+  });
+  if (slug === 'sardinia-corsica' && !rows.children().length) {
+    addRow('check', 'Coordinate the two flights and the Corsica ferry', heading.children('p').not('.eyebrow'));
+    addRow('backup', 'Use the Sardinia week as a ferry buffer', health.children('p'));
+    heading.find('h2').text('What to lock, watch, and expect');
+  }
+  if (rows.children().length) {
+    if (original.length) original.replaceWith(rows);
+    else health.append(rows);
+  }
+}
+
+function arrangeShortlist($, trip, familyCase, stays) {
+  const main = $('main').first().addClass('trip-shortlist');
+  placeTripOverview($, trip, familyCase, stays);
+  $('#why-this-trip').addClass('trip-route-highlights');
   placeBudget($);
   placeRating($, trip);
-  if (trip.slug === 'sicily-west') $('#stays .section-label h2').text('Four bases, ending with four nights near the ferry');
+  arrangeHealthCheck($, trip.slug);
+
+  const tips = $('#tips').first();
+  if (tips.length) {
+    tips.addClass('trip-practical-tips');
+    tips.find('.section-label .eyebrow').text('Travel tips');
+    tips.find('.section-label h2').text('The stuff nobody tells you');
+    addLocalTips($, tips, trip.slug);
+  }
 
   const decision = chapter($, 'decision-zone', 'Decide if this trip fits').appendTo(main);
   decision.append($('#family-case, #extend-stay, #tradeoffs, #venice-option'));
@@ -142,21 +177,32 @@ function arrangeShortlist($, trip, familyCase) {
     extension.append('<p><a href="#extension-flights">See the flight and fare for these dates</a></p>');
     $('#air-travel').append(flightLink);
   }
-  if ($('#flight-alternatives').length) decision.append('<p><a href="#flight-alternatives">Compare flight routes and alternative dates</a></p>');
+  if ($('#flight-alternatives').length) {
+    decision.append('<aside class="trip-decision-link"><div><h3>Other flight routes and dates</h3><p>Compare the schedules and connections with the flights in this plan.</p></div><a href="#flight-alternatives">See flight alternatives</a></aside>');
+  }
   const variants = $('#planning-variants');
   if (variants.find('.variant-grid > article').length > 1) decision.append(variants);
   else variants.remove();
 
   const risks = chapter($, 'risks', 'Risks and flexibility').appendTo(main);
+  risks.append($('#health-check'));
   const fire = $('#wildfire-evidence');
   const fireLog = $('.fire-risk-log');
   if (fire.length) {
-    risks.append('<aside class="tip"><strong>Wildfires can close trails and roads.</strong><p>Check the reserve and road notices before heading to Zingaro. Use Guidaloca or Playa if local authorities confirm access.</p><a href="#wildfire-evidence">Read the incident log and live-alert links</a></aside>');
+    risks.append('<aside class="trip-risk-note"><h3>Wildfire closures</h3><p>Check the reserve and road notices before heading to Zingaro. Use Guidaloca or Playa if local authorities confirm access.</p><a href="#wildfire-evidence">Incident log and live alerts</a></aside>');
   } else if (fireLog.length) {
     fireLog.attr('id','wildfire-log');
-    risks.append('<aside class="tip"><strong>Check wildfire and road alerts before outdoor days.</strong><p>Follow local closures and use the flexibility in your day-by-day plan.</p><a href="#wildfire-log">See the wildfire notes for each stop</a></aside>');
+    risks.append('<aside class="trip-risk-note"><h3>Wildfire and road alerts</h3><p>Check conditions before outdoor days. Follow local closures and use the flexibility in your day-by-day plan.</p><a href="#wildfire-log">Wildfire notes by stop</a></aside>');
   }
-  risks.append($('#what-would-make-this-trip-easier, #health-check, #recommendation-evidence'));
+  const flexibility = $('#what-would-make-this-trip-easier');
+  const review = flexibility.find('#firsthand-review');
+  if (review.length) {
+    const ranking = review.children('p').last();
+    $('#recommendation-evidence').append($('<p class="trip-ranking-note"></p>').append(ranking.contents()));
+    ranking.remove();
+    flexibility.append(review.addClass('trip-context-note'));
+  }
+  risks.append(flexibility, $('#recommendation-evidence'));
 
   const booking = chapter($, 'booking', 'Before you book');
   const todo = $('#todo .todo-block').first().find('li').slice(0, 3);
@@ -168,23 +214,24 @@ function arrangeShortlist($, trip, familyCase) {
     ['air-travel','budget','entry','todo','packing'].indexOf(a.attribs.id) - ['air-travel','budget','entry','todo','packing'].indexOf(b.attribs.id)
   ));
 
-  const appendix = $('<details id="appendix" class="divider trip-appendix"><summary>Appendix · sources, Instagram and planning notes</summary></details>');
+  const appendix = $('<details id="appendix" class="divider trip-appendix"><summary>Appendix · sources and planning notes</summary></details>');
   $('#recommendation-evidence .fact-ledger').attr('id','score-sources');
   appendix.append($('#recommendation-evidence .fact-ledger, #recommendation-readiness .verification-log, #recommendation-readiness > .flight-audit-card'));
-  appendix.append($('#instagram, #wildfire-evidence, #timing, #best-window, #tips, #balance, #status, #photo-guide, #food-guide'));
+  appendix.append($('#social'));
+  appendix.append($('#wildfire-evidence, #timing, #best-window, #balance, #status'));
   main.prepend($('#overview'), $('#kids-favorites'), $('#why-this-trip'), $('#calendar'), $('#itinerary'),
-    $('#unique-experience-guide'), $('#stays'), $('#getting-around'), decision, risks, booking, appendix);
+    $('#stays'), $('#getting-around'), tips, decision, risks, booking, appendix);
 
   const links = $('nav.site-nav .site-nav-links').first();
   links.children('a[href^="#"]').remove();
   for (const [id,label] of [
-    ['overview','Trip at a Glance'], ['kids-favorites','Kids’ Top 8'], ['why-this-trip','Highlights and Beaches'], ['calendar','Week at a Glance'],
-    ['itinerary','Day by Day'], ['unique-experience-guide','Unique Experience Guide'], ['stays','Where We Stay'], ['getting-around','Getting Around'], ['decision-zone','Decide'],
+    ['overview','Trip at a Glance'], ['kids-favorites','Kids’ Top 8'], ['why-this-trip','Route Highlights'], ['calendar','Week at a Glance'],
+    ['itinerary','Day by Day'], ['stays','Where We Stay'], ['getting-around','Getting Around'], ['tips','Travel Tips'], ['decision-zone','Decide'],
     ['risks','Risks and Flexibility'], ['booking','Before You Book'], ['appendix','Appendix'],
   ]) {
     if ($(`#${id}`).length) links.append($('<a></a>').attr('href','#'+id).text(label));
   }
-  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href','../../assets/css/itinerary.css?v=shortlist-reading-order');
+  $('link[rel="stylesheet"][href*="/itinerary.css"]').attr('href','../../assets/css/itinerary.css?v=shortlist-visible-timeline');
   $('script[src*="/itinerary.js"]').attr('src','../../assets/js/itinerary.js?v=shortlist-reading-order');
 }
 
@@ -192,7 +239,10 @@ function deduplicateTripPhotos($) {
   syncHeroCarousel($, {maxPhotos: 1});
   const seen = new Set();
   const photos = $('.pvcar img[src], #itinerary .carousel img[src], #stays img[src], #unique-experience-guide img[src], #photo-guide img[src]');
-  photos.each((_,element) => {
+  // A guide can reserve an itinerary frame when no distinct photo shows its exact location.
+  const guideFrames = photos.filter('[data-guide-transfer]');
+  const orderedPhotos = [...guideFrames.toArray(), ...photos.not(guideFrames).toArray()];
+  orderedPhotos.forEach(element => {
     const image = $(element);
     const path = imageKey(image.attr('src')).replace(/^(?:\.\.\/)+/, '');
     if (!path) return;

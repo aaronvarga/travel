@@ -1,8 +1,42 @@
 {
   "schemaVersion": 1,
   "slug": "sardinia-sicily",
-  "canonicalId": "palau-trapani-palermo-jun9-22",
+  "canonicalId": "palau-trapani-palermo-jun9-20",
   "variants": [
+    {
+      "id": "palau-trapani-palermo-jun9-20",
+      "label": "Palau · 5 nights + Trapani · 4 nights + Palermo · 1 night · June 9–20",
+      "canonical": true,
+      "status": "documented",
+      "nights": 10,
+      "ptoDays": 7,
+      "budget": {
+        "lowUsd": 11050,
+        "expectedUsd": null,
+        "highUsd": 15410,
+        "distribution": "planning-band",
+        "chanceUnderPreferredMax": null
+      },
+      "removedExperiences": [
+        "Fifth Trapani night",
+        "Second Palermo night"
+      ],
+      "notes": "Seven PTO days. Friday June 18 is a paid holiday for this family. The count includes the midday Pittsburgh departure on June 9. June 21–23 are full days at home.",
+      "confidence": "medium",
+      "claimType": "derived",
+      "sourceRefs": [
+        "sardinia-sicily-family-fares-dec2",
+        "sardinia-sicily-olbia-transfer",
+        "sardinia-sicily-heathrow",
+        "family-palermo-pit-jun20-2026-12-02"
+      ],
+      "sourceLocators": {
+        "sardinia-sicily-family-fares-dec2": "June 9 · Delta to Olbia PIT 11:49 AM → JFK (5h04) → Olbia 9:00 AM June 10 $2,448 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTA5agcIARIDUElUcgcIARIDT0xCQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 15 · Aeroitalia to Palermo Olbia 12:50 PM → Rome Fiumicino (2h10) → Palermo 5:10 PM $582 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTE1agcIARIDT0xCcgcIARIDUE1PQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD June 20 · British Airways to Pittsburgh Palermo 12:05 PM → London Heathrow (1h50) → Pittsburgh 7:25 PM $2,821 for four. https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIyagcIARIDUE1PcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQM&hl=en&curr=USD",
+        "sardinia-sicily-olbia-transfer": "Section 6.4 describes onward boarding and baggage on carrier-sold connecting flights.",
+        "sardinia-sicily-heathrow": "Terminal 5 list includes PMO and PIT. Verify actual departure gates and terminal at checkout.",
+        "family-palermo-pit-jun20-2026-12-02": "June 20 one-stop British Airways listing, $2,821 for four. PMO 12:05 PM, 1h50 at Heathrow, PIT 7:25 PM. Airline checkout remains open."
+      }
+    },
     {
       "id": "canonical",
       "label": "11 nights in Italy · June 9–21",
@@ -31,7 +65,7 @@
     {
       "id": "palau-trapani-palermo-jun9-22",
       "label": "Palau, Trapani and Palermo · June 9–22",
-      "canonical": true,
+      "canonical": false,
       "status": "documented",
       "nights": 12,
       "ptoDays": 9,
@@ -59,6 +93,7 @@
   "alternateStatus": "not-yet-evidence-backed",
   "alternateNotes": "See Air Travel for nearby flight choices. Lodging still needs exact supplier quotes.",
   "historicalVariantIds": [
-    "canonical"
+    "canonical",
+    "palau-trapani-palermo-jun9-22"
   ]
 }

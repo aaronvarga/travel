@@ -130,6 +130,7 @@
 .round-2-trip-details > p { margin: 12px 0 2px; }
 .round-2-case-row { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
 .round-2-case-row :is(h4,p) { margin: 0 0 4px; }
+.round-2-arguments p + p { margin-top: .65em; }
 .round-2-arguments {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -580,10 +581,12 @@ body > header.legacy-trip-hero .legacy-pvcar .dots { z-index: 3; }
 #getting-around .transport-panel .pcard h4 { margin: 0 0 8px; }
 
 .trip-hero-reason {margin: 10px 0; font-weight: 700;}
-.trip-at-a-glance {display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr); gap: 20px; align-items: stretch; margin-bottom: 22px;}
-.trip-route-bases {display: grid; align-content: center; gap: 10px; list-style: none; padding: 0; margin: 0;}
-.trip-route-bases li {display: grid; gap: 3px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card);}
-.trip-route-bases span {color: var(--muted);}
+.trip-at-a-glance {display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr); gap: 20px; align-items: start; margin-bottom: 22px;}
+.trip-route-bases {display: grid; gap: 10px; list-style: none; padding: 0; margin: 0;}
+.trip-route-bases li {display: grid; align-content: start; gap: 3px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--card);}
+.trip-route-base-heading {display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px;}
+.trip-route-base-heading span {color: var(--muted); font-size: .85rem; white-space: nowrap;}
+.trip-route-bases .trip-route-base-theme {margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.35;}
 .trip-at-a-glance #map {min-width: 0; padding: 0; margin: 0; border: 0;}
 .trip-at-a-glance #map .section-label {display: none;}
 .trip-chapter > .section-label {margin-bottom: 20px;}
@@ -600,9 +603,38 @@ body > header.legacy-trip-hero .legacy-pvcar .dots { z-index: 3; }
 @media(max-width: 700px) {
   .trip-at-a-glance {grid-template-columns: minmax(0, 1fr);}
   .trip-route-bases {grid-template-columns: repeat(2, minmax(0,1fr));}
+  .trip-route-base-heading {display: grid;}
 }
-.trip-at-a-glance #map .mapstage {height: clamp(250px, 42vh, 390px);}
-.trip-at-a-glance #map #tripmap {height: 100%;}
+.trip-at-a-glance .mapstage {
+  position: relative;
+  isolation: isolate;
+  height: clamp(250px, 42vh, 390px);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.trip-at-a-glance .mapstage #tripmap {position: relative; z-index: 1; height: 100%; min-height: 0; width: 100%;}
+.trip-at-a-glance .layers-btn, .trip-at-a-glance .layers-panel {
+  position: absolute;
+  z-index: 2;
+  inset: 10px 10px auto auto;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.trip-at-a-glance .layers-btn {border-radius: 999px; padding: 7px 12px; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;}
+.trip-at-a-glance .layers-panel {box-sizing: border-box; width: min(280px, calc(100% - 20px)); max-height: calc(100% - 20px); overflow: auto; border-radius: 12px; padding: 12px;}
+.trip-at-a-glance .layers-panel[hidden] {display: none;}
+.trip-at-a-glance .layers-top, .trip-at-a-glance .layers-acts {display: flex; align-items: center; gap: 8px;}
+.trip-at-a-glance .layers-top {justify-content: space-between;}
+.trip-at-a-glance .layers-head {margin-top: 10px; font-size: .8rem; font-weight: 700; color: var(--muted);}
+.trip-at-a-glance .layers-panel button {border: 0; background: transparent; color: var(--c1); font: inherit; font-weight: 700; cursor: pointer;}
+.trip-at-a-glance .lrow {display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 34px; cursor: pointer;}
+.trip-at-a-glance :is(.pin2, .lsw) {display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; box-sizing: border-box; line-height: 1;}
+.trip-at-a-glance .pin2 {width: 26px; height: 26px; font-size: 13px; box-shadow: 0 2px 5px #0005;}
+.trip-at-a-glance .lsw {width: 24px; height: 24px; font-size: 12px;}
+.trip-at-a-glance .lrow input {accent-color: var(--c1);}
+.trip-at-a-glance .leaflet-control-attribution {max-width: 100%; white-space: normal; text-align: right;}
 .trip-chapter :is(section, details)[id], .trip-appendix [id] {scroll-margin-top: 70px;}
 .trip-score-bars p {font-size: .88rem;}
 #overview #recommendation-readiness {margin: 0; padding: 0;}
@@ -612,4 +644,38 @@ body > header.legacy-trip-hero .legacy-pvcar .dots { z-index: 3; }
 }
 @media(max-width: 420px) {
   #overview .evidence-summary-grid article {padding: 12px;}
+}
+
+.tt-meter + .transport-overview {margin-top: 18px;}
+.transport-overview h3 {margin: 0 0 12px;}
+.transport-steps {margin: 0; padding: 0; list-style: none;}
+.transport-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(105px, .5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  border-left: 3px solid #af4a30;
+  overflow-wrap: anywhere;
+}
+.transport-step[data-mode="sea"] {border-left-color: #247885;}
+.transport-step[data-mode="air"] {border-left-color: #2c679a;}
+.transport-step[data-mode="rail"] {border-left-color: #646b79;}
+.transport-step-label {display: block; margin-bottom: 3px; color: var(--muted); font-size: .77rem;}
+.transport-step-time {justify-self: start; padding: 4px 8px; border-radius: 6px; background: var(--bg); font-weight: 750; font-size: .91rem;}
+.transport-step-note {margin: 0; color: var(--muted); font-size: .88rem;}
+.transport-step-note:empty {display: none;}
+.transport-disclosure {margin-top: 9px;}
+.transport-disclosure > summary {font-weight: 700;}
+@media (max-width: 720px) {
+  .transport-step {grid-template-columns: minmax(0, 1fr) minmax(0, auto);}
+  .transport-step-time {max-width: 115px;}
+  .transport-step-note {grid-column: 1 / -1;}
+}
+@media (max-width: 360px) {
+  .transport-step {grid-template-columns: minmax(0, 1fr);}
+  .transport-step-time {max-width: none;}
 }

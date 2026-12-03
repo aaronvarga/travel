@@ -7,17 +7,21 @@
       {%- if not round.trips.length %}
       <p>No trips selected for {{ round.label }} yet.</p>{%- endif %}
     </div>
-    {%- if round.id == "round-2" %}
-      <section class="round-2-matchups" aria-labelledby="round-2-comparison-title">
-        <h3 id="round-2-comparison-title">The case for each choice</h3>
-        <p><strong>Sicily West Coast</strong> is the best fit for the beaches, Favignana and old-town evenings we keep coming back to. It has the lowest planning range, and one rental takes care of the whole route. Its hardest day is the long arrival drive to Giardini Naxos. <strong>Sicily East Coast &amp; Cefalù</strong> trades the western swims for four nights in Ortigia and fewer lodging moves.</p>
-        <p><strong>Sicily Coast to Coast</strong> keeps Favignana, adds an Ortigia day and three Cefalù nights, and starts with a 35–45 minute drive. It takes 13 nights and has a higher family budget.</p>
-        <p><strong>Venice + Sicily</strong> swaps the eastern coast for two full days on the canals and keeps the same western stays. <strong>Malta &amp; Sicily</strong> swaps the eastern coast for a swim-first second island, keeps Favignana and gives Cefalù a third night. Both add a regional flight. The matchups below show what each trade buys.</p>
+    {%- if round.id == "round-2" or round.id == "round-3" %}
+      <section class="round-2-matchups" aria-labelledby="{{ round.id }}-comparison-title">
+        <h3 id="{{ round.id }}-comparison-title">The case for each choice</h3>
+        <p><strong>Sicily West Coast</strong> starts with a 35–45 minute drive to Castellammare, gives Favignana room to move during five nights in Trapani, and finishes in Cefalù. It takes 8 PTO days and uses one rental.</p>
+        <p><strong>Venice + Sicily</strong> uses 8 PTO days and starts with two full days in Venice before flying to Palermo for the Sicilian coast. <strong>Sicily &amp; Malta</strong> uses 7 PTO days, with five nights near Malta’s beaches, three in Trapani and two in Cefalù. It keeps Favignana and adds the Blue Lagoon.</p>
+        {%- if round.id == "round-2" %}
+        <p><strong>Sicily East Coast &amp; Cefalù</strong> spends four nights in Ortigia and has fewer lodging moves. Choose it for longer stays on the east coast and a Cefalù finish.</p>
+        {%- endif %}
         {%- for match in round2Decisions.matchups %}
+          {%- if match.left in round.slugs and match.right in round.slugs %}
           <details class="round-2-matchup">
             <summary>{{ round2Decisions.trips[match.left].name }} vs. {{ round2Decisions.trips[match.right].name }}</summary>
             {{ matchupArguments(match, round2Decisions.trips, 'locations/') }}
           </details>
+          {%- endif %}
         {%- endfor %}
       </section>
     {%- endif %}

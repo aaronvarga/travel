@@ -1,0 +1,415 @@
+.instagram-discovery {
+  --instagram-accent: #a71e50;
+  --instagram-border: #ded6c6;
+}
+.instagram-discovery .section-label {margin-bottom: 18px;}
+.instagram-discovery .section-label h2 {font-size: clamp(1.65rem, 3vw, 2.35rem);}
+.instagram-discovery .section-label > p:last-child {color: var(--muted, #61594f); font-size: .92rem;}
+.instagram-camera {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 8px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5a048, #d72d64 55%, #8737ad);
+}
+.instagram-camera::before, .instagram-camera::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  box-sizing: border-box;
+}
+.instagram-camera::before {width: 22px; height: 18px; border-radius: 5px;}
+.instagram-camera::after {width: 9px; height: 9px; border-radius: 50%;}
+.instagram-groups {
+  list-style: none;
+  counter-reset: instagram-group;
+  margin: 0;
+  padding: 2px clamp(12px, 2.5vw, 22px);
+  border: 1px solid var(--instagram-border);
+  border-top: 4px solid #d72d64;
+  border-radius: 16px;
+  background: var(--card, #fffdf8);
+}
+.instagram-group {
+  counter-increment: instagram-group;
+  display: grid;
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+  padding: clamp(8px, 1.35vw, 13px) 0;
+}
+.instagram-group + .instagram-group {border-top: 1px solid var(--instagram-border);}
+.instagram-group-heading {position: relative; min-width: 0; padding-left: 36px;}
+.instagram-group-heading::before {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  color: white;
+  background: var(--instagram-accent);
+  content: counter(instagram-group);
+  font-size: .78rem;
+  font-weight: 800;
+}
+.instagram-group-heading h3 {margin: 0; font-size: 1.05rem; line-height: 1.2; overflow-wrap: anywhere;}
+.instagram-group-heading p {margin: 4px 0 0; color: var(--muted, #61594f); font-size: .83rem;}
+.instagram-discovery .instagram-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.instagram-discovery .instagram-links li {max-width: 100%; min-width: 0;}
+.instagram-discovery .instagram-links a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  min-height: 34px;
+  height: auto;
+  box-sizing: border-box;
+  border: 1px solid var(--instagram-border);
+  border-radius: 24px;
+  padding: 5px 9px;
+  color: var(--ink, #29231e);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: .86rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.instagram-discovery .instagram-links a::after {content: "↗"; color: var(--instagram-accent);}
+.instagram-tag {color: var(--instagram-accent); font-size: .85em; font-weight: 600;}
+.instagram-discovery .instagram-links a:hover {border-color: var(--instagram-accent); background: #fbeef2;}
+.instagram-discovery .instagram-links a:focus-visible {outline: 2px solid var(--instagram-accent); outline-offset: 2px;}
+@media (max-width: 700px) {
+  .instagram-group {grid-template-columns: 1fr; align-items: start;}
+  .instagram-group-heading {min-height: 27px;}
+  .instagram-discovery .instagram-links a {font-size: .84rem; min-height: 38px;}
+}
+
+/* Keep the native disclosure, with one consistent visual control. */
+:is(main, .trip-view) details:not(.site-nav-menu) > summary {
+  position: relative;
+  list-style: none;
+  padding: 11px 42px 11px 14px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--line, #ded6c6);
+  border-radius: 9px;
+  background: var(--card, #fffdf8);
+  cursor: pointer;
+}
+:is(main, .trip-view) details > summary::-webkit-details-marker {display: none;}
+:is(main, .trip-view) details:not(.site-nav-menu) > summary::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+}
+:is(main, .trip-view) details[open] > summary::after {transform: translateY(-25%) rotate(225deg);}
+:is(main, .trip-view) details > summary:hover {border-color: var(--c1, #376b60);}
+:is(main, .trip-view) details > summary:focus-visible {outline: 2px solid var(--c1, #376b60); outline-offset: 2px;}
+:is(main, .trip-view) details[open] > summary {margin-bottom: 10px;}
+
+/* Field guides share the colored header and warm card surface used by the photo and food guides. */
+.itinerary-guide {--guide-accent: #175a64; --guide-wash: #e9f3f1;}
+.itinerary-guide .section-label {margin-bottom: 16px;}
+.experience-guide {--guide-accent: #245346; --guide-wash: #eaf3ec;}
+.itinerary-guide.photo-guide {--guide-accent: #173c38;}
+.itinerary-guide.food-guide {--guide-accent: #6d3b30; --guide-wash: #f7eee6;}
+:is(#photo-guide, #food-guide, .itinerary-guide) > details.guide-panel {
+  overflow: hidden;
+  background: var(--card, #fffdf8);
+  border: 1px solid var(--line, #ded6c6);
+  border-radius: 16px;
+  box-shadow: var(--shadow, 0 15px 40px -30px #3e3124);
+}
+:is(#photo-guide, #food-guide, .itinerary-guide) > details.guide-panel > summary {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  padding: 13px 48px 13px clamp(16px, 3vw, 25px);
+  margin: 0;
+  background: var(--guide-accent);
+  color: #fff;
+}
+:is(#photo-guide, #food-guide, .itinerary-guide) > details.guide-panel > summary:hover {background: color-mix(in srgb, var(--guide-accent) 88%, #000);}
+:is(#photo-guide, #food-guide, .itinerary-guide) > details.guide-panel > summary:focus-visible {outline: 2px solid #fff; outline-offset: -5px;}
+.guide-summary-title {display: block; font-weight: 800; font-size: 1.12rem;}
+.guide-summary-subtitle {display: block; margin-top: 3px; font-size: .88rem;}
+:is(#photo-guide, #food-guide, .itinerary-guide) > details.guide-panel > .guide-panel-body {
+  padding: clamp(12px, 3vw, 25px);
+}
+.guide-panel-body > :is(.tips-grid, .plan-grid) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+}
+.guide-region {margin: 24px 0 0; border-top: 3px solid var(--guide-accent); padding-top: 12px;}
+.guide-region > h3 {margin: 0 0 10px;}
+.guide-method {margin: 0 0 14px;}
+.guide-note {
+  border-left: 4px solid #ad7225;
+  border-radius: 0 9px 9px 0;
+  background: #f8efda;
+  padding: 11px 14px;
+}
+.guide-note p {margin: 5px 0 0;}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
+  align-items: stretch;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.guide-grid > li {display: flex; min-width: 0;}
+.guide-card {
+  width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  padding: 13px 15px;
+  background: #fffdfa;
+  border: 1px solid var(--line, #ded6c6);
+  border-top: 3px solid var(--guide-accent);
+  border-radius: 11px;
+}
+.guide-card h3, .guide-card h4 {margin: 0; line-height: 1.22;}
+.guide-card p {margin: 8px 0 0;}
+.guide-card .guide-kicker {
+  margin: 0 0 5px;
+  color: var(--guide-accent);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.guide-card .guide-place {margin-top: 4px; color: var(--muted); font-size: .88rem;}
+.guide-tags, .guide-links {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;}
+.guide-tags span {padding: 3px 8px; background: var(--guide-wash); border-radius: 12px; color: var(--guide-accent); font-size: .79rem; font-weight: 700;}
+.guide-card dl {display: grid; grid-template-columns: minmax(82px, 25%) 1fr; gap: 6px 12px; margin: 13px 0 0; font-size: .91rem;}
+.guide-card dt {font-weight: 750;}
+.guide-card dd {margin: 0;}
+.guide-pick {background: var(--guide-wash); border-radius: 7px; padding: 8px 10px; font-size: .92rem;}
+.guide-links a {display: inline-flex; align-items: center; min-height: 28px; padding: 3px 9px; border: 1px solid var(--line, #ded6c6); border-radius: 14px; font-size: .83rem; font-weight: 700;}
+.guide-links a:hover {background: var(--guide-wash);}
+.guide-card .guide-sources {font-size: .78rem;}
+.guide-links .sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
+.guide-photos:not(:empty) {margin-bottom: 16px;}
+.guide-photos figure {margin: 0;}
+.guide-photos img {display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px;}
+.guide-photos figcaption {font-size: .82rem; color: var(--muted); margin-top: 5px;}
+.guide-photos figcaption small {display: block;}
+
+.trip-health-rows {
+  background: var(--card, #fffdf8);
+  border: 1px solid var(--line, #ded6c6);
+  border-radius: 15px;
+  box-shadow: var(--shadow, 0 15px 40px -30px #3e3124);
+  overflow: hidden;
+}
+.trip-health-row {
+  --health-accent: #88571d;
+  display: grid;
+  grid-template-columns: minmax(104px, 15%) minmax(145px, 28%) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 16px;
+  padding: clamp(13px, 2.3vw, 23px);
+  border-left: 5px solid var(--health-accent);
+}
+.trip-health-row + .trip-health-row {border-top: 1px solid var(--line, #ded6c6);}
+.trip-health-row[data-health="solid"] {--health-accent: #347347;}
+.trip-health-row[data-health="backup"] {--health-accent: #216675;}
+.trip-health-row[data-health="check"] {--health-accent: #944737;}
+.trip-health-label {
+  justify-self: start;
+  padding: 4px 9px;
+  border-radius: 18px;
+  background: var(--health-accent);
+  color: white;
+  font-size: .74rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.trip-health-row h4 {margin: 0; line-height: 1.25;}
+.trip-health-copy {color: var(--muted, #61594f);}
+.trip-health-copy > :first-child {margin-top: 0;}
+.trip-health-copy > :last-child {margin-bottom: 0;}
+.trip-risk-note, .trip-context-note, .trip-decision-link {
+  margin: 14px 0 0;
+  padding: 13px clamp(13px, 2.5vw, 21px);
+  border: 1px solid var(--line, #ded6c6);
+  border-left: 4px solid #af7929;
+  border-radius: 9px;
+  background: #f9f1e2;
+}
+.trip-risk-note h3, .trip-decision-link h3 {margin: 0 0 4px; font-size: 1.17rem;}
+.trip-risk-note p, .trip-decision-link p, .trip-context-note p {margin: 0;}
+.trip-risk-note a {display: inline-block; margin-top: 5px;}
+.trip-decision-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  background: #eaf2ed;
+  border-left-color: #37704e;
+}
+.trip-decision-link a {padding: 5px 10px; border: 1px solid #9fbaad; border-radius: 18px; font-weight: 700;}
+.trip-context-note {background: #eaf2ed; border-left-color: #37704e;}
+.trip-ranking-note {color: var(--muted, #61594f); font-size: .86rem;}
+.trip-practical-tips :is(.tipcard, .pcard) {border-top: 3px solid #3a7763;}
+#risks > .section-label {margin-bottom: 10px;}
+#risks > section > .section-label {text-align: left; margin: 0 0 12px;}
+#risks > section > .section-label h2 {font-size: clamp(1.45rem, 3vw, 2.1rem);}
+#risks > section > .section-label p {margin-left: 0; margin-right: 0;}
+@media (max-width: 650px) {
+  .trip-health-row {grid-template-columns: minmax(0, 1fr);}
+}
+
+#food-guide .guide-card p + p {margin-top: 7px;}
+#food-guide .guide-card .guide-kicker {margin-bottom: 4px;}
+#food-guide .guide-region {margin-bottom: 8px;}
+
+/* Keep a single rhythm for sections and the controls that follow their cards. */
+main.trip-shortlist {
+  --trip-section-space: clamp(36px, 5vw, 64px);
+  --trip-card-space: clamp(12px, 1.4vw, 18px);
+}
+main.trip-shortlist > .divider {margin-block: var(--trip-section-space) 0;}
+main.trip-shortlist > .divider:last-of-type {margin-bottom: var(--trip-section-space);}
+main.trip-shortlist .section-label {margin-bottom: clamp(14px, 2.2vw, 25px);}
+main.trip-shortlist .section-label > :last-child {margin-bottom: 0;}
+main.trip-shortlist .trip-chapter > section {
+  margin-block: var(--trip-card-space) 0;
+  padding-top: var(--trip-card-space);
+}
+main.trip-shortlist :is(#why-this-trip, #air-travel, #decision-zone) > * + details,
+main.trip-shortlist .trip-appendix > * + details {margin-top: var(--trip-card-space);}
+main.trip-shortlist .beach-local-tip {padding-top: 0; border-top: 0; margin-top: 9px;}
+main.trip-shortlist .beach-local-tip[open] > :not(summary) {margin-inline: 4px;}
+main.trip-shortlist #why-this-trip > .plan-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--trip-card-space);
+}
+main.trip-shortlist :is(#why-this-trip, #tips) h4:has(.dot) {align-items: baseline;}
+main.trip-shortlist :is(#why-this-trip, #tips) h4 .dot {flex: 0 0 9px;}
+main.trip-shortlist .tips-grid {grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));}
+main.trip-shortlist .trip-chapter :is(.plan-grid, .tips-grid, .budget-scroll) {min-width: 0; max-width: 100%;}
+main.trip-shortlist :is(.tipcard, .plan-grid > .pcard, .guide-card) {min-width: 0;}
+main.trip-shortlist .trip-booking-checklist {margin: 0; padding: 12px 16px 12px 28px;}
+main.trip-shortlist #health-check:first-of-type {padding-top: 0;}
+@media (max-width: 650px) {
+  main.trip-shortlist #getting-around .transport-panel {padding: 12px;}
+  main.trip-shortlist .verification-log > summary {overflow-wrap: anywhere;}
+}
+
+.beach-photo {margin: 9px 0 0;}
+.beach-photo img {display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px;}
+.beach-photo figcaption {margin-top: 3px; color: var(--muted); font-size: .73rem;}
+#photo-guide picture {display: block; min-width: 0;}
+#photo-guide img {display: block; max-inline-size: 100%; height: auto;}
+@media (max-width: 650px) {
+  main.trip-shortlist #entry .plan-grid {grid-template-columns: minmax(0, 1fr);}
+  main.trip-shortlist #entry :is(.pcard, .row, .kv) {min-width: 0; overflow-wrap: anywhere;}
+}
+
+#food-guide .food-day-plan {margin-top: 20px;}
+#food-guide .food-day-plan > summary {font-weight: 750;}
+#food-guide .food-guide-previous {padding: 8px 0 0;}
+#food-guide .dessert-guide {--guide-accent: #894461; --guide-wash: #f8edf2;}
+#food-guide .dessert-guide .fg-spot {margin: 0;}
+
+#food-guide .guide-grid {grid-template-columns: minmax(0, 1fr);}
+#food-guide .food-option {
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--line, #ded6c6);
+  background: #fff;
+  border-radius: 12px;
+}
+#food-guide .food-option h4 {font-size: clamp(1.1rem, 2vw, 1.35rem);}
+.food-option-type {font-size: .8em; color: #6d3b30;}
+#food-guide .food-option-order {color: var(--muted, #61594f);}
+#food-guide .food-option-order strong {color: var(--ink, #28221d);}
+#food-guide .food-option-actions a,
+#food-guide .food-reviews {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid #9c6b48;
+  border-radius: 18px;
+  color: #6d3b30;
+  background: #fff;
+  text-decoration: none;
+  font-size: .84rem;
+  font-weight: 750;
+}
+#food-guide .food-option-actions .food-map {background: #6d3b30; border-color: #6d3b30; color: #fff;}
+#food-guide .food-option-actions a:hover,
+#food-guide .food-reviews:hover {box-shadow: 0 0 0 2px #6d3b3060;}
+
+.local-tip-group + .local-tip-group {margin-top: clamp(18px, 3vw, 28px);}
+.local-tip-group > h3 {margin: 0 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--line);}
+.local-tip-grid {display: grid; gap: 12px;}
+.local-tip-card {
+  min-width: 0;
+  background: var(--card, #fffdf8);
+  border: 1px solid var(--line, #ded6c6);
+  border-left: 3px solid #3a7763;
+  border-radius: 10px;
+  padding: clamp(11px, 2vw, 17px);
+}
+.local-tip-card p {margin: 7px 0 0;}
+.local-tip-card h4 {margin: 0; font-size: 1.13rem; line-height: 1.24;}
+.local-tip-card .local-tip-place {
+  margin: 0 0 4px;
+  color: #306450;
+  font-size: .77rem;
+  font-weight: 750;
+}
+.local-tip-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
+}
+
+main.trip-shortlist .trip-route-highlights > .plan-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.trip-route-highlights > .plan-grid > .pcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px 18px;
+  padding: clamp(12px, 1.65vw, 20px);
+}
+.trip-route-highlights > .plan-grid > .pcard > :is(h3, h4, p) {margin: 0;}
+.experience-guide .guide-card > .experience-facts {
+  grid-template-columns: minmax(75px, 1fr) minmax(0, 3fr);
+}
+.experience-guide .sources {overflow-wrap: anywhere;}
+@media (max-width: 700px) {
+  .trip-route-highlights > .plan-grid > .pcard {grid-template-columns: minmax(0, 1fr);}
+}

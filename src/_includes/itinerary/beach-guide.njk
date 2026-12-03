@@ -1,0 +1,63 @@
+<section id="beach-guide" class="divider itinerary-guide beach-guide" aria-labelledby="beach-guide-title">
+  <div class="section-label">
+    <p class="eyebrow">Beach guide</p>
+    <h2 id="beach-guide-title">Where to swim</h2>
+    <p>{{ beachGuide.advice }}</p>
+  </div>
+  <details class="guide-panel">
+    <summary><span class="guide-summary-title">Compare {{ beachGuide.count }} beaches and swim spots</span><span class="guide-summary-subtitle">Sand, rocky coves, waves and how to get to the water</span></summary>
+    <div class="guide-panel-body">
+      <p class="guide-method">Ranked within each area for both kids, giving the most weight to the water entry, wave exposure and getting there from the itinerary. Crowd reports, facilities and scenery break close calls. Openings, flags and sea conditions can change the order.</p>
+      <aside class="guide-note">
+        <strong>Rock swims and jumping</strong>
+        <p>For the kids, choose a marked entry or ladder and keep natural ledges for looking and snorkeling. Jump only from a designated spot when staff confirm it is open and suitable that day. <a href="https://rnli.org/water-safety/know-the-risks" target="_blank" rel="noopener noreferrer">RNLI water safety</a></p>
+        {% if beachGuide.alcantara %}
+        <p>From the Taormina coast, an <a href="https://www.sicilyactive.com/en/excursions/body-rafting-alcantara-gorge" target="_blank" rel="noopener noreferrer">Alcantara Gorge guided outing</a> offers optional natural-pool jumps. That operator lists a minimum age of 12, a minimum height of 140 cm and a swimming requirement. It could work for the 13-year-old if eligible, with a separate shore activity for the 8-year-old.</p>
+        {% endif %}
+      </aside>
+      {% for region in beachGuide.regions %}
+      <div class="guide-region">
+        <h3>{{ region.title }}</h3>
+        <ol class="guide-grid beach-grid">
+          {% for beach in region.beaches %}
+          <li>
+            <article class="guide-card">
+              <p class="guide-kicker">#{{ loop.index }} in this area</p>
+              <h4>{{ beach.name }}</h4>
+              <p class="guide-place">{{ beach.location }}</p>
+              {% set photo = beachGuidePhotos[beach.tag] %}
+              {% if photo %}
+              <figure class="beach-photo">
+                <img src="../../{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" decoding="async">
+                {% if photo.credit %}
+                <figcaption>
+                  {% if photo.source %}<a href="{{ photo.source }}" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a>{% else %}{{ photo.credit }}{% endif %}
+                  {% if photo.licenseUrl %} · <a href="{{ photo.licenseUrl }}" target="_blank" rel="noopener noreferrer">{{ photo.license }}</a>{% endif %}{% if photo.resized %} · resized{% endif %}
+                </figcaption>
+                {% endif %}
+              </figure>
+              {% endif %}
+              <div class="guide-tags"><span>{{ beach.surface }}</span><span>{{ beach.ease }} access</span></div>
+              <dl>
+                <dt>Get there</dt><dd>{{ beach.access }}</dd>
+                <dt>Water and waves</dt><dd>{{ beach.water }}</dd>
+                <dt>Crowds</dt><dd>{{ beach.crowds }}</dd>
+              </dl>
+              <p class="guide-pick">{{ beach.tip }}</p>
+              <div class="guide-links">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query={{ beach.mapQuery }}" target="_blank" rel="noopener noreferrer">Map<span class="sr-only"> for {{ beach.name }}</span></a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ beach.accessQuery or beach.mapQuery }}" target="_blank" rel="noopener noreferrer">{% if beach.accessQuery %}Trailhead or pier{% else %}Directions{% endif %}<span class="sr-only"> for {{ beach.name }}</span></a>
+                <a href="https://www.instagram.com/explore/tags/{{ beach.tag }}/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> for {{ beach.name }}</span></a>
+              </div>
+              <p class="sources guide-sources">
+                {% for source in beach.sources %}<a href="{{ source[1] }}" target="_blank" rel="noopener noreferrer">{{ source[0] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+              </p>
+            </article>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+</section>

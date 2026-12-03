@@ -3,9 +3,9 @@ const path = require('path');
 const hub = require('./hub.js');
 const shortTrips = require('./shortTrips.js');
 const roundSlugs = [
-  ['sicily', 'sicily-west', 'venice-rome-sicily', 'venice-sicily', 'sicily-rome', 'portugal-sicily', 'madeira-sicily', 'portugal-algarve-sicily', 'sicily-malta', 'short-sicily', 'madeira-mallorca', 'sardinia-corsica', 'sardinia-sicily'],
-  ['sicily', 'venice-sicily', 'sicily-malta', 'sicily-west', 'sicily-coast-to-coast'],
-  [],
+  ['sicily', 'sicily-west', 'venice-rome-sicily', 'venice-sicily', 'sicily-rome', 'portugal-sicily', 'madeira-sicily', 'portugal-algarve-sicily', 'sicily-malta', 'short-sicily', 'madeira-mallorca', 'sardinia-corsica', 'sardinia-sicily', 'sicily-coast-to-coast'],
+  ['sicily', 'venice-sicily', 'sicily-malta', 'sicily-west'],
+  ['sicily-malta', 'sicily-west', 'venice-sicily'],
 ];
 module.exports = () => {
   const roundMembers = new Set(roundSlugs.flat());
@@ -20,6 +20,7 @@ module.exports = () => {
   return roundSlugs.map((slugs, index) => ({
     id: 'round-' + (index + 1),
     label: 'Round ' + (index + 1),
+    slugs,
     trips: trips.filter(trip => slugs.includes(trip.slug)),
   }));
 };

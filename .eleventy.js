@@ -18,43 +18,8 @@ const { roundSlugs } = require('./src/_data/familyRounds.js');
 const shortlistTrips = new Set(roundSlugs.slice(0, 2).flat());
 const { arrangeShortlist, deduplicateTripPhotos } = require('./tools/lib/shortlist-layout.cjs');
 
-function addInstagramSection($) {
-  const links = new Map();
-  $('body a[href]').each((_, element) => {
-    const anchor = $(element);
-    const href = anchor.attr('href');
-    if (!href.includes('instagram.com')) return;
-    let url;
-    try {
-      url = new URL(href, 'https://www.instagram.com');
-    } catch {
-      return;
-    }
-    if (!['https:', 'http:'].includes(url.protocol) ||
-        !['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(url.hostname)) return;
-    const instagramPath = url.pathname.replace(/\/+$/, '').toLowerCase();
-    if (!/^\/explore\/tags\/[^/]+$/.test(instagramPath)) return;
-    const key = `https://www.instagram.com${instagramPath}/`;
-    const name = instagramPath.split('/').at(-1);
-    const label = anchor.text().trim().replace(/^IG\s*[·:–-]\s*/i, '');
-    const plainLabel = !label || label.replace(/^[#@]/, '').toLowerCase() === name;
-    if (!links.has(key) || (links.get(key).plainLabel && !plainLabel)) {
-      links.set(key, { label: plainLabel ? `#${name}` : label, plainLabel });
-    }
-  });
-  if (!links.size) return;
-
-  const section = $('<section id="instagram" class="divider" aria-labelledby="instagram-title"></section>');
-  section.append('<div class="section-label"><p class="eyebrow">Photos and reels</p><h2 id="instagram-title">Instagram</h2></div>');
-  const list = $('<ul class="instagram-links"></ul>').appendTo(section);
-  for (const [href, { label }] of links) {
-    const link = $('<a></a>').attr({ href, target: '_blank', rel: 'noopener noreferrer' }).text(label);
-    list.append($('<li></li>').append(link));
-  }
-  const social = $('#social').first();
-  (social.length ? social : $('#itinerary').first()).after(section);
-  $('nav.site-nav .site-nav-links').first().append('<a href="#instagram">Instagram</a>');
-}
+const { addTripDiscovery } = require('./tools/lib/trip-discovery.cjs');
+const composedTrips = new Map(require('./src/_data/composer/combos.json').map(trip => [trip.slug, trip]));
 
 function addTripLogistics($, slug, { stays, transport }) {
   $('#itinerary .day[id]').each((_, element) => {
@@ -122,6 +87,7 @@ module.exports = function (eleventyConfig) {
     return `$${amount.toFixed(digits).replace(/\.0+$/, '')}k`;
   });
   eleventyConfig.addFilter('money', (value) => `$${Number(value).toLocaleString('en-US')}`);
+  eleventyConfig.addFilter('concat', (items, more) => items.concat(more));
   eleventyConfig.addFilter('roundHours', (value) => Math.round(Number(value)));
   eleventyConfig.addFilter('displayDate', formatDisplayDates);
   eleventyConfig.addFilter('usesEes', (slugs = []) => slugs.some((slug) => countries[slug]?.ees));
@@ -177,15 +143,16 @@ module.exports = function (eleventyConfig) {
         social.replaceWith(reports.attr('id', 'social'));
         $('nav.site-nav .site-nav-links a[href="#social"]').text('Traveler & Local Tips');
       }
-      addInstagramSection($);
       addTripLogistics($, slug, tripLogistics[slug]);
       addTransportPanel($, slug, transportLegs[slug]);
       const trip = JSON.parse(readFileSync(`src/_data/${slug}/main.json`, 'utf8'));
-      arrangeShortlist($, trip, familyCase);
+      arrangeShortlist($, trip, familyCase, tripLogistics[slug].stays);
       deduplicateTripPhotos($);
     } else {
       syncHeroCarousel($, shortTrip ? { maxPhotos: 10 } : undefined);
     }
+    addTripDiscovery($, slug, composedTrips.get(slug));
+    if ($('.site-nav').length) $('head').append('<script src="../../assets/js/section-nav.js" defer></script>');
     return $.html();
   });
 
@@ -262,7 +229,7 @@ module.exports = function (eleventyConfig) {
       node.data = formatDisplayDates(node.data);
     });
     const html = $.html();
-    return shortlistTrips.has(slug) ? html.replace(/^[ \t]+$/gm, '') : html;
+    return shortlistTrips.has(slug) || $('#beach-guide').length ? html.replace(/^[ \t]+$/gm, '') : html;
   });
 
   return {

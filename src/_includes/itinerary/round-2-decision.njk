@@ -24,7 +24,12 @@
     {%- for match in round2Decisions.matchups %}
       {%- if trip.slug == match.left or trip.slug == match.right %}
         <article class="round-2-case-row">
-          {{ matchupArguments(match, round2Decisions.trips, '../') }}
+          {% if trip.slug == "sicily-west" and match.right == "sicily" %}
+            <h4><a href="../sicily/#family-case">Sicily East Coast &amp; Cefalù</a></h4>
+            <p>Both routes give Cefalù three nights. Pick the west for a shorter first drive, Favignana, and five nights near Trapani. The east-coast itinerary gives more time for the southeast and its coastal towns.</p>
+          {% else %}
+            {{ matchupArguments(match, round2Decisions.trips, '../') }}
+          {% endif %}
         </article>
       {%- endif %}
     {%- endfor %}
@@ -42,6 +47,6 @@
         </div>
       </article>
     {%- endfor %}
-    <p><a href="#air-travel">Flight dates and sources</a> · <a href="#planning-variants">Planning versions and estimates</a>{% if trip.slug == "sicily-malta" %} · <a href="../../docs/research/sicily-malta-flight-comparison.html">Eight-option Malta flight study</a>{% endif %}</p>
+    <p><a href="#air-travel">Flight dates and sources</a>{% if trip.variants.variants.length > 1 %} · <a href="#planning-variants">Planning versions and estimates</a>{% endif %}{% if trip.slug == "sicily-malta" %} · <a href="../../docs/research/sicily-malta-flight-comparison.html">Eight-option Malta flight study</a>{% endif %}</p>
   </details>
 </section>

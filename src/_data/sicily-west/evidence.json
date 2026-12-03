@@ -13,7 +13,7 @@
     },
     "weather": {
       "score": 4,
-      "rationale": "Historical coastal warmth supports outdoor days. Mountain conditions are more variable.",
+      "rationale": "Historical coastal warmth supports outdoor days. Wind and sea conditions affect coves and the ferry.",
       "evidence": [
         "climate-proxy"
       ],
@@ -37,15 +37,15 @@
     },
     "variety": {
       "score": 5,
-      "rationale": "Walkable coastal towns, coves, a ferry day and the Etna outing.",
+      "rationale": "Walkable harbor towns, a hilltop village, salt pans, a coastal reserve and a ferry to Favignana.",
       "evidence": [
         "itinerary-structure"
       ],
       "confidence": "high"
     },
     "ease": {
-      "score": 3,
-      "rationale": "One rental and four final nights in one place, with a long arrival drive and three lodging moves.",
+      "score": 4,
+      "rationale": "Three bases and two moves, one rental and a 35–45 minute arrival drive. The longest stay-to-stay leg is about 2¼ hours.",
       "evidence": [
         "operational-load"
       ],
@@ -85,7 +85,7 @@
     },
     "pto": {
       "score": 3,
-      "rationale": "Eight workdays assuming the June 18 observed holiday applies.",
+      "rationale": "Eight PTO days with June 18 a confirmed paid holiday.",
       "evidence": [
         "trip-window"
       ],
@@ -105,8 +105,8 @@
         "west-sicily-ferry-fares"
       ],
       "value": {
-        "lowUsd": 11422,
-        "highUsd": 14777,
+        "lowUsd": 11322,
+        "highUsd": 14662,
         "paymentBasis": "cash",
         "nonAirCostBasis": "planning allowances",
         "lodgingAndCarQuotes": "unverified"
@@ -214,7 +214,6 @@
         "west-sicily-lido-cefalu",
         "west-sicily-favignana-beaches",
         "west-sicily-san-vito",
-        "west-sicily-taormina-beach",
         "west-sicily-guidaloca"
       ],
       "value": {
@@ -234,7 +233,6 @@
         "west-sicily-lido-cefalu": "Lido di Cefalù overview, sandy beach and a gently sloping seabed.",
         "west-sicily-favignana-beaches": "Lido Burrone shallow water and easy access. Cala Rossa terrain is rocky and entry is difficult.",
         "west-sicily-san-vito": "San Vito section, sandy bay and water recreation.",
-        "west-sicily-taormina-beach": "Beach guidance contrasts Isola Bella’s rocky entry with sand at Giardini Naxos.",
         "west-sicily-guidaloca": "Beach description distinguishes west gravel and east rocky entry."
       },
       "claimType": "proxy"
@@ -252,30 +250,23 @@
         "hotelNights": 11,
         "bases": [
           {
-            "name": "Giardini Naxos",
+            "name": "Castellammare del Golfo",
             "nights": 3
           },
           {
-            "name": "Cefalù",
-            "nights": 2
-          },
-          {
-            "name": "Castellammare del Golfo",
-            "nights": 2
-          },
-          {
             "name": "Trapani",
-            "nights": 4
+            "nights": 5
+          },
+          {
+            "name": "Cefalù",
+            "nights": 3
           }
         ],
-        "etnaDates": [
-          10,
-          11
-        ],
         "favignanaDates": [
-          17,
-          18,
-          19
+          13,
+          14,
+          15,
+          16
         ]
       },
       "verifiedAt": "2026-12-01",
@@ -291,25 +282,27 @@
       "proxyStatus": "current-proxy",
       "confidence": "medium",
       "sourceRefs": [
-        "west-sicily-drive-east",
         "west-sicily-drive-west",
-        "west-sicily-drive-airport",
-        "west-sicily-ferry-times"
+        "west-sicily-ferry-times",
+        "west-sicily-drive-castellammare",
+        "west-sicily-drive-to-cefalu",
+        "west-sicily-drive-cefalu-airport"
       ],
       "value": {
-        "easeScore": 3,
+        "easeScore": 4,
         "maxConnections": 1,
         "singleTicket": false,
-        "baseMoves": 3,
-        "longestTransferHours": 3.8
+        "baseMoves": 2,
+        "longestTransferHours": 2.25
       },
       "verifiedAt": "2026-12-01",
       "expiresAt": "2027-02-01",
       "sourceLocators": {
-        "west-sicily-drive-east": "Drive summary gives about 3h46 airport to Giardini Naxos.",
         "west-sicily-drive-west": "Drive summary gives about 44 minutes between Castellammare and Trapani.",
-        "west-sicily-drive-airport": "Drive summary gives about 1h04 from Trapani to PMO.",
-        "west-sicily-ferry-times": "June seasonal departures and 45-minute crossing; exact June 2027 sailing is unverified."
+        "west-sicily-ferry-times": "June seasonal departures and 45-minute crossing; exact June 2027 sailing is unverified.",
+        "west-sicily-drive-castellammare": "Airport transfer operator estimates about 35 minutes.",
+        "west-sicily-drive-to-cefalu": "161 km. The route planner estimates 2h12 before stops.",
+        "west-sicily-drive-cefalu-airport": "Municipal tourism guide estimates about 1h15 by car. Add traffic and rental return time."
       },
       "claimType": "proxy"
     },
@@ -319,7 +312,6 @@
       "proxyStatus": "current-proxy",
       "confidence": "medium",
       "sourceRefs": [
-        "west-sicily-naxos-menu",
         "west-sicily-gulf-menu",
         "west-sicily-trapani-menu",
         "west-sicily-island-menu"
@@ -327,12 +319,11 @@
       "value": {
         "score": 5,
         "plainFoodRequired": true,
-        "coverage": "Menu anchors on the east coast, western bases and Favignana."
+        "coverage": "Plain pizza, takeaway or grocery options at the three bases and on Favignana."
       },
       "verifiedAt": "2026-12-01",
       "expiresAt": "2027-04-01",
       "sourceLocators": {
-        "west-sicily-naxos-menu": "Classic pizzas, Margherita €9 and ingredients listed.",
         "west-sicily-gulf-menu": "Classic pizza and panini menu includes Margherita.",
         "west-sicily-trapani-menu": "Old town Margherita in the current operator menu.",
         "west-sicily-island-menu": "Favignana pizzeria menu lists Margherita."
@@ -360,7 +351,7 @@
           "June 8 | United PIT 1:15 PM → EWR (1h36) → PMO 7:15 AM June 9.",
           "June 20 | British Airways PMO 12:05 PM → LHR (1h50) → PIT 7:25 PM."
         ],
-        "bookingGate": "Reprice the two separate bookings and confirm connection protection. Verify first-day luggage drop in Giardini Naxos. Confirm Favignana departures separately."
+        "bookingGate": "Reprice the two separate bookings and confirm connection protection. Verify first-day luggage drop in Castellammare del Golfo. Confirm Favignana departures separately."
       },
       "verifiedAt": "2026-12-01",
       "expiresAt": "2026-12-31",
@@ -402,14 +393,10 @@
       "sourceRefs": [
         "west-sicily-ferry-fares",
         "west-sicily-zingaro-rules",
-        "west-sicily-cable-taormina",
-        "west-sicily-cable-etna",
         "west-sicily-cable-erice"
       ],
       "value": {
         "favignanaFamilyProxyEur": 88,
-        "etnaAdultProxyEur": 54,
-        "taorminaCableRoundTripProxyEur": 15,
         "zingaroStandardProxyEur": 5,
         "ericeAdultProxyEur": 15
       },
@@ -418,8 +405,6 @@
       "sourceLocators": {
         "west-sicily-ferry-fares": "Torre Lines June headline return tariff, €88 for three standard and one youth ticket.",
         "west-sicily-zingaro-rules": "Reserve ticket €5 standard, €3 eligible students, free for under eights.",
-        "west-sicily-cable-taormina": "Standard tourist round-trip tariff of €15 on the Mazzarò cable car.",
-        "west-sicily-cable-etna": "2,500-meter round-trip adult fare €54; child rate and operating status need a check.",
         "west-sicily-cable-erice": "Adult round trip €15 and published reduced eligibility ages 3–16."
       },
       "claimType": "proxy"
@@ -549,12 +534,12 @@
     "airHours": 21.9,
     "connectionHours": 3.4333333333333336,
     "airElapsedHours": 25.333333333333332,
-    "groundHours": 14,
+    "groundHours": 9,
     "timeZones": 6,
-    "baseMoves": 3,
-    "longestTransferHours": 3.8,
+    "baseMoves": 2,
+    "longestTransferHours": 2.25,
     "highOutputDayStreak": 2,
-    "fallbackDays": 2,
+    "fallbackDays": 3,
     "childActivityFit": {
       "age13": "fits",
       "age8": "fits"
@@ -569,7 +554,7 @@
     "crowdingPressure": "Get to the popular beaches early and choose a late-day harbor walk.",
     "medicalAccess": "Urban bases on the mainland; the island day depends on ferry access.",
     "childActivityNotes": {
-      "age13": "Island bike ride if practical and an optional Etna cable car.",
+      "age13": "Favignana coves, an optional island bike ride and La Rocca if the family wants a climb.",
       "age8": "Sandy beaches, short harbor walks and a short walk into Zingaro."
     }
   },
