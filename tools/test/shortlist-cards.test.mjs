@@ -126,7 +126,8 @@ test('Round 2 comparison aligns different start dates and handles ties and outbo
 });
 
 test('Every itinerary places its location tags in the Field guide', () => {
-  const {trips} = instagramDestinations;
+  const {trips, popularGroup} = instagramDestinations;
+  const roundTwoSlugs = new Set(roundTwo.toArray().map(slug));
   const combos = JSON.parse(fs.readFileSync('src/_data/composer/combos.json', 'utf8'));
   for (const id of [...Object.keys(trips), ...combos.map(combo => combo.slug)]) {
     const page = load(fs.readFileSync(`locations/${id}/index.html`, 'utf8'));
@@ -140,6 +141,18 @@ test('Every itinerary places its location tags in the Field guide', () => {
     assert.ok(listed.length > 0, id);
     assert.equal(listed.length, new Set(listed).size, id);
     assert.ok(listed.every(link => /^https:\/\/www\.instagram\.com\/explore\/tags\/[a-z0-9]+\/$/.test(link)), id);
+    if (roundTwoSlugs.has(id)) {
+      const groups = section.find('.instagram-group');
+      assert.equal(groups.first().find('h3').text(), popularGroup, id);
+      assert.ok(groups.first().find('a').length >= 7, id);
+      assert.ok(groups.slice(1).find('a').length >= 15, id);
+    }
+    if (id === 'short-joshua-tree') {
+      const palmSprings = section.find('.instagram-group').filter((_, group) =>
+        page(group).find('h3').text() === 'Palm Springs inspiration');
+      assert.equal(palmSprings.find('a[href$="/palmsprings/"]').length, 1);
+      assert.equal(palmSprings.find('a[href$="/palmspringsaerialtramway/"]').length, 1);
+    }
   }
   const malta = load(fs.readFileSync('locations/sicily-malta/index.html', 'utf8'));
   assert.equal(malta('#instagram a[href$="/bluelagoonmalta/"] span').first().text(), 'Blue Lagoon');

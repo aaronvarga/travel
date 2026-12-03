@@ -122,3 +122,39 @@
   box-sizing: border-box;
   overflow-wrap: anywhere;
 }
+
+.trip-handoff #field-guide:has(> .joshua-photo-guide) > .section-label {
+  margin-bottom: 12px;
+}
+
+.trip-handoff #field-guide > .joshua-photo-guide > .section-label {
+  margin-block: 0 12px;
+}
+
+.trip-handoff #photo-guide.joshua-photo-guide .photo-guide-body {
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.trip-handoff #photo-guide.joshua-photo-guide .photo-guide-body > .pg-spot {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+}
+
+.joshua-photo-guide .joshua-night-notes > summary {
+  padding: 10px 38px 10px 12px;
+}
+
+.joshua-photo-guide .joshua-night-notes > :is(ul, p) {
+  margin: 10px 12px;
+}
+
+@media (max-width: 540px) {
+  .trip-handoff:has(.joshua-photo-guide) :is(#why-this-trip, #social) .tips-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trip-handoff #photo-guide.joshua-photo-guide .pg-grid,
+  #photo-guide.joshua-photo-guide .pg-meta-side {
+    gap: 8px;
+  }
+}

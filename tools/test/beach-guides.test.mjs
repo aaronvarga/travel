@@ -52,7 +52,14 @@ test('the shortlisted trips and Sicily routes have ranked, linked swim guides', 
     if (!selected.has(slug)) continue;
     assert.equal($('#booking > #tips .section-label h2').text(), 'The stuff nobody tells you', slug);
     assert.equal($('nav.site-nav a[href="#tips"]').length, 1, slug);
-    assert.ok($('#risks .trip-health-row').length >= 2, slug);
+    assert.ok($('#decision-zone .trip-health-row').length >= 2, slug);
+    if (familyRounds.roundSlugs[1].includes(slug)) {
+      const health = $('#decision-zone > #health-check');
+      assert.equal($('nav.site-nav a[href="#health-check"]').length, 1, slug);
+      assert.equal(health.nextAll('#risks').length, 1, slug);
+      assert.deepEqual(health.find('.trip-health-row').map((_, row) => $(row).attr('data-health')).get(),
+        ['check', 'watch', 'backup', 'solid'], slug);
+    }
     assert.ok($('#food-guide .guide-card').length >= 5, slug);
     assert.ok($('#food-guide .dessert-guide .food-option').length, slug);
     assert.equal($('#food-guide .food-option').has('.food-reviews').length, $('#food-guide .food-option').length, slug);

@@ -169,10 +169,25 @@ body:has(> .trip-handoff) .pv-pane h1{font-size:clamp(1.7rem,2.8vw,2.65rem)}
 .trip-handoff #photo-guide .pg-grid{font-size:.9rem}
 .trip-handoff #photo-guide :is(.pg-grid h4,.pg-inspiration-links h4){font-size:1rem;line-height:1.25}
 .trip-handoff #photo-guide .pg-inspiration-links{padding:12px}
+.joshua-trail-guide .trail-conditions{margin:0 0 12px}
+.joshua-trail-guide .trail-list{display:grid;gap:12px}
+.joshua-trail-guide .trail-card{padding:clamp(12px,2vw,22px);background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c1)}
+.joshua-trail-guide .trail-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 6px;color:var(--muted);font-size:.8rem;font-weight:700}
+.joshua-trail-guide .trail-meta .field-day-link{min-height:32px;font-size:inherit}
+.joshua-trail-guide .trail-card h3{font-size:1.17rem}
+.joshua-trail-guide .trail-card .trail-facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px}
+.joshua-trail-guide .trail-facts > div{padding:10px 12px;border-radius:9px;background:var(--paper);min-width:0}
+.joshua-trail-guide .trail-facts dt{font:700 1rem/1.25 Fraunces,Georgia,serif;margin-bottom:4px}
+.joshua-trail-guide .trail-media{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.joshua-trail-guide .trail-media iframe{min-height:175px}
 .trip-handoff #instagram .instagram-group{border-color:color-mix(in srgb,var(--base,var(--line)) 38%,var(--line))}
 .trip-handoff #instagram .instagram-group::before{background:var(--base,var(--instagram-accent))}
 
 .trip-handoff .decision-verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-bottom:clamp(14px,2vw,24px)}
+.trip-handoff .trip-plan-review{margin:clamp(20px,3vw,32px) 0;scroll-margin-top:85px}
+.trip-handoff .trip-plan-review > .section-label{margin:0 0 12px;text-align:left}
+.trip-handoff .trip-plan-review > .section-label p{margin-inline:0}
+.trip-handoff .trip-plan-review :is(h2,.trip-health-copy){overflow-wrap:anywhere}
 .trip-handoff .decision-verdict article{box-shadow:none;padding:clamp(12px,1.7vw,20px);border-radius:11px}
 .trip-handoff .decision-verdict article:first-child{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .trip-handoff .decision-verdict article:first-child span{color:#d7cfc1}

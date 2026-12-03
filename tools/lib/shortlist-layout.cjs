@@ -80,10 +80,7 @@ const healthLabels = {
   backup: 'Backup',
 };
 const healthPriorities = {
-  sicily: ['check', 'watch', 'watch', 'check'],
-  'sicily-west': ['backup', 'watch', 'watch'],
   'venice-rome-sicily': ['solid', 'check', 'watch'],
-  'venice-sicily': ['check', 'watch', 'backup'],
   'sicily-rome': ['watch', 'watch', 'check'],
   'sardinia-sicily': ['check', 'watch'],
   'sicily-coast-to-coast': ['backup', 'watch', 'watch'],
@@ -108,7 +105,8 @@ function arrangeHealthCheck($, slug) {
     if (!title.length) return;
     const badge = card.children('.hc-tag, .tag').first().text().toLowerCase();
     const priority = healthPriorities[slug]?.[index]
-      ?? (card.is('.solid, .good') || /strong|best fit|stable|blackout|scenery/.test(badge) ? 'solid'
+      ?? (card.is('.backup') ? 'backup'
+        : card.is('.solid, .good') || /strong|best fit|stable|blackout|scenery/.test(badge) ? 'solid'
         : card.is('.actnow, .act') || /booking|flight gate|before paying|price/.test(badge) ? 'check'
         : card.is('.fixed') || /built into the plan|route win/.test(badge) ? 'solid'
         : 'watch');

@@ -1,6 +1,6 @@
 'use strict';
 
-const { trips, legs } = require('./instagram-destinations.cjs');
+const { trips, legs, popularGroup } = require('./instagram-destinations.cjs');
 
 const locationTag = name => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -107,7 +107,10 @@ function addTripDiscovery($, slug, combo) {
   const calendar = $('#calendar').first();
   const next = calendar.length ? calendar : $('#itinerary').first();
   const section = $('<section id="instagram" class="divider instagram-discovery" aria-labelledby="instagram-title"></section>');
-  section.append('<div class="section-label"><span class="instagram-camera" aria-hidden="true"></span><p class="eyebrow">Photos and reels on Instagram</p><h2 id="instagram-title">See it on Instagram</h2><p>Tap a place to open its Instagram tag. Locations follow the order of the trip.</p></div>');
+  const tagOrder = groups[0]?.[0] === popularGroup
+    ? 'Popular destinations come first, followed by more specific stops by base.'
+    : 'Locations follow the order of the trip.';
+  section.append('<div class="section-label"><span class="instagram-camera" aria-hidden="true"></span><p class="eyebrow">Photos and reels on Instagram</p><h2 id="instagram-title">See it on Instagram</h2><p>Tap a place to open its Instagram tag. ' + tagOrder + '</p></div>');
   const groupList = $('<ol class="instagram-groups"></ol>').appendTo(section);
   const used = new Set();
   for (const [name, places] of groups) {

@@ -39,7 +39,11 @@ const ljubljana = ['Ljubljana', 'Ljubljana, Ljubljana Castle, Dragon Bridge Ljub
 const berner = ['Bernese Oberland', 'Lauterbrunnen, Staubbach Falls, Jungfraujoch, Grindelwald First, Männlichen|mannlichen, Lake Brienz|brienzersee'];
 const dolomites = ['San Vito di Cadore', 'San Vito di Cadore, Cortina d’Ampezzo|cortinadampezzo, Lago di Braies, Tre Cime di Lavaredo, Seceda, Cinque Torri'];
 const trapaniSardinia = ['Trapani', 'Trapani, Torre di Ligny, Erice, Segesta, San Vito Lo Capo, Trapani salt pans|salineditrapani'];
-const trapaniMalta = ['Trapani', trapani[1] + ', Castellammare del Golfo, Scopello, Guidaloca, Zingaro Reserve|riservadellozingaro'];
+const addPlaces = ([base, places], more) => [base, places + ', ' + more];
+const popularGroup = 'Popular destinations';
+const cefaluDetails = addPlaces(cefalu, 'Cefalù old harbor|portovecchiocefalu, Porta Pescara|portapescara, Medieval washhouse|lavatoiomedievale, Temple of Diana|tempiodidiana');
+const gulfDetails = addPlaces(gulf, 'Castellammare marina|portodicastellammaredelgolfo, Scopello tuna fishery|tonnaradiscopello, Playa beach|spiaggiaplaya, Cala dell’Uzzo|caladelluzzo, Cala Marinella Zingaro|calamarinellazingaro');
+const trapaniDetails = addPlaces(trapani, 'Trapani old town|trapanicentro, Mura di Tramontana|muraditramontana, Erice Castle of Venus|castellodivenere, Nubia salt pans|salinedinubia, San Giuliano beach|spiaggiasangiuliano, Bue Marino Favignana|buemarinofavignana, Cala Azzurra Favignana|calaazzurrafavignana, Punta Longa Favignana|puntalongafavignana');
 
 const trips = {
   albania: [
@@ -109,16 +113,37 @@ const trips = {
   'short-azores': [['Ponta Delgada','Ponta Delgada, Sete Cidades, Lagoa do Fogo, Furnas, Terra Nostra Garden, Mosteiros, Ribeira dos Caldeirões|ribeiradoscaldeiroes']],
   'short-iceland': [reykjavik,['Hella & Hvolsvöllur','Hella Iceland, Hvolsvöllur|hvolsvollur, Seljalandsfoss, Skógafoss|skogafoss, Reynisfjara, Gullfoss'],keflavik],
   'short-ischia': [forio],
-  'short-joshua-tree': [['Los Angeles arrival','Hollywood, Griffith Observatory'],['Joshua Tree','Joshua Tree National Park, Pioneertown, Hidden Valley Joshua Tree|hiddenvalleyjoshuatree, Barker Dam, Skull Rock, Cholla Cactus Garden']],
+  'short-joshua-tree': [
+    ['Los Angeles arrival','Hollywood, Hollywood Walk of Fame, TCL Chinese Theatre, Griffith Observatory'],
+    ['Joshua Tree','Joshua Tree National Park, Hidden Valley|hiddenvalleyjoshuatree, Hall of Horrors, Barker Dam, Arch Rock, Heart Rock|heartrockjoshuatree, Split Rock, Face Rock|facerockjoshuatree, Discovery Trail|discoverytrailjoshuatree'],
+    ['More park viewpoints','Cap Rock, Keys View, Ryan Mountain, Fortynine Palms Oasis, Skull Rock, Cholla Cactus Garden, Joshua Tree sunsets|joshuatreesunset, Joshua Tree at night'],
+    ['Pioneertown and the High Desert','Pioneertown, Mane Street|manestreetpioneertown, Pappy & Harriet’s|pappyandharriets, Joshua Tree village|joshuatree, Yucca Valley, Noah Purifoy Outdoor Desert Art Museum|noahpurifoy, Twentynine Palms'],
+    ['Palm Springs inspiration','Palm Springs, Downtown Palm Springs, Palm Springs architecture|palmspringsarchitecture, Palm Springs Aerial Tramway, Indian Canyons|indiancanyons, Moorten Botanical Garden, Tahquitz Canyon, Palm Springs Art Museum'],
+  ],
   'short-madeira': [funchal],
   'short-portugal': [lisbon,lagos],
   'short-puerto-rico': [['San Juan','Old San Juan, Castillo San Felipe del Morro|elmorro, San Juan Puerto Rico'],['Luquillo','Luquillo, La Monserrate, El Yunque, Cayo Icacos, Laguna Grande Fajardo|lagunagrandefajardo']],
   'short-sicily': [ortigia,ionian],
-  sicily: [ortigia,ionian,cefalu],
+  sicily: [
+    [popularGroup,'Sicily|sicilia, Taormina, Mount Etna|etna, Ortigia, Noto, Cefalù|cefalu, Isola Bella|isolabellataormina'],
+    addPlaces(ortigia, 'Syracuse|siracusa, Ortigia market|mercatodiortigia, Fountain of Arethusa|fontearetusa, Greek Theatre of Syracuse|teatrogrecosiracusa, Noto Cathedral|cattedraledinoto, San Lorenzo beach|spiaggiasanlorenzo, Calamosche, Vendicari Reserve|riservadivendicari, Piazza Regina Margherita|piazzareginamargheritamarzamemi'),
+    addPlaces(ionian, 'Greek Theatre of Taormina|teatrogrecotaormina, Piazza IX Aprile|piazzaixaprile, Corso Umberto|corsoumbertotaormina, Mazzarò Beach|spiaggiamazzaro, Recanati Beach|spiaggiarecanati, Rifugio Sapienza, Silvestri Craters|craterisilvestri'),
+    cefaluDetails,
+  ],
   'sicily-coast-to-coast': [gulf,trapani,[ionian[0],ionian[1]+', Ortigia'],cefalu],
-  'sicily-malta': [mellieha,trapaniMalta,cefalu],
+  'sicily-malta': [
+    [popularGroup,'Malta, Valletta, Blue Lagoon|bluelagoonmalta, Comino, Mdina, Golden Bay|goldenbaymalta, Sicily|sicilia, Favignana, Cefalù|cefalu'],
+    addPlaces(mellieha, 'Crystal Lagoon Comino|crystallagooncomino, Santa Marija Bay|santamarijabay, Cirkewwa|cirkewwa, Red Tower Mellieħa|redtowermalta, Għadira Nature Reserve|ghadiranaturereserve, Il-Majjistral Park|majjistralpark, St John’s Co-Cathedral|stjohnscocathedral, Lower Barrakka Gardens'),
+    addPlaces(trapaniDetails, 'Castellammare del Golfo, Scopello, Guidaloca Bay|guidaloca, Zingaro Reserve|riservadellozingaro, Scopello sea stacks|faraglionidiscopello, Cala Capreria'),
+    cefaluDetails,
+  ],
   'sicily-rome': [ortigia,ionian,rome],
-  'sicily-west': [gulf,trapani,cefalu],
+  'sicily-west': [
+    [popularGroup,'Sicily|sicilia, Favignana, San Vito Lo Capo, Cefalù|cefalu, Scopello, Zingaro Reserve|riservadellozingaro, Trapani, Erice'],
+    gulfDetails,
+    trapaniDetails,
+    cefaluDetails,
+  ],
   'slovenia-adriatic': [bled,soca,piran,ljubljana],
   'southern-france': [
     ['Nice','Nice France, Villefranche-sur-Mer|villefranchesurmer, Èze|ezevillage, Antibes, Saint-Jean-Cap-Ferrat|saintjeancapferrat'],
@@ -138,7 +163,13 @@ const trips = {
     ['Fethiye','Fethiye, Ölüdeniz|oludeniz, Saklıkent Gorge|saklikent, Kayaköy|kayakoy, Butterfly Valley|kelebeklervadisi'],
   ],
   'venice-rome-sicily': [venice,rome,ortigia,ionian],
-  'venice-sicily': [venice,cefalu,gulf,trapani],
+  'venice-sicily': [
+    [popularGroup,'Venice|venezia, Grand Canal|canalgrande, Rialto Bridge|pontedirialto, St Mark’s Square|piazzasanmarco, St Mark’s Basilica|basilicadisanmarco, Doge’s Palace|palazzoducalevenezia, Bridge of Sighs|pontedeisospiri, Sicily|sicilia, Cefalù|cefalu, Favignana, San Vito Lo Capo'],
+    addPlaces(venice, 'Accademia Bridge|pontedellaccademia, Zattere, Punta della Dogana, Fondamenta della Misericordia, Santa Maria della Salute, Rialto Market|mercatodirialto, Gallerie dell’Accademia|galleriedellaccademia'),
+    cefaluDetails,
+    gulfDetails,
+    trapaniDetails,
+  ],
 };
 
 const legs = {
@@ -161,4 +192,4 @@ const legs = {
   'venice-dolomites':[venice,dolomites],
 };
 
-module.exports = { trips, legs };
+module.exports = { trips, legs, popularGroup };

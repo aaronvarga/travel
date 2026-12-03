@@ -131,7 +131,8 @@ function linkPhotoSpots($, section, trip) {
 function createFieldGuide($, trip, route) {
   const found = guides.filter(([id]) => $('#'+id).length);
   if (!found.length) return null;
-  const field = chapter($,'field-guide','Swim, eat, explore and take photos');
+  const field = chapter($,'field-guide',trip.slug === 'short-joshua-tree'
+    ? 'Eat, hike and take photos' : 'Swim, eat, explore and take photos');
   field.children('.section-label').prepend('<p class="eyebrow">Field guide</p>');
   const tabs = $('<div class="field-guide-tabs" role="tablist" aria-label="Field guide"></div>');
   field.append(tabs);
@@ -238,7 +239,7 @@ function groupSidebar($) {
   const buckets = [
     ['Overview', [['overview','Trip at a glance'], ['kids-favorites', /top 8/i.test($('#kids-favorites h2').first().text()) ? 'Kids’ Top 8' : 'Kids’ favorites']]],
     ['The trip', [[$('#calendar').length ? 'calendar' : 'itinerary','Calendar & days'], ['stays','Where we stay'], ['getting-around','Getting around']]],
-    ['Decide', [['decision-zone','Is this the right trip?'], ['alternate-dates','Alternate dates'], ['regional-hazards','Regional hazards'], ['recommendation-evidence','How we rated it']]],
+    ['Decide', [['decision-zone','Is this the right trip?'], [$('#decision-zone > #health-check.trip-plan-review').attr('id'),'Plan health-check'], ['alternate-dates','Alternate dates'], ['regional-hazards','Regional hazards'], ['recommendation-evidence','How we rated it']]],
     ['Book', [['booking','Before you book'], ['air-travel','Flights'], [$('#budget').length ? 'budget' : 'totals','Budget'],
       ['entry','Passports'], ['packing','Packing'], ['tips','Travel tips']]],
     ['Field guide', guides],
@@ -249,7 +250,7 @@ function groupSidebar($) {
     const box = $('<div class="trip-nav-group" role="group"></div>').attr('aria-label',group)
       .append($('<p aria-hidden="true"></p>').text(group));
     for (const [id,label] of links) {
-      if ($('#'+id).length) box.append($('<a></a>').attr('href','#'+id).text(label));
+      if (id && $('#'+id).length) box.append($('<a></a>').attr('href','#'+id).text(label));
     }
     if (box.children('a').length) nav.append(box);
   }
@@ -270,6 +271,10 @@ function applyTripHandoff($, trip, familyCase) {
   decision.append($('#why-this-trip').first());
   if (!decision.find('#health-check').length) decision.append($('#health-check').first());
   addVerdict($,decision,trip,familyCase);
+  if (roundTwo.some(item => item.slug === trip.slug)) {
+    const health = decision.find('#health-check').first().addClass('trip-plan-review');
+    decision.children('.decision-verdict, #family-case, .decision-choices').last().after(health);
+  }
   appendFerryAndRisks($,decision,trip);
   addRegionalHazards($,decision,trip,route);
   decision.append($('#alternate-dates').first());
@@ -295,7 +300,9 @@ function applyTripHandoff($, trip, familyCase) {
   main.addClass('trip-handoff');
   groupSidebar($);
   addStayMaps($);
-  $('head').append('<link rel="stylesheet" href="../../assets/css/trip-handoff.css?v=hazard-columns"><script src="../../assets/js/trip-handoff.js?v=calendar-views" defer></script>');
+  const cssVersion = decision.children('.trip-plan-review').length || $('#trail-guide.joshua-trail-guide').length
+    ? 'plan-health-trails' : 'hazard-columns';
+  $('head').append('<link rel="stylesheet" href="../../assets/css/trip-handoff.css?v='+cssVersion+'"><script src="../../assets/js/trip-handoff.js?v=calendar-views" defer></script>');
 }
 
 module.exports={applyTripHandoff};
