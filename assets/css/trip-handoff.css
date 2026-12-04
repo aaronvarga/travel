@@ -36,6 +36,8 @@ body:has(> .trip-handoff) .pv-pane h1{font-size:clamp(1.7rem,2.8vw,2.65rem)}
 .trip-handoff .spot-practical-notes{margin:10px 0 4px;padding:9px 12px;border-inline-start:3px solid var(--line);background:var(--paper);border-radius:7px}
 .trip-handoff .spot-practical-notes .mini-h{margin:0 0 4px;color:var(--muted)}
 .trip-handoff .spot-practical-notes .alt-list{margin:0}
+.trip-handoff .day-alternatives{margin-inline:12px}
+.trip-handoff .day-alternatives .alt-list{padding-inline-start:1.2em}
 .trip-handoff [hidden]{display:none!important}
 .trip-handoff :is(details.day,[role="tabpanel"],#field-guide){scroll-margin-top:85px}
 .trip-handoff .day-strip-card,.trip-handoff .swim-base{border-radius:12px}

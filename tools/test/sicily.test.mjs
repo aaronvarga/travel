@@ -120,10 +120,14 @@ test('Malta swims lead into Trapani and Cefalù with no Catania flight',()=>{
   assert.match(route.selectedFlightPlan[2],/PMO.*LHR.*PIT.*1h50/);
   assert.doesNotMatch(route.selectedFlightPlan.join(' '),/CTA/);
   const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
-  assert.equal($('#family-case-heading').text(),'Blue Lagoon, Favignana and Cefalù at an easier pace');
+  assert.match($('#family-case-heading').text(),/Malta’s rocky coves.*harbor fort/);
   assert.match($('#calendar').text(),/MLA 12:35 PM → TPS 1:30 PM/);
+  assert.match($('#calendar').text(),/Il-Kalanka swim.*Birgu and Fort St Angelo/s);
+  assert.match($('#calendar-day-cards').text(),/12p–2pMarsaxlokk harbor.*2p–4pBirgu and Fort St Angelo/s);
   assert.equal($('#kids-favorites a').first().attr('href'),'#day7');
   assert.match($('#day3').text(),/Blue Lagoon/);
+  assert.match($('#day4 h3').text(),/Il-Kalanka.*Marsaxlokk/);
+  assert.match($('#day5 h3').text(),/cannon.*Birgu/);
   assert.match($('#day7').text(),/Favignana/);
   for (const section of ['tradeoffs','photo-guide','food-guide','instagram']) assert.equal($('#'+section).length,1,section);
   assert.match($('#tradeoffs').text(),/3h39 at JFK.*Ortigia.*Gozo.*Palermo.*6\/20\/2027/s);

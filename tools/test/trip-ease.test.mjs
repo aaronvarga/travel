@@ -97,6 +97,25 @@ test('every Round 3 day displays 8–12 distinct local photos', () => {
   }
 });
 
+test('every Round 3 day shows its alternatives before the destination photos', () => {
+  for (const slug of roundThreeSlugs) {
+    const trip = require(`../../src/_data/${slug}/main.json`);
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    for (const day of trip.itinerary.days) {
+      const container = $(`#itinerary #${day.id} .day-body > .day-alternatives`);
+      const items = container.find('li');
+      const label = `${slug} ${day.id}`;
+      assert.equal(container.length, 1, label);
+      assert.equal(container.next().is('.spots-wrap'), true, label);
+      assert.ok(day.alternatives.length > 0, label);
+      assert.deepEqual(items.find('strong').map((_, item) => $(item).text()).get(),
+        day.alternatives.map(option => option.title), label);
+      assert.deepEqual(items.find('a').map((_, link) => $(link).attr('href')).get(),
+        day.alternatives.flatMap(option => option.url ? [option.url] : []), label);
+    }
+  }
+});
+
 test('optional stay extensions match the added nights and PTO on the shortlist calendar', () => {
   for (const [slug, option] of Object.entries(extensions)) {
     assert.ok(slugs.has(slug), slug);
