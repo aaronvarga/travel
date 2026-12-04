@@ -4101,6 +4101,104 @@
       "publisher": "Valletta Ferry Services",
       "tier": "operator",
       "scope": "Grand Harbour ferry between Lascaris Wharf and Cospicua, with summer timetable."
+    },
+    "calabria-coast": {
+      "label": "Calabria’s Tropea and Capo Vaticano coast",
+      "url": "https://calabriastraordinaria.it/en/travel-tips/holidays-in-capo-vaticano-between-dream-beaches-and-sea",
+      "publisher": "Regione Calabria",
+      "tier": "official",
+      "scope": "Calabria’s Tropea and Capo Vaticano coast. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-air-ita": {
+      "label": "Rome to Lamezia routes",
+      "url": "https://www.ita-airways.com/lhg/it/en/o-d/cy-cy/rome-lamezia-terme",
+      "publisher": "ITA Airways",
+      "tier": "operator",
+      "scope": "Rome to Lamezia routes. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-air-united": {
+      "label": "Summer 2027 network announcement",
+      "url": "https://ir.united.com/static-files/535bcb38-b87a-4935-b7eb-e7e38050810e#page=3",
+      "publisher": "United Airlines",
+      "tier": "operator",
+      "scope": "Summer 2027 network announcement. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-ferry": {
+      "label": "Strait of Messina vehicle ferry",
+      "url": "https://www.carontetourist.it/en/strait-messina",
+      "publisher": "Caronte & Tourist",
+      "tier": "operator",
+      "scope": "Strait of Messina vehicle ferry. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-ferry-fares": {
+      "label": "Strait of Messina car fares",
+      "url": "https://www.carontetourist.it/it/stretto-messina/tariffe-auto",
+      "publisher": "Caronte & Tourist",
+      "tier": "operator",
+      "scope": "Strait of Messina car fares. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-climate": {
+      "label": "Tropea station historical monthly means",
+      "url": "https://www.parchimarinicalabria.it/images/PDF/Piani%20di%20Gestione/24.%20FONDALI%20CAPO%20VATICANO%20IT9340093.pdf#page=27",
+      "publisher": "Parchi Marini Calabria",
+      "tier": "historical-dataset",
+      "scope": "Tropea station historical monthly means. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-water": {
+      "label": "Historical Tropea sea temperatures",
+      "url": "https://seatemperature.info/tropea-water-temperature.html",
+      "publisher": "SeaTemperature.info",
+      "tier": "historical-dataset",
+      "scope": "Historical Tropea sea temperatures. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-family-menu": {
+      "label": "Tropea pizzeria menu",
+      "url": "https://www.alkarem.it/",
+      "publisher": "AlKarem",
+      "tier": "operator",
+      "scope": "Tropea pizzeria menu. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-sicily-family-menu": {
+      "label": "Giardini Naxos beach restaurant menu",
+      "url": "https://travelgiardininaxos.com/en/sea/beach-clubs/lido-la-romantica-beach-club",
+      "publisher": "Travel Giardini Naxos",
+      "tier": "secondary",
+      "scope": "Giardini Naxos beach restaurant menu. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-sicily-routing": {
+      "label": "Tropea to Giardini Naxos via the Strait",
+      "url": "https://www.google.com/maps/dir/Tropea,+Italy/Villa+San+Giovanni,+Italy/Messina,+Italy/Giardini+Naxos,+Italy",
+      "publisher": "Road routing",
+      "tier": "secondary",
+      "scope": "Tropea to Giardini Naxos via the Strait. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-sicily-family-beaches": {
+      "label": "Child-friendly sandy beaches in Sicily",
+      "url": "https://www.visitsicily.info/en/best-beaches-for-kids-in-sicily/",
+      "publisher": "Visit Sicily",
+      "tier": "official",
+      "scope": "Child-friendly sandy beaches in Sicily. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-delta-return": {
+      "label": "June 20 Catania to Pittsburgh listing",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTA2LTIwagcIARIDQ1RBcgcIARIDUElUQAFAAUABQAJIAXABggELCP___________wGYAQI&hl=en-US&curr=USD&gl=US",
+      "publisher": "Google Flights",
+      "tier": "observed-quote",
+      "scope": "Dated December 2 four-person listing. Fare and availability can change."
+    },
+    "calabria-delta-cta-jfk": {
+      "label": "June 2027 Delta Catania to JFK schedule",
+      "url": "https://flyteam.jp/en/airline_route/cta_jfk/flight_schedule/2027/06",
+      "publisher": "FlyTeam (OAG)",
+      "tier": "secondary",
+      "scope": "June 2027 Delta Catania to JFK schedule. Supports planning only. Confirm date-specific conditions where applicable."
+    },
+    "calabria-delta-jfk-pit": {
+      "label": "Delta JFK to Pittsburgh schedule",
+      "url": "https://info.flightmapper.net/route/Delta_Air_Lines_DL_JFK_PIT",
+      "publisher": "FlightMapper",
+      "tier": "secondary",
+      "scope": "Delta JFK to Pittsburgh schedule. Supports planning only. Confirm date-specific conditions where applicable."
     }
   },
   "trips": [
@@ -5250,6 +5348,511 @@
         "tone": "muted",
         "bookable": false,
         "reason": "Kept for comparison by family choice."
+      }
+    },
+    {
+      "slug": "calabria-sicily",
+      "token": "calabria-sicily",
+      "title": "Calabria + Eastern Sicily — June 2027",
+      "displayName": "Calabria + Eastern Sicily",
+      "blurb": "Tropea beach days, a short car ferry, Taormina and four nights in Ortigia",
+      "recommended": true,
+      "excluded": null,
+      "axes": {
+        "budget": 1,
+        "weather": 4,
+        "fireRisk": 3,
+        "swim": 4,
+        "variety": 5,
+        "ease": 2,
+        "food": 5,
+        "risk": 2,
+        "nights": 4,
+        "novelty": 5,
+        "pto": 3
+      },
+      "weightDefaults": {
+        "budget": 2,
+        "weather": 1,
+        "fireRisk": 1,
+        "swim": 1,
+        "variety": 1,
+        "ease": 1,
+        "food": 1,
+        "risk": 1,
+        "nights": 1,
+        "novelty": 1,
+        "pto": 0
+      },
+      "budget": {
+        "floorUsd": 11630,
+        "ceilUsd": 16810,
+        "targetUsd": 12000,
+        "preferredMaxUsd": 15000
+      },
+      "pto": {
+        "days": 8,
+        "nights": 11
+      },
+      "facets": {
+        "continent": "europe",
+        "maxConnections": 2,
+        "swimTempF": [
+          72,
+          74
+        ],
+        "noPassport": false,
+        "singleTicket": false,
+        "hasSwim": true
+      },
+      "totalBaked": 36,
+      "travelWindow": [
+        "2027-06-08",
+        "2027-06-20"
+      ],
+      "routeReadiness": "current-proxy",
+      "bookingStatus": null,
+      "budgetStatus": "crosses-preference",
+      "evidence": {
+        "reviewedAt": "2026-12-03",
+        "overallConfidence": "low",
+        "limitingAxes": [
+          "budget"
+        ],
+        "evidenceBasis": "June 2027 family calendar, current operator pages, historical climate and estimated road travel. Flight and lodging totals are allowances.",
+        "confidenceBasis": "The calendar is fixed for this plan. Gateway connections, the car booking and all estimates require a date-specific quote.",
+        "confidence": {
+          "id": "low",
+          "value": 1,
+          "label": "Low evidence confidence"
+        },
+        "axes": {
+          "budget": {
+            "score": 1,
+            "rationale": "The high planning case passes the preferred ceiling. The range includes bags and a one-way automatic.",
+            "evidence": [
+              "budget-band"
+            ],
+            "confidence": "low"
+          },
+          "weather": {
+            "score": 4,
+            "rationale": "Historical June conditions favor beach days. Plan early starts for exposed lanes and crater walks.",
+            "evidence": [
+              "climate-proxy"
+            ],
+            "confidence": "medium"
+          },
+          "fireRisk": {
+            "score": 3,
+            "rationale": "Sicily has moderate historical exposure. Calabria’s precise June route exposure is still open.",
+            "evidence": [
+              "wildfire-exposure"
+            ],
+            "confidence": "medium"
+          },
+          "swim": {
+            "score": 4,
+            "rationale": "Four nights by Tropea and sandy options in Naxos and southeast Sicily. Day order can change with surf and wind.",
+            "evidence": [
+              "swim-conditions"
+            ],
+            "confidence": "medium"
+          },
+          "variety": {
+            "score": 5,
+            "rationale": "Two coastlines, an old-town stay, and a choice of volcanic or gorge scenery.",
+            "evidence": [
+              "itinerary-structure"
+            ],
+            "confidence": "high"
+          },
+          "ease": {
+            "score": 2,
+            "rationale": "Two lodging moves and a vehicle ferry. The Calabria flight may take two connections.",
+            "evidence": [
+              "operational-load"
+            ],
+            "confidence": "medium"
+          },
+          "food": {
+            "score": 5,
+            "rationale": "Current plain-pizza choices and practical fallback meals across the three bases.",
+            "evidence": [
+              "family-food-coverage"
+            ],
+            "confidence": "medium"
+          },
+          "risk": {
+            "score": 2,
+            "rationale": "The open Calabria gateway, cross-strait car rental and Catania ash exposure need a verified booking plan.",
+            "evidence": [
+              "route-readiness",
+              "etna-travel-disruption"
+            ],
+            "confidence": "medium"
+          },
+          "nights": {
+            "score": 4,
+            "rationale": "Eleven hotel nights meet the shared 4/5 rubric.",
+            "evidence": [
+              "trip-window"
+            ],
+            "confidence": "high"
+          },
+          "novelty": {
+            "score": 5,
+            "rationale": "Both regions are outside the recorded recent family destinations.",
+            "evidence": [
+              "visited-overlap"
+            ],
+            "confidence": "high"
+          },
+          "pto": {
+            "score": 3,
+            "rationale": "Eight covered weekdays after deducting the June 18 paid holiday.",
+            "evidence": [
+              "trip-window"
+            ],
+            "confidence": "high"
+          }
+        },
+        "facts": [
+          {
+            "id": "budget-band",
+            "category": "budget",
+            "value": {
+              "lowUsd": 11630,
+              "highUsd": 16810,
+              "paymentBasis": "cash"
+            },
+            "sourceLocators": {
+              "internal-itinerary": "Cash table for all eleven hotel nights, two through directions, family meals and the vehicle crossing."
+            },
+            "sourceRefs": [
+              "internal-itinerary"
+            ],
+            "confidence": "low",
+            "proxyStatus": "derived",
+            "claimType": "derived",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": "2027-01-03"
+          },
+          {
+            "id": "trip-window",
+            "category": "dates",
+            "value": {
+              "depart": "2027-06-08",
+              "return": "2027-06-20",
+              "hotelNights": 11,
+              "ptoDays": 8,
+              "juneteenthObserved": "2027-06-18",
+              "recoveryDaysAtHome": 3
+            },
+            "sourceLocators": {
+              "decision-profile": "June 18 is recorded as paid leave. June 24–26 must be spent in Pittsburgh."
+            },
+            "sourceRefs": [
+              "decision-profile"
+            ],
+            "confidence": "high",
+            "proxyStatus": "derived",
+            "claimType": "derived",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": null
+          },
+          {
+            "id": "climate-proxy",
+            "category": "climate",
+            "value": {
+              "tropeaJuneMeanC": 22.4,
+              "siracusaJuneHighF": 83
+            },
+            "sourceLocators": {
+              "calabria-climate": "Page 27: monthly historic Tropea station chart shows a June average near 22.4°C.",
+              "weather-atlas-sicily-june": "June pages for Syracuse (high 28.2°C / low 17.8°C) and Taormina (high ~25°C / low ~16°C), about 3 rain days and ~10 sunshine hours",
+              "firsthand-source-0e453da7fab2": "Figure 5.3, SIAS 2003–2022 Sicily monthly maximum-temperature normal. June mean daily high 28.5°C (83.3°F)."
+            },
+            "sourceRefs": [
+              "calabria-climate",
+              "weather-atlas-sicily-june",
+              "firsthand-source-0e453da7fab2"
+            ],
+            "confidence": "medium",
+            "proxyStatus": "current-proxy",
+            "claimType": "proxy",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": "2027-05-01"
+          },
+          {
+            "id": "swim-conditions",
+            "category": "swim",
+            "value": {
+              "temperatureF": [
+                72,
+                74
+              ],
+              "hasSwim": true,
+              "scheduledSwimDays": 5
+            },
+            "sourceLocators": {
+              "calabria-water": "June row reports an estimated ten-year average of 23.4°C at Tropea.",
+              "calabria-sicily-family-beaches": "Official family swim list includes both Giardini Naxos and Fontane Bianche."
+            },
+            "sourceRefs": [
+              "calabria-water",
+              "calabria-sicily-family-beaches"
+            ],
+            "confidence": "medium",
+            "proxyStatus": "current-proxy",
+            "claimType": "proxy",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": "2027-05-01"
+          },
+          {
+            "id": "wildfire-exposure",
+            "category": "wildfire",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "sicily-fire-history-2023",
+              "sicily-fire-emergency-2026"
+            ],
+            "value": {
+              "score": 3,
+              "level": "Moderate",
+              "outcome": "Historical Sicily planning context. Exact-route exposure in Calabria remains unquantified."
+            },
+            "verifiedAt": "2026-07-22",
+            "expiresAt": "2027-05-15",
+            "sourceLocators": {
+              "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
+              "sicily-fire-emergency-2026": "Sicilian Civil Protection July 19–20, 2026 update lists active and controlled fires across Palermo, Agrigento, Siracusa, Enna, Ragusa, and Catania"
+            },
+            "claimType": "inference"
+          },
+          {
+            "id": "itinerary-structure",
+            "category": "itinerary",
+            "value": {
+              "hotelNights": 11,
+              "nights": 11,
+              "bases": 3,
+              "baseMoves": 2,
+              "components": [
+                "Tropea · 4 nights",
+                "Giardini Naxos · 3 nights",
+                "Ortigia · 4 nights"
+              ]
+            },
+            "sourceLocators": {
+              "internal-itinerary": "Daily Sleep facts run June 9 through June 19 across three bases."
+            },
+            "sourceRefs": [
+              "internal-itinerary"
+            ],
+            "confidence": "high",
+            "proxyStatus": "derived",
+            "claimType": "derived",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": null
+          },
+          {
+            "id": "operational-load",
+            "category": "logistics",
+            "value": {
+              "bases": 3,
+              "baseMoves": 2,
+              "internalFlights": 0,
+              "rentalCars": 1,
+              "maxConnections": 2,
+              "singleTicket": false,
+              "longestTransferHours": 3.5
+            },
+            "sourceLocators": {
+              "calabria-ferry": "Operator describes a 20-minute vehicle crossing, with normal 40-minute service intervals.",
+              "calabria-ferry-fares": "September 2026 ordinary daytime reference: €43.20 for a car and up to five passengers.",
+              "calabria-sicily-routing": "Road legs checked at 84 minutes to Villa San Giovanni and 49 minutes from Messina to Naxos."
+            },
+            "sourceRefs": [
+              "calabria-ferry",
+              "calabria-ferry-fares",
+              "calabria-sicily-routing"
+            ],
+            "confidence": "medium",
+            "proxyStatus": "current-proxy",
+            "claimType": "proxy",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": "2027-01-03"
+          },
+          {
+            "id": "family-food-coverage",
+            "category": "food",
+            "value": {
+              "plainFoodRequired": true,
+              "coveredBases": [
+                "Tropea",
+                "Giardini Naxos",
+                "Ortigia"
+              ]
+            },
+            "sourceLocators": {
+              "calabria-family-menu": "Tropea menu lists Margherita, marinara and sausage-and-fries pizza.",
+              "calabria-sicily-family-menu": "Lido La Romantica listing documents wood-fired pizza and waterfront meal service.",
+              "internal-itinerary": "Food Guide lists plain pizza and sandwiches for every base."
+            },
+            "sourceRefs": [
+              "calabria-family-menu",
+              "calabria-sicily-family-menu",
+              "internal-itinerary"
+            ],
+            "confidence": "medium",
+            "proxyStatus": "derived",
+            "claimType": "derived",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": "2027-01-03"
+          },
+          {
+            "id": "route-readiness",
+            "category": "route",
+            "value": {
+              "status": "current-proxy",
+              "maxConnections": 2,
+              "singleTicket": false,
+              "exact2027FlightsVerified": false,
+              "protectionVerified": false,
+              "selectedFlightPlan": [
+                "June 8 PIT to Lamezia Terme, or Reggio Calabria if connections are better.",
+                "June 20 Catania to Pittsburgh, preferably via Newark."
+              ],
+              "historicalReturnFareUsd": 4351,
+              "returnElapsedHours": 17.516666666666666,
+              "historicalHomeArrival": "2027-06-20T21:26:00-04:00",
+              "bookingGate": "Verify a protected itinerary for four on each direction and a one-way rental with ferry permission."
+            },
+            "sourceLocators": {
+              "calabria-air-ita": "ITA lists Rome–Lamezia service. The Pittsburgh itinerary and seats are still open.",
+              "calabria-delta-cta-jfk": "June schedule lists DL245 daily, 09:55 Catania to 14:20 JFK local, duration 10h25.",
+              "calabria-delta-jfk-pit": "Schedule lists DL4995 at 19:30 JFK to 21:26 PIT local, duration 1h56.",
+              "calabria-delta-return": "December 2 listing for June 20: $4,351 for four via JFK, 5h10 connection, 9:26 p.m. Pittsburgh arrival.",
+              "calabria-air-united": "Quarterly report announces scheduled summer 2027 Catania service subject to approval."
+            },
+            "sourceRefs": [
+              "calabria-air-ita",
+              "calabria-delta-cta-jfk",
+              "calabria-delta-jfk-pit",
+              "calabria-delta-return",
+              "calabria-air-united"
+            ],
+            "confidence": "medium",
+            "proxyStatus": "current-proxy",
+            "claimType": "proxy",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": "2027-01-03"
+          },
+          {
+            "id": "etna-travel-disruption",
+            "category": "logistics",
+            "proxyStatus": "current-proxy",
+            "confidence": "medium",
+            "sourceRefs": [
+              "etna-enac-disruption-2026",
+              "etna-road-disruption-2024",
+              "palermo-airport-etna-2026"
+            ],
+            "value": {
+              "historicalEffects": [
+                "Catania cancellations and diversions to Palermo",
+                "Road and motorway restrictions during heavy ashfall"
+              ],
+              "contingency": "Use Palermo for both Sicily flights, check local roads, preserve June 16 as an Etna backup day and keep June 21–23 available for Pittsburgh travel recovery."
+            },
+            "verifiedAt": "2026-11-22",
+            "expiresAt": "2027-05-22",
+            "sourceLocators": {
+              "etna-enac-disruption-2026": "Paragraph on southerly winds, Catania airspace closure, cancellations and flights rescheduled primarily to Palermo",
+              "etna-road-disruption-2024": "August 21 ministerial decree preamble documenting road and motorway restrictions and repeated Catania closures",
+              "palermo-airport-etna-2026": "Palermo reports 710 diverted or rescheduled flights August 7–17 and continued operations."
+            },
+            "claimType": "proxy"
+          },
+          {
+            "id": "visited-overlap",
+            "category": "novelty",
+            "value": {
+              "score": 5,
+              "overlap": []
+            },
+            "sourceLocators": {
+              "decision-profile": "Calabria and eastern Sicily are outside the recorded recent family trip overlap."
+            },
+            "sourceRefs": [
+              "decision-profile"
+            ],
+            "confidence": "high",
+            "proxyStatus": "derived",
+            "claimType": "derived",
+            "verifiedAt": "2026-12-03",
+            "expiresAt": null
+          }
+        ]
+      },
+      "metrics": {
+        "childActivityFit": {
+          "age13": "fits",
+          "age8": "fits"
+        },
+        "airHours": null,
+        "airElapsedHours": null,
+        "connectionHours": null,
+        "groundHours": 10,
+        "timeZones": 6,
+        "baseMoves": 2,
+        "longestTransferHours": 3.5,
+        "fallbackDays": 3
+      },
+      "variants": [
+        {
+          "id": "calabria-east-jun8-20",
+          "canonical": true,
+          "status": "documented-needs-live-quotes",
+          "label": "Tropea 4, Giardini Naxos 3, Ortigia 4 · June 8–20",
+          "nights": 11,
+          "ptoDays": 8,
+          "budget": {
+            "lowUsd": 11630,
+            "expectedUsd": null,
+            "highUsd": 16810,
+            "distribution": "planning-band",
+            "chanceUnderPreferredMax": null
+          },
+          "removedExperiences": [],
+          "notes": "Eight PTO days with June 18 paid. Exact flights, rental and lodging are open.",
+          "confidence": "low",
+          "claimType": "derived",
+          "sourceRefs": [
+            "internal-itinerary",
+            "decision-profile"
+          ],
+          "sourceLocators": {
+            "internal-itinerary": "Cash table for all eleven hotel nights, two through directions, family meals and the vehicle crossing.",
+            "decision-profile": "June 18 observed holiday and June 24–26 Pittsburgh requirement."
+          }
+        }
+      ],
+      "canonicalVariantId": "calabria-east-jun8-20",
+      "alternateStatus": "not-needed",
+      "completeness": {
+        "complete": 17,
+        "total": 17
+      },
+      "href": "locations/calabria-sicily/index.html",
+      "readiness": {
+        "id": "current-proxy",
+        "label": "Wait for route check",
+        "tone": "warn",
+        "bookable": false,
+        "reason": "Confirm the exact flights and any connection that needs one ticket."
       }
     },
     {
