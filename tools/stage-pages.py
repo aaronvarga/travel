@@ -1,4 +1,5 @@
 """Stage the public files from a checkout for a GitHub Pages deployment."""
+from collections import Counter
 import re
 import shutil
 import subprocess
@@ -11,6 +12,9 @@ IMAGE_PATH = re.compile(
     r"""(assets/(?:generated/images|img)/[^\s"'<>),\\?#]+)"""
 )
 AVIF_SOURCE = re.compile(r'<source\b[^>]*\btype="image/avif"[^>]*>', re.IGNORECASE)
+JPEG_FALLBACK = re.compile(
+    r'(<img\b[^>]*?\ssrc="(?:\.{1,2}/|/)*)(assets/generated/images/[^"]+)-(\d+)\.jpg(?=")'
+)
 # Keep 10 MB below the published site's 1 GB limit.
 MAX_PACKAGE_BYTES = 990_000_000
 
@@ -22,21 +26,46 @@ def stage(destination):
         or ("/" not in name and (name.endswith(".html") or name in ("sw.js", "manifest.webmanifest")))
         or re.fullmatch(r"assets/[^/]+\.(?:json|png|jpg|webp|svg)", name)
     }
-    images = set()
-    size = 0
+    text_files = {}
     for name in sorted(public):
         source = Path(name)
-        output = destination / name
-        output.parent.mkdir(parents=True, exist_ok=True)
         if source.suffix in (".html", ".js", ".css", ".json", ".webmanifest"):
             content = source.read_text(encoding="utf-8")
             if source.suffix == ".html":
                 # The WebP source and JPEG fallback still supply both responsive sizes.
                 content = AVIF_SOURCE.sub("", content)
+            text_files[name] = content
+
+    references = Counter(image for content in text_files.values() for image in IMAGE_PATH.findall(content))
+    fallbacks = Counter(
+        (match[2], match[3])
+        for name, content in text_files.items() if name.endswith(".html")
+        for match in JPEG_FALLBACK.finditer(content)
+    )
+    # Use the small JPEG when its larger counterpart only serves as an img fallback.
+    # Responsive WebP candidates and full-size photo links keep their original URLs.
+    smaller = {
+        (stem, width) for (stem, width), count in fallbacks.items()
+        if int(width) > 640 and f"{stem}-640.jpg" in tracked
+        and references[f"{stem}-{width}.jpg"] == count
+    }
+
+    def select_fallback(match):
+        return f"{match[1]}{match[2]}-640.jpg" if (match[2], match[3]) in smaller else match[0]
+
+    images = set()
+    size = 0
+    for name in sorted(public):
+        output = destination / name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        if name in text_files:
+            content = text_files[name]
+            if name.endswith(".html"):
+                content = JPEG_FALLBACK.sub(select_fallback, content)
             images.update(IMAGE_PATH.findall(content))
             output.write_text(content, encoding="utf-8")
         else:
-            shutil.copyfile(source, output)
+            shutil.copyfile(name, output)
         size += output.stat().st_size
     missing = images - tracked
     if missing:
