@@ -5,6 +5,11 @@ const { trips, matchups } = require('./round2Decisions.json');
 const transport = require('./transportLegs.json');
 
 const details = {
+  'calabria-sicily': {
+    tickets: 2,
+    pick: 'you want Calabria’s beach days without giving up Taormina and Ortigia',
+    highlights: ['Tropea', 'Capo Vaticano', 'Scilla', 'Strait of Messina car ferry', 'Taormina', 'Etna', 'Four nights in Ortigia'],
+  },
   'sicily-west': {
     tickets: 2,
     pick: 'you want a short arrival drive and more chances to fit in Favignana',
@@ -28,6 +33,7 @@ const details = {
 };
 
 const sandyBeaches = {
+  Tropea: { name: 'Tropea shore', note: 'choose a marina-side stay for easier beach access', source: 'https://calabriastraordinaria.it/en/places/beaches-tropea' },
   Mellieħa: { name: 'Għadira Bay', source: 'https://era.org.mt/era-project/pa01820-18/' },
   Cefalù: { name: 'Lungomare Giardina', source: 'https://www.visitcefalu.com/en/what-to-see/beaches/giardina-seafront-promenade/' },
   Trapani: { name: 'Mura di Tramontana', source: 'https://itineraridelgustotrapani.it/luoghi-di-interesse/mura-e-spiagge-di-tramontana-2' },

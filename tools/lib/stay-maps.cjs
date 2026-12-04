@@ -30,7 +30,7 @@ function addStayMaps($) {
     } else zone.after(figure);
     count++;
   });
-  if (count) $('head').append('<script src="../../assets/js/stay-maps.js" defer></script>');
+  if (count) $('head').append('<script src="../../assets/js/stay-maps.js?v=openfreemap" defer></script>');
 }
 
 module.exports = { addStayMaps };

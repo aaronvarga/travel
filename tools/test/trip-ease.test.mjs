@@ -30,7 +30,7 @@ test('shortlist pages lead with the trip and group decisions, risks and booking'
       'decision-zone','booking','field-guide','appendix',
     ], slug);
     assert.equal($('#overview #map').length, 1, slug);
-    const alternateDatesCount = roundThreeSlugs.has(slug) ? 1 : 0;
+    const alternateDatesCount = roundThreeSlugs.has(slug) || slug === 'calabria-sicily' ? 1 : 0;
     assert.equal($('#decision-zone > #alternate-dates').length, alternateDatesCount, slug);
     assert.equal($('nav.site-nav a[href="#alternate-dates"]').length, alternateDatesCount, slug);
     assert.equal($('#overview .trip-route-bases li').length, logisticsBySlug[slug].stays.length, slug);
@@ -57,6 +57,8 @@ test('shortlist pages lead with the trip and group decisions, risks and booking'
 test('each researched stay area has its own neighborhood map bounds', () => {
   for (const [slug, { stays }] of Object.entries(logisticsBySlug)) {
     const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    assert.equal($('script[src*="leaflet-maplibre-gl"]').length, 1, slug);
+    assert.equal($('script[src*="stay-maps.js?v=openfreemap"]').length, 1, slug);
     const maps = $('#stays .stay-neighborhood-map').toArray();
     assert.equal(maps.length, stays.length, slug);
     for (const [index, map] of maps.entries()) {
@@ -65,6 +67,17 @@ test('each researched stay area has its own neighborhood map bounds', () => {
       assert.ok(north > south && north-south < .02 && east > west && east-west < .03, slug);
     }
   }
+});
+
+test('the neighborhood and trip builder maps use the route map provider', () => {
+  for (const script of ['stay-maps.js', 'composer-shell.js']) {
+    const source = readFileSync(`assets/js/${script}`, 'utf8');
+    assert.match(source, /tiles\.openfreemap\.org\/styles\/liberty/);
+    assert.doesNotMatch(source, /tile\.openstreetmap\.org/);
+  }
+  const $ = load(readFileSync('locations/combo--switzerland--sicily/index.html', 'utf8'));
+  assert.equal($('script[src*="leaflet-maplibre-gl"]').length, 1);
+  assert.equal($('script[src*="composer-shell.js?v=openfreemap"]').length, 1);
 });
 
 test('day itineraries show practical guidance apart from optional activities', () => {
@@ -273,7 +286,7 @@ test('each researched itinerary explains its ranking review and links the firsth
     const review = $(`#${id} #firsthand-review`);
     assert.equal(review.length, 1, slug);
     assert.match(review.find('p').first().text(), /^What travelers reported\. .+/, slug);
-    assert.match($('#recommendation-evidence .trip-ranking-note').text(), /^Ranking review on 12\/1\/2026\. .*(?:#\d+|S\d+)/, slug);
+    assert.match($('#recommendation-evidence .trip-ranking-note').text(), /^Ranking review on 12\/[13]\/2026\. .*(?:#\d+|S\d+)/, slug);
     const cards = $('#appendix #social .pcard').filter((_, el) => /For this trip\./.test($(el).text()));
     assert.ok(cards.length >= 3, slug);
     for (const card of cards.toArray()) {

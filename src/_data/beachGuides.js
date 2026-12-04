@@ -1,4 +1,6 @@
 const sources = {
+  tropea: ['Calabria regional beach guide for Tropea', 'https://calabriastraordinaria.it/en/places/beaches-tropea'],
+  ricadi: ['Calabria regional guide to Capo Vaticano and Riaci', 'https://calabriastraordinaria.it/en/travel-tips/holidays-in-capo-vaticano-between-dream-beaches-and-sea'],
   scopello: ['Scopello host’s beach and access guide', 'https://villagiulietta.com/en/blog/beaches-near-scopello/'],
   trapani: ['Trapani local beach guide', 'https://www.turismotrapani.net/da-vedere-a-trapani/guida-alle-spiagge-trapani/'],
   capoGallo: ['Comune di Palermo · Sferracavallo bathing coast', 'https://turismo.comune.palermo.it/palermo-welcome-mare-dettaglio.php?det=26&id=379&tp=158'],
@@ -68,6 +70,11 @@ const sources = {
 
 // Each group is in editorial order. Use that order to break ranking ties.
 const groups = {
+  calabriaCoast: ['Tropea and Capo Vaticano', [
+    ['Tropea shore', 'Tropea, Calabria', 'tropeashore', 'Sand', 'Easy', 'Use the harbor-side approach or an equipped beach along the promenade. The old town is uphill.', 'Use the sandy central entry on calm days and follow the beach flags.', 'Popular, with beach services', 'Make this the first beach because it is easiest from your base.', ['tropea']],
+    ['Grotticelle', 'Ricadi, Calabria', 'grotticelle', 'Sand with rock on the edges', 'Moderate', 'Drive to Grotticelle and park near the signed access. Check the climb before bringing all the beach gear.', 'Choose the sandy section and avoid the outer rocks in swell.', 'Popular, several small bays', 'Best for a full beach day below the Capo Vaticano headland.', ['ricadi']],
+    ['Baia di Riaci', 'Santa Domenica di Ricadi, Calabria', 'baiadiriaci', 'Sand by rock ledges', 'Moderate', 'Follow the signed road to the bay and check the day’s parking arrangements.', 'Rock shelves and clear water make calm conditions important. Use the easier beach entry and stay within the swimming area.', 'Busiest on sunny weekends', 'Use as the flexible second beach day near Tropea.', ['ricadi']],
+  ]],
   cefalu: ['Cefalù and nearby coves', [
     ['Cefalù Lungomare', 'Cefalù, Sicily', 'cefalu', 'Fine sand', 'Easy', 'Walk the waterfront from the old town to the main public sand or a lido.', 'Gradual entry on calm days. North-coast wind can put surf across the bay.', 'Very popular', 'First choice for a long, low-effort swim. The local guide favors it for families. Arrive early for public sand near town.', ['cefalu', 'sicily']],
     ['Mazzaforno', 'Cefalù, Sicily', 'mazzaforno', 'Sand with pebbly and rocky pockets', 'Moderate', 'Drive west from Cefalù and follow the path down to the main Mazzaforno bay.', 'The main pocket can be sheltered. The small coves differ in entry and exposure.', 'Quieter than town', 'Worth the drive when the Lungomare is packed. Aim for the main sandy pocket for the easiest entry.', ['cefalu2', 'cefalu']],
@@ -230,6 +237,7 @@ const groups = {
 };
 
 const routes = {
+  'calabria-sicily': ['calabriaCoast taormina ortigia', 'Use Tropea for the easy first swim. Give Grotticelle a whole morning, then use the sandy stretches in Naxos and Fontane Bianche after crossing into Sicily.'],
   sicily: ['ortigia taormina cefalu', 'Start with Fontane Bianche for sand, Isola Bella for a clear-water snorkel, and Cefalù’s town beach for an easy repeat swim.'],
   'sicily-west': ['castellammare trapani favignana levanzo cefalu', 'Make Lido Burrone and San Vito the two big sand days. Add Capreria or Guidaloca for clear water, and stick close to home at Cefalù’s town beach.'],
   'sicily-coast-to-coast': ['castellammare trapani favignana taormina cefalu', 'Take the easy west-coast swims first, then compare the Ionian coves with Cefalù’s sand. Ortigia is a day trip on this route.'],

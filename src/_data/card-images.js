@@ -7,6 +7,7 @@
  */
 module.exports = {
   'sicily': {path: 'assets/img/sicily/google_cefalu_sunset_panorama_01.jpg', alt: 'Golden-hour view over Cefalù cathedral and terracotta rooftops above the turquoise Tyrrhenian Sea'},
+  'calabria-sicily': { path: 'assets/img/calabria-sicily/tropea_old_town_and_sanctuary.jpg', alt: 'Tropea’s clifftop houses, pale sand and Santa Maria dell’Isola above the blue Tyrrhenian Sea.' },
   'sicily-coast-to-coast': { path: 'assets/img/sicily-malta/google_scopello_sunrise_sea_stacks.jpg', alt: 'Warm light over the stone tonnara and sea stacks at Scopello.' },
   'sicily-west': { path: 'assets/img/sicily-west/google_egadi4_cala-rossa-from-above.jpg', alt: 'Boats float in the turquoise water between Cala Rossa’s limestone shelves on Favignana.' },
   'venice-sicily': { path: 'assets/img/venice-sicily/google_venice_accademia_glow_01.jpg', alt: 'Warm sunrise light over the Grand Canal and Santa Maria della Salute, seen from the Accademia bridge.' },

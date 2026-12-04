@@ -147,5 +147,8 @@ module.exports = {
     source: "https://commons.wikimedia.org/wiki/File:Arriba_e_encosta_sobre_a_Praia_do_Porto_do_Seixal_em_2016_(31334786835).jpg",
     license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0", resized: true,
   },
+  tropeashore: photo('calabria-sicily/tropea_beach_at_shore_level.jpg', 'Sand and beach umbrellas below the headland in Tropea'),
+  grotticelle: photo('calabria-sicily/capo_vaticano_sand_and_umbrellas.jpg', 'An overhead view of the sandy entry and clear shallows at Capo Vaticano'),
+  baiadiriaci: photo('calabria-sicily/riaci_bay_from_the_headland.jpg', 'The sandy shore and rock outcrop at Baia di Riaci'),
   ...require("./beachGuideShorePhotos.json"),
 };

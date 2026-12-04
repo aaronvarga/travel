@@ -1,6 +1,68 @@
 const local = (file, alt) => ({ src: 'assets/img/' + file, alt });
 
 module.exports = {
+  "https://museovetro.visitmuve.it/en/muve-education/families/": {
+    "src": "assets/img/experience-guides/google_glass_furnace_murano_01.jpg",
+    "alt": "Families watch a glassworking demonstration at the Abate Zanetti Glass School on Murano",
+    "source": "https://museovetro.visitmuve.it/en/muve-education/families/",
+    "imageSource": "https://museovetro.visitmuve.it/wp-content/uploads/sites/11/2026/10/Vetro-Abate-Zanetti.jpg"
+  },
+  "https://palazzoducale.visitmuve.it/en/layout-and-collections/special-itineraries/": {
+    "src": "assets/img/experience-guides/google_doges_palace_prison_corridor_01.jpg",
+    "alt": "Stone corridor and cell doors in the Pozzi prisons at the Doge’s Palace",
+    "source": "https://palazzoducale.visitmuve.it/en/layout-and-collections/special-itineraries/",
+    "imageSource": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/06/MUVE-DUCALE-I-Pozzi.jpg"
+  },
+  "https://www.teatrodeipupisiracusa.it/visite-guidate/": {
+    "src": "assets/img/experience-guides/google_ortigia_sicilian_puppets_01.jpg",
+    "alt": "Armored Sicilian puppets facing each other on stage in Syracuse",
+    "source": "https://www.siracusaturismo.net/mobile/mscheda.asp?ID=211",
+    "imageSource": "https://siracusaturismo.net/public/schede/Teatro_pupi_Siracusa_particolare.jpg"
+  },
+  "https://cioccolato-artigianale.it/crea-la-tua-tavoletta": {
+    "src": "assets/img/experience-guides/google_modica_chocolate_workshop_01.jpg",
+    "alt": "Chocolate being poured into a mold at the Modica workshop",
+    "source": "https://freedome.it/en/activity/create-your-own-chocolate-bar-modica-chocolate-workshop/",
+    "imageSource": "https://cdn.freedome.it/listing/286223/kAH056bkyAnKQASAfJh6iQj9LOfOjRrN0XUPMeoE.jpg?width=1400"
+  },
+  "https://esplora.org.mt/prices/": {
+    "src": "assets/img/experience-guides/google_esplora_kalkara_planetarium_01.jpg",
+    "alt": "Esplora’s spherical planetarium at Villa Bighi seen from the Kalkara waterfront",
+    "source": "https://www.getyourguide.es/centro-de-ciencias-interactivas-esplora-l193122/",
+    "imageSource": "https://cdn.getyourguide.com/img/location/234acf1d5112cacd79b259f5264913e977d81f6f917b706684a03e187f4f2d1f.jpeg/99.jpg"
+  },
+  "https://limestoneheritage.com/stone-carving/": {
+    "src": "assets/img/experience-guides/google_siggiewi_limestone_carving_01.jpg",
+    "alt": "Participants work limestone by hand at a bench at the Limestone Heritage in Siġġiewi",
+    "source": "https://limestoneheritage.com/stone-carving/",
+    "imageSource": "https://limestoneheritage.com/landingpages/images/stone3.JPG"
+  },
+  "https://www.seisaline.it/en/pathways-to-the-mill/": {
+    "src": "assets/img/experience-guides/google_marsala_ettore_infersa_mill_01.jpg",
+    "alt": "Ettore e Infersa windmill and salt pans on the Stagnone lagoon at sunset",
+    "source": "https://www.seisaline.it/en/pathways-to-the-mill/",
+    "imageSource": "https://www.seisaline.it/wp-content/uploads/2021/09/mulino.jpg"
+  },
+  "https://www.mariagrammatico.it/scuola-di-cucina-siciliana-ad-erice/": {
+    "src": "assets/img/experience-guides/google_erice_maria_grammatico_pastry_01.jpg",
+    "alt": "Sugar-dusted pastries from Maria Grammatico’s bakery in Erice",
+    "source": "https://www.mariagrammatico.it/scuola-di-cucina-siciliana-ad-erice/",
+    "imageSource": "https://www.mariagrammatico.it/wp-content/uploads/2023/11/Dolci-Tradizionali-Siciliani-Patricceria-Storica-Ericina-Maria-Grammatico-056.jpg"
+  },
+  "https://calabriastraordinaria.it/en/experiences/cooking-class-in-the-tropea-countryside": {
+    "src": "assets/img/experience-guides/google_tropea_countryside_cooking_01.jpg",
+    "alt": "A group shapes pasta dough around a worktable during the Tropea countryside cooking class",
+    "source": "https://www.pelago.com/en-US/activity/private-cooking-class-in-the-tropea-countryside/",
+    "imageSource": "https://www.pelago.com/img/products/IT-Italy/private-cooking-class-in-the-tropea-countryside/6fb23b52-68fc-41b9-9df3-d99b59c41e46_private-cooking-class-in-the-tropea-countryside-xlarge.jpg"
+  },
+  "https://www.sicilyexcursions.com/tours/IT/Alcantara/RIVER-TREKKING---ALCANTARA-GORGES/297": {
+    "src": "assets/img/experience-guides/google_alcantara_guided_river_trek_01.jpg",
+    "alt": "A guided group in waders works its way through the basalt walls of the Alcantara Gorge",
+    "source": "https://sicilygreenadventures.com/water-trekking-in-the-alcantara-gorges/",
+    "imageSource": "https://i0.wp.com/sicilygreenadventures.com/wp-content/uploads/2019/05/River-Trekking.jpg?resize=1908%2C1432&ssl=1"
+  },
+  'https://calabriastraordinaria.it/en/travel-tips/holidays-in-capo-vaticano-between-dream-beaches-and-sea': local('calabria-sicily/grotticelle_coves_from_above.jpg', 'The Grotticelle coves and blue sea below Capo Vaticano'),
+  'https://calabriastraordinaria.it/en/destinations/scilla': local('calabria-sicily/scilla_chianalea_houses_by_sea.jpg', 'Houses along Chianalea’s rocky waterfront in Scilla'),
   "https://www.marinayachtingtour.it/en-gb/shared-gozzo-boat-tour": local("beach-guides/google_caladelluzzo_shore.jpg", "Clear water below the rocks at Cala dell’Uzzo"),
   "https://www.egadiboats.it/en/egadi-islands-tours/": local("sicily-west/google_favignana_cala_rossa_reef.jpg", "Rocky shoreline and clear water at Cala Rossa, Favignana"),
   "https://www.cefalumadoniehimera.it/pois/spiaggia-caldura/": local("beach-guides/google_caldura_shore.jpg", "The rocky Caldura cove near Cefalù at water level"),

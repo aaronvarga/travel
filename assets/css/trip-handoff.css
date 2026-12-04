@@ -36,8 +36,10 @@ body:has(> .trip-handoff) .pv-pane h1{font-size:clamp(1.7rem,2.8vw,2.65rem)}
 .trip-handoff .spot-practical-notes{margin:10px 0 4px;padding:9px 12px;border-inline-start:3px solid var(--line);background:var(--paper);border-radius:7px}
 .trip-handoff .spot-practical-notes .mini-h{margin:0 0 4px;color:var(--muted)}
 .trip-handoff .spot-practical-notes .alt-list{margin:0}
-.trip-handoff .day-alternatives{margin-inline:12px}
-.trip-handoff .day-alternatives .alt-list{padding-inline-start:1.2em}
+.trip-handoff .day-alternatives{margin:0}
+.trip-handoff .day-alternatives .alt-list{display:grid;gap:6px;padding-inline-start:1.2em}
+.trip-handoff #itinerary .track figcaption:has(a){padding-bottom:24px}
+.trip-handoff .track figcaption a{color:inherit}
 .trip-handoff [hidden]{display:none!important}
 .trip-handoff :is(details.day,[role="tabpanel"],#field-guide){scroll-margin-top:85px}
 .trip-handoff .day-strip-card,.trip-handoff .swim-base{border-radius:12px}
@@ -98,9 +100,19 @@ body:has(> .trip-handoff) .pv-pane h1{font-size:clamp(1.7rem,2.8vw,2.65rem)}
 .trip-handoff :is(#calendar,#itinerary,#decision-zone,#field-guide) > .section-label p{margin-inline:0}
 .trip-handoff :is(#calendar,#itinerary,#decision-zone,#field-guide) > .section-label h2{line-height:1.1}
 .day-row-date small{display:block;color:var(--muted)}
-.trip-handoff .day-body{border-top:1px solid var(--line)}
-.trip-handoff .day-body > .daycost{margin:8px 14px;font-size:.85rem}
+.trip-handoff .day-body{
+  --day-section-gap:16px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--day-section-gap);
+  padding:var(--day-section-gap) clamp(12px, 2.5vw, 24px);
+  border-top:1px solid var(--line);
+}
+.trip-handoff .day-body > .daycost{justify-self:start;margin:0;font-size:.85rem}
+.trip-handoff .day-body > .day-transport{padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.trip-handoff .day-body > :is(.logistics,.spots-wrap){padding:0}
+.trip-handoff .day-body > .logistics > .facts{margin-block-start:0}
+.trip-handoff .day-body > .spots-wrap{gap:var(--day-section-gap)}
 @media(max-width:767px){
+  .trip-handoff .day-body{--day-section-gap:12px}
   .trip-handoff #itinerary details.day > summary.day-row{grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:3px 7px;padding-right:38px}
   .day-row .day-title{grid-column:1/-1;grid-row:2}
   .day-row-transfer{grid-column:3;grid-row:1}

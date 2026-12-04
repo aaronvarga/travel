@@ -23,7 +23,10 @@
   const mapElement = document.getElementById('tripmap');
   if (mapElement && window.L && points.length) {
     const map = L.map(mapElement, { scrollWheelZoom: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+    L.maplibreGL?.({
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      attribution: '© <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    })?.addTo(map);
     const route = window.__COMPOSER_ROUTE__;
     if (route && window.createRouteMap) {
       const routeMap = window.createRouteMap(L, map, route);

@@ -46,6 +46,10 @@ const gulfDetails = addPlaces(gulf, 'Castellammare marina|portodicastellammarede
 const trapaniDetails = addPlaces(trapani, 'Trapani old town|trapanicentro, Mura di Tramontana|muraditramontana, Erice Castle of Venus|castellodivenere, Nubia salt pans|salinedinubia, San Giuliano beach|spiaggiasangiuliano, Bue Marino Favignana|buemarinofavignana, Cala Azzurra Favignana|calaazzurrafavignana, Punta Longa Favignana|puntalongafavignana');
 
 const trips = {
+  'calabria-sicily': [
+    [popularGroup,'Calabria, Sicily|sicilia, Strait of Messina|strettodimessina, Costa degli Dei|costadeglidei, Syracuse|siracusa, Val di Noto|valdinoto, Ricadi'],
+    ['Tropea and Capo Vaticano', 'Tropea, Santa Maria dell’Isola|santamariadellisola, Capo Vaticano|capovaticano, Grotticelle, Baia di Riaci, Scilla, Chianalea'], ionian, ortigia,
+  ],
   albania: [
     ['Tirana', 'Tirana, Skanderbeg Square, Mount Dajti|dajti'],
     ['Theth', 'Theth, Grunas Waterfall, Blue Eye of Theth|blueeyeoftheth, Valbona Pass, Lake Koman'],

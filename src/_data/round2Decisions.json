@@ -165,6 +165,35 @@
           "pass": "The arrival drive gets longer, along with the drives for the coves, and you give up evenings by Castellammare’s harbor."
         }
       ]
+    },
+    "calabria-sicily": {
+      "name": "Calabria + Eastern Sicily",
+      "summary": [
+        "Put the beach time in Tropea and Capo Vaticano, then cross with the rental car and keep Taormina, the option of Etna, and four nights in Ortigia. There are eleven hotel nights and two moves.",
+        "Calabria’s long-haul connection and the one-way rental are the booking decisions. Sicily-only has a documented one-stop arrival option and no regional crossing."
+      ],
+      "alternatives": [
+        {
+          "title": "June 9–20 with seven PTO days",
+          "choose": "Keep four nights around Tropea and three each in Naxos and Ortigia.",
+          "pass": "Lose a flexible day in Ortigia. Check the Wednesday flight options for four before moving dates."
+        },
+        {
+          "title": "Eastern Sicily and Cefalù",
+          "choose": "Keep Ortigia and Taormina, finish by the sand and choose from documented Palermo flight listings.",
+          "pass": "The first drive is longer and Calabria goes off the route."
+        },
+        {
+          "title": "Reverse the route and start in Catania",
+          "choose": "Use the better-documented Catania arrival and make the first stay Ortigia or Giardini Naxos. The trip ends by Tropea’s beaches.",
+          "pass": "You need a protected Sunday flight from Lamezia or Reggio that gets to Pittsburgh the same day. An overnight would spend a recovery day and could add PTO."
+        },
+        {
+          "title": "Fly Catania round trip",
+          "choose": "Use the previously seen Catania flight listings for both directions and rent from one airport branch.",
+          "pass": "You cross the strait twice and spend around three to four hours getting to Tropea after the red-eye. Compare the extra ground time with the wait in the outbound flight plan."
+        }
+      ]
     }
   },
   "matchups": [
@@ -238,6 +267,54 @@
       "rightCase": [
         "Sicily East Coast & Cefalù gives eleven nights to Sicily itself. In Ortigia, go out for evening walks and still have time for Noto and Marzamemi. Around Giardini Naxos, spread Taormina, Isola Bella and a possible Etna morning over four nights, leaving room to go back to the beach without making it another transfer day.",
         "The best part is how the trip finishes, with three nights in Cefalù and an easy walk between the waterfront and the old town. After the long arrival drive, there are only two lodging changes and no regional flight. Give this trip the edge if lingering in Ortigia after dinner and swimming beneath Taormina are the experiences you’d build the vacation around."
+      ]
+    },
+    {
+      "left": "calabria-sicily",
+      "right": "sicily-west",
+      "leftCase": [
+        "Four nights in Tropea give you time for the sand below the old town, the Grotticelle bays and a spare weather day. In Sicily, you still get Taormina’s Greek theatre, the chance to go up Etna and four evenings within walking distance of dinner in Ortigia. The short boat crossing is part of the move between bases.",
+        "Pick this if you want a stronger mix of beach and eastern towns and can find a protected Calabria flight with a reasonable connection. You need a rental that permits the ferry and a Catania return. The west-coast trip is the simpler choice if Favignana is one of the places the kids are most excited about."
+      ],
+      "rightCase": [
+        "The western route keeps Favignana, Scopello, San Vito Lo Capo and a finish in Cefalù. A long Trapani stay leaves several chances to catch the ferry when the sea is calm. The kids can have a dedicated sand day at San Vito and a separate cove day without giving up the old towns.",
+        "Palermo car pickup and return simplify the trip. The short first drive matters after the overnight flight and there is no vehicle ferry to organize. This is the stronger option if the point of the trip is variety among beaches or if getting to Calabria would cost the family an additional long airport wait."
+      ]
+    },
+    {
+      "left": "calabria-sicily",
+      "right": "sicily-malta",
+      "leftCase": [
+        "Tropea and Capo Vaticano give you several days by the shore before the crossing. The car ferry takes everyone and the luggage across together, then you settle near Taormina before finishing on foot in Ortigia. An Etna outing gives the kids a landscape that the Malta and west Sicily option does not include.",
+        "Choose this for eastern Sicily’s towns and a more flexible beach week. The outbound may still mean an extra connection and the rental contract needs to cover both shores. The Malta trip is a better choice if a day out on the Blue Lagoon and another ferry to Favignana are the two main draws."
+      ],
+      "rightCase": [
+        "Malta and western Sicily pair the sandy beach at Għadira with a boat day to Comino, followed by the chance to swim at Lido Burrone on Favignana. There is time for a harbor and city outing in Valletta and a final stretch in Cefalù, where beach and dinner fit into the same day on foot.",
+        "You use a separate Malta-to-Trapani flight. That is the trade for two distinctly different boat outings and a base on a sandy bay within walking distance of swims. The Malta itinerary also saves one PTO day compared with the selected Calabria dates, which makes a difference if the eighth day is hard to use."
+      ]
+    },
+    {
+      "left": "calabria-sicily",
+      "right": "venice-sicily",
+      "leftCase": [
+        "Calabria puts your first four nights beside the water and uses the ferry from Villa San Giovanni when it’s time to move. Taormina, Isola Bella and a possible Etna visit make the east coast more than a beach transfer. Four nights in Ortigia leave time for the market, Noto and a swim farther south.",
+        "Choose this if you want the coast from the first days and the kids would be happy trading Venice for beach time. You avoid an internal flight, while the arrival into Calabria can still take more connections. Check total airport time end to end before assuming the drive and ferry make this route easier."
+      ],
+      "rightCase": [
+        "Venice gives the family three nights for canals, vaporetti and exploring on foot. The western Sicily stay keeps time for beaches, small towns and a boat to Favignana, so the opening city days do not take all the swim time out of the holiday. Cefalù and Scopello still give you landscape variety.",
+        "The extra domestic flight comes with its own baggage and airport timing, but Venice earns that effort if it is a place everyone wants to see. Both plans have several moves. The better choice depends on whether you prefer that city opening or extended time on the shores of Calabria and around eastern Sicily’s towns."
+      ]
+    },
+    {
+      "left": "calabria-sicily",
+      "right": "sicily",
+      "leftCase": [
+        "Starting with Tropea gives you a separate beach stretch before the eastern towns. The Capo Vaticano coves and Scilla’s waterfront are different from the Ionian shore, and the ferry crossing is short. You still have three nights near Taormina and four in Ortigia, with enough room for Noto and a flexible final swim.",
+        "Choose Calabria if you want to see another region and the protected flights come close in total travel time. Lamezia is roughly an hour from Tropea after car pickup. If a workable connection to Calabria is missing or the rental is expensive, the simpler airport and car plan for Sicily can be worth more than the added coast."
+      ],
+      "rightCase": [
+        "Eastern Sicily and Cefalù keeps Ortigia, Taormina and the chance to visit Etna while putting the finish at a sandy beach. Cefalù is easy to combine with meals and old-town walks after check-in. The recorded Palermo flight choices also give you a clearer starting point for pricing all four seats.",
+        "The first drive from Palermo to Ortigia is the hard stretch after the overnight flight, but the family then stays on one island. With fewer transportation dependencies, this is the choice when Calabria adds a long airport wait or an overnight. You still have a wide beach at the end and multiple ways to use the east coast."
       ]
     }
   ]

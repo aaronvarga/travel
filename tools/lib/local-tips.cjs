@@ -4,6 +4,11 @@ const portugal = require('../../src/_data/localTipsPortugal.cjs');
 const islands = require('../../src/_data/localTipsIslands.cjs');
 
 const regions = {
+  calabria: ['Tropea, Capo Vaticano and the strait', [
+    { place: 'Tropea', title: 'Start at the harbor when carrying beach gear', advice: 'The town is above the beach. If you stay up top, choose a single beach-to-town trip in the afternoon. Use the harbor approach for an easier start with towels and shade.', sources: [['Calabria coast guide', 'https://calabriastraordinaria.it/en/places/beaches-tropea'], ['Italian tourism · Tropea', 'https://www.italia.it/en/calabria/tropea']] },
+    { place: 'Capo Vaticano', title: 'Keep the swim flexible and make Grotticelle the main outing', advice: 'Use the main sand, and save exposed rocky shelves for calm days. Take water shoes and plan shade before walking down.', sources: [['Calabria regional coast guide', 'https://calabriastraordinaria.it/en/travel-tips/holidays-in-capo-vaticano-between-dream-beaches-and-sea'], ['Civil Protection wind and sea guidance', 'https://rischi.protezionecivile.gov.it/en/approfondimento/meteo-hydro-risk-are-you-prepared/']] },
+    { place: 'Scilla', title: 'Leave the ferry and lunch on the same travel day', advice: 'Walk the fishing lanes at Chianalea if you have time. Skip the stop if traffic is heavy and avoid booking dinner before Naxos check-in.', sources: [['Scilla visitor guide', 'https://calabriastraordinaria.it/en/destinations/scilla'], ['Strait ferry operator', 'https://www.carontetourist.it/en/strait-messina']] },
+  ]],
   castellammare: ['Castellammare and Scopello', west.castellammare],
   trapani: ['Trapani and the mainland coast', west.trapani.slice(2)],
   favignana: ['Favignana and the ferry', west.trapani.slice(0, 2)],
@@ -24,6 +29,7 @@ const regions = {
 };
 
 const routes = {
+  'calabria-sicily': ['calabria', 'taormina', 'ortigia'],
   sicily: ['ortigia', 'taormina', 'cefalu'],
   'sicily-west': ['castellammare', 'trapani', 'favignana', 'cefalu'],
   'venice-rome-sicily': ['venice', 'rome', 'ortigia', 'taormina'],

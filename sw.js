@@ -33,7 +33,7 @@ const CORE = [
   'assets/js/itinerary.js?v=20260710-gallery-full',
   'assets/js/itinerary.js?v=shortlist-reading-order',
   'assets/js/builder.js?v=20260712-composer',
-  'assets/js/composer-shell.js?v=20260712-parity-2',
+  'assets/js/composer-shell.js?v=openfreemap',
   'assets/js/pwa.js?v=20260829-offline-trips-2',
   'manifest.webmanifest',
   'assets/trips-summary.json',

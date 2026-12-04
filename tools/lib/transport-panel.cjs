@@ -52,9 +52,9 @@ function addTransportPanel($, slug, legs) {
   const timeline = $('<details class="transport-disclosure"><summary>Route and duration for each leg</summary></details>').appendTo(meter);
   const route = $('<div class="tt-route"></div>').appendTo(timeline);
   const list = $('<ol></ol>').appendTo(route);
-  for (const [mode, label, minutes, detail] of legs) {
+  for (const [mode, label, minutes, detail, display] of legs) {
     const { icon, label: modeLabel } = modes[mode];
-    const time = minutes === null ? 'Check time' :
+    const time = minutes === null ? (display?.time ?? 'Check time') :
       `${mode === 'road' || mode === 'rail' || label.includes('↔') ? '~' : ''}${duration(minutes)}`;
     const description = [modeLabel, label, time, detail].filter(Boolean).join(' · ');
     const segment = $('<div class="seg"></div>').addClass(mode).attr({

@@ -200,6 +200,7 @@ const routes = {
   'madeira-mallorca': ['funchal', 'lisbon', 'mallorca'],
   'sardinia-corsica': ['alghero', 'corsica', 'navarrese', 'olbia'],
   'sardinia-sicily': ['palau', 'trapani', 'castellammare', 'sanVito', 'palermo'],
+  'calabria-sicily': ['naxos', 'ortigia'],
   'sicily-coast-to-coast': ['castellammare', 'trapani', 'favignana', 'sanVito', 'naxos', 'ortigia', 'cefalu'],
 };
 

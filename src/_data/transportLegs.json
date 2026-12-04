@@ -762,5 +762,70 @@
       "Heathrow → PIT",
       495
     ]
+  ],
+  "calabria-sicily": [
+    [
+      "air",
+      "Pittsburgh → Lamezia Terme",
+      null,
+      "June 8 departure and June 9 arrival target. Connection and duration are open.",
+      {
+        "time": "TBD"
+      }
+    ],
+    [
+      "road",
+      "Lamezia Airport → Tropea",
+      58,
+      "Estimate after rental pickup."
+    ],
+    [
+      "road",
+      "Tropea → Villa San Giovanni",
+      84,
+      "Add Scilla separately if stopping."
+    ],
+    [
+      "sea",
+      "Villa San Giovanni → Messina",
+      20,
+      "Normal vehicle service every 40 minutes. Allow extra time for the port."
+    ],
+    [
+      "road",
+      "Messina → Giardini Naxos",
+      49,
+      "Driving estimate before stops."
+    ],
+    [
+      "road",
+      "Giardini Naxos → Ortigia",
+      85,
+      "Ask the host where to park before entering the traffic zone."
+    ],
+    [
+      "road",
+      "Ortigia → Catania Airport",
+      53,
+      "Allow fuel and rental return before check-in."
+    ],
+    [
+      "air",
+      "Catania → New York JFK",
+      625,
+      "Delta DL245 schedule: 9:55 a.m. Catania → 2:20 p.m. JFK, local times. Recheck before booking."
+    ],
+    [
+      "wait",
+      "New York JFK",
+      310,
+      "Observed connection length. Allow for U.S. entry and bag recheck."
+    ],
+    [
+      "air",
+      "New York JFK → Pittsburgh",
+      116,
+      "Delta DL4995 schedule: 7:30 p.m. JFK → 9:26 p.m. Pittsburgh, local times. Recheck before booking."
+    ]
   ]
 }

@@ -29,12 +29,35 @@ test('Round 1 uses the full trip card markup and canonical order', () => {
   }
 });
 
-test('Round 2 excludes Coast to Coast and Round 3 contains the three finalists', () => {
-  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily-west', 'sicily-malta', 'venice-sicily', 'sicily']);
+test('Calabria joins Round 2 while Round 3 keeps the three finalists', () => {
+  assert.deepEqual(roundTwo.toArray().map(slug), ['sicily-west', 'sicily-malta', 'venice-sicily', 'sicily', 'calabria-sicily']);
   assert.deepEqual($('#round-3 .sl-card').toArray().map(slug), ['sicily-west', 'sicily-malta', 'venice-sicily']);
   assert.deepEqual($('.trip-switcher a').map((_, el) => $(el).attr('href')).get(),
     ['#all-trips', '#round-1', '#round-2', '#round-3']);
   assert.equal($('.trip-switcher a[aria-current="true"]').attr('href'), '#round-3');
+});
+
+test('Calabria keeps the eight-PTO plan and a distinct gallery on every day', () => {
+  const base = 'src/_data/calabria-sicily';
+  const main = JSON.parse(fs.readFileSync(base + '/main.json', 'utf8'));
+  const variants = JSON.parse(fs.readFileSync(base + '/variants.json', 'utf8'));
+  const canonical = variants.variants.find(variant => variant.id === variants.canonicalId);
+  assert.deepEqual([canonical.nights, canonical.ptoDays], [11, 8]);
+  const page = load(fs.readFileSync('locations/calabria-sicily/index.html', 'utf8'));
+  const days = page('#itinerary .day');
+  assert.equal(days.length, 13);
+  const chart = page('#getting-around .tt-bar');
+  assert.deepEqual(chart.find('.seg.air b').map((_, label) => page(label).text()).get(), ['TBD', '10h25', '1h56']);
+  assert.equal(chart.find('.seg.wait b').text(), '5h10');
+  days.each((_, day) => assert.ok(page(day).find('.carousel img[srcset]').length >= 3));
+  const tripPhotos = page('main img, .pvcar img').map((_, image) => page(image).attr('src')).get();
+  const unique = new Set(tripPhotos);
+  assert.ok(unique.size >= 50 && unique.size <= 75);
+  assert.ok([...unique].every(src => src.startsWith('../../assets/generated/images/')));
+  for (const id of ['kids-favorites', 'alternate-dates', 'regional-hazards', 'beach-guide', 'food-guide',
+    'photo-guide', 'unique-experience-guide', 'instagram', 'wildfire-evidence']) {
+    assert.equal(page('#' + id).length, 1, id);
+  }
 });
 
 test('Rounds 2 and 3 show a full comparison for every pairing in that round', () => {

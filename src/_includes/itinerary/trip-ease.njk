@@ -6,7 +6,7 @@
     {%- if tripReview %}
       <div id="firsthand-review">
         <p><strong>What travelers reported.</strong> {{ tripReview.finding | escape }}</p>
-        <p><strong>Ranking review on {{ firsthandReview.date | displayDate }}.</strong> {{ tripReview.rankingEffect | escape }}</p>
+        <p><strong>Ranking review on {{ (tripReview.date or firsthandReview.date) | displayDate }}.</strong> {{ tripReview.rankingEffect | escape }}</p>
       </div>
     {%- endif %}
   </div>

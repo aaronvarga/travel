@@ -286,6 +286,7 @@ const routes = {
   'sicily-malta': ['trapani', 'favignana', 'castellammare', 'cefalu'],
   'short-sicily': east,
   'sardinia-sicily': ['trapani', 'castellammare', 'sanVito', 'palermo'],
+  'calabria-sicily': ['naxos', 'ortigia'],
   'sicily-coast-to-coast': ['castellammare', 'trapani', 'favignana', 'sanVito', 'naxos', 'cefalu'],
   'switzerland-sicily': ['naxos', 'cefalu', 'ortigia', 'southeast'],
 };
