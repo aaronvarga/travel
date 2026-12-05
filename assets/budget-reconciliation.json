@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T03:32:43.107Z",
+  "generatedAt": "2026-12-05T16:30:23.736Z",
   "trips": [
     {
       "slug": "albania",
@@ -1265,6 +1265,67 @@
           "text": "$350–$500",
           "lowUsd": 350,
           "highUsd": 500
+        }
+      ],
+      "note": "Line-item low/high sums and the displayed Grand Total agree with the canonical planning band within the rounding tolerance."
+    },
+    {
+      "slug": "mallorca-sicily",
+      "canonical": {
+        "lowUsd": 11718,
+        "highUsd": 15283,
+        "netLowUsd": 11718,
+        "netHighUsd": 15283
+      },
+      "status": "matched",
+      "arithmetic": {
+        "lineItems": 6,
+        "sumLowUsd": 11718,
+        "sumHighUsd": 15283,
+        "displayedLowUsd": 11718,
+        "displayedHighUsd": 15283,
+        "deltaLowUsd": 0,
+        "deltaHighUsd": 0,
+        "displayedDeltaLowUsd": 0,
+        "displayedDeltaHighUsd": 0,
+        "toleranceUsd": 150
+      },
+      "lineItems": [
+        {
+          "label": "Three flights for four, with bags and seats",
+          "text": "$6,653–$7,153",
+          "lowUsd": 6653,
+          "highUsd": 7153
+        },
+        {
+          "label": "11 nights of lodging",
+          "text": "$2,465–$3,840",
+          "lowUsd": 2465,
+          "highUsd": 3840
+        },
+        {
+          "label": "Two automatics, fuel, tolls and parking",
+          "text": "$940–$1,570",
+          "lowUsd": 940,
+          "highUsd": 1570
+        },
+        {
+          "label": "Meals and groceries",
+          "text": "$1,150–$1,670",
+          "lowUsd": 1150,
+          "highUsd": 1670
+        },
+        {
+          "label": "Ferry, bikes, beaches and admissions",
+          "text": "$230–$480",
+          "lowUsd": 230,
+          "highUsd": 480
+        },
+        {
+          "label": "Local taxes and contingency",
+          "text": "$280–$570",
+          "lowUsd": 280,
+          "highUsd": 570
         }
       ],
       "note": "Line-item low/high sums and the displayed Grand Total agree with the canonical planning band within the rounding tolerance."
