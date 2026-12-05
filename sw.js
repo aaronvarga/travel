@@ -181,23 +181,24 @@ function networkFirst(req, cacheName) {
     .catch(() => caches.match(req));
 }
 
-function cacheFirst(req, cacheName, max) {
-  return caches.open(cacheName).then((cache) =>
-    caches.match(req).then((hit) => {
-      if (hit) {
-        touch(req);
-        return hit;
-      }
-      return fetch(req).then(async (res) => {
-        if (res && (res.ok || res.type === 'opaque')) {
-          await cache.put(req, res.clone());
-          touch(req);
-          await trim(cache, max);
-        }
-        return res;
-      }).catch(() => hit);
-    })
-  );
+async function cacheFirst(req, cacheName, max) {
+  const hit = await caches.match(req).catch(() => undefined);
+  if (hit) {
+    touch(req);
+    return hit;
+  }
+  const response = await fetch(req);
+  if (response.ok || response.type === 'opaque') {
+    try {
+      const cache = await caches.open(cacheName);
+      await cache.put(req, response.clone());
+      touch(req);
+      await trim(cache, max);
+    } catch {
+      // A full or unavailable cache must never discard an online photo.
+    }
+  }
+  return response;
 }
 
 function staleWhileRevalidate(req, cacheName) {
