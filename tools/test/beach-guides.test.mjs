@@ -22,18 +22,14 @@ test('the shortlisted trips and Sicily routes have ranked, linked swim guides', 
     assert.equal(section.find('.swim-media iframe[loading=lazy][title]').length, beachGuides[slug].count, slug);
     assert.equal(section.find('.beach-photo figcaption').length, 0, slug);
     assert.equal($('#itinerary .day-hints').length, 0, slug);
-    assert.equal(section.find('.beach-grid').length, 1, slug);
     assert.equal(section.find('.swim-more, .swim-credits').length, 0, slug);
-    assert.deepEqual(section.find('.beach-grid .guide-card h4').map((_, node) => $(node).text()).get(),
-      beachGuides[slug].ranked.map(beach => beach.name), slug);
     for (const link of section.find('.swim-meta .field-day-link').toArray()) {
       assert.equal($($(link).attr('href')).length, 1, slug);
     }
     section.find('.beach-grid').each((_, list) => {
-      $(list).find('article').each((index, card) => {
-        assert.match($(card).find('.guide-kicker').text(), new RegExp(`^#${index + 1}$`), slug);
+      $(list).find('article').each((_, card) => {
         assert.deepEqual($(card).find('.swim-facts dt').map((_, node) => $(node).text()).get(),
-          ['Beach', 'Get there', 'Water and waves', 'Crowds'], slug);
+          ['Beach', 'Get there', 'Crowds'], slug);
         assert.equal($(card).find('a[href^="https://www.google.com/maps/"]').length, 2, slug);
         assert.equal($(card).find('a[href^="https://www.instagram.com/explore/tags/"]').length, 1, slug);
         assert.ok($(card).find('.guide-sources a[href^="https://"]').length, slug);
@@ -67,4 +63,46 @@ test('the shortlisted trips and Sicily routes have ranked, linked swim guides', 
   const westGuide = beachGuides['sicily-west'].regions;
   assert.ok(westGuide.some(region => region.id === 'favignana'));
   assert.ok(!westGuide.some(region => region.id === 'taormina'));
+});
+
+test('every beach guide puts wave notes next to the beach name and links to exposure comparisons', () => {
+  for (const [slug, guide] of Object.entries(beachGuides)) {
+    const $ = load(readFileSync(`locations/${slug}/index.html`, 'utf8'));
+    const section = $('#beach-guide');
+    const waveSummary = section.find('.swim-wave-summary');
+    assert.equal(waveSummary.length, 1, slug);
+    assert.equal(waveSummary.closest('.swim-notes').length, 0, slug);
+    const waveLinks = waveSummary.find('a');
+    assert.ok(guide.waves.length && guide.shelter.length, slug);
+    assert.deepEqual(waveLinks.map((_, link) => $(link).attr('href')).get(),
+      [...guide.waves, ...guide.shelter].map(beach => `#beach-${beach.tag}`), slug);
+    const regions = section.find('[data-beach-region]');
+    assert.deepEqual(regions.map((_, node) => $(node).attr('data-beach-region')).get(),
+      guide.regions.map(region => region.id), slug);
+    regions.each((index, node) => {
+      const beaches = guide.regions[index].beaches;
+      assert.equal($(node).children('h3').text(), guide.regions[index].title, slug);
+      assert.deepEqual($(node).find('.guide-card h4').map((_, card) => $(card).text()).get(),
+        beaches.map(beach => beach.name), slug);
+      assert.deepEqual($(node).find('.guide-kicker').map((_, badge) => $(badge).text()).get(),
+        beaches.map(beach => `#${beach.rank}`), slug);
+      assert.ok(beaches.every((beach, i) => i === 0 || beach.rank > beaches[i - 1].rank), slug);
+      $(node).find('.guide-card').each((i, card) => {
+        assert.equal($(card).find('.guide-place + .swim-wave-note').text().trim(),
+          `Water and waves. ${beaches[i].water}`, slug);
+      });
+    });
+    for (const link of waveLinks.toArray()) {
+      assert.equal(section.find($(link).attr('href')).length, 1, slug);
+    }
+  }
+});
+
+test('beach sections follow scheduled regions even when another region has a higher-ranked beach', () => {
+  assert.deepEqual(beachGuides['mallorca-sicily'].regions.map(region => region.id),
+    ['mallorcaNorth', 'mallorcaSoutheast', 'favignana', 'castellammare', 'trapani', 'cefalu']);
+  assert.deepEqual(beachGuides['madeira-mallorca'].regions.map(region => region.id),
+    ['madeira', 'mallorcaPalma', 'mallorcaBay', 'mallorcaMondrago']);
+  const usedRanks = beachGuides['mallorca-sicily'].regions.flatMap(region => region.beaches.map(beach => beach.rank));
+  assert.ok(usedRanks.some((rank, i) => i > 0 && rank < usedRanks[i - 1]));
 });

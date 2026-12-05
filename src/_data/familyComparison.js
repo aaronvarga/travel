@@ -9,6 +9,7 @@ const transport = require('./transportLegs.json');
 // Upper end of the arrival-day drive, in minutes, from the dated route notes.
 // Leave unverified inputs empty so an active dealbreaker cannot silently pass.
 const arrivalMax = {
+  'mallorca-sicily': 60,
   sicily: 210, 'sicily-west': 45, 'sicily-coast-to-coast': 45, 'sicily-rome': 60,
   'short-sicily': 60, 'sicily-malta': 60, 'sardinia-sicily': 60, 'sardinia-corsica': 130,
   'venice-sicily': 30, 'venice-rome-sicily': 30, 'portugal-sicily': 60,

@@ -19,8 +19,11 @@ function addDaySourcedGuides($, trip, route) {
   const unique = (items,key) => [...new Map(items.map(item=>[key(item),item])).values()];
   const onePerDay = items => unique(items,item=>item.day.id);
   const mapLink = spot => spot.find('.gmap-btn').first().clone();
+  const beachStops = entries.filter(item=>swims.test(item.name));
+  const firstVisit = beachStops.filter((item, index) =>
+    beachStops.findIndex(other=>normalize(other.name)===normalize(item.name))===index);
   const selected = [
-    ['beach-guide','Where to swim',unique(entries.filter(item=>swims.test(item.name)),item=>normalize(item.name))],
+    ['beach-guide','Where to swim',firstVisit],
     ['food-guide','Family meals by stop',unique(entries.filter(item=>item.spot.find('.resto li').length),item=>normalize(item.spot.find('.resto').text()))],
     ['photo-guide','Photographer Guide',onePerDay(entries.filter(item=>item.spot.find('.carousel img').length))],
     ['unique-experience-guide','Unique Experience Guide',onePerDay(entries.filter(item=>outings.test(item.name)))],
@@ -36,13 +39,14 @@ function addDaySourcedGuides($, trip, route) {
     guide.append(panel);
     const body=panel.children('.guide-panel-body');
     const swimGuide = id === 'beach-guide';
-    const groups = swimGuide ? [null] : [...route.bases, null];
+    const grouped = Map.groupBy(items,item=>item.base||null);
+    const groups = swimGuide ? grouped.keys() : [...route.bases, null];
     for (const base of groups) {
-      const matches=swimGuide ? items : items.filter(item=>(item.base||null)===base);
+      const matches=grouped.get(base) || [];
       if (!matches.length) continue;
       const group=$('<section class="guide-region guide-from-plan"></section>')
         .attr('style','--base:'+(base?baseColor(trip,base,route.bases.indexOf(base)):'var(--muted)'));
-      if (!swimGuide) group.append($('<h3></h3>').text(base?'From '+base.name:'On a travel day'));
+      group.append($('<h3></h3>').text(base?'From '+base.name:'On a travel day'));
       const list=$('<div class="guide-grid"></div>').appendTo(group);
       for (const {name,day,spot} of matches) {
         const card=$('<article class="guide-card"></article>').append($('<h4></h4>').text(name));

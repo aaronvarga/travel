@@ -21,7 +21,7 @@ test('Sicily West Coast has full itinerary sections and both detail guides', () 
   const destinationCards = $('#itinerary .spot').has('.spot-map');
   assert.equal(destinationCards.length, 10);
   assert.equal($('#day5 > summary.day-row').length, 1);
-  assert.equal($('#day5 .spot > .carousel + .spot-grid > .spot-map').length, 1);
+  assert.equal($('#day5 .spot > .day-lead > .day-plan > .spot-map').length, 1);
   assert.equal(destinationCards.has('.explore a.xi[href^="https://www.instagram.com/explore/tags/"]').length, destinationCards.length);
   assert.equal($('#west-favignana').closest('.spot').find('a.xi').first().attr('href'), 'https://www.instagram.com/explore/tags/favignana/');
   const mapScript = $('script').filter((_, script) => $(script).text().includes('window.__MAP_POINTS__=')).text();

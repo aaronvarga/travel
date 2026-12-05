@@ -361,7 +361,7 @@ const ferrySpot = mkSpot({
   cost: 'The one inter-island move, and it&rsquo;s short: a direct Ionion Pelagos ferry Fiskardo (Kefalonia) &rarr; Vasiliki (Lefkada), about an hour across the channel, no Ithaca transfer needed. Roughly &euro;40 for the car plus ~&euro;11&ndash;12/adult and half-fare kids &mdash; about &euro;90 for the family. Return the Kefalonia car at Fiskardo/EFL and pick up a fresh Lefkada car at Vasiliki, then drive up to a Nydri base (~40 min).',
   climateLabel: 'Ferry crossing',
   climate: '<b>A calm, scenic hour.</b> June crossings run a few times daily (frequency ramps up through the month); the channel is usually gentle in the morning. The exact 2027 timetable isn&rsquo;t published yet &mdash; treat the schedule as a proxy and reconfirm on Ionion Pelagos/Ferryhopper before travel.',
-  save: 'Rent a separate economy car on each island (round-trip pickup at each) rather than paying a steep one-way ferry-crossing fee to carry one car across.',
+  save: 'Rent an automatic wagon or midsize SUV on each island (round-trip pickup at each) rather than paying a steep one-way ferry-crossing fee to carry one car across.',
   splurge: 'Time a mid-morning sailing and stop for lunch on the Vasiliki waterfront before driving up the Lefkada east coast.',
   restos: [
     '<b>Vasiliki waterfront tavernas</b> &mdash; simple pasta and grills at the arrival port',
@@ -713,7 +713,7 @@ const mapAirGround = `<section id="map" class="divider">
       <p>The Ionian is easy on the ground: short island drives on the calm side, and a single direct ferry between the two islands. The causeway means no ferry is ever needed to reach Lefkada itself.</p>
     </div>
     <div class="plan-grid">
-      ${card('Two rental cars', `${prow('Plan', 'A separate economy automatic on each island')}${prow('Budget', '~$800-$1,300 total + fuel; book the automatic early')}${prow('Why', 'Cheaper than a costly one-way ferry-crossing car fee')}`)}
+      ${card('Two rental cars', `${prow('Plan', 'A separate automatic wagon or midsize SUV on each island. Confirm that four carry-ons and four backpacks fit with the rear seats up.')}${prow('Budget', '~$800-$1,300 total + fuel; book the automatic early')}${prow('Why', 'Cheaper than a costly one-way ferry-crossing car fee')}`)}
       ${card('The inter-island ferry', `${prow('Route', 'Fiskardo -> Vasiliki, direct, ~1 hour (Ionion Pelagos)')}${prow('Cost', '~€40 car + ~€11-12/adult, half-fare kids (~€90 family)')}${prow('Note', 'Frequency ramps up through June; 2027 timetable unpublished')}`)}
       ${card('The drives', `${prow('Short', 'Most island drives are 20-50 min on the calm coast')}${prow('Slow', 'The Myrtos descent and Kavalikefta road are narrow/winding')}${prow('Causeway', 'Lefkada -> Preveza (PVK) ~20-36 min, no ferry')}`)}
     </div>
@@ -767,7 +767,7 @@ const budgetTips = `<section id="budget" class="divider">
       ['<b>Grand total</b>', '<b>$10,800</b>', '<b>$15,000</b>'],
     ])}
     <div class="twocol">
-      <div class="listcard save-list"><h4>Save money</h4><ul><li>Self-cater from Sami/Argostoli supermarkets (Lidl/AB); apartment breakfasts and beach lunches cut the food line hard.</li><li>Rent an economy car on each island rather than paying a one-way ferry-crossing car fee.</li><li>Swim the free coves (Emblisi, Foki, Assos bay, Milos) and skip paid sunbeds; the Myrtos viewpoint is free.</li><li>Bundle the Blue Caves + Navagio into one day boat, and buy the €13 Melissani+Drogarati combo.</li><li>Consider the round-trip-Kefalonia routing &mdash; it can undercut the open-jaw and de-risk the flights.</li></ul></div>
+      <div class="listcard save-list"><h4>Save money</h4><ul><li>Self-cater from Sami/Argostoli supermarkets (Lidl/AB); apartment breakfasts and beach lunches cut the food line hard.</li><li>Rent a separate automatic wagon or midsize SUV on each island to save on ferry and one-way fees. Confirm that four carry-ons and four backpacks fit in the trunk with the rear seats up.</li><li>Swim the free coves (Emblisi, Foki, Assos bay, Milos) and skip paid sunbeds; the Myrtos viewpoint is free.</li><li>Bundle the Blue Caves + Navagio into one day boat, and buy the €13 Melissani+Drogarati combo.</li><li>Consider the round-trip-Kefalonia routing &mdash; it can undercut the open-jaw and de-risk the flights.</li></ul></div>
       <div class="listcard splurge-list"><h4>Worth the splurge</h4><ul><li>The full-day Zakynthos boat for the glowing Blue Caves and the Navagio cove.</li><li>A self-drive boat from Fiskardo to reach the clearest turquoise coves.</li><li>The Meganisi/Papanikolis cruise from Nydri with a Skorpios swim stop.</li><li>A beginner windsurf lesson at Vasiliki for the 13-year-old.</li><li>A harbourfront seafood dinner in upscale Fiskardo or Assos.</li></ul></div>
     </div>
   </section>

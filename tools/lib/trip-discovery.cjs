@@ -1,8 +1,25 @@
 'use strict';
 
-const { trips, legs, popularGroup } = require('./instagram-destinations.cjs');
+const { load } = require('cheerio');
+const { trips, legs, popularGroup, scheduledTags } = require('./instagram-destinations.cjs');
 
-const locationTag = name => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const locationWords = name => name.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+const locationTag = name => locationWords(name).replaceAll(' ', '');
+
+function itineraryPlaces(days = []) {
+  // shortcut: match main-plan labels, add explicit tags where aliases or prose name a planned stop.
+  return days.flatMap(day => [
+    ...(/no stops/i.test(day.travelNote || '') ? [] : [
+      day.heading,
+      ...(day.spots || []).filter(spot => !spot.photoOnly).map(spot => spot.name),
+    ]),
+    ...(day.facts || []).filter(fact => fact.label === 'Sleep').map(fact => fact.valueHtml),
+  ]).filter(Boolean).map(html => {
+    const title = load(html, null, false).root().text().split(/\boptional\b/i)[0];
+    return /\bor\b/i.test(title) ? '' : ' ' + locationWords(title) + ' ';
+  }).filter(Boolean);
+}
 
 function styleGuides($) {
   const guides = [
@@ -95,12 +112,12 @@ function integrateFoodOptions($) {
   expanded.attr('id', 'food-guide');
 }
 
-function addTripDiscovery($, slug, combo) {
+function addTripDiscovery($, slug, trip, combo) {
   const groups = combo ? [...legs[combo.startId], ...legs[combo.partnerId]] : trips[slug];
   if (groups) integrateFoodOptions($);
   styleGuides($);
   if (groups || $('.itinerary-guide').length) {
-    $('head').append('<link rel="stylesheet" href="../../assets/css/trip-discovery.css?v=8">');
+    $('head').append('<link rel="stylesheet" href="../../assets/css/trip-discovery.css?v=10">');
   }
   if (!groups) return;
 
@@ -110,7 +127,10 @@ function addTripDiscovery($, slug, combo) {
   const tagOrder = groups[0]?.[0] === popularGroup
     ? 'Popular destinations come first, followed by more specific stops by base.'
     : 'Locations follow the order of the trip.';
-  section.append('<div class="section-label"><span class="instagram-camera" aria-hidden="true"></span><p class="eyebrow">Photos and reels on Instagram</p><h2 id="instagram-title">See it on Instagram</h2><p>Tap a place to open its Instagram tag. ' + tagOrder + '</p></div>');
+  section.append('<div class="section-label"><span class="instagram-camera" aria-hidden="true"></span><p class="eyebrow">Photos and reels on Instagram</p><h2 id="instagram-title">See it on Instagram</h2><p>Tap a place to open it on Instagram. ' + tagOrder + '</p></div>');
+  const scheduled = scheduledTags[slug];
+  const planned = scheduled ? [] : itineraryPlaces((trip || combo)?.itinerary?.days);
+  const tagRoot = 'https://www.instagram.com/explore/tags/';
   const groupList = $('<ol class="instagram-groups"></ol>').appendTo(section);
   const used = new Set();
   for (const [name, places] of groups) {
@@ -127,18 +147,34 @@ function addTripDiscovery($, slug, combo) {
     row.append(groupHeading);
     const links = $('<ul class="instagram-links"></ul>').appendTo(row);
     for (const place of places.split(', ')) {
-      const [label, term = label] = place.split('|');
-      const tag = locationTag(term);
+      const [label, term, topic, olderTag] = place.split('|');
+      const tag = locationTag(term || label);
       if (used.has(tag)) continue;
       used.add(tag);
+      const href = topic ? 'https://www.instagram.com/popular/' + topic + '/' : tagRoot + tag + '/';
+      if (topic) {
+        for (const existingTag of [tag, olderTag].filter(Boolean)) {
+          $('#itinerary, #photo-guide').find('a[href="' + tagRoot + existingTag + '/"]')
+            .attr('href', href).text('IG · ' + label);
+        }
+      }
       const link = $('<a></a>').attr({
-        href: 'https://www.instagram.com/explore/tags/' + tag + '/',
+        href,
         target: '_blank',
         rel: 'noopener noreferrer',
-      }).append($('<span></span>').text(label), $('<span class="instagram-tag"></span>').text('#' + tag));
+      }).append($('<span></span>').text(label));
+      if (!topic) link.append($('<span class="instagram-tag"></span>').text('#' + tag));
+      const onItinerary = scheduled?.has(tag) ?? planned.some(title => title.includes(' ' + locationWords(label) + ' '));
+      if (onItinerary) {
+        link.prepend('<span class="instagram-visit-dot" aria-hidden="true"></span>');
+        link.attr('aria-label', label + (topic ? '' : ' #' + tag) + ', on the itinerary');
+      }
       links.append($('<li></li>').append(link));
     }
     if (links.children().length) groupList.append(row);
+  }
+  if (groupList.find('.instagram-visit-dot').length) {
+    section.find('.section-label p').last().append(' <span class="instagram-visit-legend"><span class="instagram-visit-dot" aria-hidden="true"></span> On the itinerary</span>');
   }
   $('#instagram').remove();
   next.before(section);

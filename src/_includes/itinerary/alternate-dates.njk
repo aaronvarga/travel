@@ -163,5 +163,5 @@
     <p>{{ comparison.season }}</p>
     <p>{% for source in (comparison.sources or []) | concat(alternateDates.seasonSources) %}{% if not loop.first %} · {% endif %}<a href="{{ source.url }}">{{ source.label }}</a>{% endfor %}</p>
   </aside>
-  <p class="tip"><strong>Fares checked {{ alternateDates.reviewed }}.</strong> {{ alternateDates.recheck }}</p>
+  <p class="tip"><strong>Fares checked {{ comparison.reviewed or alternateDates.reviewed }}.</strong> {{ alternateDates.recheck }}</p>
 </section>

@@ -6,6 +6,7 @@
  */
 module.exports = {
   'sicily': 'Lands in Palermo in the morning, starts in Ortigia, and flies home June 20 after three nights in Cefalù.',
+  'mallorca-sicily': 'Walk to sand in Playa de Muro, ride the Sóller tram and pedal to a swim on Favignana. Then spend two nights in Cefalù.',
   'calabria-sicily': 'Swim below Tropea’s cliffs, take the car ferry to Taormina, and finish with four nights on the waterfront in Ortigia.',
   'sicily-coast-to-coast': 'Start with a short drive to Castellammare, stay four nights near Favignana, and spend a full east-coast stretch around Taormina before finishing in Cefalù.',
   'sicily-west': 'Start with a 35–45 minute drive to Castellammare for Scopello and Zingaro, spend five nights near the Favignana ferry in Trapani, then finish with three beach-town nights in Cefalù.',

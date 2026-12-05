@@ -9,6 +9,14 @@
   const toggleDays = main.querySelector('[data-toggle-days]');
   let selectedDay = null;
   let bulk = false;
+  const nav = document.querySelector('.site-nav');
+  const updateDayOffset = () => {
+    const height = nav && getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0;
+    main.style.setProperty('--day-scroll-offset', `${height + 12}px`);
+  };
+  updateDayOffset();
+  if (nav && window.ResizeObserver) new ResizeObserver(updateDayOffset).observe(nav);
+  window.addEventListener('resize', updateDayOffset);
 
   function markDay(day) {
     selectedDay = day;
@@ -23,10 +31,23 @@
     if (toggleDays) toggleDays.textContent = days.length && days.every(day=>day.open) ? 'Collapse all' : 'Expand all';
   }
 
-  for (const day of days) day.addEventListener('toggle', () => {
-    if (!bulk && day.open && (!selectedDay || document.activeElement === day.querySelector('summary'))) markDay(day);
-    refreshDays();
-  });
+  for (const day of days) {
+    const summary = day.querySelector('summary');
+    let openedFromHeader = false;
+    summary.addEventListener('click', event => {
+      if (!event.target.closest('a')) openedFromHeader = !day.open;
+    });
+    day.addEventListener('toggle', () => {
+      if (!bulk && day.open && (openedFromHeader || !selectedDay)) markDay(day);
+      if (day.open && openedFromHeader) {
+        requestAnimationFrame(() => {
+          if (day.open) day.scrollIntoView({behavior:'instant',block:'start'});
+        });
+      }
+      openedFromHeader = false;
+      refreshDays();
+    });
+  }
   toggleDays?.addEventListener('click', () => {
     const opening = days.some(day=>!day.open);
     bulk = true;
@@ -35,6 +56,43 @@
     refreshDays();
     requestAnimationFrame(() => { bulk=false; });
   });
+
+  for (const button of main.querySelectorAll('.day-copy-toggle')) {
+    const note = button.parentElement;
+    const label = button.textContent;
+    note.classList.add('is-clamped');
+    if (note.classList.contains('day-expectations')) button.hidden = false;
+    else {
+      const copies = [...note.querySelectorAll('.day-option-copy')];
+      const checkOverflow = () => {
+        if (note.classList.contains('is-clamped')) button.hidden = !copies.some(copy => copy.scrollHeight > copy.clientHeight + 1);
+      };
+      if (window.ResizeObserver) new ResizeObserver(checkOverflow).observe(note);
+      note.closest('details.day')?.addEventListener('toggle', checkOverflow);
+    }
+    button.addEventListener('click', () => {
+      const collapsed = note.classList.toggle('is-clamped');
+      button.setAttribute('aria-expanded', String(!collapsed));
+      button.textContent = collapsed ? label : 'Read less';
+    });
+  }
+
+  for (const carousel of main.querySelectorAll('.day-photo .carousel')) {
+    const track = carousel.querySelector('.track');
+    const current = carousel.querySelector('.counter .cur');
+    const thumbs = [...carousel.querySelectorAll('.dots button')];
+    if (!track || !thumbs.length) continue;
+    const syncThumbs = () => {
+      if (!track.clientWidth) return;
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      if (current) current.textContent = index + 1;
+      for (const [i, thumb] of thumbs.entries()) {
+        thumb.setAttribute('aria-pressed', String(i === index));
+      }
+    };
+    track.addEventListener('scroll', syncThumbs, {passive:true});
+    carousel.closest('details.day')?.addEventListener('toggle', syncThumbs);
+  }
 
   const calendarControls = main.querySelector('.calendar-view-controls');
   if (calendarControls) {

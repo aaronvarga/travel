@@ -276,6 +276,7 @@ const west = ['castellammare', 'trapani', 'favignana', 'sanVito', 'cefalu'];
 const northAndEast = ['cefalu', 'palermo', 'naxos'];
 const routes = {
   sicily: [...east, 'cefalu'],
+  'mallorca-sicily': west.filter(base => base !== 'castellammare'),
   'sicily-west': west,
   'venice-rome-sicily': east,
   'venice-sicily': ['cefalu', 'castellammare', 'trapani', 'favignana', 'sanVito'],

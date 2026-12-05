@@ -35,7 +35,7 @@ test('Family trips and Joshua Tree give each photography location a photo, map a
       const inspiration = card.find('.pg-inspiration-links');
       assert.equal(inspiration.find('h4').text(), 'Pro Inspiration Searches', label);
       assert.equal(inspiration.find('a').length, 4, label);
-      assert.match(inspiration.find('a[href*="instagram.com"]').attr('href'), /^https:\/\/www\.instagram\.com\/explore\/tags\//, label);
+      assert.match(inspiration.find('a[href*="instagram.com"]').attr('href'), /^https:\/\/www\.instagram\.com\/(explore\/tags|popular)\//, label);
     }
   }
 });

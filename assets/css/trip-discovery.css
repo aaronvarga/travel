@@ -91,6 +91,8 @@
 }
 .instagram-discovery .instagram-links a::after {content: "↗"; color: var(--instagram-accent); line-height: 1;}
 .instagram-tag {color: var(--instagram-accent); font-size: .85em; font-weight: 600;}
+.instagram-visit-legend {display: inline-flex; align-items: center; gap: .4em; margin-inline-start: .5em;}
+.instagram-visit-dot {display: inline-block; width: .58em; height: .58em; flex: none; border-radius: 50%; background: #267843;}
 .instagram-discovery .instagram-links a:hover {border-color: var(--instagram-accent); background: #fbeef2;}
 .instagram-discovery .instagram-links a:focus-visible {outline: 2px solid var(--instagram-accent); outline-offset: 2px;}
 @media (max-width: 700px) {
@@ -163,13 +165,16 @@
 .guide-region {margin: 24px 0 0; border-top: 3px solid var(--guide-accent); padding-top: 12px;}
 .guide-region > h3 {margin: 0 0 10px;}
 .guide-method {margin: 0 0 14px;}
-.guide-note {
+.guide-note, .swim-wave-summary {
   border-left: 4px solid #ad7225;
   border-radius: 0 9px 9px 0;
   background: #f8efda;
   padding: 11px 14px;
 }
-.guide-note p {margin: 5px 0 0;}
+:is(.guide-note, .swim-wave-summary) p {margin: 5px 0 0;}
+.swim-wave-summary {margin-bottom: 14px;}
+.swim-wave-note {margin: 8px 0; font-size: .92rem;}
+.beach-grid .guide-card {scroll-margin-top: 85px;}
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));

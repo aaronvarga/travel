@@ -32,6 +32,11 @@ const sources = {
   veniceReddit: ['Reddit · visiting the Lido beaches', 'https://www.reddit.com/r/Venezia/comments/1lqyjj0'],
   rome: ['Rome coast · rail and beach guide', 'https://alltours.rome.it/beaches/'],
   romeReddit: ['Reddit · beach day from Rome', 'https://www.reddit.com/r/ItalyTravel/comments/1d4pn6o'],
+  calaMolins: ['Balearic tourism · Cala Molins', 'https://www.illesbalears.travel/en/mallorca/cove-molins'],
+  calaLlombards: ['Balearic tourism · Cala Llombards', 'https://www.illesbalears.travel/en/mallorca/cove-llombards'],
+  llombardsParking: ['Majorque · Cala Llombards parking and access', 'https://www.majorque.org/en/beaches/cala-llombards/'],
+  mondragoPark: ['Balearic government · Mondragó Natural Park', 'https://www.caib.es/sites/espaisnaturalsprotegits/f/487581'],
+  calaMesquida: ['Balearic tourism · coves and surf in Mallorca', 'https://illesbalears.travel/en/mallorca/the-best-coves-and-beaches-in-majorca'],
   mallorcaCity: ['Palma tourism · Can Pere Antoni', 'https://visitpalma.com/en/dir/can-pere-antoni/'],
   alghero: ['Alghero travel guide · town and headland beaches', 'https://alghero.travel/en/beaches'],
   pelosa: ['La Pelosa official reservations', 'https://app.stintinospiagge.it/prenotazioni?lang=en'],
@@ -80,7 +85,7 @@ const groups = {
     ['Mazzaforno', 'Cefalù, Sicily', 'mazzaforno', 'Sand with pebbly and rocky pockets', 'Moderate', 'Drive west from Cefalù and follow the path down to the main Mazzaforno bay.', 'The main pocket can be sheltered. The small coves differ in entry and exposure.', 'Quieter than town', 'Worth the drive when the Lungomare is packed. Aim for the main sandy pocket for the easiest entry.', ['cefalu2', 'cefalu']],
     ['Caldura', 'Cefalù, Sicily', 'caldura', 'Pebbles and rock ledges', 'Moderate', 'Walk east from town past the harbor or taxi to the access path. Expect steps to the cove.', 'Water deepens quickly and swell makes the rocky exit harder.', 'Small, quieter cove', 'Local guides like the visibility for snorkeling. Use the pebble entry in calm water and skip the ledge jumps.', ['cefalu', 'cefalu2']],
     ['Sant’Ambrogio Beach', 'Sant’Ambrogio, Sicily', 'santambrogiocefalu', 'Mostly pebbles', 'Moderate', 'Drive east of Cefalù to the beach below the village. Bring shade, water and food.', 'Less protected on a windy day. Use the town beach if the shore break is up.', 'Quiet, few facilities', 'Pick it for space and a quieter afternoon. The local guide reports a largely free shore with few services.', ['cefalu']],
-    ['Salinelle Beach', 'Lascari, Sicily', 'spiaggiadellesalinelle', 'Long sand and pebble shore', 'Moderate', 'Drive west from Cefalù to the Lascari waterfront. Use a public stretch or a lido.', 'More exposed than the coves. Wind sports are a clue to expect waves.', 'Roomier, popular with wind sports', 'A change of scene when conditions are settled. Prefer Mazzaforno when looking for shelter.', ['cefalu']],
+    ['Salinelle Beach', 'Lascari, Sicily', 'spiaggiadellesalinelle', 'Long sand and pebble shore', 'Moderate', 'Drive west from Cefalù to the Lascari waterfront. Use a public stretch or a lido.', 'Salinelle and nearby Capo Playa both catch waves. The seabed at Salinelle deepens quickly. Cefalù’s town beach has a gentler entry in settled weather.', 'Roomier, popular with wind sports', 'A change of scene when conditions are settled. Prefer Mazzaforno when looking for shelter.', ['cefalu']],
   ]],
   castellammare: ['Castellammare, Scopello and Zingaro', [
     ['Guidaloca Beach', 'Scopello, Sicily', 'guidaloca', 'Rounded pebbles', 'Easy', 'Drive from Castellammare and park above the bay. Take the short descent to the shore.', 'Sheltered in some winds, with a pebbly entry. Onshore swell can still reach the bay.', 'Popular, easier to spread out', 'The easiest clear-water swim near Scopello. Pack water shoes and pair it with lunch in the village.', ['scopello', 'northwest']],
@@ -99,7 +104,7 @@ const groups = {
     ['Porta Botteghelle Beach', 'Trapani, Sicily', 'portabotteghelle', 'Small sand and pebble strip', 'Easy', 'Walk through Porta Botteghelle from central Trapani to the beach below the walls.', 'Small exposed stretch. Use it for a quick dip only if water and flags suit.', 'Small town beach', 'Best for a spontaneous swim near dinner. For a full sand day, go to San Giuliano or San Vito.', ['trapani', 'northwest']],
   ]],
   favignana: ['Favignana and the Egadi Islands', [
-    ['Lido Burrone', 'Favignana, Sicily', 'lidoburrone', 'Sand', 'Moderate', 'Take a Trapani hydrofoil, then bike, taxi or use available island transport from Favignana harbor.', 'Shallow sandy entry on calm days. Southerly wind can bring chop.', 'Very popular family beach', 'Start here for the easiest island swim. Local guides point families to its sand and services.', ['favignana', 'favReview']],
+    ['Lido Burrone', 'Favignana, Sicily', 'lidoburrone', 'Sand', 'Moderate', 'Take a Trapani hydrofoil, then bike, taxi or use available island transport from Favignana harbor.', 'Shallow sandy entry, usually calmer in a northerly wind. South winds can bring chop.', 'Very popular family beach', 'Start here for the easiest island swim. Local guides point families to its sand and services.', ['favignana', 'favReview']],
     ['Cala Azzurra', 'Favignana, Sicily', 'calaazzurrafavignana', 'Sandy shallows with rocky edges', 'Moderate', 'From the harbor, cycle or taxi toward Punta Marsala and take the short path to the bay.', 'Clear and shallow when the wind favors it. The little shoreline leaves less room outside the water.', 'Famous and small', 'Choose for clear shallows if the forecast and space cooperate. Lido Burrone works better with a full beach kit.', ['favignana', 'sicilyLP']],
     ['Cala Rossa', 'Favignana, Sicily', 'calarossafavignana', 'Quarried rock and ledges', 'High effort', 'Bike or taxi to the Cala Rossa approach, then walk down uneven stone. Use a boat ladder only on an authorized stop.', 'No sandy wade-in. Wind and chop can make getting back onto the rocks difficult.', 'Iconic, busy in calm weather', 'Go for the view and a snorkel only if there is a usable entry and exit. The family gets an easier swim at Burrone.', ['favignana', 'favReview']],
     ['Cala Rotonda', 'Favignana, Sicily', 'calarotonda', 'Pebbles and rock', 'Moderate', 'Cycle or taxi west from town and walk down to the cove beside the stone arch.', 'A sheltered shape in some winds. The rocky edges still need calm water.', 'Quieter than the east-side icons', 'A good west-side alternative when conditions favor it. Bring shoes and supplies.', ['favignana', 'favFoot']],
@@ -189,13 +194,28 @@ const groups = {
     ['Doca do Cavacas', 'Funchal, Madeira, Portugal', 'docadocavacas', 'Lava pools and built sea access', 'Moderate', 'Walk the Lido promenade west toward Praia Formosa and descend to the entrance.', 'Small volcanic pools next to open water. Follow staff if swell closes access.', 'Small and popular with locals', 'A distinctive little swim near the base. Ponta Gorda has more room and pool options for both kids.', ['madeiraSea', 'madeiraBlog']],
     ['Praia Formosa', 'Funchal, Madeira, Portugal', 'praiaformosa', 'Pebbles and dark sand patches', 'Easy', 'Walk the coastal promenade where open, or use a taxi to the public beach.', 'Open shore with a stony entry and lively shore break on some days.', 'Large local beach', 'Better for a coastal stroll if waves are up. Use the nearby pools for a predictable entry.', ['madeiraSea', 'madeiraBlog']],
   ]],
-  mallorca: ['Palma, Alcúdia Bay and Mallorca’s coves', [
+  mallorcaBay: ['Alcúdia Bay and Formentor', [
     ['Playa de Muro', 'Muro, Mallorca, Spain', 'playademuro', 'Fine sand', 'Easy', 'Walk from the beach base or take a local bus along the bay. The central sectors have easier services.', 'Shallow for a long way in calm weather. Wind can bring whitecaps into the bay.', 'Popular, with room along the bay', 'The main family sand day. A family video pairs the beach with Alcúdia and Formentor, giving a sense of the scale of the shore.', ['mallorca', 'mallorcaVlog']],
     ['Port d’Alcúdia Beach', 'Alcúdia, Mallorca, Spain', 'portdalcudia', 'Fine sand', 'Easy', 'Walk from the port or use the bus along the resort strip.', 'Very gradual sand entry in settled conditions. Check flags near the boat areas.', 'Busy and well serviced', 'The easiest lunch-and-swim combination from the north base. Muro’s less built-up stretches feel quieter.', ['mallorca', 'mallorcaVlog']],
+    ['Formentor Beach', 'Pollença, Mallorca, Spain', 'playadeformentor', 'Narrow sand with pine shade', 'Moderate', 'Check seasonal road rules and use the authorized bus from Port de Pollença if driving access is restricted.', 'Relatively sheltered in some winds, but the narrow shore limits space.', 'Very popular', 'Pick it for the setting on the headland day, keeping Muro as the easier fallback.', ['mallorcaLP', 'mallorcaVlog']],
+  ]],
+  mallorcaPalma: ['Palma waterfront', [
+    ['Can Pere Antoni', 'Palma, Mallorca, Spain', 'canpereantoni', 'Sand', 'Easy', 'Walk east on Palma’s seafront from the old town, or take a city bus.', 'Urban beach with open-bay chop when the wind rises.', 'City beach, popular with locals', 'Useful for a simple Palma swim before moving north. Keep the longer beach day for Muro.', ['mallorcaCity']],
+  ]],
+  mallorcaMondrago: ['Mondragó Natural Park', [
     ['S’Amarador', 'Parc Natural de Mondragó, Mallorca, Spain', 'samarador', 'Sand, with rock around the headlands', 'Moderate', 'Drive to the reserve lot and walk to the beach, or use the path from Cala Mondragó.', 'The cove can be sheltered but still catches swell. Check both beaches if conditions differ.', 'Popular, natural setting', 'The more spacious choice on the Drach day. Bring water for the walk and allow for parking.', ['mallorca', 'mallorcaLP']],
     ['Cala Mondragó · Cala de ses Fonts de n’Alis', 'Santanyí, Mallorca, Spain', 'calamondrago', 'Sand and rocky sides', 'Moderate', 'Park in the reserve and walk down to the first cove. Follow the coastal path to S’Amarador for a second option.', 'Shallow center on calm days with rocky edges for looking at fish from shore.', 'Famous and can fill', 'Do both coves on foot if we are already here. Use S’Amarador when the first bay feels crowded.', ['mallorca', 'mallorcaLP']],
+  ]],
+  mallorcaNorth: ['Northern Mallorca beach choices', [
+    ['Playa de Muro', 'Muro, Mallorca, Spain', 'playademuro', 'Fine sand', 'Easy', 'Walk from the beach base or take a local bus along the bay. The central sectors have easier services.', 'Shallow for a long way in calm weather. Wind can bring whitecaps into the bay.', 'Popular, with room along the bay', 'The main family sand day. A family video pairs the beach with Alcúdia and Formentor, giving a sense of the scale of the shore.', ['mallorca', 'mallorcaVlog']],
+    ['Port d’Alcúdia Beach', 'Alcúdia, Mallorca, Spain', 'portdalcudia', 'Fine sand', 'Easy', 'Walk from the port or use the bus along the resort strip.', 'Very gradual sand entry in settled conditions. Check flags near the boat areas.', 'Busy and well serviced', 'The easiest lunch-and-swim combination from the north base. Muro’s less built-up stretches feel quieter.', ['mallorca', 'mallorcaVlog']],
     ['Formentor Beach', 'Pollença, Mallorca, Spain', 'playadeformentor', 'Narrow sand with pine shade', 'Moderate', 'Check seasonal road rules and use the authorized bus from Port de Pollença if driving access is restricted.', 'Relatively sheltered in some winds, but the narrow shore limits space.', 'Very popular', 'Pick it for the setting on the headland day, keeping Muro as the easier fallback.', ['mallorcaLP', 'mallorcaVlog']],
-    ['Can Pere Antoni', 'Palma, Mallorca, Spain', 'canpereantoni', 'Sand', 'Easy', 'Walk east on Palma’s seafront from the old town, or take a city bus.', 'Urban beach with open-bay chop when the wind rises.', 'City beach, popular with locals', 'Useful for a simple Palma swim before moving north. Keep the longer beach day for Muro.', ['mallorcaCity']],
+    ['Cala Molins', 'Cala Sant Vicenç, Mallorca, Spain', 'calamolins', 'Pocket sand beach with rocky sides', 'Easy', 'Use the public approach at Cala Sant Vicenç. Go early to find space.', 'A north or northeast swell can reach the cove and bring shore break. Read the flags and use a dry viewpoint when rough.', 'Small and popular', 'Choose it for a scenic early swim when the water is settled. The caves are a better swap on a rough day.', ['calaMolins']],
+    ['Cala Mesquida', 'Capdepera, Mallorca, Spain', 'calamesquida', 'Open sand and dunes', 'Moderate', 'Use the signed beach access from the resort. Follow the paths around protected dunes.', 'One of Mallorca’s surf beaches when waves are up. Use the staffed area and follow local flags and warnings.', 'Open coast with wind exposure', 'A beach walk or a look at the waves on a windy day. Keep Muro as the repeat family swim.', ['calaMesquida']],
+  ]],
+  mallorcaSoutheast: ['Southeast Mallorca near Santanyí', [
+    ['Cala Llombards', 'Santanyí, Mallorca, Spain', 'calallombards', 'Sand with limestone sides', 'Moderate', 'Arrive early and follow signed public parking. Allow a little over an hour from Muro before parking.', 'Often sheltered in the cove. Onshore swell can bring waves and make the rocky sides difficult to exit. Use the sandy middle on a calm day.', 'Narrow sand that fills early', 'Go for an early swim and leave around midday for lunch in Santanyí.', ['calaLlombards', 'llombardsParking']],
+    ['S’Amarador', 'Parc Natural de Mondragó, Mallorca, Spain', 'samarador', 'Sand with rocky headlands', 'Moderate', 'Use the marked public lot and walk to the beach. Follow the coastal path to Cala Mondragó if you want to see both.', 'Sheltered in some winds but can catch swell. Read the flags at each beach.', 'Popular natural beach', 'The July 1 alternative if Cala Llombards is full. Bring water for the walk.', ['mondragoPark']],
   ]],
   palau: ['Palau and La Maddalena', [
     ['La Sciumara', 'Palau, Sardinia, Italy', 'lasciumara', 'Sand with some small stones', 'Easy', 'Walk from the west side of Palau or drive to the beach parking and cross to the sand.', 'Easy shore entry when calm. Wind across the strait can bring chop.', 'Popular local beach', 'The easiest repeat beach from Palau. Good on the morning we want the boat day to stay flexible.', ['palau', 'palauBlog']],
@@ -236,7 +256,9 @@ const groups = {
   ]],
 };
 
+// Beach regions follow each trip’s first visit to the area, including day trips.
 const routes = {
+  'mallorca-sicily': ['mallorcaNorth mallorcaSoutheast favignana castellammare trapani cefalu', 'Start on the long shallows at Playa de Muro. Get to Cala Llombards early and keep S’Amarador as a backup. Swim at Formentor after the cliff lookout. Cala Molins is the simpler access fallback and Cala Mesquida is the wave option. In Sicily, aim for Lido Burrone and Cefalù on settled days. Use Scopello’s rocky entries only in calm water.', 'playademuro portdalcudia calamolins calamesquida playadeformentor calallombards samarador guidaloca calacapreria tonnaradiscopello sanvitolocapo baiasantamargherita lidoburrone calaazzurra calarossafavignana cefalu mazzaforno caldura'],
   'calabria-sicily': ['calabriaCoast taormina ortigia', 'Use Tropea for the easy first swim. Give Grotticelle a whole morning, then use the sandy stretches in Naxos and Fontane Bianche after crossing into Sicily.'],
   sicily: ['ortigia taormina cefalu', 'Start with Fontane Bianche for sand, Isola Bella for a clear-water snorkel, and Cefalù’s town beach for an easy repeat swim.'],
   'sicily-west': ['castellammare trapani favignana levanzo cefalu', 'Make Lido Burrone and San Vito the two big sand days. Add Capreria or Guidaloca for clear water, and stick close to home at Cefalù’s town beach.'],
@@ -249,14 +271,14 @@ const routes = {
   'madeira-sicily': ['madeira cefalu palermo taormina', 'Start with Madeira’s managed pools or sheltered sand, then make Cefalù and Giardini Naxos the easy beach days.'],
   'portugal-algarve-sicily': ['algarve algarveWest cefalu palermo taormina', 'Use Ferragudo when the Algarve cliffs are taking surf. In Sicily, Cefalù and Naxos give two low-effort sand days.'],
   'sicily-malta': ['malta comino maltaSouth trapani favignana castellammare cefalu', 'Use Għadira as the repeat swim and give Blue Lagoon and Favignana first claim on the calm days. Scopello is a mainland day trip, not a separate stay.'],
-  'madeira-mallorca': ['madeira mallorca', 'Use Madeira for managed sea access and lava pools. On Mallorca, Muro is the easy sand base and Mondragó is the more scenic cove day.'],
+  'madeira-mallorca': ['madeira mallorcaPalma mallorcaBay mallorcaMondrago', 'Use Madeira for managed sea access and lava pools. On Mallorca, Muro is the easy sand base and Mondragó is the more scenic cove day.'],
   'sardinia-corsica': ['alghero corsica ogliastra olbia', 'Start with Alghero sand, pick one Corsican bay by wind, and hold the Gulf of Orosei boat until conditions look promising.'],
   'sardinia-sicily': ['palau trapani castellammare palermo', 'Start with La Sciumara and a calm-weather La Maddalena outing. Save the big Sicily sand day for San Vito. The main plan already has an archipelago boat, so prioritize shore time in Trapani.'],
   'switzerland-sicily': ['lakes taormina cefalu ortigia', 'Compare the managed Swiss lidos with warmer-feeling Sicily beach days. Cefalù is a day trip on this itinerary.'],
   'combo--algarve--sicily': ['algarve algarveWest cefalu palermo taormina', 'Use the near-Carvoeiro options first, then choose between Cefalù sand and the Ionian shore in Sicily.'],
   'combo--lisbon-cascais--sicily': ['cascais cefalu palermo taormina', 'Use the station-side Cascais beaches for the easy Atlantic dip. Save the long swims for Sicily.'],
   'combo--madeira--sicily': ['madeira cefalu palermo taormina', 'Save Madeira’s lava pools for a calm day, then use the town beaches for simple Sicily swims.'],
-  'combo--malta--sicily': ['comino malta gozo maltaSouth cefalu palermo taormina', 'Give the best sea day to Comino. Use the Malta and Gozo shore alternates if that boat day needs to move.'],
+  'combo--malta--sicily': ['comino gozo malta maltaSouth cefalu palermo taormina', 'Give the best sea day to Comino. Use the Malta and Gozo shore alternates if that boat day needs to move.'],
   'combo--switzerland--sicily': ['lakes cefalu palermo taormina', 'Use a managed lake beach on the Swiss leg and choose either easy town sand or the Taormina coves in Sicily.'],
 };
 
@@ -275,17 +297,34 @@ const beachEntrances = {
 
 const accessOrder = { Easy: 0, Moderate: 1, 'High effort': 2 };
 
+const waveComparison = {
+  exposed: [
+    'cefalu', 'spiaggiadellesalinelle', 'spiaggiasangiuliano', 'baiasantamargherita',
+    'goldenbaymalta', 'ghajntuffieha', 'ramlabay', 'lidodivenezia', 'spiaggiadeglialberoni',
+    'spiaggiadieloro', 'letojannibeach', 'lidodiostia', 'praiadecarcavelos', 'praiadoguincho',
+    'praiaformosa', 'seixalbeach', 'praiadoalvor', 'praiadarocha',
+    'calamolins', 'calamesquida', 'canpereantoni', 'pittulongu', 'bassatrinita', 'portopollo', 'neuhausinterlaken',
+  ],
+  sheltered: [
+    'playademuro', 'portdalcudia', 'mazzaforno', 'lidoburrone', 'guidaloca', 'ghadirabay', 'santamarijabaycomino',
+    'calamosche', 'fontanebianche', 'giardininaxos', 'santamarinella', 'praiadaconceicao',
+    'praiagrandeferragudo', 'praiadacalheta', 'machicobeach', 'playadeformentor',
+    'spiaggiamugoni', 'rondinara', 'calaspalmatore', 'calallombards',
+  ],
+};
+
 function swimEntry({ surface, water }) {
   if (/\b(deepens quickly|deep(?:er)? entry|ladder|jumps?)\b/i.test(water)) return 2;
   if (/\b(shallow|gentle|gradual|shelving)\b/i.test(water) || /\bsand(?:y)?\b/i.test(surface)) return 0;
   return 1;
 }
 
-module.exports = Object.fromEntries(Object.entries(routes).map(([slug, [areas, advice]]) => {
+module.exports = Object.fromEntries(Object.entries(routes).map(([slug, [areas, advice, selectedTags]]) => {
   const regionIds = areas.split(' ');
+  const selected = selectedTags?.split(' ');
   const regions = regionIds.map(id => {
     const [title, entries] = groups[id];
-    const beaches = entries.map(([name, location, tag, surface, ease, access, water, crowds, tip, references]) => ({
+    const beaches = entries.filter(entry => !selected || selected.includes(entry[2])).map(([name, location, tag, surface, ease, access, water, crowds, tip, references]) => ({
       name, location, tag, surface, ease, access, water, crowds, tip,
       sources: references.map(key => sources[key]),
       mapQuery: encodeURIComponent(`${name}, ${location}`),
@@ -294,12 +333,18 @@ module.exports = Object.fromEntries(Object.entries(routes).map(([slug, [areas, a
     return { id, title, beaches };
   });
   const ranked = regions.flatMap(region => region.beaches.map((beach, index) => ({
-    ...beach, areaOrder: index,
+    ...beach, areaOrder: index, regionId: region.id,
   }))).sort((a, b) => accessOrder[a.ease] - accessOrder[b.ease]
-    || swimEntry(a) - swimEntry(b) || a.areaOrder - b.areaOrder);
+    || swimEntry(a) - swimEntry(b) || a.areaOrder - b.areaOrder)
+    .map((beach, index) => ({ ...beach, rank: index + 1 }));
   return [slug, {
-    advice, regions, ranked,
+    advice, ranked,
+    regions: regions.map(region => ({
+      ...region, beaches: ranked.filter(beach => beach.regionId === region.id),
+    })),
     count: ranked.length,
     alcantara: regionIds.includes('taormina'),
+    waves: ranked.filter(beach => waveComparison.exposed.includes(beach.tag)),
+    shelter: ranked.filter(beach => waveComparison.sheltered.includes(beach.tag)),
   }];
 }));

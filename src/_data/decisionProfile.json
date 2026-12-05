@@ -16,7 +16,10 @@
       "hawaii": "2027-06-05"
     }
   },
-  "paidHolidays": ["2027-06-18", "2027-07-05"],
+  "paidHolidays": [
+    "2027-06-18",
+    "2027-07-05"
+  ],
   "pittsburghCommitment": {
     "preferredReturn": "2027-06-23",
     "eveningReturnAllowed": true,
@@ -65,6 +68,10 @@
     }
   },
   "tripWindows": {
+    "mallorca-sicily": [
+      "2027-06-29",
+      "2027-07-11"
+    ],
     "crete": [
       "2027-06-09",
       "2027-06-23"
@@ -267,6 +274,7 @@
     ]
   },
   "routeReadiness": {
+    "mallorca-sicily": "current-proxy",
     "crete": "confirmed",
     "maui-kauai": "confirmed",
     "greece-ionian": "confirmed",

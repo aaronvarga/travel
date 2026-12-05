@@ -3,13 +3,13 @@
 const { addRegionalHazards } = require('./regional-hazards.cjs');
 const { addStayMaps } = require('./stay-maps.cjs');
 const { addDaySourcedGuides } = require('./day-sourced-guides.cjs');
-const { arrangeDays, baseColor, dateOnly } = require('./trip-days.cjs');
+const { arrangeDays, arrangeExpandedDays, baseColor, dateOnly } = require('./trip-days.cjs');
 const { tripRoute, composedRoute, normalize, dayDate } = require('./trip-route.cjs');
 const supplements = require('../../src/_data/tripHandoff.json');
 const { roundSlugs } = require('../../src/_data/familyRounds.js');
 const { activeTrips } = require('../../src/_data/hub.js')();
 const roundTwo = activeTrips.filter(trip => roundSlugs[1].includes(trip.slug));
-const guides = [['beach-guide','Swim'],['food-guide','Eat'],['photo-guide','Photo'],['unique-experience-guide','Experiences'],['instagram','Instagram'],['trail-guide','Trails']];
+const guides = [['beach-guide','Swim'],['food-guide','Eat'],['photo-guide','Photo'],['unique-experience-guide','Experiences'],['trail-guide','Trails']];
 const money = value => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
 const phrases = value => value.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ž])/).filter(Boolean);
 const heading = ($, title) => $('<div class="section-label"></div>').append($('<h2></h2>').text(title));
@@ -155,10 +155,6 @@ function createFieldGuide($, trip, route) {
     }
     if (id==='food-guide') groupFoodRows($,section,trip,route);
     if (id==='photo-guide') linkPhotoSpots($,section,trip);
-    if (id==='instagram') section.find('.instagram-group').each((_,el) => {
-      const baseIndex = route.bases.findIndex(base => matchesBase($(el).find('h3').first().text(),base));
-      if (baseIndex >= 0) $(el).attr('style','--base:'+baseColor(trip,route.bases[baseIndex],baseIndex));
-    });
   }
   return field;
 }
@@ -237,7 +233,7 @@ function groupSidebar($) {
   const nav = $('.site-nav .site-nav-links').first();
   if (!nav.length) return;
   const buckets = [
-    ['Overview', [['overview','Trip at a glance'], ['kids-favorites', /top 8/i.test($('#kids-favorites h2').first().text()) ? 'Kids’ Top 8' : 'Kids’ favorites']]],
+    ['Overview', [['overview','Trip at a glance'], ['kids-favorites', /top 8/i.test($('#kids-favorites h2').first().text()) ? 'Kids’ Top 8' : 'Kids’ favorites'], ['instagram','Instagram']]],
     ['The trip', [[$('#calendar').length ? 'calendar' : 'itinerary','Calendar & days'], ['stays','Where we stay'], ['getting-around','Getting around']]],
     ['Decide', [['decision-zone','Is this the right trip?'], [$('#decision-zone > #health-check.trip-plan-review').attr('id'),'Plan health-check'], ['alternate-dates','Alternate dates'], ['regional-hazards','Regional hazards'], ['recommendation-evidence','How we rated it']]],
     ['Book', [['booking','Before you book'], ['air-travel','Flights'], [$('#budget').length ? 'budget' : 'totals','Budget'],
@@ -260,9 +256,15 @@ function applyTripHandoff($, trip, familyCase) {
   const main = $('main').first();
   if (!main.length || !trip.itinerary) return;
   const route=trip.estimated?composedRoute(trip):tripRoute(trip);
+  const instagram = $('#instagram').first();
+  instagram.find('.instagram-group').each((_, el) => {
+    const baseIndex = route.bases.findIndex(base => matchesBase($(el).find('h3').first().text(),base));
+    if (baseIndex >= 0) $(el).attr('style','--base:'+baseColor(trip,route.bases[baseIndex],baseIndex));
+  });
   arrangeDays($,trip,route);
   addDaySourcedGuides($,trip,route);
   const field=createFieldGuide($,trip,route);
+  arrangeExpandedDays($);
   const decision=$('#decision-zone').first().length?$('#decision-zone').first():chapter($,'decision-zone','Is this the right trip?');
   const decisionTitle = decision.children('.section-label').first();
   decisionTitle.find('h2').first().text('Is this the right trip?');
@@ -292,8 +294,8 @@ function applyTripHandoff($, trip, familyCase) {
     if (section.length) appendix.append(section);
   }
   $('#recommendation-evidence .section-label p').filter((_,node)=>$(node).hasClass('eyebrow') && /budget counts twice/i.test($(node).text())).remove();
-  appendix.append(main.children('section, details').not('#overview,#kids-favorites,#calendar,#itinerary,#stays,#getting-around,#decision-zone,#booking,#field-guide,#appendix'));
-  main.prepend($('#overview').first(),$('#kids-favorites').first(),$('#calendar').first(),$('#itinerary').first(),$('#stays').first(),$('#getting-around').first(),decision,booking);
+  appendix.append(main.children('section, details').not('#overview,#kids-favorites,#instagram,#calendar,#itinerary,#stays,#getting-around,#decision-zone,#booking,#field-guide,#appendix'));
+  main.prepend($('#overview').first(),$('#kids-favorites').first(),instagram,$('#calendar').first(),$('#itinerary').first(),$('#stays').first(),$('#getting-around').first(),decision,booking);
   if (field) booking.after(field,appendix);
   else booking.after(appendix);
   main.contents().filter((_,node)=>node.type==='text' && !node.data.trim()).remove();
@@ -302,7 +304,7 @@ function applyTripHandoff($, trip, familyCase) {
   addStayMaps($);
   const cssVersion = decision.children('.trip-plan-review').length || $('#trail-guide.joshua-trail-guide').length
     ? 'plan-health-trails' : 'hazard-columns';
-  $('head').append('<link rel="stylesheet" href="../../assets/css/trip-handoff.css?v='+cssVersion+'"><script src="../../assets/js/trip-handoff.js?v=calendar-views" defer></script>');
+  $('head').append('<link rel="stylesheet" href="../../assets/css/trip-handoff.css?v='+cssVersion+'-day-gutters"><script src="../../assets/js/trip-handoff.js?v=expanded-day" defer></script>');
 }
 
 module.exports={applyTripHandoff};

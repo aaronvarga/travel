@@ -39,7 +39,7 @@
   background: color-mix(in srgb, var(--c1) 8%, var(--card));
 }
 
-.round-2-strip-scroll { overflow-x: auto; }
+.round-2-strip-scroll { position: relative; overflow-x: auto; }
 .round-2-strips { min-width: 37rem; }
 .round-2-strip-row {
   display: grid;
@@ -92,6 +92,13 @@
 .round-2-differences :is(th, td) { padding: .55rem .65rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 .round-2-differences thead { background: var(--paper); }
 .round-2-differences thead th:first-child { width: 27%; }
+.round-2-differences .round-2-measure-group th {
+  padding-top: .8rem;
+  border-top: 2px solid var(--line);
+  color: var(--c1);
+  background: var(--paper);
+}
+.round-2-measure-sources { display: block; margin-top: .2rem; }
 .round-2-mobile-name { display: none; }
 .round-2-winner {
   display: inline-block;

@@ -32,7 +32,7 @@
     </section>
 {%- endmacro -%}
 
-{%- macro day(d) -%}
+{%- macro day(d, expectation, sources) -%}
 <article class="day {{ d.colorClass }}" id="{{ d.id }}">
       <div class="day-head">
         <div class="day-badge">{{ d.badge | safe }}</div>
@@ -42,6 +42,11 @@
         <div class="facts">{% for f in d.facts %}<div><span>{{ f.label | safe }}</span><strong>{{ f.valueHtml | safe }}</strong></div>{% endfor %}</div>
         <p class="note">{{ d.note | safe }}</p>
       </div>
+      {% if expectation %}<aside class="day-expectations spot-practical-notes" aria-labelledby="{{ d.id }}-expectations">
+        <h4 id="{{ d.id }}-expectations">What to expect</h4>
+        <p>{{ expectation.text | escape }}</p>
+        <p class="day-expectation-sources">{% for id in expectation.sources %}{% set source = sources[id] %}{% if not loop.first %} · {% endif %}<a href="{{ source.url | escape }}" target="_blank" rel="noreferrer">{{ source.label | escape }}</a>{% endfor %}</p>
+      </aside>{% endif %}
       {% if d.alternatives %}<aside class="day-alternatives spot-practical-notes" aria-labelledby="{{ d.id }}-alternatives">
         <h4 class="mini-h" id="{{ d.id }}-alternatives">Alternatives for this day</h4>
         <ul class="alt-list">

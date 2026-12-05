@@ -197,6 +197,7 @@ const routes = {
   'portugal-algarve-sicily': ['carvoeiro', ...northAndEast],
   'sicily-malta': ['malta', 'trapani', 'favignana', 'castellammare', 'cefalu'],
   'short-sicily': east,
+  'mallorca-sicily': ['mallorca', ...west.filter(base => base !== 'castellammare')],
   'madeira-mallorca': ['funchal', 'lisbon', 'mallorca'],
   'sardinia-corsica': ['alghero', 'corsica', 'navarrese', 'olbia'],
   'sardinia-sicily': ['palau', 'trapani', 'castellammare', 'sanVito', 'palermo'],

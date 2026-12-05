@@ -81,6 +81,7 @@ const healthLabels = {
 };
 const healthPriorities = {
   'calabria-sicily': ['check', 'watch', 'backup', 'solid'],
+  'mallorca-sicily': ['check', 'watch', 'backup', 'solid'],
   'venice-rome-sicily': ['solid', 'check', 'watch'],
   'sicily-rome': ['watch', 'watch', 'check'],
   'sardinia-sicily': ['check', 'watch'],

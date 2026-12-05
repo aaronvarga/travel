@@ -40,6 +40,7 @@ const routes = {
   'portugal-algarve-sicily': ['algarve', 'cefalu', 'palermo', 'taormina'],
   'sicily-malta': ['malta', 'trapani', 'favignana', 'castellammare', 'cefalu'],
   'short-sicily': ['ortigia', 'taormina'],
+  'mallorca-sicily': ['mallorca', 'trapani', 'favignana', 'cefalu'],
   'madeira-mallorca': ['madeira', 'mallorca'],
   'sardinia-corsica': ['sardinia', 'corsica'],
   'sardinia-sicily': ['palau', 'trapani', 'castellammare', 'palermo'],

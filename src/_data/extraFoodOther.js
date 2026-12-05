@@ -328,6 +328,7 @@ module.exports = {
   'portugal-sicily': [cascais],
   'madeira-sicily': [funchal, madeiraWest, lisbon],
   'portugal-algarve-sicily': [carvoeiro, algarveCoast],
+  'mallorca-sicily': [mallorcaNorth],
   'madeira-mallorca': [funchal, madeiraWest, lisbon, palma, mallorcaNorth],
   'sardinia-sicily': [palau, maddalena],
   'sardinia-corsica': [alghero, bonifacio, navarrese, olbia],

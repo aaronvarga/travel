@@ -1,4 +1,37 @@
 module.exports = {
+  'https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_se_albufera_de_mallorca/': {
+    when: 'Early in the day. Pick up the permit during visitor centre hours.',
+    cost: 'Free permit.',
+    location: 'Can Bateman, S’Albufera Natural Park',
+    directions: 'Walk from Pont dels Anglesos to the visitor centre, then pick a short bird-hide spur.',
+    map: 'Can Bateman Centre de Recepció, Muro, Mallorca',
+    source: 'https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_se_albufera_de_mallorca/',
+  },
+  'https://trendesoller.com/eng/faqs': {
+    when: 'Morning. Check summer departures and leave time for the queue.',
+    cost: 'The 2026 standalone fare showed €10 one way per ticket. Ask about children and recheck 2027.',
+    location: 'Sóller tram station, Plaça d’Espanya',
+    directions: 'Drive to Sóller from Playa de Muro and walk from a public lot to the station. Allow about 30 minutes each way on the tram.',
+    map: 'Ferrocarril de Sóller, Plaça d’Espanya, Sóller',
+    source: 'https://trendesoller.com/cat/horaris',
+  },
+  'https://covesdecampanet.com/en/visit': {
+    when: 'A windy morning or when the kids want a break from the beach.',
+    cost: '2026 adult €17 and child under 13 €9. Recheck the family total and audio guide terms.',
+    location: 'Coves de Campanet, Camí de Ses Coves',
+    directions: 'Drive from Playa de Muro and follow the signed visitor entrance and parking.',
+    map: 'Coves de Campanet, Mallorca',
+    source: 'https://covesdecampanet.com/en/visit',
+  },
+  'https://bikehiremallorca.com/bikes/specialized-turbo-levo-sl-kids/': {
+    when: 'Book before the trip if both heights work. Ride early when the paths are quieter.',
+    cost: 'Bike Hire Mallorca displayed €50/day with helmet. Cristobal displayed €25/day for its 24-inch Cube hybrid. Ask about the delivery charge.',
+    location: 'Playa de Muro delivery by arrangement',
+    directions: 'Confirm delivery to your lodging and choose a short local route. Helmets are required in Spain for both children.',
+    map: 'Platja de Muro, Mallorca',
+    source: 'https://bikehiremallorca.com/bikes/specialized-turbo-levo-sl-kids/',
+  },
+
   'https://bonifacio.fr/decouvrir/bonifacio-grandeur-nature/balades-en-mer-et-grottes-marines-de-bonifacio/': {
     when: 'Aim for a calm morning. SPMB lists departures from 9:30 a.m. and about 80 minutes on the water. Confirm what the captain can approach that day.',
     cost: 'SPMB lists €26 for ages 13+ and €16 for ages 4–12, or €94 for this family. Recheck the June 2027 rates.',

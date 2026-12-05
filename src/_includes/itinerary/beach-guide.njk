@@ -7,7 +7,13 @@
   <details class="guide-panel">
     <summary><span class="guide-summary-title">Compare {{ beachGuide.count }} beaches and swim spots</span><span class="guide-summary-subtitle">Sand, rocky coves, waves and how to get to the water</span></summary>
     <div class="guide-panel-body">
-      <p class="guide-method">Ranked for the family by how easy it is to get to the water, then by the shore and water entry. Check the wave notes and beach flags on the day.</p>
+      <div class="swim-wave-summary">
+        <strong>Where to expect waves</strong>
+        <p>Wind and swell change by day. Check the conditions and beach flags before getting in.</p>
+        <p><strong>More exposed:</strong> {% for beach in beachGuide.waves %}<a href="#beach-{{ beach.tag }}">{{ beach.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+        <p><strong>More sheltered in favorable wind:</strong> {% for beach in beachGuide.shelter %}<a href="#beach-{{ beach.tag }}">{{ beach.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      </div>
+      <p class="guide-method">Locations follow the itinerary. Within each location, beaches appear by overall family rank, based on access and water entry.</p>
       <aside class="guide-note">
         <strong>Rock swims and jumping</strong>
         <p>For the kids, choose a marked entry or ladder and keep natural ledges for looking and snorkeling. Jump only from a designated spot when staff confirm it is open and suitable that day. <a href="https://rnli.org/water-safety/know-the-risks" target="_blank" rel="noopener noreferrer">RNLI water safety</a></p>
@@ -15,19 +21,21 @@
         <p>From the Taormina coast, an <a href="https://www.sicilyactive.com/en/excursions/body-rafting-alcantara-gorge" target="_blank" rel="noopener noreferrer">Alcantara Gorge guided outing</a> offers optional natural-pool jumps. That operator lists a minimum age of 12, a minimum height of 140 cm and a swimming requirement. It could work for the 13-year-old if eligible, with a separate shore activity for the 8-year-old.</p>
         {% endif %}
       </aside>
-      <div class="guide-region swim-base">
+      {% for region in beachGuide.regions %}
+      <div class="guide-region swim-base" data-beach-region="{{ region.id }}">
+        <h3>{{ region.title }}</h3>
         <ol class="guide-grid beach-grid swim-rows">
-          {% for beach in beachGuide.ranked %}
+          {% for beach in region.beaches %}
           <li>
-            <article class="guide-card">
-              <p class="swim-meta"><span class="guide-kicker">#{{ loop.index }}</span></p>
+            <article class="guide-card" id="beach-{{ beach.tag }}">
+              <p class="swim-meta"><span class="guide-kicker">#{{ beach.rank }}</span></p>
               <h4>{{ beach.name }}</h4>
               <p class="guide-place">{{ beach.location }}</p>
+              <p class="swim-wave-note"><strong>Water and waves.</strong> {{ beach.water }}</p>
               <p class="guide-pick">{{ beach.tip }}</p>
               <dl class="swim-facts">
                 <div><dt>Beach</dt><dd>{{ beach.surface }} · {{ beach.ease }} access</dd></div>
                 <div><dt>Get there</dt><dd>{{ beach.access }}</dd></div>
-                <div><dt>Water and waves</dt><dd>{{ beach.water }}</dd></div>
                 <div><dt>Crowds</dt><dd>{{ beach.crowds }}</dd></div>
               </dl>
               <div class="guide-media swim-media">
@@ -56,6 +64,7 @@
           {% endfor %}
         </ol>
       </div>
+      {% endfor %}
     </div>
   </details>
 </section>

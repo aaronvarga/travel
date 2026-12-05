@@ -304,7 +304,7 @@ function validateTrips(trips) {
     if (canonical && (canonical.nights !== trip.main.scorecard.pto.nights || canonical.ptoDays !== trip.main.scorecard.pto.days)) issue(trip.slug, 'canonical variant drift');
   }
   const comparisonTrips = trips.filter((trip) => trip.main.tripCategory !== 'short');
-  if (comparisonTrips.length !== 39) issue("all", `expected 39 comparison trips, found ${comparisonTrips.length}`);
+  if (comparisonTrips.length !== 40) issue("all", `expected 40 comparison trips, found ${comparisonTrips.length}`);
 }
 
 function numberOrNull(value) {

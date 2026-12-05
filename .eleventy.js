@@ -156,7 +156,7 @@ module.exports = function (eleventyConfig) {
     }
     const combo = composedTrips.get(slug);
     if (trip || combo) addRouteOverview($, trip || { ...combo, estimated: true });
-    addTripDiscovery($, slug, combo);
+    addTripDiscovery($, slug, trip, combo);
     if (trip || combo) applyTripHandoff($, trip || { ...combo, estimated:true, mapColors:combo.mapColors }, familyCase);
     if ($('.site-nav').length) $('head').append('<script src="../../assets/js/section-nav.js" defer></script>');
     return $.html();
@@ -183,6 +183,7 @@ module.exports = function (eleventyConfig) {
       const jpeg = entry.variants.jpeg.at(-1);
       image.attr({ src: urlFor(jpeg.url), srcset: setFor(entry.variants.webp), sizes: '(max-width: 700px) 100vw, 900px', width: entry.width, height: entry.height, loading: 'lazy', decoding: 'async' });
       const inCarousel = image.closest('.carousel').length > 0;
+      if (image.closest('.day-photo-frame').length) image.attr('sizes', '(max-width: 767px) 100vw, (max-width: 959px) 56vw, 620px');
       if (inCarousel) image.removeAttr('width').removeAttr('height');
       const parentLink = image.closest('a');
       if (keyFor(parentLink.attr('href')) === key) parentLink.attr('href', urlFor(jpeg.url));
@@ -195,6 +196,13 @@ module.exports = function (eleventyConfig) {
         image.before(picture);
         picture.append(image);
       }
+    });
+    $('[data-thumb-src]').each((_, element) => {
+      const thumbnail = $(element);
+      const src = thumbnail.attr('data-thumb-src');
+      const entry = manifest.images[keyFor(src)];
+      const preview = entry ? urlFor(entry.variants.webp[0].url) : src;
+      thumbnail.removeAttr('data-thumb-src').attr('style', '--day-thumb:url(' + JSON.stringify(preview) + ')');
     });
     const hero = matched.find((image) => image.closest('header,.preview').length) || matched[0];
     if (hero) hero.attr({ loading: 'eager', fetchpriority: 'high' });

@@ -7,8 +7,17 @@ permalink: "/locations/{{ trip.slug }}/index.html"
 ---
 {%- from "itinerary/macros.njk" import day -%}
 
-{%- macro itinerary(it) -%}
+{%- macro itinerary(it, expectations, sources) -%}
 <section id="itinerary" class="{{ it.className }}">
+      {%- if expectations %}
+      <style>
+        .trip-handoff .day-expectations{margin:0;border-inline-start-color:var(--base,var(--line))}
+        .day-expectations h4{margin:0 0 .35rem;font-size:1rem}
+        .day-expectations p{margin:0;line-height:1.5}
+        .day-expectations .day-expectation-sources{margin-top:.4rem;font-size:.82rem}
+        .day-expectation-sources a{overflow-wrap:anywhere}
+      </style>
+      {%- endif %}
       <style>
         .spot-head .spot-name{display:inline;vertical-align:middle}a.at-badge{display:inline-flex;align-items:center;gap:.3em;margin-left:.5em;padding:.16em .6em;font-size:.6rem;font-weight:700;line-height:1;letter-spacing:.03em;text-transform:uppercase;vertical-align:middle;border-radius:999px;background:#428813;color:#fff;text-decoration:none;white-space:nowrap}a.at-badge:hover{background:#356e0f}.explore a.at-xg{background:#428813;color:#fff}.altbox summary.mini-h{cursor:pointer;margin:0;color:var(--c1)}.altbox[open] summary.mini-h{margin-bottom:8px}.altbox .alt-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}.altbox .alt-list li{font-size:.86rem;color:var(--muted);line-height:1.45;padding-left:14px;position:relative}.altbox .alt-list li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--c1)}.altbox .alt-list a{text-decoration:none}.altbox .alt-list .explore{margin-top:6px}.altbox .alt-list .explore a{color:#fff}.altbox .alt-list b{color:var(--ink)}
         .day-dock{position:fixed;z-index:480;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:min(680px,calc(100vw - 24px));padding:9px 0 10px;border:0;background:transparent;box-shadow:none;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px);transition:opacity .1s ease,transform .14s cubic-bezier(.2,.8,.2,1),visibility 0s linear .14s;color:#f6f1e7}
@@ -59,7 +68,7 @@ permalink: "/locations/{{ trip.slug }}/index.html"
           </a>{% endfor %}
         </div>
       </nav>
-      <div class="{{ it.daysClass }}">{% for d in it.days %}{{ day(d) }}{% endfor %}</div>
+      <div class="{{ it.daysClass }}">{% for d in it.days %}{{ day(d, expectations[d.id] if expectations, sources) }}{% endfor %}</div>
     </section>
 {%- endmacro -%}
 
@@ -152,7 +161,7 @@ permalink: "/locations/{{ trip.slug }}/index.html"
 {%- elif part.t == "itinerary" -%}
   {%- if easeOptions -%}{% include "itinerary/trip-ease.njk" %}{%- endif -%}
   {%- if trip.experienceGuide -%}{% include "itinerary/experience-guide.njk" %}{%- endif -%}
-  {{ itinerary(trip.main.itinerary) }}
+  {{ itinerary(trip.main.itinerary, dayExpectations.trips[trip.slug], dayExpectations.sources) }}
   {%- set beachGuide = beachGuides[trip.slug] -%}
   {%- if beachGuide -%}{% include "itinerary/beach-guide.njk" %}{%- endif -%}
   {%- set foodAreas = (extraFoodOther[trip.slug] or []) | concat(extraFoodSicily[trip.slug] or []) | concat(dessertStops[trip.slug] or []) -%}
@@ -166,7 +175,7 @@ permalink: "/locations/{{ trip.slug }}/index.html"
 {%- endif -%}
 {%- endfor -%}
 {%- if round2Decisions.trips[trip.slug] -%}
-<link rel="stylesheet" href="../../assets/css/round-2-comparison.css">
+<link rel="stylesheet" href="../../assets/css/round-2-comparison.css?v=trip-measures-2">
 {% include "itinerary/round-2-decision.njk" %}
 {%- endif -%}
 {%- if stayExtensions[trip.slug] -%}{% include "itinerary/stay-extension.njk" %}{%- endif -%}

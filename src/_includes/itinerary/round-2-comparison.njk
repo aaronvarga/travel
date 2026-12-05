@@ -12,10 +12,13 @@
     {% endfor %}
   </div>
 {% endmacro %}
-{% macro valueCell(name, value, winner) %}
+{% macro valueCell(name, value, winner, sources) %}
   <td>
     <span class="round-2-mobile-name" aria-hidden="true">{{ name }}</span>
     {% if winner %}<strong>{{ value }}</strong> <span class="round-2-winner">Winner</span>{% else %}{{ value }}{% endif %}
+    {% if sources.length %}
+      <small class="round-2-measure-sources">{% for source in sources %}{% if not loop.first %} · {% endif %}<a href="{{ source.url }}" target="_blank" rel="noreferrer">{{ source.label }}</a>{% endfor %}</small>
+    {% endif %}
   </td>
 {% endmacro %}
 {% macro costRange(option) %}
@@ -76,18 +79,20 @@
           </div>
         </div>
         <div>
-          <h4>What differs</h4>
-          {% if pair.rows.length %}
-            <table class="round-2-differences" aria-label="What differs between {{ left.name }} and {{ right.name }}">
+          <h4>Side-by-side comparison</h4>
+            <table class="round-2-differences" aria-label="Compare {{ left.name }} and {{ right.name }}">
               <thead><tr><th scope="col">Measure</th><th scope="col">{{ left.name }}</th><th scope="col">{{ right.name }}</th></tr></thead>
-              <tbody>
-              {% for row in pair.rows %}
-                <tr><th scope="row">{{ row.label }}</th>{{ valueCell(left.name, row.left, row.winner == "left") }}{{ valueCell(right.name, row.right, row.winner == "right") }}</tr>
+              {% for group in pair.groups %}
+                <tbody>
+                <tr class="round-2-measure-group"><th scope="rowgroup" colspan="3">{{ group.label }}</th></tr>
+                {% for row in group.rows %}
+                  <tr><th scope="row">{{ row.label }}</th>{{ valueCell(left.name, row.left, row.winner == "left", row.leftSources) }}{{ valueCell(right.name, row.right, row.winner == "right", row.rightSources) }}</tr>
+                {% endfor %}
+                </tbody>
               {% endfor %}
-              </tbody>
             </table>
-          {% endif %}
-          {% if pair.hidden.length %}<p class="round-2-comparison-note">Same for both: {{ pair.hidden | join(", ") }}.</p>{% endif %}
+          <p class="round-2-comparison-note">Winner badges show the advantage for each measure. For cost and time ranges, both ends must favor the same trip or tie at one end. Water temperature badges require at least a 2°F gap between the midpoints.</p>
+          <p class="round-2-comparison-note">Temperatures are historical averages or planning ranges. Airfares are recorded quotes and trip totals are estimates. Driving estimates state whether they include day trips. Beach days count planned swimming, including a transfer day when a swim is part of the plan. Towns count places you spend time in, excluding airport and shuttle stops.</p>
           {% if left.sandStays.length or right.sandStays.length %}
             <p class="round-2-comparison-note">Walkable beach access counts nights at lodging bases with sand or mixed sand and pebbles within walking distance. The count measures access from lodging, independent of the days set aside for swimming.</p>
             {% for option in [left, right] %}

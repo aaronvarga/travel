@@ -1,6 +1,7 @@
 'use strict';
 
 // Each group lists physical places in the order in which the itinerary uses its bases.
+// Place entries use label|hashtag, with optional Instagram topic slug and older hashtag.
 const ortigia = ['Ortigia', 'Ortigia|ortigia, Piazza Duomo|piazzaduomoortigia, Castello Maniace, Noto, Fontane Bianche, Marzamemi'];
 const ionian = ['Giardini Naxos', 'Giardini Naxos, Taormina, Isola Bella|isolabellataormina, Mount Etna|etna, Alcantara Gorge|goledellalcantara'];
 const cefalu = ['Cefalù', 'Cefalù|cefalu, La Rocca|roccadicefalu, Cefalù Cathedral|duomodicefalu, Caldura Beach|spiaggiacaldura, Lungomare Giardina|lungomarecefalu'];
@@ -30,7 +31,7 @@ const palau = ['Palau', 'Palau|palausardegna, La Maddalena, Cala Corsara, Spargi
 const bonifacio = ['Bonifacio', 'Bonifacio, Bonifacio Citadel|citadelledebonifacio, Rondinara Beach|rondinara'];
 const ogliastra = ['Santa Maria Navarrese', 'Santa Maria Navarrese, Pedra Longa, Cala Goloritzé|calagoloritze, Cala Mariolu, Gulf of Orosei|golfodiorosei'];
 const mellieha = ['Mellieħa', 'Mellieħa|mellieha, Għadira Bay|ghadirabay, Comino, Blue Lagoon|bluelagoonmalta, Golden Bay|goldenbaymalta, Għajn Tuffieħa|ghajntuffieha, Valletta, Upper Barrakka Gardens, Mdina'];
-const palma = ['Palma', 'Palma|palmademallorca, La Seu Cathedral|catedraldemallorca, Port de Sóller|portdesoller, Valldemossa'];
+const palma = ['Palma', 'Palma|palmademallorca, La Seu Cathedral|catedraldemallorca, Sóller|soller, Port de Sóller|portdesoller, Valldemossa'];
 const muro = ['Playa de Muro', 'Playa de Muro, Alcúdia|alcudia, Formentor, Cuevas del Drach, Cala Mondragó|calamondrago'];
 const bled = ['Lake Bled', 'Lake Bled|lakebled, Bled Island, Bled Castle, Vintgar Gorge, Lake Bohinj'];
 const soca = ['Bovec & Soča Valley', 'Bovec, Soča Valley|socavalley, Great Soča Gorge|velikakoritasoce, Kozjak Waterfall, Tolmin Gorges'];
@@ -46,6 +47,13 @@ const gulfDetails = addPlaces(gulf, 'Castellammare marina|portodicastellammarede
 const trapaniDetails = addPlaces(trapani, 'Trapani old town|trapanicentro, Mura di Tramontana|muraditramontana, Erice Castle of Venus|castellodivenere, Nubia salt pans|salinedinubia, San Giuliano beach|spiaggiasangiuliano, Bue Marino Favignana|buemarinofavignana, Cala Azzurra Favignana|calaazzurrafavignana, Punta Longa Favignana|puntalongafavignana');
 
 const trips = {
+  'mallorca-sicily': [
+    [popularGroup, 'Mallorca, Serra de Tramuntana|serradetramuntana, Sicily|sicilia, Palma|palmademallorca, Favignana, Cefalù|cefalu, San Vito Lo Capo'],
+    ['Northern Mallorca', 'Playa de Muro, Alcúdia Old Town|alcudia, Platja d’Alcúdia|playadealcudia, Deià|deia, Sóller|soller, Port de Sóller|portdesoller, Sóller tram|tramdesoller, Fornalutx, Formentor, Mirador des Colomer|miradordescolomer, Formentor Beach|playadeformentor, Port de Pollença|portdepollenca, Pollença|pollenca, El Calvari steps|elcalvaripollenca'],
+    ['Southeast Mallorca', 'Cala Llombards|calallombards, Santanyí|santanyi, Cala Figuera|calafiguera, S’Amarador|samarador, Cala Mondragó|calamondrago'],
+    ['Mallorca alternatives', 'La Seu Cathedral|catedraldemallorca, S’Albufera|salbuferademallorca, Sa Calobra, Torrent de Pareis, Cala Deià|caladeia, Cala Sant Vicenç|calasantvicenc, Cala Molins|calamolins, Cala Agulla, Cala Mesquida, Campanet caves|covesdecampanet'],
+    addPlaces(trapaniDetails, 'Erice cable car|funiviaerice, Marsala salt pans|salinedimarsala'), gulfDetails, cefaluDetails,
+  ],
   'calabria-sicily': [
     [popularGroup,'Calabria, Sicily|sicilia, Strait of Messina|strettodimessina, Costa degli Dei|costadeglidei, Syracuse|siracusa, Val di Noto|valdinoto, Ricadi'],
     ['Tropea and Capo Vaticano', 'Tropea, Santa Maria dell’Isola|santamariadellisola, Capo Vaticano|capovaticano, Grotticelle, Baia di Riaci, Scilla, Chianalea'], ionian, ortigia,
@@ -119,8 +127,8 @@ const trips = {
   'short-ischia': [forio],
   'short-joshua-tree': [
     ['Los Angeles arrival','Hollywood, Hollywood Walk of Fame, TCL Chinese Theatre, Griffith Observatory'],
-    ['Joshua Tree','Joshua Tree National Park, Hidden Valley|hiddenvalleyjoshuatree, Hall of Horrors, Barker Dam, Arch Rock, Heart Rock|heartrockjoshuatree, Split Rock, Face Rock|facerockjoshuatree, Discovery Trail|discoverytrailjoshuatree'],
-    ['More park viewpoints','Cap Rock, Keys View, Ryan Mountain, Fortynine Palms Oasis, Skull Rock, Cholla Cactus Garden, Joshua Tree sunsets|joshuatreesunset, Joshua Tree at night'],
+    ['Joshua Tree','Joshua Tree National Park, Hidden Valley|hiddenvalleyjoshuatree|hidden-valley-joshua-tree|hiddenvalley, Hall of Horrors, Barker Dam||barker-dam-joshua-tree, Arch Rock||arch-rock-joshua-tree, Heart Rock|heartrockjoshuatree|heart-rock-joshua-tree|heartrock, Split Rock||split-rock-joshua-tree|splitrocktrail, Face Rock|facerockjoshuatree, Discovery Trail|discoverytrailjoshuatree'],
+    ['More park viewpoints','Cap Rock||cap-rock-joshua-tree, Keys View, Ryan Mountain, Fortynine Palms Oasis, Skull Rock, Cholla Cactus Garden, Joshua Tree sunsets|joshuatreesunset, Joshua Tree at night'],
     ['Pioneertown and the High Desert','Pioneertown, Mane Street|manestreetpioneertown, Pappy & Harriet’s|pappyandharriets, Joshua Tree village|joshuatree, Yucca Valley, Noah Purifoy Outdoor Desert Art Museum|noahpurifoy, Twentynine Palms'],
     ['Palm Springs inspiration','Palm Springs, Downtown Palm Springs, Palm Springs architecture|palmspringsarchitecture, Palm Springs Aerial Tramway, Indian Canyons|indiancanyons, Moorten Botanical Garden, Tahquitz Canyon, Palm Springs Art Museum'],
   ],
@@ -196,4 +204,19 @@ const legs = {
   'venice-dolomites':[venice,dolomites],
 };
 
-module.exports = { trips, legs, popularGroup };
+const scheduledTags = {
+  'short-joshua-tree': new Set([
+    'hollywood', 'hollywoodwalkoffame', 'tclchinesetheatre', 'griffithobservatory',
+    'joshuatreenationalpark', 'hiddenvalleyjoshuatree', 'hallofhorrors', 'barkerdam',
+    'archrock', 'heartrockjoshuatree', 'splitrock', 'joshuatreeatnight', 'pioneertown',
+    'manestreetpioneertown', 'yuccavalley',
+  ]),
+  'mallorca-sicily': new Set([
+    'playademuro', 'alcudia', 'deia', 'soller', 'portdesoller', 'tramdesoller', 'fornalutx',
+    'formentor', 'miradordescolomer', 'playadeformentor', 'pollenca', 'calallombards', 'santanyi',
+    'trapani', 'trapanicentro', 'favignana', 'lidoburrone', 'erice', 'funiviaerice',
+    'cefalu', 'lungomarecefalu', 'duomodicefalu', 'portovecchiocefalu',
+  ]),
+};
+
+module.exports = { trips, legs, popularGroup, scheduledTags };

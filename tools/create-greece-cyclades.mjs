@@ -634,11 +634,11 @@ const mapAirGround = `<section id="map" class="divider">
     <div class="section-label">
       <p class="eyebrow">Getting Around</p>
       <h2>High-speed ferries + a rental car per island</h2>
-      <p>The islands connect by fast ferry; on each one you want a small rental car (or ATV) for the beaches and villages. Book ferries 1-2 months ahead for June, and watch the wind.</p>
+      <p>The islands connect by fast ferry; on each one you can use an automatic wagon or midsize SUV for the beaches and villages. Confirm that four carry-ons and four backpacks fit in the trunk with the rear seats up. Book ferries 1-2 months ahead for June, and watch the wind.</p>
     </div>
     <div class="plan-grid">
       ${card('The ferries', `${prow('Piraeus -> Naxos', 'High-speed ~3h15, ~&euro;45-52 pp (SeaJets/Blue Star)')}${prow('Naxos -> Paros', 'Short hop ~30-40 min, ~&euro;10-20 pp')}${prow('Paros -> Milos', 'Conventional ~2-2.5h, ~&euro;60-90 pp (Blue Star)')}`)}
-      ${card('Cars &amp; ATVs', `${prow('Naxos', '~&euro;30-45/day; needed for beaches + villages')}${prow('Paros', 'ATV from ~&euro;38/day, or a small car')}${prow('Milos', '~&euro;31-50/day; book a month ahead, some rough roads')}`)}
+      ${card('Cars &amp; ATVs', `${prow('Naxos', '~&euro;30-45/day; needed for beaches + villages')}${prow('Paros', 'Automatic wagon or midsize SUV')}${prow('Milos', '~&euro;31-50/day; book a month ahead, some rough roads')}`)}
       ${card('Book &amp; watch', `${prow('Ferries', 'Ferryhopper / operator sites, 1-2 months ahead for June')}${prow('Wind', 'Check the Aegean forecast 5-7 days before each ferry leg')}${prow('Meltemi', 'High-speed cats cancel first in strong wind; June is calm')}`)}
     </div>
   </section>`;
@@ -806,7 +806,7 @@ const todo = {
       title: 'Hold refundable lodging + the island cars',
       items: [
         '<b>Athens</b> 2 nights + 1 airport buffer night, <b>Naxos</b> 4, <b>Paros</b> 2, <b>Milos</b> 3 &mdash; refundable, with AC and parking.',
-        '<b>Reserve a small automatic rental car per island</b> (Naxos, Paros, Milos) &mdash; automatics sell out first.',
+        '<b>Reserve an automatic wagon or midsize SUV per island</b> (Naxos, Paros, Milos) &mdash; automatics sell out first.',
         '<b>Note the Milos -> Athens flight</b> (Sky Express/Olympic) and hold the buffer-night hotel near ATH.',
       ],
     },

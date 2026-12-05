@@ -1,4 +1,20 @@
 module.exports = {
+  'https://www.lokki.rent/it/punto-noleggio/noleggioisidoro/default': {
+    when: 'Take the morning ferry and allow time to fit both bikes and helmets before riding to Lido Burrone.',
+    cost: 'Isidoro lists standard kids’ bikes from €10 and 26-inch e-bikes from €20, with kids’ helmets included. Ask for the 20-inch e-bike rate and availability.',
+    location: 'Isidoro Noleggio, Via Giuseppe Mazzini 40, Favignana',
+    map: 'Isidoro Noleggio, Via Giuseppe Mazzini 40, Favignana, Italy',
+    directions: 'Take the hydrofoil from Trapani and walk from Favignana harbor to the shop. Ask for a route to Lido Burrone with the quietest traffic.',
+    source: 'https://www.lokki.rent/it/punto-noleggio/noleggioisidoro/default',
+  },
+  'https://ebike.mt/': {
+    when: 'Use a morning ferry and confirm both bikes and the return window before committing to a cycling day.',
+    cost: 'Listed from €29.90 per day with a helmet and lock. Ferry tickets are separate.',
+    location: 'Ebike Malta, Mġarr Ferry Terminal, Gozo',
+    map: 'Ebike.MT Mgarr Ferry Terminal, Għajnsielem, Gozo, Malta',
+    directions: 'Take the Gozo Channel ferry from Ċirkewwa to Mġarr. Pick up and return the bikes at the terminal if that is the location you reserve.',
+    source: 'https://ebike.mt/',
+  },
   'https://www.marinayachtingtour.it/en-gb/shared-gozzo-boat-tour': {
     when: 'Choose an early departure on a calm day. Ask if a swim at Cala dell’Uzzo is likely before committing.',
     cost: 'Ask the operator for the shared tour total for four, including any child rate. The tour page gives the route but no fare.',

@@ -1,4 +1,12 @@
 module.exports = {
+  "https://www.lidoonbike.it/": {
+    "when": "Allow a morning or afternoon. Use this in place of a planned city outing.",
+    "cost": "Check the current price for kids’ bikes, a tandem or any e-bikes that fit.",
+    "location": "Lido on Bike, Gran Viale S. M. Elisabetta 21/B, Venice Lido",
+    "map": "Lido on Bike, Gran Viale Santa Maria Elisabetta 21/B, Lido di Venezia, Italy",
+    "directions": "Take a vaporetto to Lido Santa Maria Elisabetta and walk across the bus square to the start of Gran Viale. Pick up the bikes on the Lido.",
+    "source": "https://www.lidoonbike.it/price-list/"
+  },
   "https://museovetro.visitmuve.it/en/muve-education/families/": {
     "when": "Book an English family session and allow two hours.",
     "cost": "Check the family program’s live price and date at booking.",

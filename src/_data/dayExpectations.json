@@ -1,0 +1,909 @@
+{
+  "sources": {
+    "ewr": {
+      "label": "Newark Airport connection guide",
+      "url": "https://www.newarkairport.com/flights/connections-guide"
+    },
+    "ewrTraveler": {
+      "label": "Traveler on the Newark airside shuttle",
+      "url": "https://www.reddit.com/r/unitedairlines/comments/1xf5ikx/short_layover_in_ewr/"
+    },
+    "yul": {
+      "label": "Montréal Airport connections",
+      "url": "https://www.admtl.com/en-CA/guide/landing-in-montreal/connecting-flights"
+    },
+    "jfk": {
+      "label": "Delta’s JFK terminal guide",
+      "url": "https://www.delta.com/content/www/en_US/traveling-with-us/airports-and-aircraft/airports/new-york-jfk.html"
+    },
+    "lhr": {
+      "label": "Heathrow connection guide",
+      "url": "https://www.heathrow.com/content/heathrow/main/gb/en/connecting-flights.html"
+    },
+    "pmo": {
+      "label": "Traveler reports on Palermo rental desks",
+      "url": "https://www.reddit.com/r/sicily/comments/1n33s4w/best_car_rental_company_directly_at_palermo_pmo/"
+    },
+    "returnCar": {
+      "label": "Traveler reports on Palermo car return",
+      "url": "https://www.reddit.com/r/sicily/comments/1u4o5nk/returning_rental_car_in_palermo/"
+    },
+    "ortigiaCar": {
+      "label": "Traveler reports on driving into Ortigia",
+      "url": "https://www.reddit.com/r/sicily/comments/1l4xq5u/stay_on_ortigia_with_a_car/"
+    },
+    "ortigiaZtl": {
+      "label": "Local reporting on Ortigia’s restricted zone",
+      "url": "https://www.siracusaoggi.it/la-nuova-ztl-ortigia-pronta-al-debutto-tutte-le-novita-fontana-niente-improvvisazione/"
+    },
+    "ortigiaNoise": {
+      "label": "Guest reviews of a street-facing Ortigia stay",
+      "url": "https://en.planetofhotels.com/italy/siracusa/bb-del-centro-storico"
+    },
+    "ortigiaMarket": {
+      "label": "Firsthand Ortigia market visit",
+      "url": "https://www.dolcecharm.com/destinations-italy/sicily/syracuse/caseificio-borderi-siracusa/"
+    },
+    "ortigiaHours": {
+      "label": "Siracusa visitor guide",
+      "url": "https://visitsiracusa.org/ortigia/"
+    },
+    "neapolis": {
+      "label": "Firsthand Neapolis theatre visit",
+      "url": "https://yogictravel.in/2025/08/06/neapolis-archealogical-park-siracusa-waterfront-evening-walks-in-ortigia-exploring-eastern-sicily-part-7/"
+    },
+    "noto": {
+      "label": "Noto walking and parking guide",
+      "url": "https://www.theslowarchitect.com/noto-sicily-things-to-do/"
+    },
+    "marzamemi": {
+      "label": "Local guide to Marzamemi in June",
+      "url": "https://marzamemiinvacanza.it/blog/marzamemi-a-giugno-affollamento-prezzi-e-mare-per-il-2026"
+    },
+    "fontane": {
+      "label": "Fontane Bianche beach reviews",
+      "url": "https://www.tripadvisor.ie/Attraction_Review-g776026-d4873324-Reviews-Spiaggia_Fontane_Bianche-Fontane_Bianche_Syracuse_Province_of_Syracuse_Sicily.html"
+    },
+    "isola": {
+      "label": "Firsthand Taormina beach discussion",
+      "url": "https://www.reddit.com/r/sicily/comments/1lsfmow/taormina_beach_advice_from_someone_based_in_sicily/"
+    },
+    "naxos": {
+      "label": "Giardini Naxos beach guide",
+      "url": "https://travelgiardininaxos.com/en/sea/beaches"
+    },
+    "etna": {
+      "label": "Travelers on access and wind at Etna",
+      "url": "https://www.reddit.com/r/sicily/comments/1lo8io4/etna_visiting/"
+    },
+    "alcantara": {
+      "label": "Firsthand Alcantara gorge visit",
+      "url": "https://www.thecrowdedplanet.com/gole-alcantara-gorge-sicily/"
+    },
+    "taormina": {
+      "label": "Greek Theatre access guide",
+      "url": "https://taorminagreektheatre.com/how-long-to-visit/"
+    },
+    "cefalu": {
+      "label": "Cefalù town beach reviews",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g194726-d2206875-Reviews-or380-Cefalu_Coast-Cefalu_Province_of_Palermo_Sicily.html"
+    },
+    "cefaluSand": {
+      "label": "Local guide to Cefalù’s Lungomare",
+      "url": "https://www.darbey-jones.it/en/guide/explore/lungomare-beach"
+    },
+    "rocca": {
+      "label": "Official La Rocca visitor guide",
+      "url": "https://www.visitcefalu.com/en/what-to-see/nature-and-landscape/la-rocca-park/"
+    },
+    "caldura": {
+      "label": "Caldura beach reviews",
+      "url": "https://www.tripadvisor.co.uk/Attraction_Review-g194726-d4474737-Reviews-Spiaggia_Caldura-Cefalu_Province_of_Palermo_Sicily.html"
+    },
+    "cdg": {
+      "label": "June trip report around Castellammare",
+      "url": "https://www.reddit.com/r/sicily/comments/1u5xc4s/stunning_week_in_cdg_trip_details/"
+    },
+    "cdgZtl": {
+      "label": "Castellammare restricted streets",
+      "url": "https://www.comune.castellammare.tp.it/z-t-l-linee-guida/"
+    },
+    "zingaro": {
+      "label": "Reserve guide to Cala Capreria",
+      "url": "https://www.riservazingaro.tp.it/le-spiagge/cala-della-capreria/"
+    },
+    "guidaloca": {
+      "label": "Guidaloca beach reviews",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g1199297-d2320426-Reviews-Spiaggia_Guidaloca-Scopello_Castellammare_del_Golfo_Province_of_Trapani_Sicily.html"
+    },
+    "tonnara": {
+      "label": "Tonnara di Scopello admission",
+      "url": "https://www.tonnaradiscopello.it/en/tickets/"
+    },
+    "trapani": {
+      "label": "Trapani lodging noise reviews",
+      "url": "https://www.tripadvisor.com/Hotel_Review-g494955-d1498631-Reviews-Garibaldi31-Trapani_Province_of_Trapani_Sicily.html"
+    },
+    "torre": {
+      "label": "Torre di Ligny visitor information",
+      "url": "https://www.torreligny.it/en/"
+    },
+    "favignana": {
+      "label": "Firsthand Favignana cycling report",
+      "url": "https://www.cipiaceviaggiare.it/favignana2023"
+    },
+    "favBikes": {
+      "label": "Travelers on Favignana bike rentals",
+      "url": "https://www.reddit.com/r/sicily/comments/1wsut5t/favignana_and_palermo_recommendations/"
+    },
+    "favCoves": {
+      "label": "Favignana local beach guide",
+      "url": "https://tuttofavignana.it/en/beaches"
+    },
+    "egadi": {
+      "label": "Egadi ferry operator",
+      "url": "https://www.carontetourist.it/en/egadi-islands"
+    },
+    "sanvito": {
+      "label": "San Vito Lo Capo beach reviews",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g656840-d2324737-Reviews-Spiaggia_di_San_Vito_lo_Capo-San_Vito_Lo_Capo_Province_of_Trapani_Sicily.html"
+    },
+    "erice": {
+      "label": "Erice cable-car operator",
+      "url": "https://funiviaerice.skiperformance.com/it/inverno/support/faq"
+    },
+    "salt": {
+      "label": "WWF salt-pan reserve access",
+      "url": "https://wwfsalineditrapani.it/visite-guidate/?lang=en"
+    },
+    "marsala": {
+      "label": "Working salt-pan visits",
+      "url": "https://www.seisaline.it/en/pathways-to-the-mill/"
+    },
+    "tropea": {
+      "label": "Firsthand guide to Tropea’s beaches and stairs",
+      "url": "https://www.recalculandoviajes.com/en/tropea-beach-calabria/"
+    },
+    "grotticelle": {
+      "label": "Firsthand Capo Vaticano guide",
+      "url": "https://www.tartarugainviaggio.it/en/capo-vaticano-italy/"
+    },
+    "riaci": {
+      "label": "Riaci reviews including June visits",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g1185557-d3539950-Reviews-Spiaggia_Di_Riaci-Santa_Domenica_Ricadi_Province_of_Vibo_Valentia_Calabria.html"
+    },
+    "scilla": {
+      "label": "Firsthand Scilla parking and lanes guide",
+      "url": "https://espartedelviaje.com/que-ver-en-scilla/"
+    },
+    "strait": {
+      "label": "Strait car ferry information",
+      "url": "https://www.carontetourist.it/en/strait-messina"
+    },
+    "sanlorenzo": {
+      "label": "San Lorenzo beach visitor information",
+      "url": "https://www.sanlorenzobeach.it/domande-frequenti.html"
+    },
+    "veniceLuggage": {
+      "label": "Travelers on Venice with luggage",
+      "url": "https://www.reddit.com/r/ItalyTravel/comments/1khx61c"
+    },
+    "alilaguna": {
+      "label": "Alilaguna Orange Line",
+      "url": "https://www.alilaguna.it/linee/linea-arancio"
+    },
+    "veniceCrowds": {
+      "label": "Travelers on Venice in June",
+      "url": "https://www.reddit.com/r/ItalyTravelAdvice/comments/1uqxlfo/how_busy_does_venice_actually_get_in_june/"
+    },
+    "doges": {
+      "label": "Doge’s Palace visitor information",
+      "url": "https://palazzoducale.visitmuve.it/en/visitor-information/"
+    },
+    "dorsoduro": {
+      "label": "Firsthand Dorsoduro walking guide",
+      "url": "https://flashpackingitaly.com/dorsoduro-venice-guide/"
+    },
+    "mellieha": {
+      "label": "A firsthand early-June stay in Mellieħa",
+      "url": "https://www.reddit.com/r/malta/comments/1ld472h"
+    },
+    "ghadira": {
+      "label": "Mellieħa Bay access and facilities",
+      "url": "https://www.maltainfoguide.com/mellieha-bay.html"
+    },
+    "comino": {
+      "label": "Firsthand Saturday in June at Blue Lagoon",
+      "url": "https://theshiftnews.com/2026/06/13/crowds-return-to-comino-as-commercial-operators-overwhelm-blue-lagoon/"
+    },
+    "cominoEntry": {
+      "label": "Blue Lagoon visitor management",
+      "url": "https://bluelagoon.mt/overcrowding/"
+    },
+    "kalanka": {
+      "label": "Firsthand Il-Kalanka access guide",
+      "url": "https://themanduls.com/il-kalanka/"
+    },
+    "marsaxlokk": {
+      "label": "Local guide to Sunday parking in Marsaxlokk",
+      "url": "https://www.southwindguesthouse.com.mt/post/where-to-park-in-marsaxlokk"
+    },
+    "cannon": {
+      "label": "Saluting Battery operator",
+      "url": "https://www.wirtartna.org/salutingbattery"
+    },
+    "birgu": {
+      "label": "Fort St Angelo access statement",
+      "url": "https://heritagemalta.mt/app/uploads/2022/06/Access-Statement-Fort-St-Angelo.pdf#page=1"
+    },
+    "birguFerry": {
+      "label": "Three Cities ferry operator",
+      "url": "https://www.vallettaferryservices.com/schedule/"
+    },
+    "pmi": {
+      "label": "Travelers on arriving at Palma Airport",
+      "url": "https://www.reddit.com/r/VisitingMallorca/comments/1u4mug5/palma_airport_queues/"
+    },
+    "pmiCar": {
+      "label": "Palma Airport car-rental desks",
+      "url": "https://www.aena.es/en/palma-de-mallorca/airport-services/car-hire.html"
+    },
+    "muro": {
+      "label": "Playa de Muro beach reviews",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g1222290-d3809743-Reviews-Playa_Muro-Playa_de_Muro_Majorca_Balearic_Islands.html"
+    },
+    "muroSectors": {
+      "label": "Guide to Playa de Muro’s beach sectors",
+      "url": "https://www.majorque.org/en/beaches/platja-de-muro/"
+    },
+    "alcudia": {
+      "label": "Alcúdia visitor and market guide",
+      "url": "https://www.majorque.org/en/alcudia/"
+    },
+    "soller": {
+      "label": "Sóller tram passenger reviews",
+      "url": "https://www.tripadvisor.com/Attraction_Review-g3607602-d26867132-Reviews-Tram_de_Soller-Port_de_Soller_Soller_Majorca_Balearic_Islands.html"
+    },
+    "sollerOperator": {
+      "label": "Sóller tram operator",
+      "url": "https://trendesoller.com/eng/faqs"
+    },
+    "deiaVillage": {
+      "label": "Deià village, parking and summer access",
+      "url": "https://www.majorque.org/en/deia/"
+    },
+    "fornalutxVillage": {
+      "label": "Fornalutx village and visitor parking",
+      "url": "https://fundaciomallorcaturisme.net/en/destinations/serra-de-tramuntana/fornalutx/"
+    },
+    "formentorAccess": {
+      "label": "Consell de Mallorca’s Formentor access guide",
+      "url": "https://formentor.conselldemallorca.es/en/inici"
+    },
+    "formentorBus": {
+      "label": "TIB route 334",
+      "url": "https://www.tib.org/en/linies-i-horaris/autobus/-/linia/334"
+    },
+    "molins": {
+      "label": "Pollença visitor office on Cala Molins",
+      "url": "https://pollensa.com/en/discover-pollenca/beaches/cala-molins-a-cove-with-translucent-waters"
+    },
+    "campanet": {
+      "label": "Campanet caves visitor reviews",
+      "url": "https://www.tripadvisor.co.uk/Attraction_Review-g1068165-d643884-Reviews-or60-Coves_de_Campanet-Campanet_Majorca_Balearic_Islands.html"
+    },
+    "easyjet": {
+      "label": "easyJet baggage rules",
+      "url": "https://www.easyjet.com/en/help/baggage/cabin-bags"
+    },
+    "wizz": {
+      "label": "Wizz Air baggage rules",
+      "url": "https://wizzair.com/en-gb/help-centre/booking-information-and-services/baggage"
+    },
+    "tps": {
+      "label": "Trapani Airport terminal services",
+      "url": "https://www.aeroportotrapani.com/"
+    },
+    "road": {
+      "label": "Sicilian motorway operator",
+      "url": "https://www.autostradesiciliane.it/"
+    },
+    "suF": {
+      "label": "Lamezia Airport terminal and transport",
+      "url": "https://sacal.it/en/lamezia-terme/"
+    },
+    "cta": {
+      "label": "Catania Airport passenger information",
+      "url": "https://www.aeroporto.catania.it/en/"
+    },
+    "llombardsOfficial": {
+      "label": "Balearic tourism · Cala Llombards",
+      "url": "https://www.illesbalears.travel/en/mallorca/cove-llombards"
+    },
+    "llombardsLocal": {
+      "label": "Majorque · Cala Llombards parking and access",
+      "url": "https://www.majorque.org/en/beaches/cala-llombards/"
+    },
+    "llombardsVisitor": {
+      "label": "Visitor report on getting to Cala Llombards early",
+      "url": "https://www.reddit.com/r/VisitingMallorca/comments/1uycouo/get_to_cala_llombards_early/"
+    },
+    "mondragoPark": {
+      "label": "Balearic government · Mondragó park map",
+      "url": "https://www.caib.es/sites/espaisnaturalsprotegits/f/487581"
+    }
+  },
+  "trips": {
+    "sicily": {
+      "day0": {
+        "text": "Newark departures can be in a different terminal from the Pittsburgh arrival. Check the onward gate as soon as it posts. United’s airside A–C shuttle avoids a second security line when you need it. Give the transfer first claim on your layover.",
+        "sources": [
+          "ewr",
+          "ewrTraveler"
+        ]
+      },
+      "day1": {
+        "text": "This is a long drive after an overnight flight, and a rental desk or an off-airport shuttle can delay the start. Ortigia’s lanes get tight and the restrictions can catch people following GPS. Get the host’s exact unloading instructions and allow for a short walk with bags.",
+        "sources": [
+          "pmo",
+          "ortigiaCar",
+          "ortigiaZtl"
+        ]
+      },
+      "day2": {
+        "text": "Neapolis has stretches with little shade. Theatre visitors have seen staging and protective seating over the ancient stone, even on a sightseeing visit. Noto’s central stroll is easy once you’re there. Expect to park away from the cathedral and walk uphill.",
+        "sources": [
+          "neapolis",
+          "noto"
+        ]
+      },
+      "day3": {
+        "text": "Marzamemi’s fishing square shares space with café tables and gets busier toward lunch. At Fontane Bianche, June visitors have found the public sand narrow. Some peak-summer reviews mention loud lido music. Walk the beach before paying for chairs so you can choose a stretch everyone likes.",
+        "sources": [
+          "marzamemi",
+          "fontane"
+        ]
+      },
+      "day4": {
+        "text": "Saturday market aisles are narrow and the popular sandwich counter can build a line. Go early if you want to browse. Some guests in street-facing rooms near the old-town entrance heard music or people late at night. A courtyard room is worth asking for.",
+        "sources": [
+          "ortigiaMarket",
+          "ortigiaHours",
+          "ortigiaNoise"
+        ]
+      },
+      "day5": {
+        "text": "Isola Bella has a narrow pebble shore and the nearby lots are small. An afternoon arrival leaves less room to spread out. Take water shoes if you go down, or look from above and save the long swim for Naxos.",
+        "sources": [
+          "isola",
+          "naxos"
+        ]
+      },
+      "day6": {
+        "text": "Expect exposed loose cinders and wind on the south slope. Travelers found it cold even when the coast was hot. Bring a layer, and judge whether the kids want to walk after you see the visibility and footing at the lower craters.",
+        "sources": [
+          "etna"
+        ]
+      },
+      "day7": {
+        "text": "The walk from the Corso to the theatre climbs, and admission can add a queue. The upper town and the beaches are on different levels. Once you go down to Mazzarò, leave time for the cable car queue or bus back up.",
+        "sources": [
+          "isola",
+          "taormina"
+        ]
+      },
+      "day8": {
+        "text": "Schisò is a working beach-town promenade with bars and lidos. If you want quieter water time, walk beyond the most serviced stretch and check the sand-and-pebble entry at Recanati. If today becomes the Etna retry, it is a separate outing with a fresh access check.",
+        "sources": [
+          "naxos",
+          "etna"
+        ]
+      },
+      "day9": {
+        "text": "This is the long road day. A motorway delay or a frustrating search for legal parking near Cefalù can use up the beach afternoon. Ask the host where you can unload before leaving Naxos, and judge the swim after check-in.",
+        "sources": [
+          "road",
+          "cefaluSand"
+        ]
+      },
+      "day10": {
+        "text": "Public sand and paid lidos alternate. Reviewers report that the stretch closest to the old town fills first. Walk farther along the Lungomare for more space, especially if you arrive after lunch.",
+        "sources": [
+          "cefalu",
+          "cefaluSand"
+        ]
+      },
+      "day11": {
+        "text": "La Rocca is a real climb with exposed stone and little shade on parts of the route. The park requires suitable closed shoes. On a Saturday, the alternative of a beach day can still be busy close to town, so leave yourself room to walk along the strand.",
+        "sources": [
+          "rocca",
+          "caldura"
+        ]
+      },
+      "day12": {
+        "text": "Fuel and rental return can take longer than the road estimate. At Heathrow, expect another security check through Flight Connections and a possible gate change. Keep the first part of the connection for getting through the terminal.",
+        "sources": [
+          "returnCar",
+          "lhr"
+        ]
+      }
+    },
+    "venice-sicily": {
+      "day0": {
+        "text": "The Montréal transfer takes you through the connections centre. Follow Flight Connections rather than baggage claim if the bags are checked through. Eat once you know where the Venice gate is so a late first flight doesn’t leave everyone scrambling.",
+        "sources": [
+          "yul"
+        ]
+      },
+      "day1": {
+        "text": "The final walk into Cannaregio can include stepped bridges even from a nearby boat stop. Ask the hotel for its easiest luggage route. Street-facing rooms near busy canals or bar frontages can hear boats and people, so room position matters.",
+        "sources": [
+          "veniceLuggage",
+          "alilaguna"
+        ]
+      },
+      "day2": {
+        "text": "Rialto and San Marco are the June pinch points, and the line 1 vaporetto is regular transport, so you may stand. Rialto is easier early. Pick one timed indoor visit at San Marco and leave a clear gap before the next stop.",
+        "sources": [
+          "veniceCrowds",
+          "doges"
+        ]
+      },
+      "day3": {
+        "text": "Accademia Bridge can bunch up with people stopping for photos. Zattere and the residential lanes offer more breathing room. If you linger into Friday evening near Campo Santa Margherita, expect bar chatter and more street noise than on the waterfront.",
+        "sources": [
+          "dorsoduro",
+          "veniceCrowds"
+        ]
+      },
+      "day4": {
+        "text": "You’ll carry bags over the same bridges again, then trade a vaporetto or airport shuttle for airport queues and the Palermo rental desk. Confirm bag limits for the separate Wizz flight. A late dinner in Cefalù is a realistic outcome.",
+        "sources": [
+          "veniceLuggage",
+          "alilaguna",
+          "wizz",
+          "pmo"
+        ]
+      },
+      "day5": {
+        "text": "It’s Sunday. Early old-harbor photos are easier, and the town end of the beach has the least space once people set up. If the public strip is tight, keep walking along the waterfront or decide whether a lido is worth it.",
+        "sources": [
+          "cefalu",
+          "cefaluSand"
+        ]
+      },
+      "day6": {
+        "text": "You’re crossing the Palermo area and then unloading near a historic harbor. The driving time won’t include a legal parking search. Get the host’s approach route in advance and keep the lunch reservation flexible if the morning runs long.",
+        "sources": [
+          "cdg",
+          "cdgZtl"
+        ]
+      },
+      "day7": {
+        "text": "The south approach to Zingaro is exposed and Capreria is the closest small cove, so it fills first. The Scopello village is a separate visit from the private Tonnara. A Tonnara stop adds admission and capacity limits even if you only want the view from inside.",
+        "sources": [
+          "cdg",
+          "zingaro",
+          "tonnara"
+        ]
+      },
+      "day8": {
+        "text": "Once parked, Trapani is easy to cover on foot. The sea walls are exposed in wind and the side streets can feel calmer. Guests on Via Garibaldi have reported nighttime sound from the street, so ask about room orientation if anyone sleeps lightly.",
+        "sources": [
+          "trapani",
+          "torre"
+        ]
+      },
+      "day9": {
+        "text": "Landing, collecting bikes and checking child fit can use much of the first hour ashore. Lido Burrone has sand and little natural shade. Cala Rossa has rough footing and limited beach space. Leave a cushion for the ferry back.",
+        "sources": [
+          "favignana",
+          "favBikes",
+          "egadi"
+        ]
+      },
+      "day10": {
+        "text": "The sand is the easy part. Parking and finding an open stretch later in the morning take longer in busy weather. Reviews range from spacious June days to rows of lido chairs and crowded public sand. Budget a few minutes to choose your stretch.",
+        "sources": [
+          "sanvito",
+          "cdg"
+        ]
+      },
+      "day11": {
+        "text": "Erice can be cooler and windier than Trapani, and the stone lanes are uneven. If the lift stops, the hill drive adds friction. At the salt pans, some paths are controlled for nesting or tours. Windmill views are easier to plan than access along the dikes.",
+        "sources": [
+          "erice",
+          "salt"
+        ]
+      },
+      "day12": {
+        "text": "Build the morning around fueling, the rental drop-off and a walk or shuttle to the terminal. Follow Heathrow Flight Connections and go through security before stopping for food. The airport portions will take longer than just the flight and road times.",
+        "sources": [
+          "returnCar",
+          "lhr"
+        ]
+      }
+    },
+    "sicily-malta": {
+      "day0": {
+        "text": "The long JFK wait is real downtime. Delta uses Terminal 4, but some gates are a long walk apart. Check the Malta gate before settling down for dinner. Keep an extra snack and a plan for several hours inside with the kids.",
+        "sources": [
+          "jfk"
+        ]
+      },
+      "day1": {
+        "text": "Mellieħa village sits uphill from the beach. Check the pin for your accommodation before assuming it’s a quick walk in both directions. One early-June visitor found the bay busy but manageable. Make a short first swim optional until you know how everyone feels.",
+        "sources": [
+          "mellieha",
+          "ghadira"
+        ]
+      },
+      "day2": {
+        "text": "Għadira is a shallow, serviced public beach. Sunbeds, rental activity and more people tend to cluster around the concession areas. A June visitor found room despite the crowd. Walk the shore before choosing a pitch if you want a quieter patch.",
+        "sources": [
+          "mellieha",
+          "ghadira"
+        ]
+      },
+      "day3": {
+        "text": "A reporter who went on a June Saturday found room on the early landing and a surge of commercial visitors soon afterward. Expect limited places to sit and activity around the kiosks. If you go ashore, check the separate landing reservation. The Malta-only fallback is a reasonable choice.",
+        "sources": [
+          "comino",
+          "cominoEntry"
+        ]
+      },
+      "day4": {
+        "text": "Il-Kalanka is exposed limestone with little shade and few facilities. Plan your pickup and look at the exit before getting in. Sunday’s Marsaxlokk market changes waterfront parking, and the harbor gets busier at lunch. The cove and harbor work as two short stops.",
+        "sources": [
+          "kalanka",
+          "marsaxlokk"
+        ]
+      },
+      "day5": {
+        "text": "The noon cannon is sudden and loud, and the rail fills as firing time approaches. The lift avoids the steep climb between the gardens and waterfront. The ferry drops you at Cospicua, with roughly a kilometre on foot to Fort St Angelo.",
+        "sources": [
+          "cannon",
+          "birgu",
+          "birguFerry"
+        ]
+      },
+      "day6": {
+        "text": "The flight is short, but bags, rental collection and the old-town parking handoff can take most of the afternoon around it. Historic lanes are fine on foot. If your room faces a busy street, ask what evenings sound like at that address.",
+        "sources": [
+          "tps",
+          "trapani"
+        ]
+      },
+      "day7": {
+        "text": "The pier and bike desks can bunch up after arrivals. Reserve the kids’ sizes or use a taxi, and leave most of the swim for sandy Lido Burrone. Cala Rossa is a rocky stop, so visit for the view if the entry is awkward.",
+        "sources": [
+          "favignana",
+          "favBikes",
+          "egadi"
+        ]
+      },
+      "day8": {
+        "text": "Choose by what kind of effort the family wants. The first Zingaro cove is small and reached on an exposed path, Erice’s lift can stop in wind, and San Vito has the easiest sand but more parking and lido competition. A rescheduled ferry uses up this buffer on its own.",
+        "sources": [
+          "zingaro",
+          "erice",
+          "sanvito"
+        ]
+      },
+      "day9": {
+        "text": "Adding Castellammare lunch means parking twice and walking the harbor before driving on. Keep the stop short if traffic puts the beach afternoon at risk. The farther stretch of Cefalù’s Lungomare usually offers more room than the part beside the old town.",
+        "sources": [
+          "cdg",
+          "cdgZtl",
+          "cefaluSand"
+        ]
+      },
+      "day10": {
+        "text": "Saturday crowds gather on the public sand closest to town. For a quieter start, see the harbor early and walk down the strand to find space. If choosing La Rocca, it’s a sustained climb in the sun with a closed-shoe rule.",
+        "sources": [
+          "cefalu",
+          "rocca"
+        ]
+      },
+      "day11": {
+        "text": "Use the first part of the morning for the westbound drive and rental handoff. Heathrow’s second security check and gate walk take time even on one ticket. Keep food and something to do for the kids within reach.",
+        "sources": [
+          "returnCar",
+          "lhr"
+        ]
+      }
+    },
+    "sicily-west": {
+      "day0": {
+        "text": "The outbound is one stop, but United can use different Newark terminals. If the app shows A to C, take the airside shuttle and check the next gate before stopping for dinner. Treat the overnight flight as a short night of sleep.",
+        "sources": [
+          "ewr",
+          "ewrTraveler"
+        ]
+      },
+      "day1": {
+        "text": "The drive is short once you have the keys. Rental desks or an off-airport shuttle can still hold you up. In Castellammare, confirm a legal place to unload. Historic streets are tight and the harbor is lower than parts of town.",
+        "sources": [
+          "pmo",
+          "cdg",
+          "cdgZtl"
+        ]
+      },
+      "day2": {
+        "text": "The closest cove is the first to feel busy and the trail has long exposed stretches. Expect a walk on uneven stone and a pebbly entry once you arrive. Carry water and shoes with grip, and turn this into a short outing if the cove is packed.",
+        "sources": [
+          "zingaro",
+          "cdg"
+        ]
+      },
+      "day3": {
+        "text": "Guidaloca is an easier approach than the reserve, with pebbles underfoot and space that fills as the morning goes on. Scopello village is a separate stop from the private Tonnara. Going inside the Tonnara adds a capacity check and its own access rules.",
+        "sources": [
+          "guidaloca",
+          "tonnara"
+        ]
+      },
+      "day4": {
+        "text": "Park before heading into the old lanes. On foot, the walls get exposed in strong onshore wind, so duck into the parallel streets if the walk stops being pleasant. Street-facing rooms near busy restaurant blocks can hear late chatter.",
+        "sources": [
+          "trapani",
+          "torre"
+        ]
+      },
+      "day5": {
+        "text": "This is a Sunday ferry day. Expect more competition for the first sailings and the best-fitting rental bikes, and bring shade for Lido Burrone. Cala Rossa is reached on uneven rock. Let the kids decide whether a dry lookout is enough.",
+        "sources": [
+          "favignana",
+          "favBikes",
+          "egadi"
+        ]
+      },
+      "day6": {
+        "text": "Even on a Monday, arriving later can mean a longer parking search and fewer public spots near the water. The soft sand is worth the visit. If you want a particular spot or a shade setup, look at the beach before committing to a chair rental.",
+        "sources": [
+          "sanvito",
+          "cdg"
+        ]
+      },
+      "day7": {
+        "text": "Uneven stone and wind make Erice feel different from the beach. Wind can pause the cable car, and the drive up takes time. At Nubia, reserve access varies by path and wildlife rules, so treat walking into the salt pans as a specific visit.",
+        "sources": [
+          "erice",
+          "salt"
+        ]
+      },
+      "day8": {
+        "text": "This day is easiest if you pick one plan after checking the sea. The walls and local beach can get exposed in onshore wind. If a ferry cancellation pushed Favignana here, confirm a return sailing before building the rest of the day around the island.",
+        "sources": [
+          "torre",
+          "egadi",
+          "favCoves"
+        ]
+      },
+      "day9": {
+        "text": "The drive and parking handoff can run together into the afternoon. Ask where you can unload near the old town. A quick swim from the Lungomare is realistic after bags are dropped. Give yourself more time if everyone wants space on the public sand.",
+        "sources": [
+          "road",
+          "cefaluSand"
+        ]
+      },
+      "day10": {
+        "text": "The old harbor lanes are narrow and visitors collect near the beach entrance. The public patches near town run out of space sooner. Take a short walk along the Lungomare before deciding whether to stay or pay for a shaded spot.",
+        "sources": [
+          "cefalu",
+          "cefaluSand"
+        ]
+      },
+      "day11": {
+        "text": "The Rocca climb is exposed and requires suitable closed footwear. Caldura is quieter in some visitor reports, with steep steps, pebbles and a deeper entry. Keep the main beach for the easier swim if conditions at the cove look rough.",
+        "sources": [
+          "rocca",
+          "caldura"
+        ]
+      },
+      "day12": {
+        "text": "Leave a buffer for fuel and the actual rental drop point, which can differ by company. At Heathrow, the connection goes through security. Do that before the kids settle down for a meal.",
+        "sources": [
+          "returnCar",
+          "lhr"
+        ]
+      }
+    },
+    "calabria-sicily": {
+      "day0": {
+        "text": "The Calabria entry is still a routing plan. Check the full protected ticket, connection lengths and actual airport before committing to the hotel arrival window. The final leg might land later than the rest of the itinerary assumes.",
+        "sources": [
+          "suF"
+        ]
+      },
+      "day1": {
+        "text": "Even the easier airport arrival leaves stairs and slopes ahead in Tropea. Check whether the stay is level with the marina or uphill in the lanes. A bags-first, short waterfront day is easier to enjoy after the flight.",
+        "sources": [
+          "suF",
+          "tropea"
+        ]
+      },
+      "day2": {
+        "text": "The old town sits above the seafront and return stairs can feel long after swimming. Early-June travelers found more room than in peak summer. Go up once for dinner and a view. Look down at the entry first because some beach stretches have rock underfoot.",
+        "sources": [
+          "tropea"
+        ]
+      },
+      "day3": {
+        "text": "The final beach road is narrow. Paid parking and the easier lido access concentrate people at the central coves. Bring water shoes for rock patches. The headland viewpoint is its own stop and is easier to keep if parking at the beach eats time.",
+        "sources": [
+          "grotticelle"
+        ]
+      },
+      "day4": {
+        "text": "June reviews include both a quiet beach-club stay and occasional loud music from passing charter boats. Expect paid lots and a Saturday parking search if you leave it late. Walk past the first lido and choose a patch after seeing the waves and entry.",
+        "sources": [
+          "riaci"
+        ]
+      },
+      "day5": {
+        "text": "Chianalea’s lanes suit a walk better than driving right to lunch. Allow time to park near the station or the edge of town. The car ferry crossing is short, but the line and load can take longer. Trim the Scilla stop if you start behind.",
+        "sources": [
+          "scilla",
+          "strait"
+        ]
+      },
+      "day6": {
+        "text": "Taormina’s theatre is uphill and the beach is well below the town. The cable car can have a queue, and Isola Bella is small and pebbly. If it’s crowded, take in the view and use Naxos for the family swim.",
+        "sources": [
+          "isola",
+          "taormina",
+          "naxos"
+        ]
+      },
+      "day7": {
+        "text": "Etna can be windy and cool and the cinders are loose. The gorge has a steep stair approach from the municipal gate or a paid lift at the other entrance. The river is cold and access depends on the water level. Either can be a viewpoint-only visit.",
+        "sources": [
+          "etna",
+          "alcantara"
+        ]
+      },
+      "day8": {
+        "text": "A last Naxos swim leaves you with wet gear and an arrival in Ortigia’s narrow streets. Use the confirmed legal unloading point and keep dry clothes accessible. Staying near the bridge reduces the carry if the old-town restriction is active.",
+        "sources": [
+          "ortigiaCar",
+          "ortigiaZtl",
+          "naxos"
+        ]
+      },
+      "day9": {
+        "text": "The market works best in the morning. Its compact aisles and queues around the best-known food stalls can slow the walk. Evening noise is room-specific, especially around squares with restaurants. Ask about the window orientation if the kids go to bed early.",
+        "sources": [
+          "ortigiaMarket",
+          "ortigiaHours",
+          "ortigiaNoise"
+        ]
+      },
+      "day10": {
+        "text": "The free stretch at Fontane Bianche can feel narrow even in June. Peak-summer visitors report music near some beach clubs. Assess the public area first, and expect an uphill stroll from parking when you get to Noto.",
+        "sources": [
+          "fontane",
+          "noto"
+        ]
+      },
+      "day11": {
+        "text": "Saturday in Marzamemi can get busy around the small square well before peak summer. Park outside the center and keep lunch optional if the tables are full. San Lorenzo has longer sandy stretches, so you can walk away from the first cluster of chairs.",
+        "sources": [
+          "marzamemi",
+          "sanlorenzo"
+        ]
+      },
+      "day12": {
+        "text": "Work back from the actual ticket time. Keep room for fuel, the rental inspection or key drop and the terminal queue. Check Catania’s alerts before you drive because any airport or weather disruption can matter more than the planned drive.",
+        "sources": [
+          "cta"
+        ]
+      }
+    },
+    "mallorca-sicily": {
+      "day0": {
+        "text": "The 2h46 Newark connection gives the family time for food and a gate change. Check the United app before settling down. The flight to Palma leaves in the afternoon Pittsburgh time, so the kids may get less sleep than they would on a later overnight flight.",
+        "sources": [
+          "ewr",
+          "ewrTraveler"
+        ]
+      },
+      "day1": {
+        "text": "A morning landing gives you time, but the walk through Palma Airport, passport queues and the rental desk can use it up. Keep lunch untimed. The Muro shallows have a gradual entry, and June visitors have also seen calm mornings turn choppy near lunch.",
+        "sources": [
+          "pmi",
+          "pmiCar",
+          "muro"
+        ]
+      },
+      "day-llombards": {
+        "text": "The pictures show the cove at its best. The sand is narrow and space and parking can run out well before lunch. One visitor found it quiet at 8:45 a.m. Check signed parking as local guidance differs on the lot by the beach. Shade is limited and chop makes the rocky sides awkward. Give Santanyí lunch and a short stroll. Thursday falls between the usual Wednesday and Saturday markets.",
+        "sources": [
+          "llombardsOfficial",
+          "llombardsLocal",
+          "llombardsVisitor",
+          "mondragoPark"
+        ]
+      },
+      "day2": {
+        "text": "The walled town is inland from the sand. Park outside the gates and walk the stone lanes. Friday avoids the usual market days. If the main Muro sectors get busy near rentals and concessions, Es Comú has fewer services and more room on some days.",
+        "sources": [
+          "alcudia",
+          "muroSectors",
+          "muro"
+        ]
+      },
+      "day3": {
+        "text": "Deià’s small parking areas fill and the lanes climb steeply. Go there first. Saturday can also mean loose queues and standing room on the tram. Keep lunch and the harbor walk short so Fornalutx still gets its own stop. Use the visitor lots at the village entrances.",
+        "sources": [
+          "deiaVillage",
+          "soller",
+          "sollerOperator",
+          "fornalutxVillage"
+        ]
+      },
+      "day4": {
+        "text": "Formentor Beach is narrow and the road and shuttle can take time on a summer Sunday. In the 2026 season bus 334 served both planned stops. Check the 2027 schedule and any private-car restrictions before leaving. Keep Cala Molins as an access fallback and Campanet for rough water. Pollença is quieter after the Sunday market.",
+        "sources": [
+          "formentorAccess",
+          "formentorBus",
+          "molins",
+          "campanet"
+        ]
+      },
+      "day5": {
+        "text": "The short flight still takes most of the day once you return the first car, clear bag drop and collect the second car. easyJet’s underseat allowance is small. After the drive, keep dinner close to the stay and handle the old-town parking handoff before sightseeing.",
+        "sources": [
+          "easyjet",
+          "pmo",
+          "trapani"
+        ]
+      },
+      "day6": {
+        "text": "Popular bike shops can run out of the sizes you want. Arrange fit ahead and give the harbor pickup time. Lido Burrone has sand and limited shade. Cala Rossa’s ledges make the entry harder in chop, so use it for a dry look if needed.",
+        "sources": [
+          "favignana",
+          "favBikes",
+          "favCoves"
+        ]
+      },
+      "day7": {
+        "text": "Wind can stop the cable car, and Erice’s uneven lanes take longer on foot than they look on a map. The salt-farmer outing is a separate timed visit with boots sized in advance. Give one outing the morning so the pair doesn’t turn into a rush.",
+        "sources": [
+          "erice",
+          "marsala"
+        ]
+      },
+      "day8": {
+        "text": "July raises the crowd pressure at both coasts. The first Zingaro cove is small with an exposed trail, while the private Tonnara has a cap even when the village is easy to visit. San Vito trades the walk for a parking search and closer neighbors on the sand.",
+        "sources": [
+          "zingaro",
+          "tonnara",
+          "sanvito"
+        ]
+      },
+      "day9": {
+        "text": "The road and check-in put you in Cefalù close to the busiest part of a July beach day. Unload by the host’s legal approach and walk farther down the waterfront if the sand beside the old town is full. Dinner on foot is the easy part.",
+        "sources": [
+          "road",
+          "cefaluSand"
+        ]
+      },
+      "day10": {
+        "text": "On a July Saturday, the nearest sand fills early. La Rocca adds exposed climbing and a closed-shoe rule. Caldura can feel quieter, with steep steps and a deeper pebble entry. Choose it only if the exit looks easy in the day’s sea.",
+        "sources": [
+          "rocca",
+          "caldura",
+          "cefalu"
+        ]
+      },
+      "day11": {
+        "text": "Plan for fuel and the car drop to take separate time after the drive. The 1h50 Heathrow connection still includes security and a gate walk. Keep the Palma-to-Sicily flight and the homebound ticket details handy in case the airline needs to rebook you.",
+        "sources": [
+          "returnCar",
+          "lhr"
+        ]
+      }
+    }
+  }
+}

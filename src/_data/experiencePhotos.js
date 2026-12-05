@@ -1,6 +1,15 @@
 const local = (file, alt) => ({ src: 'assets/img/' + file, alt });
+const beachPhotos = require('./beachGuidePhotos');
 
 module.exports = {
+  'https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_se_albufera_de_mallorca/': local('mallorca-sicily/google_salbufera_reed_canal_01.jpg', 'A still canal between walls of reeds at S’Albufera'),
+  'https://trendesoller.com/eng/faqs': local('madeira-mallorca/google_soller_tram_palm_promenade_05.jpg', 'The wooden tram runs alongside the Port de Sóller promenade'),
+  'https://covesdecampanet.com/en/visit': local('mallorca-sicily/google_campanet_cave_01.jpg', 'Limestone formations deep inside Campanet caves'),
+  'https://bikehiremallorca.com/bikes/specialized-turbo-levo-sl-kids/': local('mallorca-sicily/operator_specialized_turbo_levo_sl_kids.jpg', 'The orange 24-inch Specialized Turbo Levo SL Kids listed for rent'),
+
+  'https://www.lokki.rent/it/punto-noleggio/noleggioisidoro/default': beachPhotos.lidoburrone,
+  'https://www.lidoonbike.it/': beachPhotos.lidodivenezia,
+  'https://ebike.mt/': beachPhotos.ramlabay,
   "https://museovetro.visitmuve.it/en/muve-education/families/": {
     "src": "assets/img/experience-guides/google_glass_furnace_murano_01.jpg",
     "alt": "Families watch a glassworking demonstration at the Abate Zanetti Glass School on Murano",

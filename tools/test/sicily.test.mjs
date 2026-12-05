@@ -120,7 +120,9 @@ test('Malta swims lead into Trapani and Cefalù with no Catania flight',()=>{
   assert.match(route.selectedFlightPlan[2],/PMO.*LHR.*PIT.*1h50/);
   assert.doesNotMatch(route.selectedFlightPlan.join(' '),/CTA/);
   const $=load(fs.readFileSync(`locations/${slug}/index.html`,'utf8'));
-  assert.match($('#family-case-heading').text(),/Malta’s rocky coves.*harbor fort/);
+  const maltaCase=$('#family-case-heading').closest('article').text();
+  assert.match(maltaCase,/Għadira.*Three Cities.*Esplora/);
+  assert.match(maltaCase,/Comino can be optional/);
   assert.match($('#calendar').text(),/MLA 12:35 PM → TPS 1:30 PM/);
   assert.match($('#calendar').text(),/Il-Kalanka swim.*Birgu and Fort St Angelo/s);
   assert.match($('#calendar-day-cards').text(),/12p–2pMarsaxlokk harbor.*2p–4pBirgu and Fort St Angelo/s);

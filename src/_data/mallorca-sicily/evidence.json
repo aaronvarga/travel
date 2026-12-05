@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "slug": "mallorca-sicily",
+  "reviewedAt": "2026-12-04",
+  "evidenceBasis": "Dated listings for four on each of the three flight journeys, official airport and visitor information, dated lodging leads and historical climate.",
+  "confidenceBasis": "Flight listings match exact travel dates. Tickets, airline baggage totals, rental and lodging totals remain open.",
+  "metrics": {
+    "childActivityFit": {
+      "age13": "fits",
+      "age8": "fits"
+    },
+    "airHours": 22.73,
+    "airElapsedHours": 27.333,
+    "connectionHours": 4.6,
+    "groundHours": 8.9,
+    "timeZones": 6,
+    "baseMoves": 2,
+    "longestTransferHours": 2.25,
+    "fallbackDays": 3
+  },
+  "facts": [
+    {
+      "id": "budget-band",
+      "category": "budget",
+      "value": {
+        "lowUsd": 11718,
+        "highUsd": 15283,
+        "paymentBasis": "cash"
+      },
+      "sourceLocators": {
+        "internal-itinerary": "Daily Sleep rows June 30–July 10 and the itemized cash table.",
+        "decision-profile": "July 5 observed paid holiday and home in Pittsburgh June 24–26.",
+        "mallorca-sicily-flight-pmi": "United · PIT 12:00 → EWR 13:34 · UA236 EWR 16:20 → PMI 06:15 +1 · EWR 2h 46m · 12h 15m. Book both segments together on United. The first flight is operated by Republic Airways as United Express. Aim to reach Playa de Muro around 8:15–9:30 a.m., depending on bags, car pickup and traffic. Arrange early bag drop or a place for breakfast. Displayed fare for four: $3,080.",
+        "mallorca-sicily-flight-hop": "easyJet · U27323 PMI 12:35 → PMO 14:20 · Nonstop · 1h 45m. Separate ticket on its own trip day. Free small underseat bag; overhead/checked bags and advance seat fees extra. After rental pickup and drive, allow 16:30–17:30 for Cefalù or western coastal base depending exact address. Displayed fare for four: $185.",
+        "mallorca-sicily-flight-pit": "British Airways · BA619 PMO 12:05 → LHR 14:20 · BA171 LHR 16:10 → PIT 19:25 · LHR 1h 50m · 13h 20m. Keep both flights on one British Airways ticket. The displayed family fare excludes any unverified bag or seating charges. Displayed fare for four: $3,028."
+      },
+      "sourceRefs": [
+        "internal-itinerary",
+        "decision-profile",
+        "mallorca-sicily-flight-pmi",
+        "mallorca-sicily-flight-hop",
+        "mallorca-sicily-flight-pit"
+      ],
+      "confidence": "low",
+      "proxyStatus": "derived",
+      "claimType": "derived",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": "2027-01-03"
+    },
+    {
+      "id": "trip-window",
+      "category": "dates",
+      "value": {
+        "depart": "2027-06-29",
+        "return": "2027-07-11",
+        "hotelNights": 11,
+        "ptoDays": 8,
+        "independenceDayObserved": "2027-07-05"
+      },
+      "sourceLocators": {
+        "internal-itinerary": "Daily Sleep rows June 30–July 10 and the itemized cash table.",
+        "decision-profile": "July 5 observed paid holiday and home in Pittsburgh June 24–26."
+      },
+      "sourceRefs": [
+        "internal-itinerary",
+        "decision-profile"
+      ],
+      "confidence": "high",
+      "proxyStatus": "derived",
+      "claimType": "derived",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": null
+    },
+    {
+      "id": "climate-proxy",
+      "category": "climate",
+      "value": {
+        "palmaJuneDailyHighF": 83,
+        "palmaJulyDailyHighF": 88
+      },
+      "sourceLocators": {
+        "mallorca-airport-normal": "June and July station monthly normals, 28.1°C and 31.2°C average daily maxima.",
+        "west-sicily-heat": "Trapani row, June mean maximum 26.6°C, used as a historical air temperature proxy."
+      },
+      "sourceRefs": [
+        "mallorca-airport-normal",
+        "west-sicily-heat"
+      ],
+      "confidence": "medium",
+      "proxyStatus": "current-proxy",
+      "claimType": "proxy",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": "2027-05-01"
+    },
+    {
+      "id": "wildfire-exposure",
+      "category": "wildfire",
+      "value": {
+        "score": 3,
+        "level": "Moderate",
+        "chanceBand": "July fire and closure exposure on both islands",
+        "outcome": "Regional planning baseline. Use alerts and actual road or access notices for both islands."
+      },
+      "sourceLocators": {
+        "sicily-fire-history-2023": "Regional report pp. 14–17: no critical June/early-July phase; July 24 surge; 74,341 hectares burned in Sicily in 2023",
+        "sicily-fire-emergency-2026": "July 19–20 update, Province of Trapani section, lists active fires at Marsala (Contrada Ragalia) and Marinella di Selinunte (Contrada Cavallaro).",
+        "west-sicily-zingaro-fire": "March 11, 2026 regional notice confirms the March 14 partial reopening through the south entrance after the July 2025 fire.",
+        "trapani-fires-july-2025": "Lists the July 25, 2025 fire locations and confirms the overnight closure of SP63 toward Calampiso.",
+        "sicily-a19-fires-july-2026": "July 22 reporting describes repeated closures in both directions between Irosa and Tremonzelli.",
+        "cefalu-wildfire-evacuation-2023": "September 22–23, 2023 incident log confirms the hotel evacuation and transfer to a sports hall.",
+        "palermo-airport-wildfire-2023": "July 25, 2023 report of the overnight closure, departing-flight restart and continued suspension of arriving flights due to wind.",
+        "palermo-a29-wildfire-2023": "July 25, 2023 reporting identifies the Cinisi fire and closures at Villagrazia di Carini and Cinisi.",
+        "sicily-live-fire-bulletins": "Posts daily wildfire danger bulletins by province. Use contemporaneous alerts and local closures during the trip.",
+        "west-sicily-zingaro-rules": "Current published visitor tariffs, cashless payment and access instructions",
+        "mallorca-forest-alert": "Live regional fire alert level and preventive action. Not a route-specific forecast."
+      },
+      "sourceRefs": [
+        "sicily-fire-history-2023",
+        "sicily-fire-emergency-2026",
+        "west-sicily-zingaro-fire",
+        "trapani-fires-july-2025",
+        "sicily-a19-fires-july-2026",
+        "cefalu-wildfire-evacuation-2023",
+        "palermo-airport-wildfire-2023",
+        "palermo-a29-wildfire-2023",
+        "sicily-live-fire-bulletins",
+        "west-sicily-zingaro-rules",
+        "mallorca-forest-alert"
+      ],
+      "confidence": "medium",
+      "proxyStatus": "current-proxy",
+      "claimType": "proxy",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": "2027-05-01"
+    },
+    {
+      "id": "swim-conditions",
+      "category": "swim",
+      "value": {
+        "temperatureF": [
+          75,
+          80
+        ],
+        "hasSwim": true,
+        "scheduledSwimDays": 7
+      },
+      "sourceLocators": {
+        "mallorca-north-beaches": "Official Muro beach description and shallow sand.",
+        "mallorca-sea-normal": "July monthly open-sea proxy off Alcúdia Bay 25.5°C, around 78°F. Early July and individual beaches can vary.",
+        "west-sicily-water": "Trapani June mean 22°C; San Vito Lo Capo June mean 22.4°C.",
+        "west-sicily-lido-cefalu": "Lido di Cefalù overview, sandy beach and a gently sloping seabed.",
+        "west-sicily-favignana-beaches": "Lido Burrone shallow water and easy access. Cala Rossa terrain is rocky and entry is difficult.",
+        "west-sicily-san-vito": "San Vito section, sandy bay and water recreation.",
+        "west-sicily-guidaloca": "Beach description distinguishes west gravel and east rocky entry."
+      },
+      "sourceRefs": [
+        "mallorca-north-beaches",
+        "mallorca-sea-normal",
+        "west-sicily-water",
+        "west-sicily-lido-cefalu",
+        "west-sicily-favignana-beaches",
+        "west-sicily-san-vito",
+        "west-sicily-guidaloca"
+      ],
+      "confidence": "medium",
+      "proxyStatus": "current-proxy",
+      "claimType": "proxy",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": "2027-05-01"
+    },
+    {
+      "id": "itinerary-structure",
+      "category": "itinerary",
+      "value": {
+        "hotelNights": 11,
+        "nights": 11,
+        "bases": 3,
+        "baseMoves": 2,
+        "components": [
+          "Playa de Muro · 5 nights",
+          "Trapani · 4 nights",
+          "Cefalù · 2 nights"
+        ]
+      },
+      "sourceLocators": {
+        "internal-itinerary": "Daily Sleep rows June 30–July 10 and the itemized cash table.",
+        "decision-profile": "July 5 observed paid holiday and home in Pittsburgh June 24–26."
+      },
+      "sourceRefs": [
+        "internal-itinerary",
+        "decision-profile"
+      ],
+      "confidence": "high",
+      "proxyStatus": "derived",
+      "claimType": "derived",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": null
+    },
+    {
+      "id": "operational-load",
+      "category": "logistics",
+      "value": {
+        "bases": 3,
+        "baseMoves": 2,
+        "internalFlights": 1,
+        "rentalCars": 2,
+        "maxConnections": 1,
+        "singleTicket": false,
+        "longestTransferHours": 2.25
+      },
+      "sourceLocators": {
+        "mallorca-sicily-flight-pmi": "United · PIT 12:00 → EWR 13:34 · UA236 EWR 16:20 → PMI 06:15 +1 · EWR 2h 46m · 12h 15m. Book both segments together on United. The first flight is operated by Republic Airways as United Express. Aim to reach Playa de Muro around 8:15–9:30 a.m., depending on bags, car pickup and traffic. Arrange early bag drop or a place for breakfast. Displayed fare for four: $3,080.",
+        "mallorca-sicily-flight-hop": "easyJet · U27323 PMI 12:35 → PMO 14:20 · Nonstop · 1h 45m. Separate ticket on its own trip day. Free small underseat bag; overhead/checked bags and advance seat fees extra. After rental pickup and drive, allow 16:30–17:30 for Cefalù or western coastal base depending exact address. Displayed fare for four: $185.",
+        "mallorca-sicily-flight-pit": "British Airways · BA619 PMO 12:05 → LHR 14:20 · BA171 LHR 16:10 → PIT 19:25 · LHR 1h 50m · 13h 20m. Keep both flights on one British Airways ticket. The displayed family fare excludes any unverified bag or seating charges. Displayed fare for four: $3,028.",
+        "mallorca-airport-transfer": "Ground options for reaching the north coast.",
+        "internal-itinerary": "Two rental pickups, with a day ferry only for Favignana."
+      },
+      "sourceRefs": [
+        "mallorca-sicily-flight-pmi",
+        "mallorca-sicily-flight-hop",
+        "mallorca-sicily-flight-pit",
+        "mallorca-airport-transfer",
+        "internal-itinerary"
+      ],
+      "confidence": "medium",
+      "proxyStatus": "current-proxy",
+      "claimType": "proxy",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": "2027-01-03"
+    },
+    {
+      "id": "family-food-coverage",
+      "category": "food",
+      "value": {
+        "plainFoodRequired": true,
+        "coveredBases": [
+          "Playa de Muro",
+          "Trapani",
+          "Cefalù"
+        ]
+      },
+      "sourceLocators": {
+        "mallorca-north-family-food": "Can Tango menu lists child-size and plain dishes.",
+        "internal-itinerary": "Pizza and grocery or picnic choices at all three bases.",
+        "west-sicily-gulf-menu": "Classic pizza and panini menu includes Margherita.",
+        "west-sicily-trapani-menu": "Old town Margherita in the current operator menu.",
+        "west-sicily-island-menu": "Favignana pizzeria menu lists Margherita."
+      },
+      "sourceRefs": [
+        "mallorca-north-family-food",
+        "internal-itinerary",
+        "west-sicily-gulf-menu",
+        "west-sicily-trapani-menu",
+        "west-sicily-island-menu"
+      ],
+      "confidence": "medium",
+      "proxyStatus": "derived",
+      "claimType": "derived",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": "2027-01-03"
+    },
+    {
+      "id": "route-readiness",
+      "category": "route",
+      "value": {
+        "status": "current-proxy",
+        "maxConnections": 1,
+        "singleTicket": false,
+        "exact2027FlightsVerified": true,
+        "protectionVerified": false,
+        "selectedFlightPlan": [
+          "United · PIT 12:00 → EWR 13:34 · UA236 EWR 16:20 → PMI 06:15 +1 · EWR 2h 46m · 12h 15m. Book both segments together on United. The first flight is operated by Republic Airways as United Express. Aim to reach Playa de Muro around 8:15–9:30 a.m., depending on bags, car pickup and traffic. Arrange early bag drop or a place for breakfast.",
+          "easyJet · U27323 PMI 12:35 → PMO 14:20 · Nonstop · 1h 45m. Separate ticket on its own trip day. Free small underseat bag; overhead/checked bags and advance seat fees extra. After rental pickup and drive, allow 16:30–17:30 for Cefalù or western coastal base depending exact address.",
+          "British Airways · BA619 PMO 12:05 → LHR 14:20 · BA171 LHR 16:10 → PIT 19:25 · LHR 1h 50m · 13h 20m. Keep both flights on one British Airways ticket. The displayed family fare excludes any unverified bag or seating charges."
+        ],
+        "bookingGate": "Reprice all three bookings and confirm bags, seats and protection for each direction."
+      },
+      "sourceLocators": {
+        "mallorca-sicily-flight-pmi": "United · PIT 12:00 → EWR 13:34 · UA236 EWR 16:20 → PMI 06:15 +1 · EWR 2h 46m · 12h 15m. Book both segments together on United. The first flight is operated by Republic Airways as United Express. Aim to reach Playa de Muro around 8:15–9:30 a.m., depending on bags, car pickup and traffic. Arrange early bag drop or a place for breakfast. Displayed fare for four: $3,080.",
+        "mallorca-sicily-flight-hop": "easyJet · U27323 PMI 12:35 → PMO 14:20 · Nonstop · 1h 45m. Separate ticket on its own trip day. Free small underseat bag; overhead/checked bags and advance seat fees extra. After rental pickup and drive, allow 16:30–17:30 for Cefalù or western coastal base depending exact address. Displayed fare for four: $185.",
+        "mallorca-sicily-flight-pit": "British Airways · BA619 PMO 12:05 → LHR 14:20 · BA171 LHR 16:10 → PIT 19:25 · LHR 1h 50m · 13h 20m. Keep both flights on one British Airways ticket. The displayed family fare excludes any unverified bag or seating charges. Displayed fare for four: $3,028."
+      },
+      "sourceRefs": [
+        "mallorca-sicily-flight-pmi",
+        "mallorca-sicily-flight-hop",
+        "mallorca-sicily-flight-pit"
+      ],
+      "confidence": "medium",
+      "proxyStatus": "current-proxy",
+      "claimType": "proxy",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": "2027-01-03"
+    },
+    {
+      "id": "visited-overlap",
+      "category": "novelty",
+      "value": {
+        "score": 5,
+        "overlap": []
+      },
+      "sourceLocators": {
+        "decision-profile": "Mallorca and western Sicily are outside the recorded visited-place list."
+      },
+      "sourceRefs": [
+        "decision-profile"
+      ],
+      "confidence": "high",
+      "proxyStatus": "derived",
+      "claimType": "derived",
+      "verifiedAt": "2026-12-04",
+      "expiresAt": null
+    }
+  ],
+  "axes": {
+    "budget": {
+      "score": 1,
+      "rationale": "Itemized cash allowance combines the dated fares with two rentals and three lodging leads.",
+      "evidence": [
+        "budget-band"
+      ],
+      "confidence": "low"
+    },
+    "weather": {
+      "score": 3,
+      "rationale": "July beach weather, with shade and earlier activity starts for 88°F normal Palma afternoons.",
+      "evidence": [
+        "climate-proxy"
+      ],
+      "confidence": "medium"
+    },
+    "fireRisk": {
+      "score": 3,
+      "rationale": "Some July exposure. Flexible trails and a walkable shore give alternatives if access changes.",
+      "evidence": [
+        "wildfire-exposure"
+      ],
+      "confidence": "medium"
+    },
+    "swim": {
+      "score": 5,
+      "rationale": "Warm sea, repeated walks to sandy swimming, and enough time to shift Favignana.",
+      "evidence": [
+        "swim-conditions"
+      ],
+      "confidence": "medium"
+    },
+    "variety": {
+      "score": 5,
+      "rationale": "Wetland, mountain tram, cove, cable car, pastry or salt pans, island bikes and old towns.",
+      "evidence": [
+        "itinerary-structure"
+      ],
+      "confidence": "high"
+    },
+    "ease": {
+      "score": 3,
+      "rationale": "Simple first arrival, one regional flight, two car hires and two lodging moves.",
+      "evidence": [
+        "operational-load"
+      ],
+      "confidence": "medium"
+    },
+    "food": {
+      "score": 5,
+      "rationale": "Mallorcan and Sicilian meals, with plain foods, groceries and familiar options in each base.",
+      "evidence": [
+        "family-food-coverage"
+      ],
+      "confidence": "medium"
+    },
+    "risk": {
+      "score": 3,
+      "rationale": "Dated routings and multi-night buffers. Baggage, protection and exact regional operation need rechecking.",
+      "evidence": [
+        "route-readiness"
+      ],
+      "confidence": "medium"
+    },
+    "nights": {
+      "score": 4,
+      "rationale": "Eleven hotel nights meet the rubric’s 4/5 score.",
+      "evidence": [
+        "trip-window"
+      ],
+      "confidence": "high"
+    },
+    "novelty": {
+      "score": 5,
+      "rationale": "Both islands are outside the family’s recorded region list.",
+      "evidence": [
+        "visited-overlap"
+      ],
+      "confidence": "high"
+    },
+    "pto": {
+      "score": 3,
+      "rationale": "Eight scheduled weekdays after allowing July 5 as a paid holiday.",
+      "evidence": [
+        "trip-window"
+      ],
+      "confidence": "high"
+    }
+  },
+  "overallConfidence": "low"
+}
