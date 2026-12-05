@@ -31,10 +31,10 @@ Work one slug at a time. Never let a technically valid local image pass without 
 
 ## Day-by-day and field guide requirements
 
-- Every Round 3 itinerary must render **8–12 distinct photos per day** across that day's
-  carousels. Read current membership from `src/_data/familyRounds.js`. Count travel, transfer,
-  departure, and flexible days too. Use clearly labeled previews or farewell galleries on
-  travel days and show the actual options on a buffer day.
+- Deliver **8–10 distinct professional photos per location gallery** on new or refreshed
+  itineraries. For Round 3, count travel, transfer, departure, and flexible days too. Read
+  current membership from `src/_data/familyRounds.js`. Use clearly labeled previews and farewell
+  galleries from the correct destination. A Mallorca preview must only show Mallorca.
 - Count the rendered photos after deduplication and check that each loads. Multiple copies,
   near-duplicates, and photos outside the day do not meet the quota. Keep each day collapsible
   with the large photo treatment and existing content layout inside.

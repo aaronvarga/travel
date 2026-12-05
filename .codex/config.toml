@@ -1,0 +1,6 @@
+[mcp_servers.reddit]
+command = "npx"
+args = ["--yes", "reddit-mcp-server@2.0.3"]
+
+[mcp_servers.reddit.env]
+REDDIT_AUTH_MODE = "anonymous"

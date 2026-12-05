@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "reddit": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["--yes", "reddit-mcp-server@2.0.3"],
+      "env": {
+        "REDDIT_AUTH_MODE": "anonymous"
+      }
+    }
+  }
+}
