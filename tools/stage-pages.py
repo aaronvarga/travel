@@ -15,6 +15,9 @@ AVIF_SOURCE = re.compile(r'<source\b[^>]*\btype="image/avif"[^>]*>', re.IGNORECA
 JPEG_FALLBACK = re.compile(
     r'(<img\b[^>]*?\ssrc="(?:\.{1,2}/|/)*)(assets/generated/images/[^"]+)-(\d+)\.jpg(?=")'
 )
+JPEG_PHOTO_LINK = re.compile(
+    r'(<a\b[^>]*?\shref="(?:\.{1,2}/|/)*)(assets/generated/images/[^"]+)-(\d+)\.jpg(?=")'
+)
 # Keep 10 MB below the published site's 1 GB limit.
 MAX_PACKAGE_BYTES = 990_000_000
 
@@ -32,9 +35,19 @@ def stage(destination):
         if source.suffix in (".html", ".js", ".css", ".json", ".webmanifest"):
             content = source.read_text(encoding="utf-8")
             if source.suffix == ".html":
-                # The WebP source and JPEG fallback still supply both responsive sizes.
+                # Keep the responsive WebP sizes and the JPEG fallback.
                 content = AVIF_SOURCE.sub("", content)
             text_files[name] = content
+
+    references = Counter(image for content in text_files.values() for image in IMAGE_PATH.findall(content))
+    # Link to the matching full-size WebP already supplied by the responsive image.
+    def select_photo_link(match):
+        webp = f"{match[2]}-{match[3]}.webp"
+        return f"{match[1]}{webp}" if webp in tracked and references[webp] else match[0]
+
+    for name, content in text_files.items():
+        if name.endswith(".html"):
+            text_files[name] = JPEG_PHOTO_LINK.sub(select_photo_link, content)
 
     references = Counter(image for content in text_files.values() for image in IMAGE_PATH.findall(content))
     fallbacks = Counter(
@@ -43,7 +56,7 @@ def stage(destination):
         for match in JPEG_FALLBACK.finditer(content)
     )
     # Use the small JPEG when its larger counterpart only serves as an img fallback.
-    # Responsive WebP candidates and full-size photo links keep their original URLs.
+    # Responsive images and full-size photo links retain their original dimensions.
     smaller = {
         (stem, width) for (stem, width), count in fallbacks.items()
         if int(width) > 640 and f"{stem}-640.jpg" in tracked
